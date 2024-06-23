@@ -1,0 +1,41 @@
+[book]
+title = "Learning LLM Training the Hard Way"
+authors = ["Siwen Yu"]
+description = "Training a small language model from scratch in Python: the loss, the data, the optimiser, and what post-training changes"
+language = "en"
+src = "src/en"
+text-direction = "ltr"
+
+[build]
+build-dir = "book/en"
+create-missing = false
+extra-watch-dirs = ["figures", "theme"]
+
+[output.html]
+default-theme = "navy"
+preferred-dark-theme = "navy"
+smart-punctuation = false
+# MathJax is vendored in mathjax/ and loaded through additional-js below. mdBook's own
+# mathjax-support pulls MathJax 2.7 from a CDN, which renders nothing offline or behind a
+# content-security-policy. Keep it off.
+mathjax-support = false
+additional-css = ["theme/lang.css"]
+additional-js = ["mathjax/config.js", "mathjax/tex-svg.js", "theme/lang.js"]
+no-section-label = true
+
+# GitHub Pages project site: published at https://yusiwen.cn/llm-training-book/ .
+# The two editions live at /en/ and /zh/; build.sh overrides this per edition through
+# MDBOOK_OUTPUT__HTML__SITE_URL. The value here is the English edition's, so a bare
+# `mdbook build` still produces working links.
+site-url = "/llm-training-book/en/"
+
+[output.html.fold]
+enable = true
+level = 0
+
+[output.html.search]
+limit-results = 30
+expand = true
+
+[output.html.print]
+enable = true

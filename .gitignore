@@ -1,0 +1,8 @@
+# build output (book/en, book/zh, landing page) — the site is built, not committed
+book/
+# scratch: expanded source tree, build logs, verify runs
+tmp/
+# python
+__pycache__/
+*.pyc
+.venv/
