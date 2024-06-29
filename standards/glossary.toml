@@ -1,0 +1,299 @@
+# standards/glossary.toml — the book's glossary. Appendix A is generated from this file;
+# figure labels in Chinese must use the zh term recorded here (G8 checks it).
+# Fields: en = the term used in the English edition, zh = the term used in the Chinese edition,
+# first = the chapter where it is first defined, note = one-line gloss (optional).
+
+[[term]]
+en = "token"
+zh = "词元"
+first = "2"
+
+[[term]]
+en = "tokenizer"
+zh = "分词器"
+first = "2"
+
+[[term]]
+en = "vocabulary"
+zh = "词表"
+first = "2"
+
+[[term]]
+en = "byte"
+zh = "字节"
+first = "2"
+
+[[term]]
+en = "context window"
+zh = "上下文窗口"
+first = "14"
+
+[[term]]
+en = "transformer"
+zh = "Transformer"
+first = "7"
+
+[[term]]
+en = "embedding"
+zh = "嵌入"
+first = "7"
+
+[[term]]
+en = "attention"
+zh = "注意力"
+first = "16"
+
+[[term]]
+en = "query"
+zh = "查询"
+first = "16"
+
+[[term]]
+en = "key"
+zh = "键"
+first = "16"
+
+[[term]]
+en = "value"
+zh = "值"
+first = "16"
+
+[[term]]
+en = "head"
+zh = "头"
+first = "16"
+
+[[term]]
+en = "causal mask"
+zh = "因果掩码"
+first = "16"
+
+[[term]]
+en = "grouped-query attention"
+zh = "分组查询注意力"
+first = "18"
+
+[[term]]
+en = "KV cache"
+zh = "KV 缓存"
+first = "18"
+
+[[term]]
+en = "residual stream"
+zh = "残差流"
+first = "18"
+
+[[term]]
+en = "RMSNorm"
+zh = "RMSNorm"
+first = "18"
+
+[[term]]
+en = "SwiGLU"
+zh = "SwiGLU"
+first = "18"
+
+[[term]]
+en = "RoPE"
+zh = "旋转位置编码"
+first = "17"
+
+[[term]]
+en = "logits"
+zh = "未归一化分数"
+first = "3"
+
+[[term]]
+en = "softmax"
+zh = "softmax"
+first = "3"
+
+[[term]]
+en = "probability"
+zh = "概率"
+first = "3"
+
+[[term]]
+en = "log-likelihood"
+zh = "对数似然"
+first = "4"
+
+[[term]]
+en = "cross-entropy"
+zh = "交叉熵"
+first = "4"
+
+[[term]]
+en = "negative log-likelihood"
+zh = "负对数似然"
+first = "4"
+
+[[term]]
+en = "perplexity"
+zh = "困惑度"
+first = "4"
+
+[[term]]
+en = "bits per byte"
+zh = "每字节比特数"
+first = "6"
+
+[[term]]
+en = "loss"
+zh = "损失"
+first = "4"
+
+[[term]]
+en = "gradient"
+zh = "梯度"
+first = "8"
+
+[[term]]
+en = "learning rate"
+zh = "学习率"
+first = "10"
+
+[[term]]
+en = "warmup"
+zh = "预热"
+first = "10"
+
+[[term]]
+en = "cosine decay"
+zh = "余弦衰减"
+first = "10"
+
+[[term]]
+en = "AdamW"
+zh = "AdamW"
+first = "9"
+
+[[term]]
+en = "gradient clipping"
+zh = "梯度裁剪"
+first = "9"
+
+[[term]]
+en = "batch"
+zh = "批"
+first = "9"
+
+[[term]]
+en = "step"
+zh = "步"
+first = "9"
+
+[[term]]
+en = "iteration"
+zh = "迭代"
+first = "9"
+
+[[term]]
+en = "epoch"
+zh = "轮"
+first = "9"
+
+[[term]]
+en = "overfitting"
+zh = "过拟合"
+first = "11"
+
+[[term]]
+en = "dropout"
+zh = "dropout"
+first = "11"
+
+[[term]]
+en = "training set"
+zh = "训练集"
+first = "13"
+
+[[term]]
+en = "validation set"
+zh = "验证集"
+first = "13"
+
+[[term]]
+en = "test set"
+zh = "测试集"
+first = "13"
+
+[[term]]
+en = "memorisation"
+zh = "记忆化"
+first = "24"
+
+[[term]]
+en = "sampling"
+zh = "采样"
+first = "23"
+
+[[term]]
+en = "greedy decoding"
+zh = "贪心解码"
+first = "23"
+
+[[term]]
+en = "temperature"
+zh = "温度"
+first = "23"
+
+[[term]]
+en = "top-p"
+zh = "top-p 采样"
+first = "23"
+
+[[term]]
+en = "chat template"
+zh = "对话模板"
+first = "26"
+
+[[term]]
+en = "supervised fine-tuning"
+zh = "监督微调"
+first = "25"
+
+[[term]]
+en = "label mask"
+zh = "标签掩码"
+first = "28"
+
+[[term]]
+en = "LoRA"
+zh = "LoRA"
+first = "30"
+
+[[term]]
+en = "preference pair"
+zh = "偏好对"
+first = "32"
+
+[[term]]
+en = "reward model"
+zh = "奖励模型"
+first = "32"
+
+[[term]]
+en = "PPO"
+zh = "PPO"
+first = "33"
+
+[[term]]
+en = "KL divergence"
+zh = "KL 散度"
+first = "33"
+
+[[term]]
+en = "DPO"
+zh = "DPO"
+first = "34"
+
+[[term]]
+en = "GRPO"
+zh = "GRPO"
+first = "35"
+
+[[term]]
+en = "RLHF"
+zh = "RLHF"
+first = "33"
