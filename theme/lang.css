@@ -1,0 +1,35 @@
+/* Language switcher (inserted at runtime by theme/lang.js). */
+.ltb-lang {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  padding: 0 0.75rem;
+  margin: 0 0.35rem 0 0;
+  font-size: 0.8em;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  color: var(--icons);
+  border: 1px solid var(--icons);
+  border-radius: 999px;
+  opacity: 0.9;
+}
+
+.ltb-lang:hover {
+  color: var(--icons-hover);
+  border-color: var(--icons-hover);
+  opacity: 1;
+  text-decoration: none;
+}
+
+.ltb-lang-disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media print {
+  .ltb-lang {
+    display: none;
+  }
+}

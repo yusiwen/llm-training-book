@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-training-book"
+version = "0.1.0"
+description = "Source of the book Learning LLM Training the Hard Way (从零训练一个小语言模型)：the gate, the experiments and the book's own tooling"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Siwen Yu", email = "yusiwen@gmail.com" }]
+
+# No runtime dependencies, deliberately: every script here runs on a bare python3 with
+# only the standard library (tomllib, re, hashlib), so the gate is the same thing in a
+# fresh clone, in the flake's python3 and on the author's laptop. The book itself
+# needs nothing but mdBook; the experiments import the sibling TinyLLM package.
+dependencies = []
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
