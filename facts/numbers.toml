@@ -1,0 +1,27 @@
+# facts/numbers.toml — every number this book prints.
+#
+# One record per printed value. `value` is the string as printed (and as found in the
+# source); `kind` says where it comes from:
+#   report      a TinyLLM report under reports/ (source + sha256 recorded here)
+#   experiment  an experiment of this book, facts/experiments/E*.md
+#   handcalc    an Appendix B hand calculation, facts/handcalc.toml
+#   literature  a number quoted from a paper named in the chapter's citation block
+# scripts/check-numbers.py re-hashes every `report` source and looks for `value` in it.
+# scripts/gate.py G3 refuses a `{{num:key}}` that is missing here, and a measurement-looking
+# literal in prose that is not a marker.
+
+[[number]]
+key = "era_a.a260k.val_bpb.a2000"
+value = "0.897654"
+kind = "report"
+source = "reports/2024-05-25-a260k-baseline.md"
+sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
+chapter = "21"
+
+[[number]]
+key = "era_a.a260k.val_bpb.2080ti"
+value = "0.897718"
+kind = "report"
+source = "reports/2024-07-20-a260k-2080ti.md"
+sha256 = "d483099b9e1820f8c0d5b4e031c30a7e0c27351bbe62aea8fd93d613456f45a3"
+chapter = "21"
