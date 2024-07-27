@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 224" role="img" aria-label="{{aria}}">
+<defs><marker id="m001" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<rect x="20" y="24" width="132" height="122" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="30" y="50" fill="currentColor" font-size="12" opacity="0.85">{{b1_title}}</text>
+<text x="86" y="92" fill="currentColor" font-size="13" text-anchor="middle">TinyStories</text>
+<text x="86" y="120" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.8">{{b1_sub}}</text>
+<rect x="166" y="24" width="132" height="122" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="176" y="50" fill="currentColor" font-size="12" opacity="0.85">{{b2_title}}</text>
+<text x="232" y="92" fill="currentColor" font-size="13" text-anchor="middle">tok512</text>
+<text x="232" y="120" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.8">{{b2_sub}}</text>
+<rect x="312" y="24" width="132" height="122" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="322" y="50" fill="currentColor" font-size="12" opacity="0.85">{{b3_title}}</text>
+<text x="378" y="92" fill="currentColor" font-size="13" text-anchor="middle">260,032</text>
+<text x="378" y="120" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.8">{{b3_sub}}</text>
+<rect x="458" y="24" width="132" height="122" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="468" y="50" fill="currentColor" font-size="12" opacity="0.85">{{b4_title}}</text>
+<text x="524" y="92" fill="currentColor" font-size="13" text-anchor="middle">1.683051</text>
+<text x="524" y="120" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.8">{{b4_sub}}</text>
+<rect x="604" y="24" width="132" height="122" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="614" y="50" fill="currentColor" font-size="12" opacity="0.85">{{b5_title}}</text>
+<text x="670" y="92" fill="currentColor" font-size="13" text-anchor="middle">0.897654</text>
+<text x="670" y="120" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.8">{{b5_sub}}</text>
+<path d="M153 85 L165 85" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m001)"/>
+<path d="M299 85 L311 85" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m001)"/>
+<path d="M445 85 L457 85" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m001)"/>
+<path d="M591 85 L603 85" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m001)"/>
+<text x="380" y="178" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.82">{{gate_note}}</text>
+<text x="380" y="202" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.82">{{loop_note}}</text>
+</svg>

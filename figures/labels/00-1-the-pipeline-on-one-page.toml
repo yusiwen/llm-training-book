@@ -1,0 +1,13 @@
+aria = { en = "the training pipeline on one page: data, tokenizer, model, loss, ruler, and the gate that re-checks every number", zh = "一页看完训练流水线：数据、分词器、模型、损失、尺子，以及重查每个数字的门禁" }
+b1_title = { en = "data", zh = "数据" }
+b1_sub = { en = "text", zh = "文本" }
+b2_title = { en = "tokenizer", zh = "分词器" }
+b2_sub = { en = "pieces", zh = "片段" }
+b3_title = { en = "model", zh = "模型" }
+b3_sub = { en = "parameters", zh = "参数" }
+b4_title = { en = "loss", zh = "损失" }
+b4_sub = { en = "validation", zh = "验证集" }
+b5_title = { en = "ruler", zh = "尺子" }
+b5_sub = { en = "validation", zh = "验证集" }
+gate_note = { en = "each number is re-measured, then re-checked by verify.sh", zh = "每个数字都先重测，再由 verify.sh 重查" }
+loop_note = { en = "the loss falls while the same ruler watches held-out text", zh = "损失往下走，同一把尺子盯着没见过的文本" }

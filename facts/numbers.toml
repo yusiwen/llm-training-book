@@ -25,3 +25,101 @@ kind = "report"
 source = "reports/2024-07-20-a260k-2080ti.md"
 sha256 = "d483099b9e1820f8c0d5b4e031c30a7e0c27351bbe62aea8fd93d613456f45a3"
 chapter = "21"
+
+# --- the A-260K baseline and the gate it was released with (chapter 0) -------------------------
+
+[[number]]
+key = "era_a.a260k.val_loss"
+value = "1.683051"
+kind = "report"
+source = "reports/2024-05-25-a260k-baseline.md"
+sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
+chapter = "0"
+
+[[number]]
+key = "era_a.a260k.val_ppl"
+value = "5.38195"
+kind = "report"
+source = "reports/2024-05-25-a260k-baseline.md"
+sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
+chapter = "0"
+
+[[number]]
+key = "era_a.a260k.params"
+value = "260,032"
+kind = "report"
+source = "reports/2024-05-25-a260k-baseline.md"
+sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
+chapter = "0"
+
+[[number]]
+key = "era_a.a260k.iters"
+value = "100,000"
+kind = "report"
+source = "reports/2024-05-25-a260k-baseline.md"
+sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
+chapter = "0"
+
+[[number]]
+key = "era_a.a260k.train_tokens"
+value = "6,553,600,000"
+kind = "report"
+source = "reports/2024-05-25-a260k-baseline.md"
+sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
+chapter = "0"
+
+[[number]]
+key = "era_a.tok512.vocab"
+value = "512"
+kind = "report"
+source = "reports/2024-05-25-a260k-baseline.md"
+sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
+chapter = "0"
+
+[[number]]
+key = "era_a.tok512.tokens_per_byte"
+value = "0.369689"
+kind = "report"
+source = "reports/2024-05-25-a260k-baseline.md"
+sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
+chapter = "0"
+
+[[number]]
+key = "era_a.val.tokens"
+value = "7,058,360"
+kind = "report"
+source = "reports/2024-05-25-a260k-baseline.md"
+sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
+chapter = "0"
+
+[[number]]
+key = "era_a.val.bytes"
+value = "19,092,678"
+kind = "report"
+source = "reports/2024-05-25-a260k-baseline.md"
+sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
+chapter = "0"
+
+[[number]]
+key = "era_a.gate.tests"
+value = "48"
+kind = "report"
+source = "reports/2024-06-22-gate.md"
+sha256 = "674b47e213b7dfb5a54ae28c187f3d7a2827187eb437bd86689135f0a7e30ae7"
+chapter = "0"
+
+[[number]]
+key = "era_a.gate.wall_seconds"
+value = "9.6"
+kind = "report"
+source = "reports/2024-06-22-gate.md"
+sha256 = "674b47e213b7dfb5a54ae28c187f3d7a2827187eb437bd86689135f0a7e30ae7"
+chapter = "0"
+
+[[number]]
+key = "era_a.gate.smoke_loss"
+value = "4.853927"
+kind = "report"
+source = "reports/2024-06-22-gate.md"
+sha256 = "674b47e213b7dfb5a54ae28c187f3d7a2827187eb437bd86689135f0a7e30ae7"
+chapter = "0"
