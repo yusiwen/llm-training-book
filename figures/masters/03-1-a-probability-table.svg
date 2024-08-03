@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-label="{{aria}}">
+<text x="30" y="74" fill="currentColor" font-size="11" opacity="0.8">{{row_label}}</text>
+<text x="30" y="100" fill="currentColor" font-size="12">once upon</text>
+<text x="240" y="104" fill="currentColor" font-size="13" text-anchor="middle">once</text>
+<text x="380" y="104" fill="currentColor" font-size="13" text-anchor="middle">upon</text>
+<text x="520" y="104" fill="currentColor" font-size="13" text-anchor="middle">a</text>
+<text x="660" y="104" fill="currentColor" font-size="13" text-anchor="middle">time</text>
+<rect x="452" y="112" width="136" height="56" rx="4" fill="currentColor" opacity="0.10" stroke="currentColor" stroke-width="1.2"/>
+<text x="240" y="138" fill="currentColor" font-size="14" text-anchor="middle">0.05</text>
+<text x="380" y="138" fill="currentColor" font-size="14" text-anchor="middle">0.50</text>
+<text x="520" y="138" fill="currentColor" font-size="14" text-anchor="middle">0.30</text>
+<text x="660" y="138" fill="currentColor" font-size="14" text-anchor="middle">0.15</text>
+<text x="520" y="160" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">{{true_tag}}</text>
+<path d="M20 112 H730 M20 170 H730" fill="none" stroke="currentColor" stroke-width="1"/>
+<path d="M170 112 V170" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.6"/>
+<path d="M310 112 V170" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.6"/>
+<path d="M450 112 V170" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.6"/>
+<path d="M590 112 V170" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.6"/>
+<text x="30" y="192" fill="currentColor" font-size="11" opacity="0.8">{{sum_label}}</text>
+<text x="730" y="192" fill="currentColor" font-size="13" text-anchor="end">1.00</text>
+<text x="30" y="224" fill="currentColor" font-size="11" opacity="0.8">{{chain_label}}</text>
+<text x="30" y="248" fill="currentColor" font-size="13">upon: 0.50  ·  a: 0.30  →  0.15</text>
+</svg>

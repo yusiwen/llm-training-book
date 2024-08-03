@@ -1,0 +1,5 @@
+aria = { en = "a four-word probability table after the prefix once upon: once 0.05, upon 0.50, a 0.30, time 0.15, summing to 1; the true token a is 0.30, and combining it with upon gives 0.15", zh = "读完前缀 once upon 之后的四词概率表：once 0.05、upon 0.50、a 0.30、time 0.15，加起来等于一；真词元 a 是 0.30，与 upon 连起来是 0.15" }
+row_label = { en = "after the prefix", zh = "读完前缀" }
+sum_label = { en = "sum of the row", zh = "这一行的和" }
+true_tag = { en = "true token", zh = "真词元" }
+chain_label = { en = "one string, two factors", zh = "一串两个因子" }

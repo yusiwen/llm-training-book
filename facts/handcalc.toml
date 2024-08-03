@@ -1,0 +1,86 @@
+# facts/handcalc.toml — numbers this book computed by hand (Appendix B).
+# A [[calc]] is worked arithmetic, not a report number: the four-word table of chapter 3 is
+# the seed, and later chapters (and experiment E2) recompute these same values instead of
+# redefining them.
+#
+# The toy table: vocabulary {once, upon, a, time}; the model is prefix-blind (one row for
+# every prefix, which is what makes it a toy); p = [0.50, 0.30, 0.15, 0.05]; the true next
+# token after "once upon" is "a".
+
+[[calc]]
+key = "toy4.p_upon"
+value = "0.50"
+chapter = "3"
+note = "p(upon) in the toy row"
+
+[[calc]]
+key = "toy4.p_true"
+value = "0.30"
+chapter = "3"
+note = "p(a), the true next token"
+
+[[calc]]
+key = "toy4.p_time"
+value = "0.15"
+chapter = "3"
+note = "p(time)"
+
+[[calc]]
+key = "toy4.p_once"
+value = "0.05"
+chapter = "3"
+note = "p(once)"
+
+[[calc]]
+key = "toy4.row_sum"
+value = "1.00"
+chapter = "3"
+note = "0.50 + 0.30 + 0.15 + 0.05"
+
+[[calc]]
+key = "toy4.loss_before"
+value = "1.204"
+chapter = "3"
+note = "-ln 0.30"
+
+[[calc]]
+key = "toy4.uniform_baseline"
+value = "1.386"
+chapter = "3"
+note = "ln 4, the flat-table baseline"
+
+[[calc]]
+key = "toy4.p_true_after"
+value = "0.424"
+chapter = "3"
+note = "after one step with lr 0.5 (chapter 8)"
+
+[[calc]]
+key = "toy4.loss_after"
+value = "0.857"
+chapter = "3"
+note = "-ln 0.424"
+
+[[calc]]
+key = "toy4.chain.upon_a"
+value = "0.15"
+chapter = "3"
+note = "0.50 x 0.30, p(upon a)"
+
+[[calc]]
+key = "toy4.chain.a_time"
+value = "0.045"
+chapter = "3"
+note = "0.30 x 0.15, p(a time)"
+
+[[calc]]
+key = "toy4.entropy"
+value = "1.142"
+chapter = "3"
+note = "-sum p ln p over the toy row"
+
+[[calc]]
+key = "toy4.loss_if_top"
+value = "0.693"
+chapter = "3"
+note = "-ln 0.50, the price if the true token had been the top entry"
