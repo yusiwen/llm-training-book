@@ -84,3 +84,136 @@ key = "toy4.loss_if_top"
 value = "0.693"
 chapter = "3"
 note = "-ln 0.50, the price if the true token had been the top entry"
+
+# --- A-260K parameter ledger (chapter 7), counted by hand from configs/a260k.yaml ---
+
+[[calc]]
+key = "a260k.params.emb"
+value = "32,768"
+chapter = "7"
+note = "512 x 64, counted once because tie_embedding is true"
+
+[[calc]]
+key = "a260k.params.attn_layer"
+value = "12,288"
+chapter = "7"
+note = "4096 + 2048 + 2048 + 4096 for q, k, v, o"
+
+[[calc]]
+key = "a260k.params.mlp_layer"
+value = "33,024"
+chapter = "7"
+note = "3 x 64 x 172 for gate, up, down"
+
+[[calc]]
+key = "a260k.params.norm_layer"
+value = "128"
+chapter = "7"
+note = "two RMSNorm gains of 64"
+
+[[calc]]
+key = "a260k.params.per_layer"
+value = "45,440"
+chapter = "7"
+note = "attn + mlp + norms in one block"
+
+[[calc]]
+key = "a260k.params.blocks"
+value = "227,200"
+chapter = "7"
+note = "5 x 45,440"
+
+[[calc]]
+key = "a260k.params.head"
+value = "64"
+chapter = "7"
+note = "final RMSNorm; the output head reuses the embedding"
+
+[[calc]]
+key = "a260k.params.total"
+value = "260,032"
+chapter = "7"
+note = "32,768 + 227,200 + 64"
+
+[[calc]]
+key = "a260k.params.attn_total"
+value = "61,440"
+chapter = "7"
+note = "5 x 12,288"
+
+[[calc]]
+key = "a260k.params.mlp_total"
+value = "165,120"
+chapter = "7"
+note = "5 x 33,024"
+
+[[calc]]
+key = "a260k.params.norm_total"
+value = "704"
+chapter = "7"
+note = "5 x 128 + 64"
+
+[[calc]]
+key = "a260k.params.share_emb"
+value = "12.6"
+chapter = "7"
+note = "32,768 / 260,032, percent"
+
+[[calc]]
+key = "a260k.params.share_attn"
+value = "23.6"
+chapter = "7"
+note = "61,440 / 260,032, percent"
+
+[[calc]]
+key = "a260k.params.share_mlp"
+value = "63.5"
+chapter = "7"
+note = "165,120 / 260,032, percent"
+
+[[calc]]
+key = "a260k.params.share_norm"
+value = "0.3"
+chapter = "7"
+note = "704 / 260,032, percent"
+
+[[calc]]
+key = "a260k.params.hidden_dim"
+value = "172"
+chapter = "7"
+note = "8d/3 rounded to a multiple of 4"
+
+[[calc]]
+key = "a260k.params.kv_dim"
+value = "32"
+chapter = "7"
+note = "4 kv heads x head_dim 8"
+
+[[calc]]
+key = "a260k.params.head_dim"
+value = "8"
+chapter = "7"
+note = "64 / 8 heads"
+[[calc]]
+key = "a260k.params.untied"
+value = "292,800"
+chapter = "7"
+note = "with tie_embedding false (adds one more V x d)"
+
+[[calc]]
+key = "a260k.params.qo"
+value = "8,192"
+chapter = "7"
+note = "2 x 64 x 64 for q and o"
+
+[[calc]]
+key = "a260k.params.kv"
+value = "4,096"
+chapter = "7"
+note = "2 x 64 x 32 for k and v"
+
+[[calc]]
+key = "a260k.params.mlp_matrix"
+value = "11,008"
+chapter = "7"
+note = "64 x 172, one of the three SwiGLU matrices"

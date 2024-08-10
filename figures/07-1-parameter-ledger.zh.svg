@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-label="260K 模型的参数账本：嵌入 32,768（12.6%），注意力 61,440（23.6%），MLP 165,120（63.5%），归一化 704（0.3%），合计 260,032">
+<text x="20" y="24" fill="currentColor" font-size="12" opacity="0.85">260K 个参数分布在哪里</text>
+<text x="20" y="40" fill="currentColor" font-size="11" opacity="0.7">注意力、MLP、归一化：五层加起来</text>
+<text x="20" y="63" fill="currentColor" font-size="12">嵌入（共享）</text>
+<rect x="160" y="52" width="55" height="14" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="0.8"/>
+<text x="223" y="63" fill="currentColor" font-size="12">32,768  ·  12.6%</text>
+<text x="20" y="91" fill="currentColor" font-size="12">注意力</text>
+<rect x="160" y="80" width="104" height="14" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="0.8"/>
+<text x="272" y="91" fill="currentColor" font-size="12">61,440  ·  23.6%</text>
+<text x="20" y="119" fill="currentColor" font-size="12">MLP</text>
+<rect x="160" y="108" width="279" height="14" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="0.8"/>
+<text x="447" y="119" fill="currentColor" font-size="12">165,120  ·  63.5%</text>
+<text x="20" y="147" fill="currentColor" font-size="12">归一化</text>
+<rect x="160" y="136" width="2" height="14" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="0.8"/>
+<text x="170" y="147" fill="currentColor" font-size="12">704  ·  0.3%</text>
+<path d="M20 180 H740" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+<text x="20" y="202" fill="currentColor" font-size="12">合计</text>
+<text x="160" y="202" fill="currentColor" font-size="13">260,032</text>
+</svg>

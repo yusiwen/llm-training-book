@@ -2,3 +2,4 @@
 
 - [0 · What this book answers](00-what-this-book-answers/index.md)
 - [3 · A probability table](03-a-probability-table/index.md)
+- [7 · What 260K parameters are](07-what-260k-parameters-are/index.md)

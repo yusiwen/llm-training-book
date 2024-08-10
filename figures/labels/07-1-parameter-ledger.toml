@@ -1,0 +1,8 @@
+aria = { en = "the parameter ledger of the 260K model: embedding 32,768 (12.6 percent), attention 61,440 (23.6 percent), MLP 165,120 (63.5 percent), norms 704 (0.3 percent), total 260,032", zh = "260K 模型的参数账本：嵌入 32,768（12.6%），注意力 61,440（23.6%），MLP 165,120（63.5%），归一化 704（0.3%），合计 260,032" }
+title = { en = "where the 260K parameters sit", zh = "260K 个参数分布在哪里" }
+layers_note = { en = "attention, MLP and norms: the five layers added together", zh = "注意力、MLP、归一化：五层加起来" }
+r1 = { en = "embedding (tied)", zh = "嵌入（共享）" }
+r2 = { en = "attention", zh = "注意力" }
+r3 = { en = "MLP", zh = "MLP" }
+r4 = { en = "norms", zh = "归一化" }
+total_label = { en = "total", zh = "合计" }
