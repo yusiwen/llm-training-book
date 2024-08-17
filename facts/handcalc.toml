@@ -217,3 +217,65 @@ key = "a260k.params.mlp_matrix"
 value = "11,008"
 chapter = "7"
 note = "64 x 172, one of the three SwiGLU matrices"
+
+# --- chapter 8 / E2: the step itself (gradient p - y on the toy4 table) ----------------------
+
+[[calc]]
+key = "toy4.y_once"
+value = "0.00"
+chapter = "8"
+note = "one-hot label for once"
+
+[[calc]]
+key = "toy4.y_upon"
+value = "0.00"
+chapter = "8"
+note = "one-hot label for upon"
+
+[[calc]]
+key = "toy4.y_one"
+value = "1.00"
+chapter = "8"
+note = "one-hot label for the true token a"
+
+[[calc]]
+key = "toy4.y_time"
+value = "0.00"
+chapter = "8"
+note = "one-hot label for time"
+
+[[calc]]
+key = "toy4.grad.once"
+value = "0.05"
+chapter = "8"
+note = "p - y for once (positive)"
+
+[[calc]]
+key = "toy4.grad.upon"
+value = "0.50"
+chapter = "8"
+note = "p - y for upon (positive)"
+
+[[calc]]
+key = "toy4.grad.a"
+value = "0.70"
+chapter = "8"
+note = "magnitude of p - y for a; the value is negative (-0.70)"
+
+[[calc]]
+key = "toy4.grad.time"
+value = "0.15"
+chapter = "8"
+note = "p - y for time (positive)"
+
+[[calc]]
+key = "toy4.slope"
+value = "0.765"
+chapter = "8"
+note = "dL/dalpha at 0 along the gradient direction = -(sum of (p-y)^2)"
+
+[[calc]]
+key = "toy4.tangent_pred"
+value = "0.822"
+chapter = "8"
+note = "linear prediction 1.204 - 0.765 x 0.5 at step 0.5"

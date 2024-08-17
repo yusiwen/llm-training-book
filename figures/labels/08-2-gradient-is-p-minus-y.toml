@@ -1,0 +1,5 @@
+aria = { en = "the row p (0.05, 0.50, 0.30, 0.15), the one-hot label y (only a is 1.00) and the difference p - y: +0.05, +0.50, -0.70, +0.15", zh = "行 p（0.05、0.50、0.30、0.15）、独热标签 y（只有 a 是 1.00）以及差 p − y：+0.05、+0.50、−0.70、+0.15" }
+t1 = { en = "p (the row)", zh = "p（那一行）" }
+t2 = { en = "y (one-hot label)", zh = "y（独热标签）" }
+t3 = { en = "p − y, the gradient", zh = "p − y，梯度" }
+grad_note = { en = "where the gradient points: the true token up, the rest down", zh = "梯度指的方向：真词元往上，其余往下" }

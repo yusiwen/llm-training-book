@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 244" role="img" aria-label="the loss as a function of step size along the gradient direction: it starts at 1.204, the tangent at zero is dashed, and a step of half goes to 0.857">
+<path d="M140 36 V210 H636" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<polyline points="140.0,49.0 164.0,58.5 188.0,67.8 212.0,76.9 236.0,85.9 260.0,94.6 284.0,103.2 308.0,111.6 332.0,119.9 356.0,127.9 380.0,135.7 404.0,143.4 428.0,150.9 452.0,158.2 476.0,165.2 500.0,172.1 524.0,178.9 548.0,185.4 572.0,191.7 596.0,197.9 620.0,203.8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M140.0 49.0 L428.0 163.8" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="5 4" opacity="0.8"/>
+<path d="M380.0 135.7 V210" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.7"/>
+<circle cx="140.0" cy="49.0" r="3.2" fill="currentColor"/>
+<circle cx="380.0" cy="135.7" r="3.2" fill="currentColor"/>
+<text x="148" y="41" fill="currentColor" font-size="12">1.204</text>
+<text x="388" y="128" fill="currentColor" font-size="12">0.857</text>
+<text x="40" y="42" fill="currentColor" font-size="12" opacity="0.85">loss</text>
+<text x="380" y="232" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.85">step size along the gradient direction</text>
+</svg>
