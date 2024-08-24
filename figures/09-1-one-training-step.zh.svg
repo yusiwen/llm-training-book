@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 228" role="img" aria-label="一次训练步：取批、前向、损失、反向、裁剪、更新；这一步每 50 步写一行日志，运行结束写一份报告">
+<defs><marker id="m091" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<rect x="26" y="40" width="108" height="86" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="80" y="72" fill="currentColor" font-size="13" text-anchor="middle">批</text>
+<text x="80" y="100" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.82">128 × 512 个词元</text>
+<rect x="146" y="40" width="108" height="86" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="200" y="72" fill="currentColor" font-size="13" text-anchor="middle">前向</text>
+<text x="200" y="100" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.82">bf16 自动混合精度</text>
+<rect x="266" y="40" width="108" height="86" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="320" y="72" fill="currentColor" font-size="13" text-anchor="middle">损失</text>
+<text x="320" y="100" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.82">每词元纳特数</text>
+<rect x="386" y="40" width="108" height="86" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="440" y="72" fill="currentColor" font-size="13" text-anchor="middle">反向</text>
+<text x="440" y="100" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.82">填满 .grad</text>
+<rect x="506" y="40" width="108" height="86" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="560" y="72" fill="currentColor" font-size="13" text-anchor="middle">裁剪</text>
+<text x="560" y="100" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.82">范数 ≤ 1.0</text>
+<rect x="626" y="40" width="108" height="86" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="680" y="72" fill="currentColor" font-size="13" text-anchor="middle">步</text>
+<text x="680" y="100" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.82">AdamW 更新</text>
+<path d="M135 83 L145 83" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m091)"/>
+<path d="M255 83 L265 83" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m091)"/>
+<path d="M375 83 L385 83" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m091)"/>
+<path d="M495 83 L505 83" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m091)"/>
+<path d="M615 83 L625 83" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m091)"/>
+<text x="26" y="176" fill="currentColor" font-size="12" opacity="0.85">一步之后留下什么</text>
+<rect x="300" y="150" width="200" height="64" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="312" y="176" fill="currentColor" font-size="12">log.jsonl</text>
+<text x="312" y="198" fill="currentColor" font-size="11" opacity="0.82">每 50 步</text>
+<rect x="530" y="150" width="200" height="64" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="542" y="176" fill="currentColor" font-size="12">report.md</text>
+<text x="542" y="198" fill="currentColor" font-size="11" opacity="0.82">运行结束时</text>
+<path d="M680 127 V141 H630 V148" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m091)"/>
+</svg>

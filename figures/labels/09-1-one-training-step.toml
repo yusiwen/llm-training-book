@@ -1,0 +1,16 @@
+aria = { en = "one training step: batch, forward, loss, backward, clip, step; the step writes a log line every 50 steps and a report at the end", zh = "一次训练步：取批、前向、损失、反向、裁剪、更新；这一步每 50 步写一行日志，运行结束写一份报告" }
+b1_title = { en = "batch", zh = "批" }
+b1_sub = { en = "128 × 512 tokens", zh = "128 × 512 个词元" }
+b2_title = { en = "forward", zh = "前向" }
+b2_sub = { en = "bf16 autocast", zh = "bf16 自动混合精度" }
+b3_title = { en = "loss", zh = "损失" }
+b3_sub = { en = "nats per token", zh = "每词元纳特数" }
+b4_title = { en = "backward", zh = "反向" }
+b4_sub = { en = "fills .grad", zh = "填满 .grad" }
+b5_title = { en = "clip", zh = "裁剪" }
+b5_sub = { en = "norm ≤ 1.0", zh = "范数 ≤ 1.0" }
+b6_title = { en = "step", zh = "步" }
+b6_sub = { en = "AdamW update", zh = "AdamW 更新" }
+artefacts = { en = "what a step leaves behind", zh = "一步之后留下什么" }
+log_every = { en = "every 50 steps", zh = "每 50 步" }
+at_end = { en = "at the end of the run", zh = "运行结束时" }

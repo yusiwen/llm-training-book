@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 228" role="img" aria-label="{{aria}}">
+<defs><marker id="m091" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<rect x="26" y="40" width="108" height="86" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="80" y="72" fill="currentColor" font-size="13" text-anchor="middle">{{b1_title}}</text>
+<text x="80" y="100" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.82">{{b1_sub}}</text>
+<rect x="146" y="40" width="108" height="86" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="200" y="72" fill="currentColor" font-size="13" text-anchor="middle">{{b2_title}}</text>
+<text x="200" y="100" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.82">{{b2_sub}}</text>
+<rect x="266" y="40" width="108" height="86" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="320" y="72" fill="currentColor" font-size="13" text-anchor="middle">{{b3_title}}</text>
+<text x="320" y="100" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.82">{{b3_sub}}</text>
+<rect x="386" y="40" width="108" height="86" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="440" y="72" fill="currentColor" font-size="13" text-anchor="middle">{{b4_title}}</text>
+<text x="440" y="100" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.82">{{b4_sub}}</text>
+<rect x="506" y="40" width="108" height="86" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="560" y="72" fill="currentColor" font-size="13" text-anchor="middle">{{b5_title}}</text>
+<text x="560" y="100" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.82">{{b5_sub}}</text>
+<rect x="626" y="40" width="108" height="86" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="680" y="72" fill="currentColor" font-size="13" text-anchor="middle">{{b6_title}}</text>
+<text x="680" y="100" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.82">{{b6_sub}}</text>
+<path d="M135 83 L145 83" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m091)"/>
+<path d="M255 83 L265 83" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m091)"/>
+<path d="M375 83 L385 83" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m091)"/>
+<path d="M495 83 L505 83" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m091)"/>
+<path d="M615 83 L625 83" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m091)"/>
+<text x="26" y="176" fill="currentColor" font-size="12" opacity="0.85">{{artefacts}}</text>
+<rect x="300" y="150" width="200" height="64" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="312" y="176" fill="currentColor" font-size="12">log.jsonl</text>
+<text x="312" y="198" fill="currentColor" font-size="11" opacity="0.82">{{log_every}}</text>
+<rect x="530" y="150" width="200" height="64" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="542" y="176" fill="currentColor" font-size="12">report.md</text>
+<text x="542" y="198" fill="currentColor" font-size="11" opacity="0.82">{{at_end}}</text>
+<path d="M680 127 V141 H630 V148" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m091)"/>
+</svg>

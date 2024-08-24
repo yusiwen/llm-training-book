@@ -279,3 +279,15 @@ key = "toy4.tangent_pred"
 value = "0.822"
 chapter = "8"
 note = "linear prediction 1.204 - 0.765 x 0.5 at step 0.5"
+
+[[calc]]
+key = "a260k.tokens_per_step"
+value = "65,536"
+chapter = "9"
+note = "batch_size 128 x block_size 512"
+
+[[calc]]
+key = "a260k.tflops_est"
+value = "0.96"
+chapter = "9"
+note = "6 N T / t over the baseline run: 6 x 260,032 x 6,553,600,000 / 10655 s"

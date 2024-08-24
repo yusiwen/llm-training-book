@@ -149,3 +149,103 @@ kind = "report"
 source = "configs/a260k.yaml"
 sha256 = "f0c33cdb6da18b74f4b31f53e7a7e788ed9bcc42c22f2b83b6de0a45a7635710"
 chapter = "8"
+
+# --- remaining training knobs of the 260K run (chapter 9) -------------------------------------
+
+[[number]]
+key = "era_a.a260k.batch_size"
+value = "128"
+kind = "report"
+source = "configs/a260k.yaml"
+sha256 = "f0c33cdb6da18b74f4b31f53e7a7e788ed9bcc42c22f2b83b6de0a45a7635710"
+chapter = "9"
+
+[[number]]
+key = "era_a.a260k.block_size"
+value = "512"
+kind = "report"
+source = "configs/a260k.yaml"
+sha256 = "f0c33cdb6da18b74f4b31f53e7a7e788ed9bcc42c22f2b83b6de0a45a7635710"
+chapter = "9"
+
+[[number]]
+key = "era_a.a260k.beta1"
+value = "0.9"
+kind = "report"
+source = "configs/a260k.yaml"
+sha256 = "f0c33cdb6da18b74f4b31f53e7a7e788ed9bcc42c22f2b83b6de0a45a7635710"
+chapter = "9"
+
+[[number]]
+key = "era_a.a260k.beta2"
+value = "0.99"
+kind = "report"
+source = "configs/a260k.yaml"
+sha256 = "f0c33cdb6da18b74f4b31f53e7a7e788ed9bcc42c22f2b83b6de0a45a7635710"
+chapter = "9"
+
+[[number]]
+key = "era_a.a260k.weight_decay"
+value = "0.01"
+kind = "report"
+source = "configs/a260k.yaml"
+sha256 = "f0c33cdb6da18b74f4b31f53e7a7e788ed9bcc42c22f2b83b6de0a45a7635710"
+chapter = "9"
+
+[[number]]
+key = "era_a.a260k.min_lr_ratio"
+value = "0.1"
+kind = "report"
+source = "configs/a260k.yaml"
+sha256 = "f0c33cdb6da18b74f4b31f53e7a7e788ed9bcc42c22f2b83b6de0a45a7635710"
+chapter = "9"
+
+[[number]]
+key = "era_a.a260k.log_interval"
+value = "50"
+kind = "report"
+source = "configs/a260k.yaml"
+sha256 = "f0c33cdb6da18b74f4b31f53e7a7e788ed9bcc42c22f2b83b6de0a45a7635710"
+chapter = "9"
+
+[[number]]
+key = "era_a.a260k.eval_interval"
+value = "5000"
+kind = "report"
+source = "configs/a260k.yaml"
+sha256 = "f0c33cdb6da18b74f4b31f53e7a7e788ed9bcc42c22f2b83b6de0a45a7635710"
+chapter = "9"
+
+[[number]]
+key = "era_a.a260k.seed"
+value = "1234"
+kind = "report"
+source = "configs/a260k.yaml"
+sha256 = "f0c33cdb6da18b74f4b31f53e7a7e788ed9bcc42c22f2b83b6de0a45a7635710"
+chapter = "9"
+
+# --- speed and wall clock of the 260K baseline (chapter 9) -------------------------------------
+
+[[number]]
+key = "era_a.a260k.ms_per_iter"
+value = "106.55"
+kind = "report"
+source = "reports/2024-05-25-a260k-baseline.md"
+sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
+chapter = "9"
+
+[[number]]
+key = "era_a.a260k.tok_per_s"
+value = "615,081"
+kind = "report"
+source = "reports/2024-05-25-a260k-baseline.md"
+sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
+chapter = "9"
+
+[[number]]
+key = "era_a.a260k.wall"
+value = "2 h 57 min 34 s"
+kind = "report"
+source = "reports/2024-05-25-a260k-baseline.md"
+sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
+chapter = "9"
