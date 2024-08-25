@@ -4,3 +4,4 @@
 - [3 · 一张概率表](03-a-probability-table/index.md)
 - [7 · 260K 个参数是什么](07-what-260k-parameters-are/index.md)
 - [8 · 梯度下降](08-gradient-descent/index.md)
+- [9 · 一次训练步](09-one-training-step/index.md)
