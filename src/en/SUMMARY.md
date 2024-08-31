@@ -5,3 +5,4 @@
 - [7 · What 260K parameters are](07-what-260k-parameters-are/index.md)
 - [8 · Gradient descent](08-gradient-descent/index.md)
 - [9 · One training step](09-one-training-step/index.md)
+- [16 · Attention and the causal mask](16-attention-and-the-causal-mask/index.md)

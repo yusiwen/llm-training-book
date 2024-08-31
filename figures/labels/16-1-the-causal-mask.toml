@@ -1,0 +1,8 @@
+aria = { en = "a four by four causal mask grid on the words once upon a time: cells on and below the diagonal are allowed, cells above it are blocked; a side panel names the leak test", zh = "once upon a time 四个词上的四乘四因果掩码格：对角线及其下方允许，上方被挡住；右侧小面板写着泄漏测试" }
+axes_note = { en = "rows: the position reading; columns: the position read", zh = "行是正在读的位置，列是被读的位置" }
+allowed = { en = "allowed", zh = "允许" }
+blocked = { en = "blocked", zh = "挡住" }
+leak_title = { en = "the test that would catch a broken mask", zh = "能抓住坏掩码的测试" }
+leak_a = { en = "change the tokens in the tail of the sequence", zh = "改掉序列尾巴上的若干个词元" }
+leak_b = { en = "the logits before that point must not move", zh = "在那一点之前，logits 一个都不能动" }
+leak_c = { en = "if they move, the mask leaks", zh = "动了，就是掩码在漏" }

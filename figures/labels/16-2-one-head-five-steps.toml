@@ -1,0 +1,9 @@
+aria = { en = "one attention head in five steps: q k transpose gives a 512 x 512 score grid, divide by root 8, mask the upper triangle to minus infinity, softmax each row, mix with v to 512 x 8", zh = "一个注意力头的五步：q 乘 k 转置得到 512 × 512 的分数格，除以 √8，把上三角掩成负无穷，逐行 softmax，再与 v 相乘回到 512 × 8" }
+t1 = { en = "score", zh = "打分" }
+t2 = { en = "scale", zh = "缩放" }
+t3 = { en = "causal mask", zh = "因果掩码" }
+t4 = { en = "softmax", zh = "softmax" }
+t5 = { en = "mix", zh = "加权" }
+s3_sub = { en = "upper triangle blocked", zh = "上三角挡住" }
+s4_sub = { en = "each row sums to one", zh = "每行加起来是一" }
+grid_note = { en = "input 512 × 8, score grid 512 × 512, output 512 × 8 — per head", zh = "输入 512 × 8，分数格 512 × 512，输出 512 × 8——每个头都如此" }

@@ -249,3 +249,11 @@ kind = "report"
 source = "reports/2024-05-25-a260k-baseline.md"
 sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
 chapter = "9"
+
+[[number]]
+key = "era_a.a260k.dropout"
+value = "0.05"
+kind = "report"
+source = "configs/a260k.yaml"
+sha256 = "f0c33cdb6da18b74f4b31f53e7a7e788ed9bcc42c22f2b83b6de0a45a7635710"
+chapter = "16"
