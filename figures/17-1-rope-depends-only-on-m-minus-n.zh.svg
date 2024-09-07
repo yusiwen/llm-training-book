@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" role="img" aria-label="RoPE 用同样的四个角分别旋转位置 m 的查询与位置 n 的键；两者夹角是 (m − n)·θ，所以点积只取决于距离：同一位置 4.0，相差一 3.535，相差二 2.564">
+<defs><marker id="m171" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<text x="24" y="30" fill="currentColor" font-size="12" opacity="0.85">θ = 10000.0 时每一对的频率：1.0、0.1、0.01、0.001</text>
+<path d="M138 160 H246 M150 172 V60" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+<path d="M150 160 L223.3 133.3" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#m171)"/>
+<path d="M150 160 L186.6 91.1" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#m171)"/>
+<path d="M195.1 143.6 A48 48 0 0 0 172.5 117.6" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.8"/>
+<text x="231" y="139" fill="currentColor" font-size="11">位置 n</text>
+<text x="197" y="89" fill="currentColor" font-size="11">位置 m</text>
+<text x="212" y="116" fill="currentColor" font-size="11">(m − n)·θ</text>
+<rect x="380" y="44" width="356" height="186" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="398" y="76" fill="currentColor" font-size="12" opacity="0.85">旋转后的 q · k，按距离</text>
+<text x="398" y="118" fill="currentColor" font-size="11">同一位置</text>
+<text x="716" y="118" fill="currentColor" font-size="13" text-anchor="end">4.0</text>
+<text x="398" y="156" fill="currentColor" font-size="11">相差一</text>
+<text x="716" y="156" fill="currentColor" font-size="13" text-anchor="end">3.535</text>
+<text x="398" y="194" fill="currentColor" font-size="11">相差二</text>
+<text x="716" y="194" fill="currentColor" font-size="13" text-anchor="end">2.564</text>
+<text x="380" y="250" fill="currentColor" font-size="11" opacity="0.82">手算：q = k 的前四个分量是一、后四个是零；点积就是四对夹角的余弦之和</text>
+</svg>

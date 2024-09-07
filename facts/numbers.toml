@@ -257,3 +257,11 @@ kind = "report"
 source = "configs/a260k.yaml"
 sha256 = "f0c33cdb6da18b74f4b31f53e7a7e788ed9bcc42c22f2b83b6de0a45a7635710"
 chapter = "16"
+
+[[number]]
+key = "era_a.a260k.rope_theta"
+value = "10000.0"
+kind = "report"
+source = "configs/a260k.yaml"
+sha256 = "f0c33cdb6da18b74f4b31f53e7a7e788ed9bcc42c22f2b83b6de0a45a7635710"
+chapter = "17"

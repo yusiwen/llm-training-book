@@ -291,3 +291,47 @@ key = "a260k.tflops_est"
 value = "0.96"
 chapter = "9"
 note = "6 N T / t over the baseline run: 6 x 260,032 x 6,553,600,000 / 10655 s"
+
+# --- chapter 17: RoPE frequencies and one hand-computed rotated dot product ---------------------
+
+[[calc]]
+key = "rope.freq0"
+value = "1.0"
+chapter = "17"
+note = "10000^-0, the slowest pair"
+
+[[calc]]
+key = "rope.freq1"
+value = "0.1"
+chapter = "17"
+note = "10000^-1/4"
+
+[[calc]]
+key = "rope.freq2"
+value = "0.01"
+chapter = "17"
+note = "10000^-1/2"
+
+[[calc]]
+key = "rope.freq3"
+value = "0.001"
+chapter = "17"
+note = "10000^-3/4, the fastest pair"
+
+[[calc]]
+key = "rope.dot_d0"
+value = "4.0"
+chapter = "17"
+note = "q=k=[1,1,1,1,0,0,0,0] at the same position"
+
+[[calc]]
+key = "rope.dot_d1"
+value = "3.535"
+chapter = "17"
+note = "sum of cos(theta_i) for the four pairs, d = 1"
+
+[[calc]]
+key = "rope.dot_d2"
+value = "2.564"
+chapter = "17"
+note = "sum of cos(2 theta_i), d = 2"

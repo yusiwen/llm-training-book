@@ -1,0 +1,10 @@
+aria = { en = "RoPE rotates a query at position m and a key at position n by the same four angles; the angle between them is (m - n) times theta, so the dot product depends only on the distance: 4.0 at the same position, 3.535 one apart, 2.564 two apart", zh = "RoPE 用同样的四个角分别旋转位置 m 的查询与位置 n 的键；两者夹角是 (m − n)·θ，所以点积只取决于距离：同一位置 4.0，相差一 3.535，相差二 2.564" }
+freq_note = { en = "paired frequencies at θ = 10000.0: 1.0, 0.1, 0.01, 0.001", zh = "θ = 10000.0 时每一对的频率：1.0、0.1、0.01、0.001" }
+angle_n = { en = "at n", zh = "位置 n" }
+angle_m = { en = "at m", zh = "位置 m" }
+gap = { en = "(m − n)·θ", zh = "(m − n)·θ" }
+dot_head = { en = "q · k after rotation, by distance", zh = "旋转后的 q · k，按距离" }
+l0 = { en = "same position", zh = "同一位置" }
+l1 = { en = "one apart", zh = "相差一" }
+l2 = { en = "two apart", zh = "相差二" }
+fig_note = { en = "hand check: q = k has ones in the first four channels and zeros in the last four; the dot is the sum of four cosines of the gap", zh = "手算：q = k 的前四个分量是一、后四个是零；点积就是四对夹角的余弦之和" }
