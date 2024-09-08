@@ -6,3 +6,4 @@
 - [8 · 梯度下降](08-gradient-descent/index.md)
 - [9 · 一次训练步](09-one-training-step/index.md)
 - [16 · 注意力与因果掩码](16-attention-and-the-causal-mask/index.md)
+- [17 · RoPE：相对位置](17-rope-relative-position/index.md)
