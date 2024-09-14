@@ -335,3 +335,41 @@ key = "rope.dot_d2"
 value = "2.564"
 chapter = "17"
 note = "sum of cos(2 theta_i), d = 2"
+
+# --- chapter 18: the KV cache of A-260K, counted by hand ---------------------------------------
+
+[[calc]]
+key = "a260k.kv.elems_layer"
+value = "64"
+chapter = "18"
+note = "2 (k and v) x 4 kv heads x head_dim 8, per token, per layer"
+
+[[calc]]
+key = "a260k.kv.elems_token"
+value = "320"
+chapter = "18"
+note = "64 x 5 layers, per token"
+
+[[calc]]
+key = "a260k.kv.elems_window"
+value = "163,840"
+chapter = "18"
+note = "320 x 512 tokens"
+
+[[calc]]
+key = "a260k.kv.bytes_token_fp32"
+value = "1,280"
+chapter = "18"
+note = "320 numbers x 4 bytes"
+
+[[calc]]
+key = "a260k.kv.bytes_window_fp32"
+value = "655,360"
+chapter = "18"
+note = "163,840 numbers x 4 bytes"
+
+[[calc]]
+key = "a260k.kv.bytes_window_bf16"
+value = "327,680"
+chapter = "18"
+note = "163,840 numbers x 2 bytes"

@@ -1,0 +1,7 @@
+aria = { en = "grouped-query attention: eight query heads in pairs sharing four key/value heads, and a panel counting the key/value cache of A-260K: 64 numbers per token per layer, 320 per token, 1,280 bytes in fp32, 655,360 bytes for a full window", zh = "分组查询注意力：八个查询头两两共享四个键值头，旁边一栏数出 A-260K 的键值缓存：每词元每层 64 个数、每词元 320 个、fp32 下 1,280 字节、满窗口 655,360 字节" }
+cache_title = { en = "the KV cache of A-260K", zh = "A-260K 的键值缓存" }
+c1 = { en = "per token, per layer", zh = "每词元、每层" }
+c2 = { en = "per token, all five layers", zh = "每词元、五层合计" }
+c3 = { en = "fp32 bytes per token", zh = "每词元 fp32 字节" }
+c4 = { en = "fp32 bytes, full window", zh = "满窗口 fp32 字节" }
+bf16_note = { en = "bf16 halves it: 327,680 bytes for a 512-token window", zh = "bf16 减半：512 词元的窗口是 327,680 字节" }

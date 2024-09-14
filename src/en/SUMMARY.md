@@ -7,3 +7,4 @@
 - [9 · One training step](09-one-training-step/index.md)
 - [16 · Attention and the causal mask](16-attention-and-the-causal-mask/index.md)
 - [17 · RoPE: relative position](17-rope-relative-position/index.md)
+- [18 · Residual, RMSNorm, SwiGLU, GQA](18-residual-rmsnorm-swiglu-gqa/index.md)

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 228" role="img" aria-label="two panels: training runs one forward pass over all positions of a window at once; inference appends one token at a time and the cache grows by a column each step">
+<rect x="24" y="32" width="344" height="172" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="40" y="60" fill="currentColor" font-size="12" opacity="0.85">training: all positions at once</text>
+<rect x="42" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="76" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="110" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="144" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="178" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="212" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="246" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="280" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<text x="42" y="168" fill="currentColor" font-size="11" opacity="0.85">one forward pass scores every position</text>
+<rect x="392" y="32" width="344" height="172" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="408" y="60" fill="currentColor" font-size="12" opacity="0.85">inference: one token at a time</text>
+<rect x="410" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="444" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="478" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="512" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="546" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="580" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="614" y="92" width="28" height="40" rx="3" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="410" y="168" fill="currentColor" font-size="11" opacity="0.85">each new token joins; the cache grows by a column</text>
+</svg>

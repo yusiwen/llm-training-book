@@ -1,0 +1,5 @@
+aria = { en = "two panels: training runs one forward pass over all positions of a window at once; inference appends one token at a time and the cache grows by a column each step", zh = "两个面板：训练一次前向覆盖窗口里所有位置；推理一次追加一个词元，缓存每步多出一列" }
+left_title = { en = "training: all positions at once", zh = "训练：所有位置一起算" }
+left_note = { en = "one forward pass scores every position", zh = "一次前向给每个位置打分" }
+right_title = { en = "inference: one token at a time", zh = "推理：一次一个词元" }
+right_note = { en = "each new token joins; the cache grows by a column", zh = "每个新词元进来；缓存多出一列" }

@@ -1,0 +1,6 @@
+aria = { en = "a block of the model: the input line passes every sublayer, RMSNorm then attention is added back onto it, RMSNorm then SwiGLU is added back, and the line continues to a final RMSNorm and the logits", zh = "模型的一个块：输入那条线穿过每个子层——RMSNorm 加注意力后加回主线，RMSNorm 加 SwiGLU 后加回主线，最后经过收尾的 RMSNorm 到 logits" }
+block_label = { en = "one block", zh = "一个块" }
+attn = { en = "attention", zh = "注意力" }
+logits_label = { en = "logits", zh = "未归一化分数" }
+repeat_label = { en = "repeated five times in A-260K", zh = "A-260K 里重复五次" }
+stream_label = { en = "the residual stream", zh = "残差流" }

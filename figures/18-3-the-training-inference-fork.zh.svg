@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 228" role="img" aria-label="两个面板：训练一次前向覆盖窗口里所有位置；推理一次追加一个词元，缓存每步多出一列">
+<rect x="24" y="32" width="344" height="172" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="40" y="60" fill="currentColor" font-size="12" opacity="0.85">训练：所有位置一起算</text>
+<rect x="42" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="76" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="110" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="144" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="178" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="212" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="246" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="280" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<text x="42" y="168" fill="currentColor" font-size="11" opacity="0.85">一次前向给每个位置打分</text>
+<rect x="392" y="32" width="344" height="172" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="408" y="60" fill="currentColor" font-size="12" opacity="0.85">推理：一次一个词元</text>
+<rect x="410" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="444" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="478" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="512" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="546" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="580" y="92" width="28" height="40" rx="3" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1"/>
+<rect x="614" y="92" width="28" height="40" rx="3" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="410" y="168" fill="currentColor" font-size="11" opacity="0.85">每个新词元进来；缓存多出一列</text>
+</svg>
