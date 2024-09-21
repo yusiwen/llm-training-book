@@ -373,3 +373,29 @@ key = "a260k.kv.bytes_window_bf16"
 value = "327,680"
 chapter = "18"
 note = "163,840 numbers x 2 bytes"
+
+# --- chapter 19: what-if ledgers computed with the closed form ---------------------------------
+
+[[calc]]
+key = "a260k.params.kv_half"
+value = "2,048"
+chapter = "19"
+note = "key and value with 2 kv heads instead of 4: 2 x 64 x 16"
+
+[[calc]]
+key = "a260k.whatif.width128"
+value = "924,544"
+chapter = "19"
+note = "d_model 128, n_head 16 (head width 8), hidden 340, same 5 layers"
+
+[[calc]]
+key = "a260k.whatif.vocab32k"
+value = "2,275,264"
+chapter = "19"
+note = "same widths with a 32,000-word vocabulary: 227,200 + 64 + 32,000 x 64"
+
+[[calc]]
+key = "a260k.whatif.depth10"
+value = "487,232"
+chapter = "19"
+note = "ten layers at the same width: 10 x 45,440 + 64 + 32,768"

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="A-260K 的闭式账本逐项展开：查询与输出 8,192，键与值 4,096，gate、up、down 33,024，两个范数 128，一块 45,440，五块 227,200，收尾范数 64，共享嵌入 32,768，合计 260,032">
+<text x="24" y="30" fill="currentColor" font-size="12" opacity="0.85">闭式逐项看（A-260K）</text>
+<text x="24" y="66" fill="currentColor" font-size="12">查询 + 输出</text>
+<text x="320" y="66" fill="currentColor" font-size="12" opacity="0.85">64 × 64</text>
+<text x="736" y="66" fill="currentColor" font-size="12" text-anchor="end">8,192</text>
+<text x="24" y="92" fill="currentColor" font-size="12">键 + 值</text>
+<text x="320" y="92" fill="currentColor" font-size="12" opacity="0.85">64 × 32</text>
+<text x="736" y="92" fill="currentColor" font-size="12" text-anchor="end">4,096</text>
+<text x="24" y="118" fill="currentColor" font-size="12">gate + up + down</text>
+<text x="320" y="118" fill="currentColor" font-size="12" opacity="0.85">64 × 172</text>
+<text x="736" y="118" fill="currentColor" font-size="12" text-anchor="end">33,024</text>
+<text x="24" y="144" fill="currentColor" font-size="12">两个范数（每块）</text>
+<text x="320" y="144" fill="currentColor" font-size="12" opacity="0.85">64</text>
+<text x="736" y="144" fill="currentColor" font-size="12" text-anchor="end">128</text>
+<path d="M24 158 H736" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.6"/>
+<text x="24" y="178" fill="currentColor" font-size="12">一个块</text>
+<text x="736" y="178" fill="currentColor" font-size="12" text-anchor="end">45,440</text>
+<text x="24" y="204" fill="currentColor" font-size="12">五个块</text>
+<text x="736" y="204" fill="currentColor" font-size="12" text-anchor="end">227,200</text>
+<text x="24" y="230" fill="currentColor" font-size="12">收尾范数</text>
+<text x="320" y="230" fill="currentColor" font-size="12" opacity="0.85">64</text>
+<text x="736" y="230" fill="currentColor" font-size="12" text-anchor="end">64</text>
+<text x="24" y="256" fill="currentColor" font-size="12">共享的嵌入</text>
+<text x="320" y="256" fill="currentColor" font-size="12" opacity="0.85">512 × 64</text>
+<text x="736" y="256" fill="currentColor" font-size="12" text-anchor="end">32,768</text>
+<path d="M24 270 H736" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.6"/>
+<text x="24" y="290" fill="currentColor" font-size="12">合计</text>
+<text x="736" y="290" fill="currentColor" font-size="12" text-anchor="end">260,032</text>
+</svg>

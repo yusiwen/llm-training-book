@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="{{aria}}">
+<text x="24" y="30" fill="currentColor" font-size="12" opacity="0.85">{{head}}</text>
+<text x="24" y="66" fill="currentColor" font-size="12">{{t1}}</text>
+<text x="320" y="66" fill="currentColor" font-size="12" opacity="0.85">64 × 64</text>
+<text x="736" y="66" fill="currentColor" font-size="12" text-anchor="end">8,192</text>
+<text x="24" y="92" fill="currentColor" font-size="12">{{t2}}</text>
+<text x="320" y="92" fill="currentColor" font-size="12" opacity="0.85">64 × 32</text>
+<text x="736" y="92" fill="currentColor" font-size="12" text-anchor="end">4,096</text>
+<text x="24" y="118" fill="currentColor" font-size="12">{{t3}}</text>
+<text x="320" y="118" fill="currentColor" font-size="12" opacity="0.85">64 × 172</text>
+<text x="736" y="118" fill="currentColor" font-size="12" text-anchor="end">33,024</text>
+<text x="24" y="144" fill="currentColor" font-size="12">{{t4}}</text>
+<text x="320" y="144" fill="currentColor" font-size="12" opacity="0.85">64</text>
+<text x="736" y="144" fill="currentColor" font-size="12" text-anchor="end">128</text>
+<path d="M24 158 H736" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.6"/>
+<text x="24" y="178" fill="currentColor" font-size="12">{{t5}}</text>
+<text x="736" y="178" fill="currentColor" font-size="12" text-anchor="end">45,440</text>
+<text x="24" y="204" fill="currentColor" font-size="12">{{t6}}</text>
+<text x="736" y="204" fill="currentColor" font-size="12" text-anchor="end">227,200</text>
+<text x="24" y="230" fill="currentColor" font-size="12">{{t7}}</text>
+<text x="320" y="230" fill="currentColor" font-size="12" opacity="0.85">64</text>
+<text x="736" y="230" fill="currentColor" font-size="12" text-anchor="end">64</text>
+<text x="24" y="256" fill="currentColor" font-size="12">{{t8}}</text>
+<text x="320" y="256" fill="currentColor" font-size="12" opacity="0.85">512 × 64</text>
+<text x="736" y="256" fill="currentColor" font-size="12" text-anchor="end">32,768</text>
+<path d="M24 270 H736" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.6"/>
+<text x="24" y="290" fill="currentColor" font-size="12">{{t9}}</text>
+<text x="736" y="290" fill="currentColor" font-size="12" text-anchor="end">260,032</text>
+</svg>

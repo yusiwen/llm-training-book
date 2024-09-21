@@ -1,0 +1,11 @@
+aria = { en = "the closed-form ledger of A-260K, term by term: query and output 8,192, key and value 4,096, gate up down 33,024, two norms 128, one block 45,440, five blocks 227,200, final norm 64, tied embedding 32,768, total 260,032", zh = "A-260K 的闭式账本逐项展开：查询与输出 8,192，键与值 4,096，gate、up、down 33,024，两个范数 128，一块 45,440，五块 227,200，收尾范数 64，共享嵌入 32,768，合计 260,032" }
+head = { en = "the closed form, term by term (A-260K)", zh = "闭式逐项看（A-260K）" }
+t1 = { en = "query + output", zh = "查询 + 输出" }
+t2 = { en = "key + value", zh = "键 + 值" }
+t3 = { en = "gate + up + down", zh = "gate + up + down" }
+t4 = { en = "two norms, one block", zh = "两个范数（每块）" }
+t5 = { en = "one block", zh = "一个块" }
+t6 = { en = "five blocks", zh = "五个块" }
+t7 = { en = "final norm", zh = "收尾范数" }
+t8 = { en = "tied embedding", zh = "共享的嵌入" }
+t9 = { en = "total", zh = "合计" }
