@@ -8,3 +8,4 @@
 - [16 · 注意力与因果掩码](16-attention-and-the-causal-mask/index.md)
 - [17 · RoPE：相对位置](17-rope-relative-position/index.md)
 - [18 · 残差、RMSNorm、SwiGLU、GQA](18-residual-rmsnorm-swiglu-gqa/index.md)
+- [19 · 参数账本](19-the-parameter-ledger/index.md)
