@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 292" role="img" aria-label="{{aria}}">
+<text x="116" y="56" fill="currentColor" font-size="12" opacity="0.9">{{c0}}</text>
+<text x="86" y="108" fill="currentColor" font-size="12" text-anchor="end">upon</text>
+<rect x="116" y="92" width="50.0" height="16" rx="2" fill="currentColor" opacity="0.5"/>
+<text x="220" y="104" fill="currentColor" font-size="11" opacity="0.9">0.50</text>
+<text x="86" y="148" fill="currentColor" font-size="12" text-anchor="end">a</text>
+<rect x="116" y="132" width="30.0" height="16" rx="2" fill="currentColor" opacity="0.5"/>
+<text x="220" y="144" fill="currentColor" font-size="11" opacity="0.9">0.30</text>
+<text x="86" y="188" fill="currentColor" font-size="12" text-anchor="end">time</text>
+<rect x="116" y="172" width="15.0" height="16" rx="2" fill="currentColor" opacity="0.5"/>
+<text x="220" y="184" fill="currentColor" font-size="11" opacity="0.9">0.15</text>
+<text x="86" y="228" fill="currentColor" font-size="12" text-anchor="end">once</text>
+<rect x="116" y="212" width="5.0" height="16" rx="2" fill="currentColor" opacity="0.5"/>
+<text x="220" y="224" fill="currentColor" font-size="11" opacity="0.9">0.05</text>
+<text x="276" y="56" fill="currentColor" font-size="12" opacity="0.9">{{c1}}</text>
+<rect x="276" y="92" width="100.0" height="16" rx="2" fill="currentColor" opacity="0.5"/>
+<text x="380" y="104" fill="currentColor" font-size="11" opacity="0.9">1.00</text>
+<text x="380" y="144" fill="currentColor" font-size="11" opacity="0.9">0.00</text>
+<text x="380" y="184" fill="currentColor" font-size="11" opacity="0.9">0.00</text>
+<text x="380" y="224" fill="currentColor" font-size="11" opacity="0.9">0.00</text>
+<text x="436" y="56" fill="currentColor" font-size="12" opacity="0.9">{{c2}}</text>
+<rect x="436" y="92" width="50.0" height="16" rx="2" fill="currentColor" opacity="0.5"/>
+<text x="540" y="104" fill="currentColor" font-size="11" opacity="0.9">0.50</text>
+<rect x="436" y="132" width="30.0" height="16" rx="2" fill="currentColor" opacity="0.5"/>
+<text x="540" y="144" fill="currentColor" font-size="11" opacity="0.9">0.30</text>
+<rect x="436" y="172" width="15.0" height="16" rx="2" fill="currentColor" opacity="0.5"/>
+<text x="540" y="184" fill="currentColor" font-size="11" opacity="0.9">0.15</text>
+<rect x="436" y="212" width="5.0" height="16" rx="2" fill="currentColor" opacity="0.5"/>
+<text x="540" y="224" fill="currentColor" font-size="11" opacity="0.9">0.05</text>
+<text x="596" y="56" fill="currentColor" font-size="12" opacity="0.9">{{c3}}</text>
+<rect x="596" y="92" width="52.6" height="16" rx="2" fill="currentColor" opacity="0.5"/>
+<text x="700" y="104" fill="currentColor" font-size="11" opacity="0.9">0.526</text>
+<rect x="596" y="132" width="31.6" height="16" rx="2" fill="currentColor" opacity="0.5"/>
+<text x="700" y="144" fill="currentColor" font-size="11" opacity="0.9">0.316</text>
+<rect x="596" y="172" width="15.8" height="16" rx="2" fill="currentColor" opacity="0.5"/>
+<text x="700" y="184" fill="currentColor" font-size="11" opacity="0.9">0.158</text>
+<text x="700" y="224" fill="currentColor" font-size="11" opacity="0.9">0.00</text>
+<path d="M100 84 H736" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
+<text x="24" y="272" fill="currentColor" font-size="11" opacity="0.85">{{foot_note}}</text>
+</svg>

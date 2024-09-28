@@ -399,3 +399,101 @@ key = "a260k.whatif.depth10"
 value = "487,232"
 chapter = "19"
 note = "ten layers at the same width: 10 x 45,440 + 64 + 32,768"
+
+# --- chapter 23: the toy row under three decoders ---------------------------------------------
+
+[[calc]]
+key = "toy4.top_p_cum"
+value = "0.95"
+chapter = "23"
+note = "cumulative probability after the first three tokens (0.50 + 0.30 + 0.15)"
+
+[[calc]]
+key = "toy4.top_p_upon"
+value = "0.526"
+chapter = "23"
+note = "top-p 0.9 renormalised: 0.50 / 0.95"
+
+[[calc]]
+key = "toy4.top_p_a"
+value = "0.316"
+chapter = "23"
+note = "top-p 0.9 renormalised: 0.30 / 0.95"
+
+[[calc]]
+key = "toy4.top_p_time"
+value = "0.158"
+chapter = "23"
+note = "top-p 0.9 renormalised: 0.15 / 0.95"
+
+[[calc]]
+key = "toy4.temp05_upon"
+value = "0.685"
+chapter = "23"
+note = "temperature 0.5: p^(1/T) renormalised"
+
+[[calc]]
+key = "toy4.temp05_a"
+value = "0.247"
+chapter = "23"
+
+[[calc]]
+key = "toy4.temp05_time"
+value = "0.062"
+chapter = "23"
+
+[[calc]]
+key = "toy4.temp05_once"
+value = "0.007"
+chapter = "23"
+
+[[calc]]
+key = "toy4.temp20_upon"
+value = "0.379"
+chapter = "23"
+note = "temperature 2.0: p^(1/T) renormalised"
+
+[[calc]]
+key = "toy4.temp20_a"
+value = "0.294"
+chapter = "23"
+
+[[calc]]
+key = "toy4.temp20_time"
+value = "0.208"
+chapter = "23"
+
+[[calc]]
+key = "toy4.temp20_once"
+value = "0.120"
+chapter = "23"
+
+[[calc]]
+key = "toy4.topk2_upon"
+value = "0.625"
+chapter = "23"
+note = "top-k 2 renormalised: 0.50 / 0.80"
+
+[[calc]]
+key = "toy4.topk2_a"
+value = "0.375"
+chapter = "23"
+note = "top-k 2 renormalised: 0.30 / 0.80"
+
+[[calc]]
+key = "toy4.temp05_cum2"
+value = "0.932"
+chapter = "23"
+note = "temperature 0.5 first, then the top-p cut: cumulative probability after two tokens"
+
+[[calc]]
+key = "toy4.temp05_topp_upon"
+value = "0.735"
+chapter = "23"
+note = "temperature 0.5 then top-p 0.9: 0.685 / 0.932"
+
+[[calc]]
+key = "toy4.temp05_topp_a"
+value = "0.265"
+chapter = "23"
+note = "temperature 0.5 then top-p 0.9: 0.247 / 0.932"

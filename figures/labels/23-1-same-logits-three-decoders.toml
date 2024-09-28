@@ -1,0 +1,6 @@
+aria = { en = "one probability row under three decoders: greedy keeps only 'upon' at 1.00; sampling at temperature 1.0 keeps the row unchanged; top-p 0.9 drops the last token and renormalises the first three to 0.526, 0.316 and 0.158", zh = "同一行概率在三个解码器下的样子：贪心只留下 upon，值为 1.00；温度 1.0 下采样时这一行不变；top-p 0.9 丢掉最后一个词元，把前三项归一化成 0.526、0.316 和 0.158" }
+c0 = { en = "the row", zh = "这一行" }
+c1 = { en = "greedy", zh = "贪心" }
+c2 = { en = "T = 1.0", zh = "T = 1.0" }
+c3 = { en = "top-p 0.9", zh = "top-p 0.9" }
+foot_note = { en = "top-p keeps the smallest set whose cumulative probability reaches 0.9, then renormalises: 0.50 / 0.95 = 0.526", zh = "top-p 留下累计概率达到 0.9 的最小集合，再归一化：0.50 / 0.95 = 0.526" }
