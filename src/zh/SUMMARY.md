@@ -9,3 +9,4 @@
 - [17 · RoPE：相对位置](17-rope-relative-position/index.md)
 - [18 · 残差、RMSNorm、SwiGLU、GQA](18-residual-rmsnorm-swiglu-gqa/index.md)
 - [19 · 参数账本](19-the-parameter-ledger/index.md)
+- [23 · 采样：温度与 top-p](23-sampling-temperature-top-p/index.md)
