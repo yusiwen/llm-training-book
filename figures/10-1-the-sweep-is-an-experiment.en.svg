@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-label="val bpb after 3,000 steps at two learning rates on the same budget: 1.356518 at 0.0003 and 1.079104 at 0.001, both above the 0.897654 of the full 100k-step baseline">
+<text x="24" y="30" fill="currentColor" font-size="12" opacity="0.85">val bpb after 3,000 steps, same budget</text>
+<path d="M60 236 H726" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<rect x="150" y="73.2" width="90" height="162.8" rx="3" fill="currentColor" opacity="0.42"/>
+<text x="195" y="65.2" fill="currentColor" font-size="12" text-anchor="middle">1.356518</text>
+<text x="195" y="256" fill="currentColor" font-size="12" text-anchor="middle">0.0003</text>
+<rect x="420" y="106.5" width="90" height="129.5" rx="3" fill="currentColor" opacity="0.42"/>
+<text x="465" y="98.5" fill="currentColor" font-size="12" text-anchor="middle">1.079104</text>
+<text x="465" y="256" fill="currentColor" font-size="12" text-anchor="middle">0.001</text>
+<path d="M60 128.3 H726" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity="0.7"/>
+<text x="24" y="62" fill="currentColor" font-size="11" opacity="0.85">val bpb</text>
+<text x="464" y="30" fill="currentColor" font-size="11" text-anchor="end" opacity="0.85">learning rate</text>
+<text x="420" y="270" fill="currentColor" font-size="11" opacity="0.85">two configs, one difference: lr</text>
+<text x="726" y="120.3" fill="currentColor" font-size="11" text-anchor="end" opacity="0.85">full 100k-step baseline: 0.897654</text>
+</svg>

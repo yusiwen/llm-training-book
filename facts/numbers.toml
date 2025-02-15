@@ -273,3 +273,119 @@ kind = "report"
 source = "configs/a260k.yaml"
 sha256 = "f0c33cdb6da18b74f4b31f53e7a7e788ed9bcc42c22f2b83b6de0a45a7635710"
 chapter = "18"
+[[number]]
+key = "exp.lr_sweep.steps"
+value = "3,000"
+kind = "report"
+source = "reports/2025-02-08-lr-sweep.md"
+sha256 = "ed7f2dc5ef409fe61f9dfaf82fde8fa738d043f2f2307b453e577e12f3a73d9c"
+chapter = "10"
+note = "schedule length of the sweep runs"
+
+[[number]]
+key = "exp.lr_sweep.warmup"
+value = "100"
+kind = "report"
+source = "reports/2025-02-08-lr-sweep.md"
+sha256 = "ed7f2dc5ef409fe61f9dfaf82fde8fa738d043f2f2307b453e577e12f3a73d9c"
+chapter = "10"
+note = "linear warmup steps in the sweep configs"
+
+[[number]]
+key = "exp.lr_sweep.eval_interval"
+value = "500"
+kind = "report"
+source = "reports/2025-02-08-lr-sweep.md"
+sha256 = "ed7f2dc5ef409fe61f9dfaf82fde8fa738d043f2f2307b453e577e12f3a73d9c"
+chapter = "10"
+note = "eval every 500 steps"
+
+[[number]]
+key = "exp.lr_sweep.seed"
+value = "1234"
+kind = "report"
+source = "reports/2025-02-08-lr-sweep.md"
+sha256 = "ed7f2dc5ef409fe61f9dfaf82fde8fa738d043f2f2307b453e577e12f3a73d9c"
+chapter = "10"
+note = "seed of both sweep runs"
+
+[[number]]
+key = "exp.lr_sweep.loss_3e4"
+value = "2.543396"
+kind = "report"
+source = "reports/2025-02-08-lr-sweep.md"
+sha256 = "ed7f2dc5ef409fe61f9dfaf82fde8fa738d043f2f2307b453e577e12f3a73d9c"
+chapter = "10"
+note = "val loss at lr 3e-4, 3k steps"
+
+[[number]]
+key = "exp.lr_sweep.loss_1e3"
+value = "2.023260"
+kind = "report"
+source = "reports/2025-02-08-lr-sweep.md"
+sha256 = "ed7f2dc5ef409fe61f9dfaf82fde8fa738d043f2f2307b453e577e12f3a73d9c"
+chapter = "10"
+note = "val loss at lr 1e-3, 3k steps"
+
+[[number]]
+key = "exp.lr_sweep.ppl_3e4"
+value = "12.7228"
+kind = "report"
+source = "reports/2025-02-08-lr-sweep.md"
+sha256 = "ed7f2dc5ef409fe61f9dfaf82fde8fa738d043f2f2307b453e577e12f3a73d9c"
+chapter = "10"
+note = "val ppl at lr 3e-4"
+
+[[number]]
+key = "exp.lr_sweep.ppl_1e3"
+value = "7.5629"
+kind = "report"
+source = "reports/2025-02-08-lr-sweep.md"
+sha256 = "ed7f2dc5ef409fe61f9dfaf82fde8fa738d043f2f2307b453e577e12f3a73d9c"
+chapter = "10"
+note = "val ppl at lr 1e-3"
+
+[[number]]
+key = "exp.lr_sweep.bpb_3e4"
+value = "1.356518"
+kind = "report"
+source = "reports/2025-02-08-lr-sweep.md"
+sha256 = "ed7f2dc5ef409fe61f9dfaf82fde8fa738d043f2f2307b453e577e12f3a73d9c"
+chapter = "10"
+note = "val bpb at lr 3e-4, 3k steps"
+
+[[number]]
+key = "exp.lr_sweep.bpb_1e3"
+value = "1.079104"
+kind = "report"
+source = "reports/2025-02-08-lr-sweep.md"
+sha256 = "ed7f2dc5ef409fe61f9dfaf82fde8fa738d043f2f2307b453e577e12f3a73d9c"
+chapter = "10"
+note = "val bpb at lr 1e-3, 3k steps"
+
+[[number]]
+key = "exp.lr_sweep.delta_bpb"
+value = "0.277"
+kind = "report"
+source = "reports/2025-02-08-lr-sweep.md"
+sha256 = "ed7f2dc5ef409fe61f9dfaf82fde8fa738d043f2f2307b453e577e12f3a73d9c"
+chapter = "10"
+note = "1e-3 ahead by 0.277 bpb at 3k steps"
+
+[[number]]
+key = "exp.lr_sweep.train_3e4"
+value = "2.592699"
+kind = "report"
+source = "reports/2025-02-08-lr-sweep.md"
+sha256 = "ed7f2dc5ef409fe61f9dfaf82fde8fa738d043f2f2307b453e577e12f3a73d9c"
+chapter = "10"
+note = "final train loss at lr 3e-4"
+
+[[number]]
+key = "exp.lr_sweep.train_1e3"
+value = "2.080755"
+kind = "report"
+source = "reports/2025-02-08-lr-sweep.md"
+sha256 = "ed7f2dc5ef409fe61f9dfaf82fde8fa738d043f2f2307b453e577e12f3a73d9c"
+chapter = "10"
+note = "final train loss at lr 1e-3"

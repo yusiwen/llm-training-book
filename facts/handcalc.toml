@@ -497,3 +497,65 @@ key = "toy4.temp05_topp_a"
 value = "0.265"
 chapter = "23"
 note = "temperature 0.5 then top-p 0.9: 0.247 / 0.932"
+
+# --- chapter 10: the schedule at named steps (base 0.001, warmup 100, total 3000, ratio 0.1) ---
+
+[[calc]]
+key = "sched.lr_step0"
+value = "0.00001"
+chapter = "10"
+note = "lr_at(0) = base / warmup = 0.001 / 100"
+
+[[calc]]
+key = "sched.lr_step50"
+value = "0.00051"
+chapter = "10"
+note = "lr_at(50) = base x 51 / 100"
+
+[[calc]]
+key = "sched.lr_mid_exact"
+value = "0.00055"
+chapter = "10"
+note = "the exact midpoint of the cosine: 0.5 x (base + floor)"
+
+[[calc]]
+key = "sched.lr_step1500"
+value = "0.0005744"
+chapter = "10"
+note = "lr_at(1500): progress 1400/2900 = 0.4828, still above the exact midpoint"
+
+[[calc]]
+key = "sched.lr_step3000"
+value = "0.0001"
+chapter = "10"
+note = "lr_at(3000) = the floor (same as exp.lr_sweep.floor_high)"
+
+[[calc]]
+key = "exp.lr_sweep.floor_high"
+value = "0.0001"
+chapter = "10"
+note = "cosine floor of the base 0.001 run: ratio 0.1 x base (same as sched.lr_step3000)"
+
+[[calc]]
+key = "exp.lr_sweep.floor_low"
+value = "0.00003"
+chapter = "10"
+note = "cosine floor of the base 0.0003 run: ratio 0.1 x base"
+
+[[calc]]
+key = "exp.lr_sweep.min_lr_ratio"
+value = "0.1"
+chapter = "10"
+note = "cosine floor ratio; the report writes it as 'cosine to 10% lr'"
+
+[[calc]]
+key = "exp.lr_sweep.lr_low"
+value = "0.0003"
+chapter = "10"
+note = "configs/exp/lr3e-4.yaml, written 3e-4 in the config and the report table"
+
+[[calc]]
+key = "exp.lr_sweep.lr_high"
+value = "0.001"
+chapter = "10"
+note = "configs/exp/lr1e-3.yaml, written 1e-3 in the config and the report table"

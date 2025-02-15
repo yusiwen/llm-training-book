@@ -1,0 +1,9 @@
+aria = { en = "the learning-rate schedule of the sweep: linear warmup over 100 steps to 0.001 then cosine decay to the floor 0.0001 at 3,000 steps; a second dashed curve shows the lr 0.0003 run with the same shape scaled down", zh = "扫参所用的学习率计划：前 100 步线性预热到 0.001，再余弦衰减到 3,000 步处的下限 0.0001；虚线是 lr 0.0003 那次运行，形状相同、整体按比例缩小" }
+head = { en = "warmup and cosine, as a curve", zh = "预热加余弦，画成曲线" }
+c_high = { en = "lr 0.001", zh = "lr 0.001" }
+c_low = { en = "lr 0.0003 (dashed)", zh = "lr 0.0003（虚线）" }
+yaxis = { en = "learning rate", zh = "学习率" }
+xaxis = { en = "steps along the schedule", zh = "计划上的步数" }
+warmup = { en = "warmup 100", zh = "预热 100" }
+total = { en = "3,000 steps", zh = "3,000 步" }
+floor = { en = "floor 0.1 x base", zh = "下限 = 0.1 x 基准" }

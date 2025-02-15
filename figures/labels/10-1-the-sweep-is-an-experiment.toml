@@ -1,0 +1,6 @@
+aria = { en = "val bpb after 3,000 steps at two learning rates on the same budget: 1.356518 at 0.0003 and 1.079104 at 0.001, both above the 0.897654 of the full 100k-step baseline", zh = "同样预算下两个学习率跑 3,000 步的验证 bpb：0.0003 是 1.356518，0.001 是 1.079104，两者都高于十万步基线的 0.897654" }
+head = { en = "val bpb after 3,000 steps, same budget", zh = "3,000 步的验证 bpb，同一预算" }
+head_lr = { en = "learning rate", zh = "学习率" }
+yaxis = { en = "val bpb", zh = "验证 bpb" }
+xaxis = { en = "two configs, one difference: lr", zh = "两份配置，只差一个：学习率" }
+baseline = { en = "full 100k-step baseline: 0.897654", zh = "十万步基线：0.897654" }
