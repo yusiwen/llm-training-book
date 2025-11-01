@@ -77,6 +77,11 @@ query heads, four key/value heads, each key/value head serving a pair of query h
 
 Figure 18-2 · Eight query heads in pairs sharing four key/value heads, and what that makes the key/value cache cost
 
+The code's side of the sharing is a single keyword: SDPA's `enable_gqa=` (torch 2.5 and newer), which
+broadcasts the four key/value heads over the eight query heads. The 2024 code did the same broadcast
+by hand with `repeat_interleave`; a refactor of 2025-10-21 replaced it, and `tests/test_attention.py`
+checks the built-in against a manual attention, which is what makes the two paths interchangeable.
+
 Seen from the parameter ledger, GQA halves the key and value matrices: their width is
 {{num:a260k.params.kv_dim}} (four heads of {{num:a260k.params.head_dim}}) instead of 64, so `k` and
 `v` between them hold {{num:a260k.params.kv}} numbers where `q` and `o` hold {{num:a260k.params.qo}}.

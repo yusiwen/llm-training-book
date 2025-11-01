@@ -64,7 +64,9 @@ softmax 之前被设成 $-\infty$，于是它的权重变成零，而允许观�
 第二件记账上的事：本项目并不是八条同宽的独立头，而是 **8 个查询头**、只有 **4 个键值头**——这叫
 分组查询注意力。键和值被投到宽 {{num:a260k.params.kv_dim}}，而不是 64，并成对共享给查询头——第 7
 章数过它省了多少参数；`tinyllm/model.py` 里的
-`F.scaled_dot_product_attention(..., enable_gqa=True)` 做那次广播。对本章来说它只改变一个形状：分
+`F.scaled_dot_product_attention(..., enable_gqa=...)` 做那次广播——这是 2025-10-21 重构之后的样子；
+在那之前代码用 `repeat_interleave` 手工把键值头重复出来，因为 `enable_gqa=` 需要 torch 2.5 以上，
+而 2024 年那套环境跑的是 torch 2.3。对本章来说它只改变一个形状：分
 数格仍然是每个查询头一张，而掩码对每个头都是同一张格。
 
 为什么这几十行代码叫“注意力”？可以把它想成一次带权检索：当前这个词拿着一个查询去问“我之前见过
@@ -110,7 +112,9 @@ self.wo = nn.Linear(cfg.n_head * self.head_dim, cfg.d_model, bias=False)
 
 它的 `forward` 会 reshape 成 `(batch, heads, T, head_dim)`，对查询和键施加 RoPE（第 17 章），有缓存
 时把缓存的键值接上（第 18 章），然后把矩阵交给
-`F.scaled_dot_product_attention(q, k, v, is_causal=..., enable_gqa=...)`。那些操作的顺序不是随意的：
+`F.scaled_dot_product_attention(q, k, v, is_causal=..., enable_gqa=...)`（2024 年的代码是用
+`repeat_interleave` 手工把 `k`、`v` 展开的；两者算的是同一件事，而 `tests/test_attention.py` 里那份
+手写参照正是让这次替换可以放心做的前提）。那些操作的顺序不是随意的：
 RoPE 要在点积**之前**旋转查询和键，分数才看得见位置；缓存也要在点积之前接上，缓存里的键才会和
 新来的键被一视同仁地注意；而 dropout 是加在 `wo` 之后的输出上，不加在分数上——配置里的
 {{num:era_a.a260k.dropout}} 是块输出上的 dropout，跟“丢掉注意力权重”是两回事（第 11 章）。

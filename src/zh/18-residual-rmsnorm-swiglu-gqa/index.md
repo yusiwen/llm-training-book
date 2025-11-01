@@ -73,6 +73,10 @@ down( silu(gate(x)) * up(x) )
 
 图 18-2 · 8 个查询头两两共享 4 个键值头，以及这让键值缓存要花多少
 
+代码那头的共享只是一个关键字：SDPA 的 `enable_gqa=`（torch 2.5 及以上），它把四个键值头广播到八个
+查询头上。2024 年的代码是用 `repeat_interleave` 手工做这个广播的；2025-10-21 的一次重构换成了关键字，
+而 `tests/test_attention.py` 把内置实现和一份手写注意力对照，正是这次替换可以放心做的前提。
+
 从参数账本看，GQA 把键和值矩阵砍了一半：它们的宽度是 {{num:a260k.params.kv_dim}}（4 个头各
 {{num:a260k.params.head_dim}}），而不是 64，于是 `k` 与 `v` 合计 {{num:a260k.params.kv}} 个数，而
 `q` 与 `o` 合计 {{num:a260k.params.qo}}。从推理看，同一个选择还有第二个效果，就是图右边那一栏：

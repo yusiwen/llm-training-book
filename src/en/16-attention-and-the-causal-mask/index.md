@@ -76,7 +76,9 @@ A second piece of bookkeeping is that this project does not run eight separate h
 width: it runs **8 query heads** and only **4 key/value heads**, a pattern called grouped-query
 attention. The keys and values are projected to a width of {{num:a260k.params.kv_dim}} instead of 64
 and shared between pairs of query heads — chapter 7 counted the parameters that saves;
-`F.scaled_dot_product_attention(..., enable_gqa=True)` in `tinyllm/model.py` does the broadcasting.
+the broadcasting is done by `F.scaled_dot_product_attention(..., enable_gqa=...)` in `tinyllm/model.py`
+— a refactor of 2025-10-21; before it the code repeated the key/value heads by hand with
+`repeat_interleave`, because `enable_gqa=` needs torch 2.5 or newer and the 2024 stack ran torch 2.3.
 For this chapter it only changes a shape: the score grid is still per query head, and the mask is
 the same grid for every head.
 
@@ -114,7 +116,9 @@ self.wo = nn.Linear(cfg.n_head * self.head_dim, cfg.d_model, bias=False)
 
 Its `forward` reshapes to `(batch, heads, T, head_dim)`, applies RoPE to queries and keys (chapter
 17), concatenates the cached keys and values when a cache is given (chapter 18), and then hands the
-matrices to `F.scaled_dot_product_attention(q, k, v, is_causal=..., enable_gqa=...)`. The order of
+matrices to `F.scaled_dot_product_attention(q, k, v, is_causal=..., enable_gqa=...)` (the 2024 code
+expanded `k` and `v` with `repeat_interleave` instead; both compute the same thing, and the manual
+reference in `tests/test_attention.py` is what makes swapping them safe). The order of
 those operations is not arbitrary: RoPE rotates queries and keys *before* the dot product, so the
 scores see positions; the cache is concatenated before the dot product as well, so a cached key is
 attended to exactly like a fresh one; and dropout is applied to the output after `wo`, not to the
