@@ -1,0 +1,7 @@
+aria = { en = "two panels: val bpb of the same 100k-step run on three GPUs, 0.897654 on the A2000, 0.897718 on the Ti and 0.898879 on the GB10; and end-to-end tokens per second of the same loop, 615,081, 1,030,938 and 692,512", zh = "两个面板：同一个十万步运行在三块 GPU 上的验证 bpb——A2000 为 0.897654、2080 Ti 为 0.897718、GB10 为 0.898879；以及同一循环的端到端每秒词元数——615,081、1,030,938、692,512" }
+t1 = { en = "val bpb, 100,000 steps, same config", zh = "验证 bpb，十万步，同一份配置" }
+t2 = { en = "end-to-end tokens per second", zh = "端到端每秒词元数" }
+n1 = { en = "A2000", zh = "A2000" }
+n2 = { en = "Ti (fp16)", zh = "Ti（fp16）" }
+n3 = { en = "GB10", zh = "GB10" }
+foot_note = { en = "bpb agrees to 0.1% relative; throughput is per device", zh = "bpb 一致到相对 0.1%；吞吐是各机型自己的事" }

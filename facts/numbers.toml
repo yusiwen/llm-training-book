@@ -389,3 +389,279 @@ source = "reports/2025-02-08-lr-sweep.md"
 sha256 = "ed7f2dc5ef409fe61f9dfaf82fde8fa738d043f2f2307b453e577e12f3a73d9c"
 chapter = "10"
 note = "final train loss at lr 1e-3"
+
+[[number]]
+key = "dev.gb10.wall_inloop_s"
+value = "9,463.52"
+kind = "report"
+source = "reports/2025-11-08-a260k-gb10.md"
+sha256 = "794fabef7087898a01ea0e512b82aad6b94aa57d2d35162e13cc9d100e1c4cf4"
+chapter = "21"
+note = "in-loop seconds printed by the GB10 run"
+
+
+[[number]]
+key = "dev.a2000.ms_iter"
+value = "105.97"
+kind = "report"
+source = "reports/2025-11-08-a260k-gb10.md"
+sha256 = "794fabef7087898a01ea0e512b82aad6b94aa57d2d35162e13cc9d100e1c4cf4"
+chapter = "21"
+note = "end-to-end ms per iteration on the A2000"
+
+
+[[number]]
+key = "dev.2080ti.ms_iter"
+value = "63.57"
+kind = "report"
+source = "reports/2024-07-20-a260k-2080ti.md"
+sha256 = "d483099b9e1820f8c0d5b4e031c30a7e0c27351bbe62aea8fd93d613456f45a3"
+chapter = "21"
+note = "ms per iteration on the 2080 Ti"
+
+
+[[number]]
+key = "dev.gb10.ms_iter"
+value = "94.56"
+kind = "report"
+source = "reports/2025-11-08-a260k-gb10.md"
+sha256 = "794fabef7087898a01ea0e512b82aad6b94aa57d2d35162e13cc9d100e1c4cf4"
+chapter = "21"
+note = "ms per iteration on the GB10"
+
+
+[[number]]
+key = "dev.2080ti.tok_s"
+value = "1,030,938"
+kind = "report"
+source = "reports/2024-07-20-a260k-2080ti.md"
+sha256 = "d483099b9e1820f8c0d5b4e031c30a7e0c27351bbe62aea8fd93d613456f45a3"
+chapter = "21"
+note = "end-to-end tokens/s on the 2080 Ti"
+
+
+[[number]]
+key = "dev.gb10.tok_s"
+value = "692,512"
+kind = "report"
+source = "reports/2025-11-08-a260k-gb10.md"
+sha256 = "794fabef7087898a01ea0e512b82aad6b94aa57d2d35162e13cc9d100e1c4cf4"
+chapter = "21"
+note = "end-to-end tokens/s on the GB10"
+
+
+[[number]]
+key = "dev.2080ti.val_loss"
+value = "1.683172"
+kind = "report"
+source = "reports/2024-07-20-a260k-2080ti.md"
+sha256 = "d483099b9e1820f8c0d5b4e031c30a7e0c27351bbe62aea8fd93d613456f45a3"
+chapter = "21"
+note = "val loss of the fp16 run"
+
+
+[[number]]
+key = "dev.2080ti.val_ppl"
+value = "5.382603"
+kind = "report"
+source = "reports/2024-07-20-a260k-2080ti.md"
+sha256 = "d483099b9e1820f8c0d5b4e031c30a7e0c27351bbe62aea8fd93d613456f45a3"
+chapter = "21"
+note = "val ppl of the fp16 run"
+
+
+[[number]]
+key = "dev.gb10.val_loss"
+value = "1.685349"
+kind = "report"
+source = "reports/2025-11-08-a260k-gb10.md"
+sha256 = "794fabef7087898a01ea0e512b82aad6b94aa57d2d35162e13cc9d100e1c4cf4"
+chapter = "21"
+note = "val loss of the GB10 run"
+
+
+[[number]]
+key = "dev.gb10.val_ppl"
+value = "5.394334"
+kind = "report"
+source = "reports/2025-11-08-a260k-gb10.md"
+sha256 = "794fabef7087898a01ea0e512b82aad6b94aa57d2d35162e13cc9d100e1c4cf4"
+chapter = "21"
+note = "val ppl of the GB10 run"
+
+
+[[number]]
+key = "dev.gb10.val_bpb"
+value = "0.898879"
+kind = "report"
+source = "reports/2025-11-08-a260k-gb10.md"
+sha256 = "794fabef7087898a01ea0e512b82aad6b94aa57d2d35162e13cc9d100e1c4cf4"
+chapter = "21"
+note = "val bpb of the GB10 run"
+
+
+[[number]]
+key = "dev.delta.bpb_2080"
+value = "0.000065"
+kind = "report"
+source = "reports/2024-07-20-a260k-2080ti.md"
+sha256 = "d483099b9e1820f8c0d5b4e031c30a7e0c27351bbe62aea8fd93d613456f45a3"
+chapter = "21"
+note = "bpb gap: 2080 Ti vs A2000"
+
+
+[[number]]
+key = "dev.delta.bpb_gb10"
+value = "0.001226"
+kind = "report"
+source = "reports/2025-11-08-a260k-gb10.md"
+sha256 = "794fabef7087898a01ea0e512b82aad6b94aa57d2d35162e13cc9d100e1c4cf4"
+chapter = "21"
+note = "bpb gap: GB10 vs A2000"
+
+
+[[number]]
+key = "dev.delta.loss_2080"
+value = "0.000121"
+kind = "report"
+source = "reports/2024-07-20-a260k-2080ti.md"
+sha256 = "d483099b9e1820f8c0d5b4e031c30a7e0c27351bbe62aea8fd93d613456f45a3"
+chapter = "21"
+note = "loss gap: 2080 Ti vs A2000"
+
+
+[[number]]
+key = "dev.delta.loss_gb10"
+value = "0.002298"
+kind = "report"
+source = "reports/2025-11-08-a260k-gb10.md"
+sha256 = "794fabef7087898a01ea0e512b82aad6b94aa57d2d35162e13cc9d100e1c4cf4"
+chapter = "21"
+note = "loss gap: GB10 vs A2000"
+
+
+[[number]]
+key = "dev.delta.ppl_2080"
+value = "0.000652"
+kind = "report"
+source = "reports/2024-07-20-a260k-2080ti.md"
+sha256 = "d483099b9e1820f8c0d5b4e031c30a7e0c27351bbe62aea8fd93d613456f45a3"
+chapter = "21"
+note = "ppl gap: 2080 Ti vs A2000"
+
+
+[[number]]
+key = "dev.rel_2080_pct"
+value = "0.007"
+kind = "report"
+source = "reports/2024-07-20-a260k-2080ti.md"
+sha256 = "d483099b9e1820f8c0d5b4e031c30a7e0c27351bbe62aea8fd93d613456f45a3"
+chapter = "21"
+note = "relative bpb gap of the 2080 Ti, in percent"
+
+
+[[number]]
+key = "dev.rel_gb10_pct"
+value = "0.1"
+kind = "report"
+source = "reports/2025-11-08-a260k-gb10.md"
+sha256 = "794fabef7087898a01ea0e512b82aad6b94aa57d2d35162e13cc9d100e1c4cf4"
+chapter = "21"
+note = "relative bpb gap of the GB10, in percent"
+
+
+[[number]]
+key = "dev.factor.2080_vs_a2000"
+value = "1.68"
+kind = "report"
+source = "reports/2024-07-20-a260k-2080ti.md"
+sha256 = "d483099b9e1820f8c0d5b4e031c30a7e0c27351bbe62aea8fd93d613456f45a3"
+chapter = "21"
+note = "wall-clock speed-up of the 2080 Ti over the A2000"
+
+
+[[number]]
+key = "dev.factor.gb10_vs_a2000"
+value = "1.13"
+kind = "report"
+source = "reports/2025-11-08-a260k-gb10.md"
+sha256 = "794fabef7087898a01ea0e512b82aad6b94aa57d2d35162e13cc9d100e1c4cf4"
+chapter = "21"
+note = "GB10 is 1.13x faster than the A2000 in this loop"
+
+
+[[number]]
+key = "dev.factor.gb10_vs_2080ti"
+value = "1.49"
+kind = "report"
+source = "reports/2025-11-08-a260k-gb10.md"
+sha256 = "794fabef7087898a01ea0e512b82aad6b94aa57d2d35162e13cc9d100e1c4cf4"
+chapter = "21"
+note = "GB10 is 1.49x slower than the 2080 Ti for this kernel-bound model"
+
+
+[[number]]
+key = "dev.gb10.peak_gb"
+value = "1.610"
+kind = "report"
+source = "reports/2025-11-08-a260k-gb10.md"
+sha256 = "794fabef7087898a01ea0e512b82aad6b94aa57d2d35162e13cc9d100e1c4cf4"
+chapter = "21"
+note = "peak memory of the GB10 run"
+
+
+[[number]]
+key = "dev.gb10.ckpt_mb"
+value = "3.1"
+kind = "report"
+source = "reports/2025-11-08-a260k-gb10.md"
+sha256 = "794fabef7087898a01ea0e512b82aad6b94aa57d2d35162e13cc9d100e1c4cf4"
+chapter = "21"
+note = "checkpoint size of A-260K"
+
+
+[[number]]
+key = "dev.tokens_per_iter"
+value = "65,536"
+kind = "report"
+source = "reports/2025-11-08-a260k-gb10.md"
+sha256 = "794fabef7087898a01ea0e512b82aad6b94aa57d2d35162e13cc9d100e1c4cf4"
+chapter = "21"
+note = "batch 128 x block 512, written as 65,536 tokens/iter"
+
+
+[[number]]
+key = "dev.gb10.smoke_loss"
+value = "4.854008"
+kind = "report"
+source = "reports/2025-10-18-gb10-smoke.md"
+sha256 = "766e1e7145713bf77bedbab12ca47f00e98bdf26a0a3ab32d243ebeb7f0636c6"
+chapter = "21"
+note = "FINAL_LOSS of the 20-step GB10 smoke"
+
+[[number]]
+key = "era_a.gate.bpb_target"
+value = "0.70"
+kind = "report"
+source = "reports/2025-11-08-a260k-gb10.md"
+sha256 = "794fabef7087898a01ea0e512b82aad6b94aa57d2d35162e13cc9d100e1c4cf4"
+chapter = "21"
+note = "the 0.70 bpb gate target A-260K remains far above (capacity-limited)"
+
+[[number]]
+key = "era_a.val.windows"
+value = "23,940"
+kind = "report"
+source = "reports/2024-05-25-a260k-baseline.md"
+sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
+chapter = "21"
+note = "non-overlapping 512-token validation windows"
+
+[[number]]
+key = "era_a.val.targets"
+value = "7,034,420"
+kind = "report"
+source = "reports/2024-05-25-a260k-baseline.md"
+sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
+chapter = "21"
+note = "scored (non-pad) validation targets"

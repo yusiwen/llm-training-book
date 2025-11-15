@@ -559,3 +559,23 @@ key = "exp.lr_sweep.lr_high"
 value = "0.001"
 chapter = "10"
 note = "configs/exp/lr1e-3.yaml, written 1e-3 in the config and the report table"
+
+# --- chapter 21: wall times of the three runs, written as seconds -----------------------------
+
+[[calc]]
+key = "dev.a2000.wall_s"
+value = "10,654"
+chapter = "21"
+note = "the A2000 report's 2h57m34s converted to seconds: 2*3600 + 57*60 + 34"
+
+[[calc]]
+key = "dev.2080ti.wall_s"
+value = "6,357"
+chapter = "21"
+note = "the 2080 Ti report's 1h45m57s converted to seconds"
+
+[[calc]]
+key = "dev.gb10.wall_s"
+value = "9,465"
+chapter = "21"
+note = "the GB10 report's 2h37m45s converted to seconds"
