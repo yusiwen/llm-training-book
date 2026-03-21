@@ -579,3 +579,11 @@ key = "dev.gb10.wall_s"
 value = "9,465"
 chapter = "21"
 note = "the GB10 report's 2h37m45s converted to seconds"
+
+# --- chapter 12: reading era B's loss and bpb off each other ------------------------------------
+
+[[calc]]
+key = "conv.era_b.bpb_per_nat"
+value = "0.5139"
+chapter = "12"
+note = "tokens/byte of the era B val split divided by ln 2: 0.356228 / 0.693147"

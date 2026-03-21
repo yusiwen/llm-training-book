@@ -665,3 +665,202 @@ source = "reports/2024-05-25-a260k-baseline.md"
 sha256 = "bb3ab2839f290ba7115c0dc43983342841422b5471ce6c7cf655fd17b983acce"
 chapter = "21"
 note = "scored (non-pad) validation targets"
+
+[[number]]
+key = "splits.test.stories"
+value = "5,000"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "12"
+note = "test rows 0-4,999"
+
+
+[[number]]
+key = "splits.reserved.stories"
+value = "5,000"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "12"
+note = "rows 5,000-9,999 reserved for Phase 2"
+
+
+[[number]]
+key = "splits.val.stories"
+value = "10,000"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "12"
+note = "val rows 10,000-19,999"
+
+
+[[number]]
+key = "splits.train.stories"
+value = "2,712,634"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "12"
+note = "train rows 20,000-2,732,633"
+
+
+[[number]]
+key = "splits.total.rows"
+value = "2,732,634"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "12"
+note = "total rows of the gpt4-clean parquet"
+
+
+[[number]]
+key = "splits.test.bytes"
+value = "4,041,951"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "12"
+note = "test bytes"
+
+
+[[number]]
+key = "splits.val.bytes"
+value = "8,034,331"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "12"
+note = "val bytes"
+
+
+[[number]]
+key = "splits.train.bytes"
+value = "2,177,189,749"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "12"
+note = "train bytes"
+
+
+[[number]]
+key = "splits.train.tokens"
+value = "776,287,417"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "12"
+note = "train tok512 tokens (incl. BOS/EOS)"
+
+
+[[number]]
+key = "splits.val.tokens"
+value = "2,862,055"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "12"
+note = "val tok512 tokens"
+
+
+[[number]]
+key = "splits.test.tokens"
+value = "1,443,529"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "12"
+note = "test tok512 tokens"
+
+
+[[number]]
+key = "splits.train.tpb"
+value = "0.356555"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "12"
+note = "train tokens per byte"
+
+
+[[number]]
+key = "splits.val.tpb"
+value = "0.356228"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "12"
+note = "val tokens per byte"
+
+
+[[number]]
+key = "splits.test.tpb"
+value = "0.357137"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "12"
+note = "test tokens per byte"
+
+
+[[number]]
+key = "notes.leak.dropped"
+value = "6,601"
+kind = "report"
+source = "docs/data-notes.md"
+sha256 = "3eb238330d3f4ea622cce054ca6ac7a71a370842366dd7d4b3dc995f18df361d"
+chapter = "12"
+note = "Era A val stories found verbatim in train and dropped from train"
+
+
+[[number]]
+key = "notes.val.stories"
+value = "21,990"
+kind = "report"
+source = "docs/data-notes.md"
+sha256 = "3eb238330d3f4ea622cce054ca6ac7a71a370842366dd7d4b3dc995f18df361d"
+chapter = "12"
+note = "Era A val stories"
+
+
+[[number]]
+key = "notes.train.stories"
+value = "2,112,888"
+kind = "report"
+source = "docs/data-notes.md"
+sha256 = "3eb238330d3f4ea622cce054ca6ac7a71a370842366dd7d4b3dc995f18df361d"
+chapter = "12"
+note = "Era A train stories after the leakage drop"
+
+
+[[number]]
+key = "notes.probe.samples"
+value = "6"
+kind = "report"
+source = "docs/data-notes.md"
+sha256 = "3eb238330d3f4ea622cce054ca6ac7a71a370842366dd7d4b3dc995f18df361d"
+chapter = "12"
+note = "greedy samples in the 2024-06-08 memorisation probe"
+
+
+[[number]]
+key = "notes.probe.min_run"
+value = "12"
+kind = "report"
+source = "docs/data-notes.md"
+sha256 = "3eb238330d3f4ea622cce054ca6ac7a71a370842366dd7d4b3dc995f18df361d"
+chapter = "12"
+note = "shortest reproduced train run in the probe"
+
+
+[[number]]
+key = "notes.probe.max_run"
+value = "35"
+kind = "report"
+source = "docs/data-notes.md"
+sha256 = "3eb238330d3f4ea622cce054ca6ac7a71a370842366dd7d4b3dc995f18df361d"
+chapter = "12"
+note = "longest reproduced train run in the probe"

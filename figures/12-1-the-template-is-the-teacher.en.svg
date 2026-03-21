@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 296" role="img" aria-label="a TinyStories story written as a template: five skeleton lines with blanks for the name, the trait, the event, the dialogue speaker and the resolution, each annotated with what a 260K model learns there">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">a TinyStories story, written as a template</text>
+<text x="40" y="76" fill="currentColor" font-size="13">Once upon a time, there was a little girl named ____.</text>
+<text x="440" y="76" fill="currentColor" font-size="11" opacity="0.85">opening and name pool: a handful of stock phrases</text>
+<text x="40" y="112" fill="currentColor" font-size="13">She loved to ____.</text>
+<text x="440" y="112" fill="currentColor" font-size="11" opacity="0.85">trait and event: where one story differs from the next</text>
+<text x="40" y="148" fill="currentColor" font-size="13">One day, ____.</text>
+<text x="440" y="148" fill="currentColor" font-size="11" opacity="0.85">trait and event: where one story differs from the next</text>
+<text x="40" y="184" fill="currentColor" font-size="13">____ said, "____."</text>
+<text x="440" y="184" fill="currentColor" font-size="11" opacity="0.85">dialogue: the formulaic quote line</text>
+<text x="40" y="220" fill="currentColor" font-size="13">They ____ and were very ____.</text>
+<text x="440" y="220" fill="currentColor" font-size="11" opacity="0.85">resolution: two slots and a moral</text>
+<path d="M40 244 H720" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.45"/>
+<text x="24" y="274" fill="currentColor" font-size="11" opacity="0.85">an early memorisation probe: all 6 greedy samples reproduced 12–35 token runs from train, often the opening</text>
+</svg>

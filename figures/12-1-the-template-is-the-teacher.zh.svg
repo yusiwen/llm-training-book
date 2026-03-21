@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 296" role="img" aria-label="一个 TinyStories 故事写成模板：五行骨架，空出名字、特点、事件、对话说话者与结尾，每一行旁边标出 260K 的模型在那里能学到什么">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">一个 TinyStories 故事，写成模板</text>
+<text x="40" y="76" fill="currentColor" font-size="13">Once upon a time, there was a little girl named ____.</text>
+<text x="440" y="76" fill="currentColor" font-size="11" opacity="0.85">开场与名字池：就那么几套现成的说法</text>
+<text x="40" y="112" fill="currentColor" font-size="13">She loved to ____.</text>
+<text x="440" y="112" fill="currentColor" font-size="11" opacity="0.85">特点与事件：故事彼此不同的地方</text>
+<text x="40" y="148" fill="currentColor" font-size="13">One day, ____.</text>
+<text x="440" y="148" fill="currentColor" font-size="11" opacity="0.85">特点与事件：故事彼此不同的地方</text>
+<text x="40" y="184" fill="currentColor" font-size="13">____ said, "____."</text>
+<text x="440" y="184" fill="currentColor" font-size="11" opacity="0.85">对话：格式固定的引语行</text>
+<text x="40" y="220" fill="currentColor" font-size="13">They ____ and were very ____.</text>
+<text x="440" y="220" fill="currentColor" font-size="11" opacity="0.85">结尾：两个空加一句道理</text>
+<path d="M40 244 H720" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.45"/>
+<text x="24" y="274" fill="currentColor" font-size="11" opacity="0.85">早期一次记忆探针：6 个贪心样本全部复现了训练集里 12–35 个词元的连续串，常常就是开场</text>
+</svg>

@@ -1,0 +1,12 @@
+aria = { en = "a TinyStories story written as a template: five skeleton lines with blanks for the name, the trait, the event, the dialogue speaker and the resolution, each annotated with what a 260K model learns there", zh = "一个 TinyStories 故事写成模板：五行骨架，空出名字、特点、事件、对话说话者与结尾，每一行旁边标出 260K 的模型在那里能学到什么" }
+head = { en = "a TinyStories story, written as a template", zh = "一个 TinyStories 故事，写成模板" }
+l1 = { en = "Once upon a time, there was a little girl named ____.", zh = "Once upon a time, there was a little girl named ____." }
+l2 = { en = "She loved to ____.", zh = "She loved to ____." }
+l3 = { en = "One day, ____.", zh = "One day, ____." }
+l4 = { en = "____ said, \"____.\"", zh = "____ said, \"____.\"" }
+l5 = { en = "They ____ and were very ____.", zh = "They ____ and were very ____." }
+a1 = { en = "opening and name pool: a handful of stock phrases", zh = "开场与名字池：就那么几套现成的说法" }
+a2 = { en = "trait and event: where one story differs from the next", zh = "特点与事件：故事彼此不同的地方" }
+a3 = { en = "dialogue: the formulaic quote line", zh = "对话：格式固定的引语行" }
+a4 = { en = "resolution: two slots and a moral", zh = "结尾：两个空加一句道理" }
+foot_note = { en = "an early memorisation probe: all 6 greedy samples reproduced 12\u201335 token runs from train, often the opening", zh = "早期一次记忆探针：6 个贪心样本全部复现了训练集里 12\u201335 个词元的连续串，常常就是开场" }
