@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="数据流水线的五个阶段：文本、带 BOS 与 EOS 的分词故事、uint16 的 .bin 流加 int64 偏移与清单哈希、按文档切 block_size 512 窗口的采样器、以及带填充标签掩码的一个批次">
+<text x="24" y="30" fill="currentColor" font-size="12" opacity="0.85">从 .txt 到一个批次，五个阶段</text>
+<circle cx="30" cy="70" r="3.2" fill="currentColor" opacity="0.8"/>
+<path d="M30 77 V108" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+<text x="44" y="74" fill="currentColor" font-size="12">文本</text>
+<text x="210" y="74" fill="currentColor" font-size="11" opacity="0.85">val.txt：10,000 条故事、8,034,331 字节，sha256 记在清单里</text>
+<circle cx="30" cy="116" r="3.2" fill="currentColor" opacity="0.8"/>
+<path d="M30 123 V154" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+<text x="44" y="120" fill="currentColor" font-size="12">分词</text>
+<text x="210" y="120" fill="currentColor" font-size="11" opacity="0.85">每个故事两端加 BOS … EOS，id 存成 uint16（所有 id 都小于词表 512）</text>
+<circle cx="30" cy="162" r="3.2" fill="currentColor" opacity="0.8"/>
+<path d="M30 169 V200" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+<text x="44" y="166" fill="currentColor" font-size="12">.bin + 偏移</text>
+<text x="210" y="166" fill="currentColor" font-size="11" opacity="0.85">每个切分一条扁平流，每故事一条 int64 偏移；清单给两者都记哈希</text>
+<circle cx="30" cy="208" r="3.2" fill="currentColor" opacity="0.8"/>
+<path d="M30 215 V246" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+<text x="44" y="212" fill="currentColor" font-size="12">采一个窗口</text>
+<text x="210" y="212" fill="currentColor" font-size="11" opacity="0.85">按 seed + epoch 打乱文档，在随机起点切 block_size 512</text>
+<circle cx="30" cy="254" r="3.2" fill="currentColor" opacity="0.8"/>
+<text x="44" y="258" fill="currentColor" font-size="12">批次 + 标签</text>
+<text x="210" y="258" fill="currentColor" font-size="11" opacity="0.85">x：batch × 512 个 id；labels：同样的 id，填充处掩码</text>
+<text x="24" y="304" fill="currentColor" font-size="11" opacity="0.8">每步词元数 = 批 × 块 = 报告里印的 tokens/iter</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="{{aria}}">
+<text x="24" y="30" fill="currentColor" font-size="12" opacity="0.85">{{head}}</text>
+<circle cx="30" cy="70" r="3.2" fill="currentColor" opacity="0.8"/>
+<path d="M30 77 V108" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+<text x="44" y="74" fill="currentColor" font-size="12">{{s1}}</text>
+<text x="210" y="74" fill="currentColor" font-size="11" opacity="0.85">{{d1}}</text>
+<circle cx="30" cy="116" r="3.2" fill="currentColor" opacity="0.8"/>
+<path d="M30 123 V154" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+<text x="44" y="120" fill="currentColor" font-size="12">{{s2}}</text>
+<text x="210" y="120" fill="currentColor" font-size="11" opacity="0.85">{{d2}}</text>
+<circle cx="30" cy="162" r="3.2" fill="currentColor" opacity="0.8"/>
+<path d="M30 169 V200" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+<text x="44" y="166" fill="currentColor" font-size="12">{{s3}}</text>
+<text x="210" y="166" fill="currentColor" font-size="11" opacity="0.85">{{d3}}</text>
+<circle cx="30" cy="208" r="3.2" fill="currentColor" opacity="0.8"/>
+<path d="M30 215 V246" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+<text x="44" y="212" fill="currentColor" font-size="12">{{s4}}</text>
+<text x="210" y="212" fill="currentColor" font-size="11" opacity="0.85">{{d4}}</text>
+<circle cx="30" cy="254" r="3.2" fill="currentColor" opacity="0.8"/>
+<text x="44" y="258" fill="currentColor" font-size="12">{{s5}}</text>
+<text x="210" y="258" fill="currentColor" font-size="11" opacity="0.85">{{d5}}</text>
+<text x="24" y="304" fill="currentColor" font-size="11" opacity="0.8">{{foot_note}}</text>
+</svg>

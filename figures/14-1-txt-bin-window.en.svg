@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="the data pipeline in five stages: the text, tokenised stories with BOS and EOS, a uint16 .bin stream with int64 offsets and manifest hashes, a document-aware sampler that crops block_size 512 windows, and a batch with its padding labels">
+<text x="24" y="30" fill="currentColor" font-size="12" opacity="0.85">from .txt to a batch, in five stages</text>
+<circle cx="30" cy="70" r="3.2" fill="currentColor" opacity="0.8"/>
+<path d="M30 77 V108" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+<text x="44" y="74" fill="currentColor" font-size="12">text</text>
+<text x="210" y="74" fill="currentColor" font-size="11" opacity="0.85">val.txt: 10,000 stories, 8,034,331 bytes, sha256 in the manifest</text>
+<circle cx="30" cy="116" r="3.2" fill="currentColor" opacity="0.8"/>
+<path d="M30 123 V154" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+<text x="44" y="120" fill="currentColor" font-size="12">tokenise</text>
+<text x="210" y="120" fill="currentColor" font-size="11" opacity="0.85">each story wrapped BOS ... EOS, ids stored as uint16 (every id below vocab 512)</text>
+<circle cx="30" cy="162" r="3.2" fill="currentColor" opacity="0.8"/>
+<path d="M30 169 V200" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+<text x="44" y="166" fill="currentColor" font-size="12">.bin + offsets</text>
+<text x="210" y="166" fill="currentColor" font-size="11" opacity="0.85">one flat stream per split plus one int64 offset per story; manifest hashes for both</text>
+<circle cx="30" cy="208" r="3.2" fill="currentColor" opacity="0.8"/>
+<path d="M30 215 V246" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+<text x="44" y="212" fill="currentColor" font-size="12">sample a window</text>
+<text x="210" y="212" fill="currentColor" font-size="11" opacity="0.85">shuffle documents with seed + epoch, crop block_size 512 at a random start</text>
+<circle cx="30" cy="254" r="3.2" fill="currentColor" opacity="0.8"/>
+<text x="44" y="258" fill="currentColor" font-size="12">batch + labels</text>
+<text x="210" y="258" fill="currentColor" font-size="11" opacity="0.85">x: batch x 512 ids; labels: the same ids, masked on padding</text>
+<text x="24" y="304" fill="currentColor" font-size="11" opacity="0.8">tokens per step = batch x block = the number the reports print as tokens/iter</text>
+</svg>

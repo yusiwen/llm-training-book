@@ -1,0 +1,13 @@
+aria = { en = "the data pipeline in five stages: the text, tokenised stories with BOS and EOS, a uint16 .bin stream with int64 offsets and manifest hashes, a document-aware sampler that crops block_size 512 windows, and a batch with its padding labels", zh = "数据流水线的五个阶段：文本、带 BOS 与 EOS 的分词故事、uint16 的 .bin 流加 int64 偏移与清单哈希、按文档切 block_size 512 窗口的采样器、以及带填充标签掩码的一个批次" }
+head = { en = "from .txt to a batch, in five stages", zh = "从 .txt 到一个批次，五个阶段" }
+s1 = { en = "text", zh = "文本" }
+s2 = { en = "tokenise", zh = "分词" }
+s3 = { en = ".bin + offsets", zh = ".bin + 偏移" }
+s4 = { en = "sample a window", zh = "采一个窗口" }
+s5 = { en = "batch + labels", zh = "批次 + 标签" }
+d1 = { en = "val.txt: 10,000 stories, 8,034,331 bytes, sha256 in the manifest", zh = "val.txt：10,000 条故事、8,034,331 字节，sha256 记在清单里" }
+d2 = { en = "each story wrapped BOS ... EOS, ids stored as uint16 (every id below vocab 512)", zh = "每个故事两端加 BOS … EOS，id 存成 uint16（所有 id 都小于词表 512）" }
+d3 = { en = "one flat stream per split plus one int64 offset per story; manifest hashes for both", zh = "每个切分一条扁平流，每故事一条 int64 偏移；清单给两者都记哈希" }
+d4 = { en = "shuffle documents with seed + epoch, crop block_size 512 at a random start", zh = "按 seed + epoch 打乱文档，在随机起点切 block_size 512" }
+d5 = { en = "x: batch x 512 ids; labels: the same ids, masked on padding", zh = "x：batch × 512 个 id；labels：同样的 id，填充处掩码" }
+foot_note = { en = "tokens per step = batch x block = the number the reports print as tokens/iter", zh = "每步词元数 = 批 × 块 = 报告里印的 tokens/iter" }
