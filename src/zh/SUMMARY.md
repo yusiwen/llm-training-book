@@ -7,6 +7,7 @@
 - [9 · 一次训练步](09-one-training-step/index.md)
 - [10 · 学习率与一次扫参](10-learning-rate-and-a-sweep/index.md)
 - [12 · 语料与它的模板](12-the-corpus-and-its-templates/index.md)
+- [14 · 从 .txt 到 .bin](14-from-txt-to-bin/index.md)
 - [16 · 注意力与因果掩码](16-attention-and-the-causal-mask/index.md)
 - [17 · RoPE：相对位置](17-rope-relative-position/index.md)
 - [18 · 残差、RMSNorm、SwiGLU、GQA](18-residual-rmsnorm-swiglu-gqa/index.md)
