@@ -83,7 +83,7 @@ $$ \frac{\partial L}{\partial z_i} = p_i - y_i $$
 于是损失对 logits 的梯度恰好就是预测与标签之间的差。朴素梯度下降的一步就是，对模型每个参数
 $\theta$：
 
-$$ \theta \leftarrow \theta - \eta\,\frac{\partial L}{\partial \theta} $$
+$$ \theta \leftarrow \theta - \eta\\,\frac{\partial L}{\partial \theta} $$
 
 其中 $\eta$ 是学习率；在玩具里 $\theta$ 就是四个 logit 之一，公式把图 8-2 的数逐项复现出来。
 两个推论值得说出来，因为它们解释了为什么这个目标好训：每个表项的梯度落在 −1 与 +1 之间（它是

@@ -93,7 +93,7 @@ gradient estimate $v$ — and updates each parameter by
 
 $$ m_t = \beta_1 m_{t-1} + (1 - \beta_1) g_t, \qquad v_t = \beta_2 v_{t-1} + (1 - \beta_2) g_t^2 $$
 
-$$ \theta_t = \theta_{t-1} - \eta_t\left(\frac{\hat m_t}{\sqrt{\hat v_t} + \epsilon} + \lambda\,\theta_{t-1}\right) $$
+$$ \theta_t = \theta_{t-1} - \eta_t\left(\frac{\hat m_t}{\sqrt{\hat v_t} + \epsilon} + \lambda\\,\theta_{t-1}\right) $$
 
 where $g_t$ is the batch gradient of chapter 8 (the average of $p - y$ over the batch), $\hat m$ and
 $\hat v$ are the bias-corrected versions of $m$ and $v$ (divided by $1-\beta^t$), $\eta_t$ is the
@@ -133,6 +133,25 @@ the backward pass comes the clip and the optimizer step:
 is the `grad_norm` field of the log line), and `optimizer.step()` applies the AdamW update.
 `build_optimizer` is where the betas, the weight decay and the initial learning rate from the config
 are handed to `torch.optim.AdamW`.
+
+**Update of 2026-04-04 — gradient accumulation and an explicit eval cadence.** `train_steps` now
+takes `train.grad_accum` micro-batches per optimizer step. The default is 1, so every earlier run in
+this book is unchanged; when it is larger, the inner loop runs `for micro in range(t.grad_accum)`,
+scales each micro-batch's loss by `loss / t.grad_accum` before back-propagation, and steps the
+optimizer once at the end — so the accumulated gradient is the mean over the effective batch of
+`batch_size × grad_accum` samples. Tokens per step becomes a product of three factors:
+
+$$ \text{tokens per step} = \text{batch} \times \text{block} \times \text{grad\\_accum} $$
+
+The loop's docstring says the same thing and adds the eval rule: "Each optimizer step consumes
+`train.grad_accum` micro-batches and scales each micro loss by 1 / grad_accum before backward.
+`tokens` counts every micro-batch token. eval_fn(step) -> metrics dict is called at
+`train.eval_interval` and at the final step." `tests/test_grad_accum.py` (new with that change) is
+the specification: five steps with batch 2, block 8 and `grad_accum` 3 report `tokens == 5 * 2 * 8 *
+3`, the eval callback is recorded at steps `[1, 3, 4]` — every `eval_interval` of 2 plus the final
+step — and the log's last line carries the full token count. A reader comparing reports before and
+after this change should read `tokens/iter` off the config's three factors rather than assuming
+`batch × block`.
 
 `tinyllm/lr.py` is small enough to read in full; the schedule is these lines:
 
@@ -222,3 +241,4 @@ learning rate is then a scale on all of that, not the size of the raw step.
 | ms per iteration, tokens per second, wall | {{num:era_a.a260k.ms_per_iter}} / {{num:era_a.a260k.tok_per_s}} / {{num:era_a.a260k.wall}} | `reports/2024-05-25-a260k-baseline.md` |
 | smoke: final loss, gate wall time, tests | {{num:era_a.gate.smoke_loss}} / {{num:era_a.gate.wall_seconds}} s / {{num:era_a.gate.tests}} | `reports/2024-06-22-gate.md` |
 | validation loss of the run | {{num:era_a.a260k.val_loss}} | `reports/2024-05-25-a260k-baseline.md` |
+| gradient accumulation and eval cadence | `test_grad_accum_tokens_and_eval_cadence` | `tests/test_grad_accum.py` |

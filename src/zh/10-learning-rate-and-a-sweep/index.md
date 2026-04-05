@@ -80,7 +80,7 @@ evidence: tinyllm/lr.py; tests/test_lr.py; reports/2025-02-08-lr-sweep.md
 
 从 `lr_at` 抄三行，每段一行：
 
-$$ \text{lr}(t) = \begin{cases} \text{base} \cdot \dfrac{t+1}{W}, & t < W \\[6pt] \text{min} + \tfrac12\left(\text{base} - \text{min}\right)\left(1 + \cos\left(\pi\, p\right)\right), & t \ge W \end{cases} \qquad p = \frac{t - W}{\max(1, T - W)} $$
+$$ \text{lr}(t) = \begin{cases} \text{base} \cdot \dfrac{t+1}{W}, & t < W \\\\[6pt] \text{min} + \tfrac12\left(\text{base} - \text{min}\right)\left(1 + \cos\left(\pi\\, p\right)\right), & t \ge W \end{cases} \qquad p = \frac{t - W}{\max(1, T - W)} $$
 
 $W$ 是预热步数、$T$ 是总步数、$\text{min} = \text{ratio} \cdot \text{base}$，$p$ 截在 $[0, 1]$。检一下
 两个衔接处：$t = W - 1$ 时预热给出 $\text{base}\cdot W/W = \text{base}$；$t = W$ 时进度为零，
@@ -101,7 +101,7 @@ $\cos 0 = 1$，学习率又是 $\text{base}$；$t = T$ 时进度为一，$\cos\p
 
 `tinyllm/lr.py` 只导入了 `math`，文档字符串把两段的名字写出来：`lr_at` 是十几行没有状态的算术。
 `tests/test_lr.py` 用三个测试把它钉住：预热线性且严格递增、末尾正好是基准值；余弦在中点严格落在
-$(0.5\,\text{base}, \text{base})$ 之间，末尾是 $0.1\,\text{base}$ 且过了总步数仍停在那里；以及
+$(0.5\\,\text{base}, \text{base})$ 之间，末尾是 $0.1\\,\text{base}$ 且过了总步数仍停在那里；以及
 `warmup_iters = 0` 时直接从基准值开始、完全没有预热。
 
 `tinyllm/train.py` 每一步在向前之前调它一次：

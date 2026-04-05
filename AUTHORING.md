@@ -142,3 +142,17 @@ Appendices and the preface have no band. `outline` chapters have no band either.
 Short sentences. Second person for the reader, first person plural only for "we compute".
 No "clearly", no "simply", no "just". A failure gets its own paragraph and its number.
 Never hide a step: if the arithmetic takes three lines, write the three lines.
+
+## 11. Mathematics and the markdown escaper
+
+mdBook renders markdown with a backslash escaper before MathJax sees the text, and the escaper eats
+one backslash in front of punctuation while leaving `\x` before a letter alone. Inside `$...$` and
+`$$...$$` write:
+
+- LaTeX commands with a single backslash: `\theta`, `\frac`, `\begin{pmatrix}`;
+- LaTeX punctuation escapes with **two**: `\\,` (thin space), `\\ ` (control space), `\\!`
+  (negative space), `\\{` `\\}` — the escaper reduces them back to one before MathJax;
+- a LaTeX row break in an environment with **four**: `\\\\` so MathJax receives `\\`.
+
+Getting this wrong fails silently and only in the rendered page (a comma where a thin space should be,
+a matrix printed on one line), so check a formula in the built HTML after adding one.

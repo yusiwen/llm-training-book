@@ -109,7 +109,7 @@ down( silu(gate(x)) * up(x) )
 
 四行，每样东西一行。残差那一行是
 
-$$ x \leftarrow x + F\!\left(\mathrm{Norm}(x)\right) $$
+$$ x \leftarrow x + F\\!\left(\mathrm{Norm}(x)\right) $$
 
 它的要紧之处在导数里：$\partial(x + F)/\partial x = I + \partial F/\partial x$——一个恒等项在每一层
 都活着，于是块与块导数的乘积不会仅仅因为某块自己的映射退化就塌成零。RMSNorm 是

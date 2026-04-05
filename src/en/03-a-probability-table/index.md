@@ -90,7 +90,7 @@ which is positive for every entry and sums to one by construction. The softmax d
 information: shift every logit by the same constant and the distribution is unchanged, so what
 matters is only the differences between scores. Four scores can be written exactly with logarithms — zero on the first, then $\ln 10$, $\ln 6$, $\ln 3$ —
 
-$$ z = (0,\ \ln 10,\ \ln 6,\ \ln 3) $$
+$$ z = (0,\\ \ln 10,\\ \ln 6,\\ \ln 3) $$
 
 produce the row of Figure 3-1 once normalised: exponentiating gives exactly 1, 10, 6 and 3,
 their sum is 20, and dividing gives {{num:toy4.p_once}}, {{num:toy4.p_upon}},
@@ -109,7 +109,7 @@ the largest logit, and when it says "the true token's probability" it means the 
 
 Chained to it, the product rule of the previous section,
 
-$$ p(w_1 w_2 \mid \text{prefix}) = p(w_1 \mid \text{prefix}) \cdot p(w_2 \mid \text{prefix}\ w_1) $$
+$$ p(w_1 w_2 \mid \text{prefix}) = p(w_1 \mid \text{prefix}) \cdot p(w_2 \mid \text{prefix}\\ w_1) $$
 
 is the whole reason one row per position is enough to score an entire story: score a text by
 multiplying its entries, log it to turn products into sums, average it over positions, and you have

@@ -59,7 +59,7 @@ Why the hidden width is $8d/3$: a SwiGLU has three matrices where a plain two-la
 to keep roughly the same parameter budget the hidden layer is made two-thirds as wide (three times
 two-thirds is two). The rule in the code — $8d/3$, rounded to a multiple of `multiple_of` — is that
 parity argument made concrete. It is also why the MLP stays the largest term in chapter 7's ledger
-even after the cut: three matrices of $64 \times {{num:a260k.params.hidden_dim}}$ still hold twice
+even after the cut: three matrices of $64 times {{num:a260k.params.hidden_dim}}$ still hold twice
 what the two attention matrices of query and output hold.
 
 The gate is what makes it more than a two-layer perceptron: one path can switch the other on and
@@ -117,22 +117,22 @@ Figure 18-3 · Training scores every position of a window at once; inference app
 
 Four lines, one per piece. The residual update is
 
-$$ x \\leftarrow x + F\\!\\left(\\mathrm{Norm}(x)\\right) $$
+$$ x \leftarrow x + F\\!\left(\mathrm{Norm}(x)\right) $$
 
-and its importance is in the derivative: $\\partial(x + F)/\\partial x = I + \\partial F/\\partial x$ — an
+and its importance is in the derivative: $\partial(x + F)/\partial x = I + \partial F/\partial x$ — an
 identity term that survives every layer, so the product of the blocks' derivatives cannot collapse to
 zero merely because a block's own map does. RMSNorm is
 
-$$ \\mathrm{RMSNorm}(x) = \\frac{x}{\\sqrt{\\tfrac{1}{d}\\sum_{i=1}^{d} x_i^2 + \\epsilon}} \\odot g $$
+$$ \mathrm{RMSNorm}(x) = \frac{x}{\sqrt{\tfrac{1}{d}\sum_{i=1}^{d} x_i^2 + \epsilon}} \odot g $$
 
-with one gain $g_i$ per channel and $\\epsilon = {{num:era_a.a260k.rmsnorm_eps}}$ inside the square
+with one gain $g_i$ per channel and $\epsilon = {{num:era_a.a260k.rmsnorm_eps}}$ inside the square
 root (so a zero vector stays zero instead of dividing by zero). The MLP is
 
-$$ \\mathrm{FFN}(x) = W_{\\text{down}}\\big(\\mathrm{SiLU}(W_{\\text{gate}} x) \\odot W_{\\text{up}} x\\big) $$
+$$ \mathrm{FFN}(x) = W_{\text{down}}\big(\mathrm{SiLU}(W_{\text{gate}} x) \odot W_{\text{up}} x\big) $$
 
 and the cache is one multiplication to size:
 
-$$ \\text{bytes per token} = 2 \\cdot L \\cdot n_{kv} \\cdot d_k \\cdot \\text{bytes per number} = 2 \\cdot 5 \\cdot 4 \\cdot 8 \\cdot 4 = {{num:a260k.kv.bytes_token_fp32}} $$
+$$ \text{bytes per token} = 2 \cdot L \cdot n_{kv} \cdot d_k \cdot \text{bytes per number} = 2 \cdot 5 \cdot 4 \cdot 8 \cdot 4 = {{num:a260k.kv.bytes_token_fp32}} $$
 
 where the two is for the key and the value, $L$ is the layer count, and the rest is the shape the
 GQA choice gave the cache. Change any single factor — more layers, more kept heads, a longer window

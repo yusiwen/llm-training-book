@@ -70,7 +70,7 @@ dtype，原因就在这里。
 
 $$ m_t = \beta_1 m_{t-1} + (1 - \beta_1) g_t, \qquad v_t = \beta_2 v_{t-1} + (1 - \beta_2) g_t^2 $$
 
-$$ \theta_t = \theta_{t-1} - \eta_t\left(\frac{\hat m_t}{\sqrt{\hat v_t} + \epsilon} + \lambda\,\theta_{t-1}\right) $$
+$$ \theta_t = \theta_{t-1} - \eta_t\left(\frac{\hat m_t}{\sqrt{\hat v_t} + \epsilon} + \lambda\\,\theta_{t-1}\right) $$
 
 其中 $g_t$ 是第 8 章的批梯度（$p - y$ 在批上的平均），$\hat m$、$\hat v$ 是 $m$、$v$ 的偏差校正
 版本（各自除以 $1-\beta^t$），$\eta_t$ 是这一步的学习率，$\lambda$ 是权重衰减。代进项目的数：
@@ -103,6 +103,21 @@ for step in range(steps):
 反向之后是裁剪与优化器更新：`torch.nn.utils.clip_grad_norm_(model.parameters(), t.grad_clip)`
 返回它量到的范数（就是日志里的 `grad_norm` 字段），`optimizer.step()` 施加 AdamW 更新。
 `build_optimizer` 是把配置里的 beta、权重衰减和初始学习率交给 `torch.optim.AdamW` 的地方。
+
+**2026-04-04 的更新——梯度累积与显式的评估节奏。** `train_steps` 现在每个优化器步消耗
+`train.grad_accum` 个微批。默认是 1，所以本书里之前每一次运行都不受影响；大于 1 时，内层循环跑
+`for micro in range(t.grad_accum)`，每个微批的损失在反向传播前先乘 `loss / t.grad_accum`，最后才让优化
+器迈一步——于是累积出来的梯度就是大小为 `batch_size × grad_accum` 的有效批上的平均。每步词元数也从一个
+乘积变成三个因子相乘：
+
+$$ \text{每步词元数} = \text{批} \times \text{块} \times \text{grad\\_accum} $$
+
+循环的文档字符串把同一件事写全，还补上了评估规则：“每个优化器步消耗 `train.grad_accum` 个微批，反向之前
+每个微批损失除以 `grad_accum`；`tokens` 计的是每一个微批的词元。`eval_fn(step)` 会在
+`train.eval_interval` 上以及最后一步被调用。”随这次改动新增的 `tests/test_grad_accum.py` 就是规格：批 2、
+块 8、`grad_accum` 为 3 的五步运行报出的 `tokens` 等于 `5 * 2 * 8 * 3`，评估回调记录在 `[1, 3, 4]` 三个
+步上——每 `eval_interval` 为 2 步一次、加上最后一步——而日志末行带着完整的词元总数。读这份改动前后两种
+报告的人，应当从配置里那三个因子算 `tokens/iter`，而不是默认它就是 `batch × block`。
 
 `tinyllm/lr.py` 小到可以整份读完，日程就是这几行：
 
@@ -200,3 +215,4 @@ python -m tinyllm.train --config runs/_smoke/smoke.yaml --synthetic --device cpu
 | 每迭代毫秒、每秒词元、墙钟 | {{num:era_a.a260k.ms_per_iter}} / {{num:era_a.a260k.tok_per_s}} / {{num:era_a.a260k.wall}} | `reports/2024-05-25-a260k-baseline.md` |
 | 冒烟最终损失、门禁耗时、测试数 | {{num:era_a.gate.smoke_loss}} / {{num:era_a.gate.wall_seconds}} s / {{num:era_a.gate.tests}} | `reports/2024-06-22-gate.md` |
 | 那次运行的验证损失 | {{num:era_a.a260k.val_loss}} | `reports/2024-05-25-a260k-baseline.md` |
+| 梯度累积与评估节奏的测试 | `test_grad_accum_tokens_and_eval_cadence` | `tests/test_grad_accum.py` |

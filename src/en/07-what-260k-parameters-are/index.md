@@ -86,7 +86,7 @@ have the sum in front of you, term by term, the way Figure 7-1 has it. A model c
 
 The ledger has a closed form, shorter than its table:
 
-$$ N = L\left(2d^2 + 2\,d\,d_{kv} + 3\,d\,h + 2d\right) + d + V\,d $$
+$$ N = L\left(2d^2 + 2\\,d\\,d_{kv} + 3\\,d\\,h + 2d\right) + d + V\\,d $$
 
 where $d$ is the width (64), $L$ the number of blocks (5), $d_{kv}$ the total key/value width
 ({{num:a260k.params.kv_dim}}), $h$ the MLP hidden width ({{num:a260k.params.hidden_dim}}), $V$ the

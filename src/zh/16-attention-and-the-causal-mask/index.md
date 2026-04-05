@@ -80,7 +80,7 @@ softmax 之前被设成 $-\infty$，于是它的权重变成零，而允许观�
 把五步写成一个头的一行式子，$Q$ 形状 $T \times d_k$，$K$、$V$ 形状 $T \times d_k$，掩码 $M$ 在
 $j \le i$ 处为 $0$、在对角线上方为 $-\infty$：
 
-$$ \mathrm{Attn}(Q, K, V) = \mathrm{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}} + M\right) V $$
+$$ \mathrm{Attn}(Q, K, V) = \mathrm{softmax}\\!\left(\frac{Q K^\top}{\sqrt{d_k}} + M\right) V $$
 
 掩码是在 softmax **之前**加到分数上的，不是 **之后**乘到权重上的。这个顺序要紧：加 $-\infty$ 让那
 些格子的权重恰好为零，而 softmax 接着把剩下的格子重新归一，使这一行仍然加起来等于一。要是

@@ -83,7 +83,7 @@ winner.
 
 Three lines from `lr_at`, one per regime:
 
-$$ \text{lr}(t) = \begin{cases} \text{base} \cdot \dfrac{t+1}{W}, & t < W \\[6pt] \text{min} + \tfrac12\left(\text{base} - \text{min}\right)\left(1 + \cos\left(\pi\, p\right)\right), & t \ge W \end{cases} \qquad p = \frac{t - W}{\max(1, T - W)} $$
+$$ \text{lr}(t) = \begin{cases} \text{base} \cdot \dfrac{t+1}{W}, & t < W \\\\[6pt] \text{min} + \tfrac12\left(\text{base} - \text{min}\right)\left(1 + \cos\left(\pi\\, p\right)\right), & t \ge W \end{cases} \qquad p = \frac{t - W}{\max(1, T - W)} $$
 
 with $W$ the warmup steps, $T$ the total steps, $\text{min} = \text{ratio} \cdot \text{base}$, and
 $p$ clamped to $[0, 1]$. Check the joins: at $t = W - 1$ the warmup gives $\text{base}\cdot W / W =

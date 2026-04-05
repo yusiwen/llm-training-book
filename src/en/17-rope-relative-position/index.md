@@ -22,8 +22,8 @@ compared.
 The project's choice is **RoPE**, rotary position embedding, and it does the least invasive thing
 possible: instead of adding a position vector to the input, it *rotates* the channels of each query
 and key, in pairs, by an angle that grows with the position. Pair $i$ of a head of width $d$ is
-rotated by $m \\theta_i$, where $m$ is the position, $\\theta = {{num:era_a.a260k.rope_theta}}$ is
-the base, and the frequencies are $\\theta_i = \\theta^{-2i/d}$. With this project's head width of
+rotated by $m \theta_i$, where $m$ is the position, $\theta = {{num:era_a.a260k.rope_theta}}$ is
+the base, and the frequencies are $\theta_i = \theta^{-2i/d}$. With this project's head width of
 {{num:a260k.params.head_dim}}, that is four pairs with frequencies {{num:rope.freq0}},
 {{num:rope.freq1}}, {{num:rope.freq2}} and {{num:rope.freq3}} — one that turns fast and three that
 turn more and more slowly.
@@ -51,8 +51,8 @@ train or to cap at the window length: the angle is a formula.
 
 The figure's right-hand panel is a hand calculation anyone can check: take a query and a key both
 equal to the pattern $(1,1,1,1,0,0,0,0)$ — one unit in the first half of each pair, zero in the
-second — and rotate both. Each pair becomes a unit vector at angle $m\\theta_i$ and $n\\theta_i$; the
-contribution of pair $i$ to the dot product is $\\cos((m-n)\\theta_i)$, and the dot product is the sum
+second — and rotate both. Each pair becomes a unit vector at angle $m\theta_i$ and $n\theta_i$; the
+contribution of pair $i$ to the dot product is $\cos((m-n)\theta_i)$, and the dot product is the sum
 of four cosines: {{num:rope.dot_d0}} at distance zero, {{num:rope.dot_d1}} one position apart,
 {{num:rope.dot_d2}} two apart. Compute it at $(m, n) = (1, 0)$, at $(2, 1)$ or at $(5, 4)$ and the
 answer is the same {{num:rope.dot_d1}} every time; that is the relative property, not a numerical
@@ -60,14 +60,14 @@ coincidence.
 
 The four frequencies are a geometric ladder: each is the previous one divided by about ten
 ({{num:rope.freq0}} → {{num:rope.freq1}} → {{num:rope.freq2}} → {{num:rope.freq3}}), which is what
-$\theta^{-2i/d}$ gives when $\theta = 10000$ and $d = 8$: exponents 0, one quarter, one half, three
-quarters. Only the ratio matters for the relative property; the base $\theta$ sets the scale of the
+$theta^{-2i/d}$ gives when $theta = 10000$ and $d = 8$: exponents 0, one quarter, one half, three
+quarters. Only the ratio matters for the relative property; the base $theta$ sets the scale of the
 ladder and is a hyperparameter of the architecture, recorded in every config exactly because
 changing it changes what "nearby" means.
 
-Why the slow and fast pairs together? A fast pair ($\\theta_i = {{num:rope.freq0}}$, one radian per
+Why the slow and fast pairs together? A fast pair ($\theta_i = {{num:rope.freq0}}$, one radian per
 position) wraps around many times inside a {{num:era_a.a260k.block_size}}-token window and therefore
-tells nearby positions apart; a slow pair ($\\theta_i = {{num:rope.freq3}}$) barely turns a fraction
+tells nearby positions apart; a slow pair ($\theta_i = {{num:rope.freq3}}$) barely turns a fraction
 of a radian across the whole window and therefore encodes "how far along are we" at a coarse scale.
 Using several frequencies at once gives the dot product both a fine and a coarse ruler for the
 distance — the same idea as writing a number in several digits rather than one.
@@ -77,21 +77,21 @@ distance — the same idea as writing a number in several digits rather than one
 For a pair $(x, y)$ of channels in a vector at position $m$, the rotation is the two-dimensional
 rotation matrix applied to the pair:
 
-$$ \\begin{pmatrix} x' \\\\ y' \\end{pmatrix} = \\begin{pmatrix} \\cos m\\theta_i & -\\sin m\\theta_i \\\\ \\sin m\\theta_i & \\cos m\\theta_i \\end{pmatrix} \\begin{pmatrix} x \\\\ y \\end{pmatrix} $$
+$$ \begin{pmatrix} x' \\\\ y' \end{pmatrix} = \begin{pmatrix} \cos m\theta_i & -\sin m\theta_i \\\\ \sin m\theta_i & \cos m\theta_i \end{pmatrix} \begin{pmatrix} x \\\\ y \end{pmatrix} $$
 
 Rotations compose: applying $R_m$ to a query and $R_n$ to a key, then taking the dot product, is the
 same as leaving the query alone and rotating the key by $R_{n-m}$,
 
-$$ \\left\\langle R_m q,\\ R_n k \\right\\rangle = \\left\\langle q,\\ R_{n-m} k \\right\\rangle $$
+$$ \left\langle R_m q,\\ R_n k \right\rangle = \left\langle q,\\ R_{n-m} k \right\rangle $$
 
 which is a one-line proof that the score depends only on $n - m$. Written per pair: with
-$q = (a, b)$ and $k = (c, d)$ the dot product is $(ac + bd)\\cos((n-m)\\theta_i) + \\text{a sine term}$
-— still a function of the gap alone. No parameters are added anywhere: $\\theta$ is a constant, the
+$q = (a, b)$ and $k = (c, d)$ the dot product is $(ac + bd)\cos((n-m)\theta_i) + \text{a sine term}$
+— still a function of the gap alone. No parameters are added anywhere: $\theta$ is a constant, the
 table of cosines and sines is computed once from the position index, and the model's parameter count
 of chapter 7 is unchanged.
 
 The sine term that the per-pair expansion hides is not decoration: for a pair, the dot product
-becomes $(ac + bd)\cos((n-m)\theta_i) + (ad - bc)\sin((n-m)\theta_i)$, where $(a,b)$ is the
+becomes $(ac + bd)cos((n-m)theta_i) + (ad - bc)sin((n-m)theta_i)$, where $(a,b)$ is the
 rotated query pair and $(c,d)$ the key pair. The cosine term compares the pairs as they are; the
 sine term compares them crosswise, which is what lets a rotation encode a *direction* of distance as
 well as a magnitude. A model with only the cosine term would see "one apart" and "one apart the

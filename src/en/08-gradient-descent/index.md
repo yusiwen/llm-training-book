@@ -85,7 +85,7 @@ $$ \frac{\partial L}{\partial z_i} = p_i - y_i $$
 so the gradient of the loss with respect to the logits is exactly the gap between prediction and
 label. The step of plain gradient descent is then, for every parameter $\theta$ of the model,
 
-$$ \theta \leftarrow \theta - \eta\,\frac{\partial L}{\partial \theta} $$
+$$ \theta \leftarrow \theta - \eta\\,\frac{\partial L}{\partial \theta} $$
 
 with $\eta$ the learning rate; for the toy, $\theta$ is one of the four logits and the formula
 reproduces the numbers of Figure 8-2 term by term. Two consequences are worth spelling out because

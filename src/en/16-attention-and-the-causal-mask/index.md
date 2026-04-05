@@ -20,7 +20,7 @@ linear maps and one masked average.
 
 For a single head, on a sequence of length $T$: every position produces a **query** (what am I
 looking for?), a **key** (what do I have to offer?) and a **value** (what would I pass on?). Compare
-each query with every key by a dot product, divide by $\\sqrt{d_k}$ to keep the numbers in a sane
+each query with every key by a dot product, divide by $\sqrt{d_k}$ to keep the numbers in a sane
 range, **block the pairs that look into the future**, run a softmax over each row, and take the
 weighted average of the values. Five steps, two of them carrying the entire chapter: the mask, and
 the fact that everything else is just the softmax row of chapter 3.
@@ -32,14 +32,14 @@ the fact that everything else is just the softmax row of chapter 3.
 Figure 16-2 · One attention head in five steps, with the shape of each intermediate
 
 Figure 16-2 gives the shapes for this project's model: a `512`-token window, a head width of `8`, so a
-query matrix of $512 \\times 8$, a score grid of $512 \\times 512$, and an output back at
-$512 \\times 8$ per head. The grid is the expensive part: for every head, $T^2$ scores are computed
+query matrix of $512 \times 8$, a score grid of $512 \times 512$, and an output back at
+$512 \times 8$ per head. The grid is the expensive part: for every head, $T^2$ scores are computed
 and thrown through a softmax. At a {{num:era_a.a260k.block_size}}-token window that grid has
 512 × 512 cells per head, and this is why attention's cost grows with the square of the sequence
 length — chapter 22's throughput figures depend on the window as much as on the width.
 
 The mask is the only step whose job is not arithmetic. A position at index $i$ may look at $j$ only if
-$j \\le i$; every cell above the diagonal of the grid is set to $-\\infty$ before the softmax, so its
+$j \le i$; every cell above the diagonal of the grid is set to $-\infty$ before the softmax, so its
 weight becomes zero and the row of allowed weights still sums to one (Figure 16-1).
 
 <figure>
@@ -64,8 +64,8 @@ panel of Figure 16-1 is the test in three lines: one change, one comparison, one
 What each step does to the shapes and the senses, in one pass. Step one takes a query (one vector)
 and produces a row of scores — one score per key position, so the row has $T$ entries. Step two
 divides the row by a constant, which changes nothing about the ranking but keeps the largest scores
-from saturating the softmax. Step three sets some of those scores to $-\infty$ — not to zero: to
-$-\infty$, so that later exponentiating can only produce zero. Step four is the softmax of chapter 3,
+from saturating the softmax. Step three sets some of those scores to $-infty$ — not to zero: to
+$-infty$, so that later exponentiating can only produce zero. Step four is the softmax of chapter 3,
 applied row by row: non-negative weights summing to one. Step five uses those weights to average the
 value vectors: the output of the head at position $i$ is a mixture of the values of positions $1..i$,
 with the weights the softmax produced. Every position's output is therefore a convex combination of
@@ -84,18 +84,18 @@ the same grid for every head.
 
 ## The formula
 
-Write the five steps as one line for a single head, with $Q$ shaped $T \\times d_k$, $K$ and $V$
-shaped $T \\times d_k$, and a mask $M$ that is $0$ where $j \\le i$ and $-\\infty$ above:
+Write the five steps as one line for a single head, with $Q$ shaped $T \times d_k$, $K$ and $V$
+shaped $T \times d_k$, and a mask $M$ that is $0$ where $j \le i$ and $-\infty$ above:
 
-$$ \\mathrm{Attn}(Q, K, V) = \\mathrm{softmax}\\!\\left(\\frac{Q K^\\top}{\\sqrt{d_k}} + M\\right) V $$
+$$ \mathrm{Attn}(Q, K, V) = \mathrm{softmax}\\!\left(\frac{Q K^\top}{\sqrt{d_k}} + M\right) V $$
 
 The mask is added to the scores before the softmax, not applied to the weights after it. That order
-matters: adding $-\\infty$ gives those cells exactly zero weight, and the softmax then renormalises
+matters: adding $-\infty$ gives those cells exactly zero weight, and the softmax then renormalises
 the remaining cells so that the row still sums to one. Zeroing cells after the softmax would leave a
 row that sums to less than one, and the output would shrink for no reason. The scaling by
-$\\sqrt{d_k}$ is there because a dot product of two $d_k$-dimensional vectors has a variance that
+$\sqrt{d_k}$ is there because a dot product of two $d_k$-dimensional vectors has a variance that
 grows with $d_k$; dividing keeps the scores in a range where the softmax is neither flat nor a
-one-hot spike — with a head width of 8 the scale factor is $\\sqrt{8}$.
+one-hot spike — with a head width of 8 the scale factor is $\sqrt{8}$.
 
 The multi-head version is the same line run several times with different projections, the outputs
 concatenated back to width 64, and one more linear map (`wo`) applied. In this project that map is
@@ -166,7 +166,7 @@ mask allows nothing through, nonzero where it should — is the whole of what "c
 ## Three common misreadings
 
 **Misreading 1 — "the mask is applied after the softmax".** It is applied to the scores, before: the
-future cells are $-\\infty$, the softmax turns them into $0$ and renormalises the rest. Applying it
+future cells are $-\infty$, the softmax turns them into $0$ and renormalises the rest. Applying it
 after the softmax would leave rows summing to less than one and silently shrink the output — a bug
 that still trains, just worse, which is why the leak test compares outputs instead of inspecting the
 mask.

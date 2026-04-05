@@ -90,7 +90,7 @@ $$ p_i(T) = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)} = \frac{p_i^{1/T}}{\sum_j
 这个极限——它在 `temperature <= 0` 时分支，直接调 `argmax`。top-p 留下排序后**最小的**那个集合 $A$，
 使累计概率达到 $p_{\text{thr}}$：
 
-$$ A = \text{最小前缀，其 } \sum_{i \in A} p_i \ge p_{\text{thr}}, \qquad p'_i = \frac{p_i}{\sum_{j \in A} p_j}\ (i \in A),\ \text{否则 } 0 $$
+$$ A = \text{最小前缀，其 } \sum_{i \in A} p_i \ge p_{\text{thr}}, \qquad p'_i = \frac{p_i}{\sum_{j \in A} p_j}\\ (i \in A),\\ \text{否则 } 0 $$
 
 top-k 则是同样的式子，只是 $|A| = k$ 按名次而不是按质量定。代码施加的顺序是：先温度，再 top-k，再
 top-p，最后抽取——这个顺序值得写下来，因为三者不可交换：先改温度再切，切到的行形状和先切再改温度

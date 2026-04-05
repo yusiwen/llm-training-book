@@ -85,7 +85,7 @@ A-260K，读者就知道该翻哪本账。它也带一个小陷阱：按规模�
 
 账本有一个比表格更短的闭式：
 
-$$ N = L\left(2d^2 + 2\,d\,d_{kv} + 3\,d\,h + 2d\right) + d + V\,d $$
+$$ N = L\left(2d^2 + 2\\,d\\,d_{kv} + 3\\,d\\,h + 2d\right) + d + V\\,d $$
 
 其中 $d$ 是宽度（64），$L$ 是块数（5），$d_{kv}$ 是键值总宽度（{{num:a260k.params.kv_dim}}），
 $h$ 是 MLP 隐藏宽度（{{num:a260k.params.hidden_dim}}），$V$ 是词表大小（{{num:era_a.tok512.vocab}}），

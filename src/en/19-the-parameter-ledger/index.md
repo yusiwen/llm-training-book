@@ -82,7 +82,7 @@ later says "this costs memory", the ledger is what turns that into a number you 
 
 The closed form again, because every what-if above is one evaluation of it:
 
-$$ N = L\left(2d^2 + 2\,d\,d_{kv} + 3\,d\,h + 2d\right) + d + V\,d $$
+$$ N = L\left(2d^2 + 2\\,d\\,d_{kv} + 3\\,d\\,h + 2d\right) + d + V\\,d $$
 
 with $L$ layers, width $d$, key/value width $d_{kv}$, MLP hidden width $h$, vocabulary $V$, and the
 last two terms the final norm gain and the tied embedding. Its shape is the message: $N$ is linear

@@ -56,8 +56,8 @@ $\theta_i = \theta^{-2i/d}$。以本项目头宽 {{num:a260k.params.head_dim}} �
 巧合。
 
 把上面那项手算逐步写一遍，这样它就不是一句断言：模式 $(1,1,1,1,0,0,0,0)$ 的每一对都是 (1, 0)，
-旋转 $m	heta_i$ 之后变成 $(\cos m	heta_i,\ \sin m	heta_i)$；键在 $n$ 处旋转后是
-$(\cos n	heta_i,\ \sin n	heta_i)$。这一对的点积是 $\cos m	heta_i \cos n	heta_i + \sin m	heta_i
+旋转 $m	heta_i$ 之后变成 $(\cos m	heta_i,\\ \sin m	heta_i)$；键在 $n$ 处旋转后是
+$(\cos n	heta_i,\\ \sin n	heta_i)$。这一对的点积是 $\cos m	heta_i \cos n	heta_i + \sin m	heta_i
 \sin n	heta_i$，用两角差的余弦公式一眼就等于 $\cos((m-n)	heta_i)$——这正是“只取决于距离”的最直
 观证明。四对的余弦分别是 $\cos 1$、$\cos$ {{num:rope.freq1}}、$\cos$ {{num:rope.freq2}}、$\cos$ {{num:rope.freq3}}（弧度）：前两项大约是零点五四和零点九九五，后两项几乎等于 1——角度太小了，加起来是这个 {{num:rope.dot_d1}}。快的那两对把距离分辨开，慢的那两对几乎不动、只负责把“数得清的大距离”记下
 来。
@@ -78,11 +78,11 @@ $\theta = 10000$、$d = 8$ 时 $\theta^{-2i/d}$ 给出的东西：指数 0、四
 
 对位置 $m$ 上一个通道对 $(x, y)$，旋转就是二维旋转矩阵作用在这一对上：
 
-$$ \begin{pmatrix} x' \\ y' \end{pmatrix} = \begin{pmatrix} \cos m\theta_i & -\sin m\theta_i \\ \sin m\theta_i & \cos m\theta_i \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} $$
+$$ \begin{pmatrix} x' \\\\ y' \end{pmatrix} = \begin{pmatrix} \cos m\theta_i & -\sin m\theta_i \\\\ \sin m\theta_i & \cos m\theta_i \end{pmatrix} \begin{pmatrix} x \\\\ y \end{pmatrix} $$
 
 旋转可以复合：先给查询乘 $R_m$、再给键乘 $R_n$ 然后取点积，等于让查询不动、把键乘 $R_{n-m}$：
 
-$$ \left\langle R_m q,\ R_n k \right\rangle = \left\langle q,\ R_{n-m} k \right\rangle $$
+$$ \left\langle R_m q,\\ R_n k \right\rangle = \left\langle q,\\ R_{n-m} k \right\rangle $$
 
 这就是“分数只取决于 $n - m$”的一行证明。按对写出来：设 $q = (a, b)$、$k = (c, d)$，点积是
 $(ac + bd)\cos((n-m)\theta_i) + (ad - bc)\sin((n-m)\theta_i)$——仍然只是差值之差的函数。全程不

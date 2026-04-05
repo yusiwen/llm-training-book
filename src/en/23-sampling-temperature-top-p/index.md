@@ -92,7 +92,7 @@ argmax, but the code does not compute that limit — it branches on `temperature
 `argmax`. Top-p keeps the smallest set $A$ of the sorted tokens whose cumulative probability reaches
 $p_{\text{thr}}$,
 
-$$ A = \text{smallest prefix with } \sum_{i \in A} p_i \ge p_{\text{thr}}, \qquad p'_i = \frac{p_i}{\sum_{j \in A} p_j}\ \text{for } i \in A,\ \ 0 \text{ otherwise} $$
+$$ A = \text{smallest prefix with } \sum_{i \in A} p_i \ge p_{\text{thr}}, \qquad p'_i = \frac{p_i}{\sum_{j \in A} p_j}\\ \text{for } i \in A,\\ \\ 0 \text{ otherwise} $$
 
 and top-k is the same with $|A| = k$ by rank instead of by mass. The order the code applies them:
 temperature first, then top-k, then top-p, then the draw — which is worth writing down because the
