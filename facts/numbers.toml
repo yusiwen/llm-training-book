@@ -864,3 +864,61 @@ source = "docs/data-notes.md"
 sha256 = "3eb238330d3f4ea622cce054ca6ac7a71a370842366dd7d4b3dc995f18df361d"
 chapter = "12"
 note = "longest reproduced train run in the probe"
+
+# --- C-11M on gpt4-clean and A-260K on the same val bytes (chapter 19, update of 2026-04-26) ---
+
+[[number]]
+key = "era_b.c11m.params"
+value = "11,408,256"
+kind = "report"
+source = "reports/2026-04-25-c11m.md"
+sha256 = "13dbaea99e29fce67761e42d8214991720217d65a3f51f281cf8b873c62fbf16"
+chapter = "19"
+
+[[number]]
+key = "era_b.c11m.val_loss"
+value = "1.112613"
+kind = "report"
+source = "reports/2026-04-25-c11m.md"
+sha256 = "13dbaea99e29fce67761e42d8214991720217d65a3f51f281cf8b873c62fbf16"
+chapter = "19"
+
+[[number]]
+key = "era_b.c11m.val_ppl"
+value = "3.042297"
+kind = "report"
+source = "reports/2026-04-25-c11m.md"
+sha256 = "13dbaea99e29fce67761e42d8214991720217d65a3f51f281cf8b873c62fbf16"
+chapter = "19"
+
+[[number]]
+key = "era_b.c11m.val_bpb"
+value = "0.436430"
+kind = "report"
+source = "reports/2026-04-25-c11m.md"
+sha256 = "13dbaea99e29fce67761e42d8214991720217d65a3f51f281cf8b873c62fbf16"
+chapter = "19"
+
+[[number]]
+key = "era_b.c11m.tokens_per_byte"
+value = "0.271892"
+kind = "report"
+source = "reports/2026-04-25-c11m.md"
+sha256 = "13dbaea99e29fce67761e42d8214991720217d65a3f51f281cf8b873c62fbf16"
+chapter = "19"
+
+[[number]]
+key = "era_b.c11m.ckpt_mb"
+value = "131"
+kind = "report"
+source = "reports/2026-04-25-c11m.md"
+sha256 = "13dbaea99e29fce67761e42d8214991720217d65a3f51f281cf8b873c62fbf16"
+chapter = "19"
+
+[[number]]
+key = "era_b.a260k_clean.val_bpb"
+value = "0.808979"
+kind = "report"
+source = "reports/2026-04-18-a260k-gpt4clean.md"
+sha256 = "f65a7005593399c5e9411d5adb6d8d1560117c0e8524f8708ee486479c7be0f4"
+chapter = "19"

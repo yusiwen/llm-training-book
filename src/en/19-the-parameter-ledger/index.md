@@ -150,6 +150,48 @@ When the three numbers agree — formula, tensors, report header — the ledger 
 model; when you next meet a "260K" in a table of results, you will know exactly which shapes that
 name stands for.
 
+## Update of 2026-04-26 — the same ledger at three larger sizes
+
+The repo has since grown three configs above A-260K: `b1m` (added 2026-04-05), `c11m` (2026-04-11)
+and `d26m` (2026-04-12). None of them introduced a term the formula does not have — the ledger simply
+gets wider, longer and a bigger vocabulary. Evaluating the closed form for all four is one command
+apart, and the totals are:
+
+| config | d | L | heads (kv) | V | h | one block | blocks | tied embedding | total |
+|---|---|---|---|---|---|---|---|---|---|
+| A-260K | 64 | 5 | 8 (4) | 512 | {{num:a260k.params.hidden_dim}} | {{num:a260k.params.per_layer}} | {{num:a260k.params.blocks}} | {{num:a260k.params.emb}} | {{num:a260k.params.total}} |
+| B-1M | 128 | 6 | 4 (4) | 2048 | {{num:b1m.params.hidden_dim}} | {{num:b1m.params.per_layer}} | {{num:b1m.params.blocks}} | {{num:b1m.params.emb}} | {{num:b1m.params.total}} |
+| C-11M | 384 | 6 | 6 (6) | 2048 | {{num:c11m.params.hidden_dim}} | {{num:c11m.params.per_layer}} | {{num:c11m.params.blocks}} | {{num:c11m.params.emb}} | {{num:c11m.params.total}} |
+| D-26M | 512 | 8 | 8 (8) | 2048 | {{num:d26m.params.hidden_dim}} | {{num:d26m.params.per_layer}} | {{num:d26m.params.blocks}} | {{num:d26m.params.emb}} | {{num:d26m.params.total}} |
+
+<figure>
+{{#include ../../../figures/19-2-the-ledger-at-four-sizes.en.svg}}
+</figure>
+
+Figure 19-2 · the same ledger at four sizes: the shares of embedding, attention and MLP are shown as
+bars, the totals at the right
+
+Three details the table teaches that one config could not. First, the hidden width is *rounded*, not
+computed exactly: $h = \operatorname{round}(8d/3 / m) \cdot m$, and A-260K's config has `multiple_of: 4` while the three later ones
+have 64 — so A-260K's $170.7$ becomes 172 and B-1M's $341.3$ becomes 320, not 384. A reader re-deriving
+B-1M's count by hand and landing a few thousand off has probably rounded to the wrong multiple.
+Second, the share bars are not constant: embedding is 12.6% at A-260K, rises to 18.8% at B-1M (wide
+vocabulary, narrow model), then falls to 6.9% and 4.0% as depth and width outgrow it; attention rises
+from 23.6% to 32.3% because every later config also drops GQA for full multi-head — $n_{kv} = n_{head}$ —
+so the key and value projectors cost as much as the query ones. The MLP's share dips at B-1M for the
+same two reasons stacked together, and returns to about two thirds. Third, the three statements still
+agree: the formula, `sum(p.numel() ...)`, and the report header — the C-11M report's config line reads
+{{num:era_b.c11m.params}} tied params, exactly the closed form's total.
+
+The step from 260K to 11.4M also settles a question this book could only assert at 260K: whether the
+size buys loss. C-11M, evaluated on the same gpt4-clean validation bytes as A-260K, reaches val bpb
+{{num:era_b.c11m.val_bpb}} against A-260K's {{num:era_b.a260k_clean.val_bpb}} — about 1.85× lower per
+byte, and below the 0.70 gate the baseline missed. Two caveats keep the comparison honest: C-11M uses
+its own `tok2048` tokenizer ({{num:era_b.c11m.tokens_per_byte}} tokens per byte against A's
+{{num:era_a.tok512.tokens_per_byte}}), which is why the comparison is in bits per byte and not in
+perplexity; and the checkpoint is {{num:era_b.c11m.ckpt_mb}} MB, about three copies of the weights,
+because the optimizer state travels with them.
+
 ## Three common misreadings
 
 **Misreading 1 — "the parameter count is a scorecard".** A parameter count is a size, not a
@@ -198,5 +240,8 @@ embedding size, and the ledger is where both sides of it are visible at once.
 | one block, five blocks, final norm, embedding | {{num:a260k.params.per_layer}} / {{num:a260k.params.blocks}} / {{num:a260k.params.head}} / {{num:a260k.params.emb}} | `facts/handcalc.toml` |
 | key + value with two kv heads | {{num:a260k.params.kv_half}} | this chapter's hand count |
 | what-if: width doubled / vocabulary 32,000 | {{num:a260k.whatif.width128}} / {{num:a260k.whatif.vocab32k}} | this chapter's hand count |
+| B-1M / C-11M / D-26M totals | {{num:b1m.params.total}} / {{num:c11m.params.total}} / {{num:d26m.params.total}} | `configs/{b1m,c11m,d26m}.yaml`; closed form = tensors |
+| C-11M report header params, val bpb | {{num:era_b.c11m.params}} / {{num:era_b.c11m.val_bpb}} | `reports/2026-04-25-c11m.md` |
+| A-260K val bpb on the same gpt4-clean bytes | {{num:era_b.a260k_clean.val_bpb}} | `reports/2026-04-18-a260k-gpt4clean.md` |
 | report header count | {{num:era_a.a260k.params}} | `reports/2024-05-25-a260k-baseline.md` |
 | config hash on the report's config line | `config_hash e5f43981…` | `reports/2024-05-25-a260k-baseline.md` |

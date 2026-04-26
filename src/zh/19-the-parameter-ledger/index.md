@@ -133,6 +133,41 @@ n_head 8、n_kv_heads 4、vocab 512、block 512，正好是公式里那六个符
 三个数都对上——公式、张量、报告页眉——账本对这个模型就算尽完责了；下次你在一张结果表里再看到“260K”，
 你会清楚这个名字背后是哪些形状；把这一步做完，再往下读那些比较表会顺畅很多。
 
+## 2026-04-26 的更新——同一本账，三个更大的尺寸
+
+此后仓库里又长出了三个比 A-260K 更大的配置：`b1m`（2026-04-05 加入）、`c11m`（2026-04-11）、
+`d26m`（2026-04-12）。它们没有引入闭式里不存在的任何一项——账本只是变得更宽、更深、词表更大。把闭式
+对四个配置各算一遍，就是一条命令的事，结果如下：
+
+| 配置 | d | L | 头（kv） | V | h | 一个块 | 各块 | 共享嵌入 | 合计 |
+|---|---|---|---|---|---|---|---|---|---|
+| A-260K | 64 | 5 | 8（4） | 512 | {{num:a260k.params.hidden_dim}} | {{num:a260k.params.per_layer}} | {{num:a260k.params.blocks}} | {{num:a260k.params.emb}} | {{num:a260k.params.total}} |
+| B-1M | 128 | 6 | 4（4） | 2048 | {{num:b1m.params.hidden_dim}} | {{num:b1m.params.per_layer}} | {{num:b1m.params.blocks}} | {{num:b1m.params.emb}} | {{num:b1m.params.total}} |
+| C-11M | 384 | 6 | 6（6） | 2048 | {{num:c11m.params.hidden_dim}} | {{num:c11m.params.per_layer}} | {{num:c11m.params.blocks}} | {{num:c11m.params.emb}} | {{num:c11m.params.total}} |
+| D-26M | 512 | 8 | 8（8） | 2048 | {{num:d26m.params.hidden_dim}} | {{num:d26m.params.per_layer}} | {{num:d26m.params.blocks}} | {{num:d26m.params.emb}} | {{num:d26m.params.total}} |
+
+<figure>
+{{#include ../../../figures/19-2-the-ledger-at-four-sizes.zh.svg}}
+</figure>
+
+图 19-2 · 同一本账，四个尺寸：嵌入、注意力、MLP 的占比画成条，合计在最右
+
+这张表教了三件只看一个配置学不到的事。第一，中间宽度是**取整**出来的，不是算出来的：
+$h = \operatorname{round}(8d/3 / m) \cdot m$，而 A-260K 的配置里 `multiple_of: 4`，后三个是 64——于是 A-260K
+的 $170.7$ 变成 172，B-1M 的 $341.3$ 变成 320 而不是 384。手算 B-1M 时若差了那几千个数，多半是取整取错
+了倍数。第二，占比条不是常数：嵌入在 A-260K 是 12.6%，到 B-1M 升到 18.8%（宽词表、窄模型），随后在深度
+与宽度压过它时降到 6.9% 与 4.0%；注意力从 23.6% 升到 32.3%，因为后三个配置同时把 GQA 换回完整多头——
+$n_{kv} = n_{head}$——键和值的投影于是与查询一样贵。MLP 的占比在 B-1M 处凹下去，正是因为这两个原因叠在
+一起，之后又回到约三分之二。第三，三种对账仍然一致：闭式、`sum(p.numel() ...)`、报告页眉——C-11M 报告
+的配置行写着 {{num:era_b.c11m.params}} 个共享参数，正是闭式给出的合计。
+
+从 260K 走到 11.4M 还回答了一个本书在 260K 时只能断言的问题：尺寸是否真的换来损失。C-11M 在同一份
+gpt4-clean 验证字节上评估，val bpb 是 {{num:era_b.c11m.val_bpb}}，A-260K 是
+{{num:era_b.a260k_clean.val_bpb}}——每字节约低 1.85 倍，也低于基线没过的 0.70 那道门。两个保留让比较保持
+诚实：C-11M 用它自己的 `tok2048` 分词器（{{num:era_b.c11m.tokens_per_byte}} 词元每字节，A 是
+{{num:era_a.tok512.tokens_per_byte}}），所以比较必须用每字节比特而不是困惑度；而检查点是
+{{num:era_b.c11m.ckpt_mb}} MB，大约是三份权重，因为优化器状态跟它一起走。
+
 ## 三条常见误解
 
 **误解一——“参数量是成绩单”。** 参数量是尺寸，不是质量。同尺寸的两个模型，损失可以差得比尺寸差
@@ -177,3 +212,6 @@ n_head 8、n_kv_heads 4、vocab 512、block 512，正好是公式里那六个符
 | 假设：宽度翻倍 / 十层 / 词表 32,000 | {{num:a260k.whatif.width128}} / {{num:a260k.whatif.depth10}} / {{num:a260k.whatif.vocab32k}} | 本章手算 |
 | 报告页眉里的计数 | {{num:era_a.a260k.params}} | `reports/2024-05-25-a260k-baseline.md` |
 | 报告配置行上的配置哈希 | `config_hash e5f43981…` | `reports/2024-05-25-a260k-baseline.md` |
+| B-1M / C-11M / D-26M 合计 | {{num:b1m.params.total}} / {{num:c11m.params.total}} / {{num:d26m.params.total}} | `configs/{b1m,c11m,d26m}.yaml`；闭式 = 张量求和 |
+| C-11M 报告页眉参数、val bpb | {{num:era_b.c11m.params}} / {{num:era_b.c11m.val_bpb}} | `reports/2026-04-25-c11m.md` |
+| A-260K 在同一份 gpt4-clean 字节上的 val bpb | {{num:era_b.a260k_clean.val_bpb}} | `reports/2026-04-18-a260k-gpt4clean.md` |

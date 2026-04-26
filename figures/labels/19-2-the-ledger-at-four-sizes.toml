@@ -1,0 +1,12 @@
+aria = { en = "shares of the parameter ledger at four configs: A-260K 12.6 percent embedding, 23.6 attention, 63.5 MLP, total 260,032; B-1M 18.8 / 28.2 / 52.9, total 1,394,304; C-11M 6.9 / 31.0 / 62.0, total 11,408,256; D-26M 4.0 / 32.3 / 63.6, total 25,960,960", zh = "四个配置的参数账本占比：A-260K 嵌入 12.6%、注意力 23.6%、MLP 63.5%，合计 260,032；B-1M 18.8 / 28.2 / 52.9，合计 1,394,304；C-11M 6.9 / 31.0 / 62.0，合计 11,408,256；D-26M 4.0 / 32.3 / 63.6，合计 25,960,960" }
+head = { en = "the same ledger at four sizes (percent of all parameters)", zh = "同一本账，四个尺寸（占全部参数的百分比）" }
+sub = { en = "bars: the four shares; the norm sliver is drawn but not printed", zh = "条：四项占比；范数那一丝画了但没印数" }
+col_emb = { en = "embedding", zh = "嵌入" }
+col_attn = { en = "attention", zh = "注意力" }
+col_mlp = { en = "MLP", zh = "MLP" }
+col_total = { en = "total", zh = "合计" }
+r_a260k = { en = "A-260K", zh = "A-260K" }
+r_b1m = { en = "B-1M", zh = "B-1M" }
+r_c11m = { en = "C-11M", zh = "C-11M" }
+r_d26m = { en = "D-26M", zh = "D-26M" }
+foot_note = { en = "configs a260k, b1m, c11m, d26m: each config file names its width, depth and vocabulary", zh = "配置 a260k、b1m、c11m、d26m：各自的配置文件里写着宽度、层数与词表" }

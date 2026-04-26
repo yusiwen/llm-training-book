@@ -82,6 +82,14 @@ hundred ways — a missing tie, an extra bias, a hidden width off by four — an
 have the sum in front of you, term by term, the way Figure 7-1 has it. A model card that says
 "260,032" without a ledger is a slogan; one that shows the terms is a measurement.
 
+**Update of 2026-04-26 — the ledger keeps its shape at three larger sizes.** The repo now also ships
+`b1m` ({{num:b1m.params.total}}), `c11m` ({{num:c11m.params.total}}) and `d26m`
+({{num:d26m.params.total}}) configurations; chapter 19 lays all four ledgers side by side. The pattern this chapter draws at 260K survives the climb: the MLP takes about two thirds of the
+parameters at every size, the vocabulary term is 512 words here and 2048 in the three larger configs
+(so the embedding's share first rises, at B-1M, then falls as depth wins), and the hidden width is
+rounded to a multiple of `multiple_of` — 4 here, 64 there, which is why B-1M's hidden width is 320 and
+not 384.
+
 ## The formula
 
 The ledger has a closed form, shorter than its table:

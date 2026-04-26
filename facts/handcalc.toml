@@ -631,3 +631,238 @@ key = "sampler.steps_per_epoch"
 value = "21,192"
 chapter = "14"
 note = "2,712,634 train documents / batch 128, rounded down (58 documents left over)"
+
+# --- the ledger at three larger configs (chapter 19, update of 2026-04-26), from config.py ---
+[[calc]]
+key = "b1m.params.total"
+value = "1,394,304"
+chapter = "19"
+note = "closed form = instantiated tensors"
+
+[[calc]]
+key = "b1m.params.per_layer"
+value = "188,672"
+chapter = "19"
+note = "2d^2 + 2d*d_kv + 3d*h + 2d"
+
+[[calc]]
+key = "b1m.params.blocks"
+value = "1,132,032"
+chapter = "19"
+note = "n_layer x per_layer"
+
+[[calc]]
+key = "b1m.params.emb"
+value = "262,144"
+chapter = "19"
+note = "2048 x d, counted once (tied)"
+
+[[calc]]
+key = "b1m.params.mlp_layer"
+value = "122,880"
+chapter = "19"
+note = "3 x d x hidden_dim"
+
+[[calc]]
+key = "b1m.params.attn_layer"
+value = "65,536"
+chapter = "19"
+note = "q + o + k + v in one block"
+
+[[calc]]
+key = "b1m.params.norm_layer"
+value = "256"
+chapter = "19"
+note = "two RMSNorm gains of d"
+
+[[calc]]
+key = "b1m.params.hidden_dim"
+value = "320"
+chapter = "19"
+note = "round(8d/3 / multiple_of) x multiple_of"
+
+[[calc]]
+key = "b1m.params.head_dim"
+value = "32"
+chapter = "19"
+note = "d / n_head"
+
+[[calc]]
+key = "c11m.params.total"
+value = "11,408,256"
+chapter = "19"
+note = "closed form = instantiated tensors"
+
+[[calc]]
+key = "c11m.params.per_layer"
+value = "1,770,240"
+chapter = "19"
+note = "2d^2 + 2d*d_kv + 3d*h + 2d"
+
+[[calc]]
+key = "c11m.params.blocks"
+value = "10,621,440"
+chapter = "19"
+note = "n_layer x per_layer"
+
+[[calc]]
+key = "c11m.params.emb"
+value = "786,432"
+chapter = "19"
+note = "2048 x d, counted once (tied)"
+
+[[calc]]
+key = "c11m.params.mlp_layer"
+value = "1,179,648"
+chapter = "19"
+note = "3 x d x hidden_dim"
+
+[[calc]]
+key = "c11m.params.attn_layer"
+value = "589,824"
+chapter = "19"
+note = "q + o + k + v in one block"
+
+[[calc]]
+key = "c11m.params.norm_layer"
+value = "768"
+chapter = "19"
+note = "two RMSNorm gains of d"
+
+[[calc]]
+key = "c11m.params.hidden_dim"
+value = "1,024"
+chapter = "19"
+note = "round(8d/3 / multiple_of) x multiple_of"
+
+[[calc]]
+key = "c11m.params.head_dim"
+value = "64"
+chapter = "19"
+note = "d / n_head"
+
+[[calc]]
+key = "d26m.params.total"
+value = "25,960,960"
+chapter = "19"
+note = "closed form = instantiated tensors"
+
+[[calc]]
+key = "d26m.params.per_layer"
+value = "3,113,984"
+chapter = "19"
+note = "2d^2 + 2d*d_kv + 3d*h + 2d"
+
+[[calc]]
+key = "d26m.params.blocks"
+value = "24,911,872"
+chapter = "19"
+note = "n_layer x per_layer"
+
+[[calc]]
+key = "d26m.params.emb"
+value = "1,048,576"
+chapter = "19"
+note = "2048 x d, counted once (tied)"
+
+[[calc]]
+key = "d26m.params.mlp_layer"
+value = "2,064,384"
+chapter = "19"
+note = "3 x d x hidden_dim"
+
+[[calc]]
+key = "d26m.params.attn_layer"
+value = "1,048,576"
+chapter = "19"
+note = "q + o + k + v in one block"
+
+[[calc]]
+key = "d26m.params.norm_layer"
+value = "1,024"
+chapter = "19"
+note = "two RMSNorm gains of d"
+
+[[calc]]
+key = "d26m.params.hidden_dim"
+value = "1,344"
+chapter = "19"
+note = "round(8d/3 / multiple_of) x multiple_of"
+
+[[calc]]
+key = "d26m.params.head_dim"
+value = "64"
+chapter = "19"
+note = "d / n_head"
+
+[[calc]]
+key = "share.a260k.emb"
+value = "12.6"
+chapter = "19"
+note = "percent of total parameters in figure 19-2"
+
+[[calc]]
+key = "share.a260k.attn"
+value = "23.6"
+chapter = "19"
+note = "percent of total parameters in figure 19-2"
+
+[[calc]]
+key = "share.a260k.mlp"
+value = "63.5"
+chapter = "19"
+note = "percent of total parameters in figure 19-2"
+
+[[calc]]
+key = "share.b1m.emb"
+value = "18.8"
+chapter = "19"
+note = "percent of total parameters in figure 19-2"
+
+[[calc]]
+key = "share.b1m.attn"
+value = "28.2"
+chapter = "19"
+note = "percent of total parameters in figure 19-2"
+
+[[calc]]
+key = "share.b1m.mlp"
+value = "52.9"
+chapter = "19"
+note = "percent of total parameters in figure 19-2"
+
+[[calc]]
+key = "share.c11m.emb"
+value = "6.9"
+chapter = "19"
+note = "percent of total parameters in figure 19-2"
+
+[[calc]]
+key = "share.c11m.attn"
+value = "31.0"
+chapter = "19"
+note = "percent of total parameters in figure 19-2"
+
+[[calc]]
+key = "share.c11m.mlp"
+value = "62.0"
+chapter = "19"
+note = "percent of total parameters in figure 19-2"
+
+[[calc]]
+key = "share.d26m.emb"
+value = "4.0"
+chapter = "19"
+note = "percent of total parameters in figure 19-2"
+
+[[calc]]
+key = "share.d26m.attn"
+value = "32.3"
+chapter = "19"
+note = "percent of total parameters in figure 19-2"
+
+[[calc]]
+key = "share.d26m.mlp"
+value = "63.6"
+chapter = "19"
+note = "percent of total parameters in figure 19-2"
