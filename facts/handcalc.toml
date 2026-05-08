@@ -866,3 +866,52 @@ key = "share.d26m.mlp"
 value = "63.6"
 chapter = "19"
 note = "percent of total parameters in figure 19-2"
+
+# --- E5 chat-template render with tok2048 (chapter 26), from experiments/E5_template_render.py ---
+[[calc]]
+key = "chat.render.tokens"
+value = "21"
+chapter = "26"
+note = "two turns rendered with BOS/EOS per turn"
+
+[[calc]]
+key = "chat.turn1.tokens"
+value = "8"
+chapter = "26"
+note = "User: Hi! without the boundary tokens"
+
+[[calc]]
+key = "chat.turn2.tokens"
+value = "9"
+chapter = "26"
+note = "Assistant: Hello! without the boundary tokens"
+
+[[calc]]
+key = "chat.role.pieces"
+value = "5"
+chapter = "26"
+note = "pieces per role marker: User: and Assistant: each take 5"
+
+[[calc]]
+key = "chat.role.share_pct"
+value = "47.6"
+chapter = "26"
+note = "10 of 21 tokens are the two role markers"
+
+[[calc]]
+key = "chat.bos_id"
+value = "1"
+chapter = "26"
+note = "tokenizer.py BOS_ID"
+
+[[calc]]
+key = "chat.eos_id"
+value = "2"
+chapter = "26"
+note = "tokenizer.py EOS_ID"
+
+[[calc]]
+key = "chat.unk_id"
+value = "0"
+chapter = "26"
+note = "tokenizer.py UNK_ID; also the input pad id"
