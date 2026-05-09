@@ -915,3 +915,65 @@ key = "chat.unk_id"
 value = "0"
 chapter = "26"
 note = "tokenizer.py UNK_ID; also the input pad id"
+
+# --- chapter 6: loss -> ppl -> bpb arithmetic on the compare report's numbers ---
+[[calc]]
+key = "metrics.ln2"
+value = "0.693147"
+chapter = "6"
+note = "ln 2, the nats-to-bits factor"
+
+[[calc]]
+key = "metrics.a260k.nats_per_byte"
+value = "0.560741"
+chapter = "6"
+note = "1.574107 nats/token x 0.356228 tokens/byte"
+
+[[calc]]
+key = "metrics.c11m.nats_per_byte"
+value = "0.302511"
+chapter = "6"
+note = "1.112613 x 0.271892"
+
+[[calc]]
+key = "metrics.a260k.bpb_recomputed"
+value = "0.808978"
+chapter = "6"
+note = "from the printed loss; the report's 0.808979 uses the unrounded mean"
+
+[[calc]]
+key = "metrics.c11m.bpb_recomputed"
+value = "0.436431"
+chapter = "6"
+note = "from the printed loss; report prints 0.436430"
+
+[[calc]]
+key = "metrics.a260k.per_nat"
+value = "0.513928"
+chapter = "6"
+note = "tokens/byte / ln 2: multiply a per-token loss by this to get bpb"
+
+[[calc]]
+key = "metrics.c11m.per_nat"
+value = "0.392257"
+chapter = "6"
+note = "same factor for tok2048 on this split"
+
+# --- chapter 6: perplexity is a geometric mean (three-token toy) ---
+[[calc]]
+key = "ppl_toy.loss_nats"
+value = "1.386294"
+chapter = "6"
+note = "mean of ln 2, ln 4, ln 8 = ln 4"
+
+[[calc]]
+key = "ppl_toy.ppl"
+value = "4"
+chapter = "6"
+note = "exp(ln 4); equal to the geometric mean of 2, 4, 8"
+
+[[calc]]
+key = "ppl_toy.geomean"
+value = "4"
+chapter = "6"
+note = "(2 x 4 x 8)^(1/3) = 4"

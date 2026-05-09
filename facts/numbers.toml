@@ -922,3 +922,100 @@ kind = "report"
 source = "reports/2026-04-18-a260k-gpt4clean.md"
 sha256 = "f65a7005593399c5e9411d5adb6d8d1560117c0e8524f8708ee486479c7be0f4"
 chapter = "19"
+
+# --- chapter 6: the A-260K vs C-11M comparison on the same val bytes (2026-05-06 report) ---
+
+[[number]]
+key = "cmp.a260k.val_loss"
+value = "1.574107"
+kind = "report"
+source = "reports/2026-05-06-compare.md"
+sha256 = "4a10410595b4fbe6e28bf2f95787196210f2bb1cb935f8c29eb2036b1609af88"
+chapter = "6"
+
+[[number]]
+key = "cmp.a260k.val_ppl"
+value = "4.826432"
+kind = "report"
+source = "reports/2026-05-06-compare.md"
+sha256 = "4a10410595b4fbe6e28bf2f95787196210f2bb1cb935f8c29eb2036b1609af88"
+chapter = "6"
+
+[[number]]
+key = "cmp.a260k.windows"
+value = "10,610"
+kind = "report"
+source = "reports/2026-05-06-compare.md"
+sha256 = "4a10410595b4fbe6e28bf2f95787196210f2bb1cb935f8c29eb2036b1609af88"
+chapter = "6"
+
+[[number]]
+key = "cmp.a260k.targets"
+value = "2,851,445"
+kind = "report"
+source = "reports/2026-04-18-a260k-gpt4clean.md"
+sha256 = "f65a7005593399c5e9411d5adb6d8d1560117c0e8524f8708ee486479c7be0f4"
+chapter = "6"
+
+[[number]]
+key = "cmp.c11m.windows"
+value = "10,262"
+kind = "report"
+source = "reports/2026-05-06-compare.md"
+sha256 = "4a10410595b4fbe6e28bf2f95787196210f2bb1cb935f8c29eb2036b1609af88"
+chapter = "6"
+
+[[number]]
+key = "cmp.c11m.targets"
+value = "2,174,207"
+kind = "report"
+source = "reports/2026-04-25-c11m.md"
+sha256 = "13dbaea99e29fce67761e42d8214991720217d65a3f51f281cf8b873c62fbf16"
+chapter = "6"
+
+[[number]]
+key = "cmp.c11m.tokens"
+value = "2,184,469"
+kind = "report"
+source = "reports/2026-05-06-compare.md"
+sha256 = "4a10410595b4fbe6e28bf2f95787196210f2bb1cb935f8c29eb2036b1609af88"
+chapter = "6"
+
+[[number]]
+key = "cmp.delta_bpb"
+value = "0.372549"
+kind = "report"
+source = "reports/2026-05-06-compare.md"
+sha256 = "4a10410595b4fbe6e28bf2f95787196210f2bb1cb935f8c29eb2036b1609af88"
+chapter = "6"
+
+[[number]]
+key = "cmp.factor"
+value = "1.85"
+kind = "report"
+source = "reports/2026-05-06-compare.md"
+sha256 = "4a10410595b4fbe6e28bf2f95787196210f2bb1cb935f8c29eb2036b1609af88"
+chapter = "6"
+[[number]]
+key = "cmp.a260k.bin1"
+value = "1.417893"
+kind = "report"
+source = "reports/2026-04-18-a260k-gpt4clean.md"
+sha256 = "f65a7005593399c5e9411d5adb6d8d1560117c0e8524f8708ee486479c7be0f4"
+chapter = "6"
+
+[[number]]
+key = "cmp.a260k.bin2"
+value = "1.588661"
+kind = "report"
+source = "reports/2026-04-18-a260k-gpt4clean.md"
+sha256 = "f65a7005593399c5e9411d5adb6d8d1560117c0e8524f8708ee486479c7be0f4"
+chapter = "6"
+
+[[number]]
+key = "cmp.a260k.bin3"
+value = "1.757544"
+kind = "report"
+source = "reports/2026-04-18-a260k-gpt4clean.md"
+sha256 = "f65a7005593399c5e9411d5adb6d8d1560117c0e8524f8708ee486479c7be0f4"
+chapter = "6"

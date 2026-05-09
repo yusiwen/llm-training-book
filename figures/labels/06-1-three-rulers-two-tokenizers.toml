@@ -1,0 +1,10 @@
+aria = { en = "two tokenizers on the same 8,034,331 val bytes: A-260K scores 0.808979 bpb, C-11M 0.436430 bpb; the 0.70 gate line sits between them", zh = "同一份 8,034,331 验证字节上的两个分词器：A-260K 是 0.808979 bpb，C-11M 是 0.436430 bpb；0.70 的那道门画在两者之间" }
+head = { en = "one val split, two tokenizers, one comparable number", zh = "同一验证切分、两个分词器、一个可比的数" }
+sub = { en = "bars: val bpb, lower is better (same bytes: 8,034,331)", zh = "条：验证 bpb，越低越好（同一份 8,034,331 字节）" }
+yaxis = { en = "val bpb", zh = "验证 bpb" }
+r_a260k = { en = "A-260K, tok512", zh = "A-260K，tok512" }
+r_c11m = { en = "C-11M, tok2048", zh = "C-11M，tok2048" }
+tok_per_byte = { en = "tokens/byte", zh = "词元每字节" }
+nat_loss = { en = "nats/token (not comparable)", zh = "纳特每词元（不可比）" }
+gate = { en = "gate: bpb 0.70", zh = "门：bpb 0.70" }
+foot_note = { en = "the two losses use different tokenizers, so only bits per byte survive the comparison", zh = "两个损失用不同分词器，能跨过分词器比较的只有每字节比特" }
