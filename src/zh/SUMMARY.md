@@ -2,6 +2,7 @@
 
 - [0 · 这本书回答什么](00-what-this-book-answers/index.md)
 - [3 · 一张概率表](03-a-probability-table/index.md)
+- [6 · 损失、困惑度与 bpb](06-loss-ppl-bpb/index.md)
 - [7 · 260K 个参数是什么](07-what-260k-parameters-are/index.md)
 - [8 · 梯度下降](08-gradient-descent/index.md)
 - [9 · 一次训练步](09-one-training-step/index.md)
