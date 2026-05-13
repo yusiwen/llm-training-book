@@ -977,3 +977,100 @@ key = "ppl_toy.geomean"
 value = "4"
 chapter = "6"
 note = "(2 x 4 x 8)^(1/3) = 4"
+
+# --- E1 loss decomposition: the report's per-position bins recombine into its val loss (chapter 4) ---
+[[calc]]
+key = "e1.a260k.total_nll"
+value = "4,488,481.14"
+chapter = "4"
+note = "sum of bin loss x targets = -log p total over 2,851,445 targets"
+
+[[calc]]
+key = "e1.a260k.recombined"
+value = "1.574108"
+chapter = "4"
+note = "recombined mean; the report prints 1.574107 (residual 5.62e-07 from rounding)"
+
+[[calc]]
+key = "e1.a260k.bin1.share_targets"
+value = "23.6"
+chapter = "4"
+note = "positions 1-64 carry 23.6 percent of the scored targets"
+
+[[calc]]
+key = "e1.a260k.bin1.share_loss"
+value = "21.3"
+chapter = "4"
+note = "... and 21.3 percent of the -log p mass"
+
+[[calc]]
+key = "e1.a260k.bin2.share_targets"
+value = "61.1"
+chapter = "4"
+note = "positions 65-256"
+
+[[calc]]
+key = "e1.a260k.bin2.share_loss"
+value = "61.7"
+chapter = "4"
+note = "... share of the loss"
+
+[[calc]]
+key = "e1.a260k.bin3.share_targets"
+value = "15.3"
+chapter = "4"
+note = "positions 257-512"
+
+[[calc]]
+key = "e1.a260k.bin3.share_loss"
+value = "17.1"
+chapter = "4"
+note = "... share of the loss"
+
+[[calc]]
+key = "e1.c11m.total_nll"
+value = "2,419,050.62"
+chapter = "4"
+note = "same sum for C-11M over 2,174,207 targets"
+
+[[calc]]
+key = "e1.c11m.recombined"
+value = "1.112613"
+chapter = "4"
+note = "matches the report to the printed digit"
+
+[[calc]]
+key = "e1.c11m.bin1.share_targets"
+value = "30.0"
+chapter = "4"
+note = "positions 1-64 (tok2048 has more short stories per window)"
+
+[[calc]]
+key = "e1.c11m.bin1.share_loss"
+value = "29.1"
+chapter = "4"
+note = "... share of the loss"
+
+[[calc]]
+key = "e1.c11m.bin2.share_targets"
+value = "61.8"
+chapter = "4"
+note = "positions 65-256"
+
+[[calc]]
+key = "e1.c11m.bin2.share_loss"
+value = "62.4"
+chapter = "4"
+note = "... share of the loss"
+
+[[calc]]
+key = "e1.c11m.bin3.share_targets"
+value = "8.1"
+chapter = "4"
+note = "positions 257-512"
+
+[[calc]]
+key = "e1.c11m.bin3.share_loss"
+value = "8.5"
+chapter = "4"
+note = "... share of the loss"
