@@ -1074,3 +1074,52 @@ key = "e1.c11m.bin3.share_loss"
 value = "8.5"
 chapter = "4"
 note = "... share of the loss"
+
+# --- E6 response-only loss on the five-target toy (chapter 28), from experiments/E6_mask_loss.py ---
+[[calc]]
+key = "e6.targets.all"
+value = "5"
+chapter = "28"
+note = "five scored targets in the all-tokens objective"
+
+[[calc]]
+key = "e6.targets.prompt"
+value = "2"
+chapter = "28"
+note = "prompt targets given label -1 (excluded from sum and count)"
+
+[[calc]]
+key = "e6.targets.resp"
+value = "3"
+chapter = "28"
+note = "response targets that remain"
+
+[[calc]]
+key = "e6.all.nats"
+value = "1.524924"
+chapter = "28"
+note = "(11/5) ln 2 nats per target"
+
+[[calc]]
+key = "e6.all.ppl"
+value = "4.594793"
+chapter = "28"
+note = "exp(1.524924)"
+
+[[calc]]
+key = "e6.resp.nats"
+value = "2.079442"
+chapter = "28"
+note = "3 ln 2 nats per target"
+
+[[calc]]
+key = "e6.resp.ppl"
+value = "8.000000"
+chapter = "28"
+note = "exp(3 ln 2) = 8 exactly"
+
+[[calc]]
+key = "e6.ratio"
+value = "1.363636"
+chapter = "28"
+note = "response-only mean / all-tokens mean = 15/11"
