@@ -1,4 +1,4 @@
 # facts/pending.toml — the one chapter whose English edition has landed and whose Chinese
 # edition is still due (gate G2 allows at most one slug here, and only in this direction).
 # The EN commit adds the slug; the ZH commit removes it.
-slugs = []
+slugs = ["04-cross-entropy"]

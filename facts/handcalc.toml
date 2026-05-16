@@ -1123,3 +1123,71 @@ key = "e6.ratio"
 value = "1.363636"
 chapter = "28"
 note = "response-only mean / all-tokens mean = 15/11"
+
+# --- chapter 4: cross-entropy curve points and the ppl axis ---
+[[calc]]
+key = "ce.ln512"
+value = "6.238"
+chapter = "4"
+note = "ln 512, the loss of a uniform model over the A-260K vocabulary"
+
+[[calc]]
+key = "ce.neglog.p05"
+value = "0.693"
+chapter = "4"
+note = "-ln 0.5"
+
+[[calc]]
+key = "ce.neglog.p01"
+value = "2.303"
+chapter = "4"
+note = "-ln 0.1"
+
+[[calc]]
+key = "ce.neglog.p001"
+value = "4.605"
+chapter = "4"
+note = "-ln 0.01"
+
+[[calc]]
+key = "ce.ppl.toy4_before"
+value = "3.331"
+chapter = "4"
+note = "e^1.204, perplexity of the chapter 3 table before the step"
+
+[[calc]]
+key = "ce.ppl.toy4_after"
+value = "2.356"
+chapter = "4"
+note = "e^0.857, after one step"
+
+[[calc]]
+key = "ce.ppl.uniform512"
+value = "512"
+chapter = "4"
+note = "e^(ln 512): a knows-nothing model over 512 tokens"
+
+# --- chapter 4: two small averages quoted in prose ---
+[[calc]]
+key = "ce.example.mean"
+value = "1.461"
+chapter = "4"
+note = "mean of -ln 0.5, -ln 0.25, -ln 0.1"
+
+[[calc]]
+key = "ce.example.ppl"
+value = "4.309"
+chapter = "4"
+note = "exp of that mean"
+
+[[calc]]
+key = "ce.toy2.mean"
+value = "0.948"
+chapter = "4"
+note = "mean of the toy's 1.204 and 0.693"
+
+[[calc]]
+key = "ce.toy2.ppl"
+value = "2.582"
+chapter = "4"
+note = "exp of that mean"

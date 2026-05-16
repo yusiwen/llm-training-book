@@ -1,0 +1,5 @@
+aria = { en = "perplexity as a function of loss: 0.693 nats is ppl 2, 1.204 is 3.331, 1.574107 is 4.826432, 1.683051 is 5.38195, and the uniform model at 6.238 nats is ppl 512", zh = "困惑度随损失的函数：0.693 纳特是 ppl 2，1.204 是 3.331，1.574107 是 4.826432，1.683051 是 5.38195，6.238 纳特处均匀模型的 ppl 是 512" }
+head = { en = "one number twice: perplexity is e to the loss", zh = "同一个数写两遍：困惑度是损失的指数" }
+yaxis = { en = "perplexity = e^loss", zh = "困惑度 = e^loss" }
+xaxis = { en = "loss (nats per token)", zh = "损失（纳特每词元）" }
+foot_note = { en = "points: the chapter 3 toy before a step, the A-260K gpt4-clean pass and the Era A baseline, and the knows-nothing model at 6.238 nats", zh = "各点：第 3 章一步之前的玩具、A-260K 在 gpt4-clean 上的那次、Era A 基线，以及在 6.238 纳特处什么都不知道的模型" }

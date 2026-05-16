@@ -1,0 +1,5 @@
+aria = { en = "the curve minus log p: a probability of 0.5 costs 0.693 nats, 0.1 costs 2.303, 0.01 costs 4.605; the dashed line at 6.238 is ln 512, what a uniform model over 512 tokens pays", zh = "−ln p 曲线：概率 0.5 付 0.693 纳特，0.1 付 2.303，0.01 付 4.605；6.238 处的虚线是 ln 512，即 512 个词上均匀模型付的价" }
+head = { en = "the price of a probability: −ln p (nats)", zh = "一个概率的价钱：−ln p（纳特）" }
+yaxis = { en = "surprise, −ln p", zh = "惊讶，−ln p" }
+xaxis = { en = "probability the model gave the true token, p", zh = "模型给真实词元的概率 p" }
+foot_note = { en = "a knows-nothing model over 512 tokens sits at ln 512; the toy of chapter 3 sits at 1.204", zh = "在 512 个词上什么都不知道的模型停在 ln 512；第 3 章的玩具停在 1.204" }
