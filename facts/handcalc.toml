@@ -1191,3 +1191,10 @@ key = "ce.toy2.ppl"
 value = "2.582"
 chapter = "4"
 note = "exp of that mean"
+
+# --- chapter 4: the tokenizer-2048 uniform line ---
+[[calc]]
+key = "ce.ln2048"
+value = "7.625"
+chapter = "4"
+note = "ln 2048 = 7.624619; the uniform line for tok2048"
