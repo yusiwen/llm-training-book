@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" role="img" aria-label="GB10 上每个优化器步的毫秒数，eager 对 torch.compile：A-260K 92.94 到 52.78（1.76x）、B-1.4M 94.79 到 41.96（2.26x）、C-11M 275.32 到 114.44（2.41x）、D-26M 479.97 到 206.40（2.33x）">
+<text x="24" y="26" fill="currentColor" font-size="12" opacity="0.85">吞吐与编译：每个优化器步的毫秒数，四个配置（GB10）</text>
+<text x="24" y="46" fill="currentColor" font-size="11" opacity="0.7">越低越快；条：先 eager 后 torch.compile</text>
+<rect x="520" y="16" width="16" height="10" fill="currentColor" opacity="0.32"/>
+<text x="542" y="25" fill="currentColor" font-size="11" opacity="0.9">eager</text>
+<rect x="620" y="16" width="16" height="10" fill="currentColor" opacity="0.72"/>
+<text x="642" y="25" fill="currentColor" font-size="11" opacity="0.9">compile</text>
+<path d="M50 250 H730" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="24" y="66" fill="currentColor" font-size="11" opacity="0.85">毫秒每步</text>
+<rect x="68" y="216.5" width="48" height="33.5" rx="2" fill="currentColor" opacity="0.32"/>
+<text x="92" y="210.5" fill="currentColor" font-size="11" text-anchor="middle">92.94</text>
+<rect x="124" y="231.0" width="48" height="19.0" rx="2" fill="currentColor" opacity="0.72"/>
+<text x="148" y="225.0" fill="currentColor" font-size="11" text-anchor="middle">52.78</text>
+<text x="120" y="270" fill="currentColor" font-size="12" text-anchor="middle">A-260K</text>
+<text x="120" y="288" fill="currentColor" font-size="11" text-anchor="middle" font-weight="bold">1.76x</text>
+<text x="120" y="306" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">705,172 → 1,241,726</text>
+<rect x="228" y="215.9" width="48" height="34.1" rx="2" fill="currentColor" opacity="0.32"/>
+<text x="252" y="209.9" fill="currentColor" font-size="11" text-anchor="middle">94.79</text>
+<rect x="284" y="234.9" width="48" height="15.1" rx="2" fill="currentColor" opacity="0.72"/>
+<text x="308" y="228.9" fill="currentColor" font-size="11" text-anchor="middle">41.96</text>
+<text x="280" y="270" fill="currentColor" font-size="12" text-anchor="middle">B-1.4M</text>
+<text x="280" y="288" fill="currentColor" font-size="11" text-anchor="middle" font-weight="bold">2.26x</text>
+<text x="280" y="306" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">345,686 → 780,961</text>
+<rect x="388" y="150.9" width="48" height="99.1" rx="2" fill="currentColor" opacity="0.32"/>
+<text x="412" y="144.9" fill="currentColor" font-size="11" text-anchor="middle">275.32</text>
+<rect x="444" y="208.8" width="48" height="41.2" rx="2" fill="currentColor" opacity="0.72"/>
+<text x="468" y="202.8" fill="currentColor" font-size="11" text-anchor="middle">114.44</text>
+<text x="440" y="270" fill="currentColor" font-size="12" text-anchor="middle">C-11M</text>
+<text x="440" y="288" fill="currentColor" font-size="11" text-anchor="middle" font-weight="bold">2.41x</text>
+<text x="440" y="306" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">119,018 → 286,333</text>
+<rect x="548" y="77.2" width="48" height="172.8" rx="2" fill="currentColor" opacity="0.32"/>
+<text x="572" y="71.2" fill="currentColor" font-size="11" text-anchor="middle">479.97</text>
+<rect x="604" y="175.7" width="48" height="74.3" rx="2" fill="currentColor" opacity="0.72"/>
+<text x="628" y="169.7" fill="currentColor" font-size="11" text-anchor="middle">206.40</text>
+<text x="600" y="270" fill="currentColor" font-size="12" text-anchor="middle">D-26M</text>
+<text x="600" y="288" fill="currentColor" font-size="11" text-anchor="middle" font-weight="bold">2.33x</text>
+<text x="600" y="306" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">68,271 → 158,758</text>
+<text x="24" y="326" fill="currentColor" font-size="11" opacity="0.7">第三行：词元每秒，eager → compile</text>
+<text x="24" y="344" fill="currentColor" font-size="11" opacity="0.7">协议：合成词元，批 64 x 块 512（A-260K 批翻倍）；稳态取两百步里的最后五十步</text>
+</svg>

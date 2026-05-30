@@ -1,0 +1,12 @@
+aria = { en = "milliseconds per optimizer step, eager against torch.compile, on GB10: A-260K 92.94 to 52.78 (1.76x), B-1.4M 94.79 to 41.96 (2.26x), C-11M 275.32 to 114.44 (2.41x), D-26M 479.97 to 206.40 (2.33x)", zh = "GB10 上每个优化器步的毫秒数，eager 对 torch.compile：A-260K 92.94 到 52.78（1.76x）、B-1.4M 94.79 到 41.96（2.26x）、C-11M 275.32 到 114.44（2.41x）、D-26M 479.97 到 206.40（2.33x）" }
+head = { en = "throughput and compile: ms per optimizer step, four configs (GB10)", zh = "吞吐与编译：每个优化器步的毫秒数，四个配置（GB10）" }
+sub = { en = "lower is faster; bars: eager then torch.compile", zh = "越低越快；条：先 eager 后 torch.compile" }
+legend_eager = { en = "eager", zh = "eager" }
+legend_compiled = { en = "compile", zh = "compile" }
+yaxis = { en = "ms per step", zh = "毫秒每步" }
+r_a260k = { en = "A-260K", zh = "A-260K" }
+r_b1m = { en = "B-1.4M", zh = "B-1.4M" }
+r_c11m = { en = "C-11M", zh = "C-11M" }
+r_d26m = { en = "D-26M", zh = "D-26M" }
+row_tok = { en = "third row: tokens/s, eager → compiled", zh = "第三行：词元每秒，eager → compile" }
+protocol = { en = "protocol: synthetic tokens, batch 64 x block 512 (A-260K twice the batch); steady state = last fifty of two hundred steps", zh = "协议：合成词元，批 64 x 块 512（A-260K 批翻倍）；稳态取两百步里的最后五十步" }

@@ -1198,3 +1198,138 @@ key = "ce.ln2048"
 value = "7.625"
 chapter = "4"
 note = "ln 2048 = 7.624619; the uniform line for tok2048"
+
+# --- chapter 22: launch-bound arithmetic and the compile break-even point ---
+[[calc]]
+key = "launch.a260k.us_per_token"
+value = "1.418"
+chapter = "22"
+note = "92.94 ms / 65,536 tokens"
+
+[[calc]]
+key = "launch.b1m.us_per_token"
+value = "2.893"
+chapter = "22"
+note = "94.79 ms / 32,768 tokens"
+
+[[calc]]
+key = "launch.c11m.us_per_token"
+value = "8.402"
+chapter = "22"
+note = "275.32 ms / 32,768 tokens"
+
+[[calc]]
+key = "launch.d26m.us_per_token"
+value = "14.648"
+chapter = "22"
+note = "479.97 ms / 32,768 tokens"
+
+[[calc]]
+key = "launch.ratio_params"
+value = "43.9"
+chapter = "22"
+note = "C-11M / A-260K parameters (43.87)"
+
+[[calc]]
+key = "launch.ratio_us"
+value = "5.93"
+chapter = "22"
+note = "C-11M / A-260K time per token (5.92)"
+
+[[calc]]
+key = "compile.a260k.warm_s"
+value = "15.11"
+chapter = "22"
+note = "25.67 s total - 200 x 0.05278 s: warm-up cost"
+
+[[calc]]
+key = "compile.a260k.crossover_steps"
+value = "376"
+chapter = "22"
+note = "15.11 s / (92.94 - 52.78) ms per step"
+
+[[calc]]
+key = "compile.b1m.warm_s"
+value = "12.63"
+chapter = "22"
+note = "same definition"
+
+[[calc]]
+key = "compile.b1m.crossover_steps"
+value = "239"
+chapter = "22"
+note = "12.63 s / 52.83 ms saved per step"
+
+[[calc]]
+key = "compile.c11m.warm_s"
+value = "9.97"
+chapter = "22"
+note = "same definition"
+
+[[calc]]
+key = "compile.c11m.crossover_steps"
+value = "62"
+chapter = "22"
+note = "9.97 s / 160.88 ms saved per step: compile wins inside 200 steps"
+
+[[calc]]
+key = "compile.d26m.warm_s"
+value = "12.16"
+chapter = "22"
+note = "same definition"
+
+[[calc]]
+key = "compile.d26m.crossover_steps"
+value = "44"
+chapter = "22"
+note = "12.16 s / 273.57 ms saved per step"
+
+# --- chapter 22: effective TFLOPs from 6ND/t ---
+[[calc]]
+key = "flops.a260k.eager"
+value = "1.100"
+chapter = "22"
+note = "6 x 260,032 x 705,143 tok/s"
+
+[[calc]]
+key = "flops.a260k.compiled"
+value = "1.937"
+chapter = "22"
+note = "6 x 260,032 x 1,241,682 tok/s"
+
+[[calc]]
+key = "flops.c11m.eager"
+value = "8.147"
+chapter = "22"
+note = "6 x 11,408,256 x 119,018 tok/s"
+
+[[calc]]
+key = "flops.c11m.compiled"
+value = "19.599"
+chapter = "22"
+note = "6 x 11,408,256 x 286,333 tok/s"
+
+# --- chapter 22: 100k and 30.5k step projections from the steady ms/iter ---
+[[calc]]
+key = "compile.a260k.hours_eager"
+value = "2.58"
+chapter = "22"
+note = "100,000 steps x 92.94 ms"
+
+[[calc]]
+key = "compile.a260k.hours_compiled"
+value = "1.47"
+chapter = "22"
+note = "100,000 steps x 52.78 ms"
+
+[[calc]]
+key = "compile.c11m.hours_eager"
+value = "2.33"
+chapter = "22"
+note = "30,500 steps x 275.32 ms"
+
+[[calc]]
+key = "compile.c11m.hours_compiled"
+value = "0.97"
+chapter = "22"
+note = "30,500 steps x 114.44 ms"
