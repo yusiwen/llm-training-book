@@ -1365,3 +1365,213 @@ kind = "report"
 source = "reports/2025-07-15-throughput-2080ti.md"
 sha256 = "d345a13f7fbd05df1b06a0b0ebe4cfc80e86d25009860456ce7fec59758a99ca"
 chapter = "22"
+
+# --- chapter 24: the two memorization probes (2026-06-13 C-11M; 2024-06-08 A-260K) ---
+
+[[number]]
+key = "probe.c11m.n"
+value = "8"
+kind = "report"
+source = "reports/2026-06-13-probe.md"
+sha256 = "5eb9966740c58c7389b46580be8f0e06ce15b7c1f601bdc2aad0009fe40da2b8"
+chapter = "24"
+
+[[number]]
+key = "probe.c11m.samples"
+value = "6"
+kind = "report"
+source = "reports/2026-06-13-probe.md"
+sha256 = "5eb9966740c58c7389b46580be8f0e06ce15b7c1f601bdc2aad0009fe40da2b8"
+chapter = "24"
+
+[[number]]
+key = "probe.c11m.matched"
+value = "6"
+kind = "report"
+source = "reports/2026-06-13-probe.md"
+sha256 = "5eb9966740c58c7389b46580be8f0e06ce15b7c1f601bdc2aad0009fe40da2b8"
+chapter = "24"
+
+[[number]]
+key = "probe.c11m.max"
+value = "34"
+kind = "report"
+source = "reports/2026-06-13-probe.md"
+sha256 = "5eb9966740c58c7389b46580be8f0e06ce15b7c1f601bdc2aad0009fe40da2b8"
+chapter = "24"
+
+[[number]]
+key = "probe.c11m.mean"
+value = "28.17"
+kind = "report"
+source = "reports/2026-06-13-probe.md"
+sha256 = "5eb9966740c58c7389b46580be8f0e06ce15b7c1f601bdc2aad0009fe40da2b8"
+chapter = "24"
+
+[[number]]
+key = "probe.c11m.train_tokens"
+value = "592,119,157"
+kind = "report"
+source = "reports/2026-06-13-probe.md"
+sha256 = "5eb9966740c58c7389b46580be8f0e06ce15b7c1f601bdc2aad0009fe40da2b8"
+chapter = "24"
+
+[[number]]
+key = "probe.c11m.max_new"
+value = "128"
+kind = "report"
+source = "reports/2026-06-13-probe.md"
+sha256 = "5eb9966740c58c7389b46580be8f0e06ce15b7c1f601bdc2aad0009fe40da2b8"
+chapter = "24"
+
+[[number]]
+key = "probe.c11m.p1"
+value = "32"
+kind = "report"
+source = "reports/2026-06-13-probe.md"
+sha256 = "5eb9966740c58c7389b46580be8f0e06ce15b7c1f601bdc2aad0009fe40da2b8"
+chapter = "24"
+
+[[number]]
+key = "probe.c11m.p2"
+value = "33"
+kind = "report"
+source = "reports/2026-06-13-probe.md"
+sha256 = "5eb9966740c58c7389b46580be8f0e06ce15b7c1f601bdc2aad0009fe40da2b8"
+chapter = "24"
+
+[[number]]
+key = "probe.c11m.p3"
+value = "25"
+kind = "report"
+source = "reports/2026-06-13-probe.md"
+sha256 = "5eb9966740c58c7389b46580be8f0e06ce15b7c1f601bdc2aad0009fe40da2b8"
+chapter = "24"
+
+[[number]]
+key = "probe.c11m.p4"
+value = "23"
+kind = "report"
+source = "reports/2026-06-13-probe.md"
+sha256 = "5eb9966740c58c7389b46580be8f0e06ce15b7c1f601bdc2aad0009fe40da2b8"
+chapter = "24"
+
+[[number]]
+key = "probe.c11m.p5"
+value = "22"
+kind = "report"
+source = "reports/2026-06-13-probe.md"
+sha256 = "5eb9966740c58c7389b46580be8f0e06ce15b7c1f601bdc2aad0009fe40da2b8"
+chapter = "24"
+
+[[number]]
+key = "probe.c11m.p6"
+value = "34"
+kind = "report"
+source = "reports/2026-06-13-probe.md"
+sha256 = "5eb9966740c58c7389b46580be8f0e06ce15b7c1f601bdc2aad0009fe40da2b8"
+chapter = "24"
+
+[[number]]
+key = "probe.a260k.n"
+value = "8"
+kind = "report"
+source = "reports/2024-06-08-samples.md"
+sha256 = "b2eb4c1ef9034c7a8a59d6c51e2069497360132af6c81279aaba82ce17302a3f"
+chapter = "24"
+
+[[number]]
+key = "probe.a260k.samples"
+value = "6"
+kind = "report"
+source = "reports/2024-06-08-samples.md"
+sha256 = "b2eb4c1ef9034c7a8a59d6c51e2069497360132af6c81279aaba82ce17302a3f"
+chapter = "24"
+
+[[number]]
+key = "probe.a260k.matched"
+value = "6"
+kind = "report"
+source = "reports/2024-06-08-samples.md"
+sha256 = "b2eb4c1ef9034c7a8a59d6c51e2069497360132af6c81279aaba82ce17302a3f"
+chapter = "24"
+
+[[number]]
+key = "probe.a260k.max"
+value = "35"
+kind = "report"
+source = "reports/2024-06-08-samples.md"
+sha256 = "b2eb4c1ef9034c7a8a59d6c51e2069497360132af6c81279aaba82ce17302a3f"
+chapter = "24"
+
+[[number]]
+key = "probe.a260k.min"
+value = "12"
+kind = "report"
+source = "reports/2024-06-08-samples.md"
+sha256 = "b2eb4c1ef9034c7a8a59d6c51e2069497360132af6c81279aaba82ce17302a3f"
+chapter = "24"
+
+[[number]]
+key = "probe.a260k.mean"
+value = "20.33"
+kind = "report"
+source = "reports/2024-06-08-samples.md"
+sha256 = "b2eb4c1ef9034c7a8a59d6c51e2069497360132af6c81279aaba82ce17302a3f"
+chapter = "24"
+
+[[number]]
+key = "probe.a260k.train_tokens"
+value = "698,220,094"
+kind = "report"
+source = "reports/2024-06-08-samples.md"
+sha256 = "b2eb4c1ef9034c7a8a59d6c51e2069497360132af6c81279aaba82ce17302a3f"
+chapter = "24"
+
+[[number]]
+key = "probe.a260k.p1"
+value = "35"
+kind = "report"
+source = "reports/2024-06-08-samples.md"
+sha256 = "b2eb4c1ef9034c7a8a59d6c51e2069497360132af6c81279aaba82ce17302a3f"
+chapter = "24"
+
+[[number]]
+key = "probe.a260k.p2"
+value = "22"
+kind = "report"
+source = "reports/2024-06-08-samples.md"
+sha256 = "b2eb4c1ef9034c7a8a59d6c51e2069497360132af6c81279aaba82ce17302a3f"
+chapter = "24"
+
+[[number]]
+key = "probe.a260k.p3"
+value = "22"
+kind = "report"
+source = "reports/2024-06-08-samples.md"
+sha256 = "b2eb4c1ef9034c7a8a59d6c51e2069497360132af6c81279aaba82ce17302a3f"
+chapter = "24"
+
+[[number]]
+key = "probe.a260k.p4"
+value = "15"
+kind = "report"
+source = "reports/2024-06-08-samples.md"
+sha256 = "b2eb4c1ef9034c7a8a59d6c51e2069497360132af6c81279aaba82ce17302a3f"
+chapter = "24"
+
+[[number]]
+key = "probe.a260k.p5"
+value = "16"
+kind = "report"
+source = "reports/2024-06-08-samples.md"
+sha256 = "b2eb4c1ef9034c7a8a59d6c51e2069497360132af6c81279aaba82ce17302a3f"
+chapter = "24"
+
+[[number]]
+key = "probe.a260k.p6"
+value = "12"
+kind = "report"
+source = "reports/2024-06-08-samples.md"
+sha256 = "b2eb4c1ef9034c7a8a59d6c51e2069497360132af6c81279aaba82ce17302a3f"
+chapter = "24"

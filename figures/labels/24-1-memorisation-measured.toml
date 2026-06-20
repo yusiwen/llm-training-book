@@ -1,0 +1,9 @@
+aria = { en = "longest verbatim match against the training stream for six greedy samples: C-11M 32, 33, 25, 23, 22, 34 tokens with mean 28.17; A-260K 35, 22, 22, 15, 16, 12 with mean 20.33; threshold 8 tokens", zh = "六个贪心样本对训练流的逐字最长匹配：C-11M 为 32、33、25、23、22、34 词元，均值 28.17；A-260K 为 35、22、22、15、16、12，均值 20.33；阈值 8 词元" }
+head = { en = "memorisation, measured: longest verbatim run vs the training stream", zh = "实测的记忆：对训练流的逐字最长连续段" }
+sub = { en = "six greedy 128-token samples per model; dots are per-sample matches", zh = "每个模型六个贪心 128 词元样本；点是每个样本的匹配长度" }
+threshold = { en = "threshold: 8 tokens", zh = "阈值：8 词元" }
+r_c11m = { en = "C-11M (tok2048)", zh = "C-11M（tok2048）" }
+r_a260k = { en = "A-260K (tok512)", zh = "A-260K（tok512）" }
+row_note = { en = "vertical tick: the probe mean", zh = "竖线：该次探测的均值" }
+xaxis = { en = "longest contiguous match (tokens)", zh = "最长连续匹配（词元）" }
+foot_note = { en = "both probes: 6 of 6 samples matched at the threshold; the longer runs sit on story-opening templates", zh = "两次探测都是 6/6 命中阈值；较长的连续段落在故事开头的模板上" }

@@ -1333,3 +1333,77 @@ key = "compile.c11m.hours_compiled"
 value = "0.97"
 chapter = "22"
 note = "30,500 steps x 114.44 ms"
+
+# --- chapter 24: probe means recomputed from the per-sample lists ---
+[[calc]]
+key = "probe.c11m.mean_recomputed"
+value = "28.17"
+chapter = "24"
+note = "(32+33+25+23+22+34)/6 = 28.1667"
+
+[[calc]]
+key = "probe.a260k.mean_recomputed"
+value = "20.33"
+chapter = "24"
+note = "(35+22+22+15+16+12)/6 = 20.3333"
+
+[[calc]]
+key = "probe.gain_tokens"
+value = "7.84"
+chapter = "24"
+note = "28.17 - 20.33 tokens of longer verbatim run"
+
+[[calc]]
+key = "probe.ratio"
+value = "1.39"
+chapter = "24"
+note = "28.17 / 20.33"
+
+# --- chapter 24: epochs, capacity and the accidental-match chance ---
+[[calc]]
+key = "probe.a260k.epochs"
+value = "9.39"
+chapter = "24"
+note = "6,553,600,000 train tokens / 698,220,094 tokens in the train split"
+
+[[calc]]
+key = "probe.c11m.epochs"
+value = "1.69"
+chapter = "24"
+note = "999,424,000 tokens / 592,119,157 tokens"
+
+[[calc]]
+key = "probe.a260k.weight_mb"
+value = "0.52"
+chapter = "24"
+note = "260,032 params x 2 bytes (bf16)"
+
+[[calc]]
+key = "probe.a260k.corpus_gb"
+value = "1.89"
+chapter = "24"
+note = "698,220,094 tokens / 0.369689 tokens per byte"
+
+[[calc]]
+key = "probe.a260k.corpus_ratio"
+value = "3,632"
+chapter = "24"
+note = "1.889 GB of text / 0.52 MB of weights"
+
+[[calc]]
+key = "probe.c11m.match_share"
+value = "22.0"
+chapter = "24"
+note = "mean 28.17 of a 128-token sample"
+
+[[calc]]
+key = "probe.a260k.match_share"
+value = "15.9"
+chapter = "24"
+note = "mean 20.33 of 128"
+
+[[calc]]
+key = "probe.chance8"
+value = "1 in 6.8 trillion"
+chapter = "24"
+note = "512^8 = 4.72e21 possible 8-grams vs 6.98e8 n-grams in train"
