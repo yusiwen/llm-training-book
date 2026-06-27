@@ -1,0 +1,10 @@
+aria = { en = "val bpb against training tokens per parameter: A-260K at twenty-five thousand tokens per parameter scores 0.808979, C-11M at about eighty-eight scores 0.436430, D-26M at nineteen scores 0.439991, against the twenty-tokens-per-parameter line", zh = "验证 bpb 对每个参数见过的训练词元数：A-260K 每参数约两万五千词元是 0.808979，C-11M 约八十八是 0.436430，D-26M 十九是 0.439991，虚线是每参数二十词元的参照" }
+head = { en = "bigger does not always win: val bpb against tokens per parameter", zh = "更大并不总是更好：验证 bpb 对每参数词元数" }
+sub = { en = "each dot is one config evaluated on the same gpt4-clean val bytes", zh = "每个点是一份配置，都在同一份 gpt4-clean 验证字节上评估" }
+r_a260k = { en = "A-260K", zh = "A-260K" }
+r_c11m = { en = "C-11M", zh = "C-11M" }
+r_d26m = { en = "D-26M", zh = "D-26M" }
+rule_label = { en = "twenty tokens per parameter", zh = "每参数二十词元" }
+xaxis = { en = "training tokens per parameter (log scale)", zh = "每参数的训练词元数（对数刻度）" }
+yaxis = { en = "val bpb", zh = "验证 bpb" }
+foot_note = { en = "D-26M saw half the tokens of C-11M and ends 0.8% above it; B-1M was a throughput config with no val run", zh = "D-26M 的训练词元是 C-11M 的一半，结果高 0.8%；B-1M 是吞吐用的配置，没有验证跑" }

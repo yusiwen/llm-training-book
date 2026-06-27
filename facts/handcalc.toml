@@ -1407,3 +1407,90 @@ key = "probe.chance8"
 value = "1 in 6.8 trillion"
 chapter = "24"
 note = "512^8 = 4.72e21 possible 8-grams vs 6.98e8 n-grams in train"
+
+# --- chapter 20: tokens per parameter and the D-vs-C comparison ---
+[[calc]]
+key = "tpp.a260k"
+value = "25,203.1"
+chapter = "20"
+note = "6,553,600,000 tokens / 260,032 params"
+
+[[calc]]
+key = "tpp.b1m"
+value = "716.8"
+chapter = "20"
+note = "999,424,000 / 1,394,304"
+
+[[calc]]
+key = "tpp.c11m"
+value = "87.6"
+chapter = "20"
+note = "999,424,000 / 11,408,256"
+
+[[calc]]
+key = "tpp.d26m"
+value = "19.25"
+chapter = "20"
+note = "499,712,000 / 25,960,960: just under the 20-tokens-per-param rule of thumb"
+
+[[calc]]
+key = "bpb.delta_d_c"
+value = "0.003561"
+chapter = "20"
+note = "D-26M minus C-11M on the same val bytes"
+
+[[calc]]
+key = "bpb.delta_d_c_pct"
+value = "0.8"
+chapter = "20"
+note = "relative: 0.82 percent worse"
+
+[[calc]]
+key = "bpb.ratio_d_c"
+value = "1.008"
+chapter = "20"
+note = "D-26M / C-11M bpb"
+
+# --- chapter 20: the rule of thumb drawn on the figure ---
+[[calc]]
+key = "tpp.rule"
+value = "20"
+chapter = "20"
+note = "the Chinchilla-style rule of thumb: about twenty training tokens per parameter"
+
+# --- chapter 20: compute (6ND) and the D vs C ratios ---
+[[calc]]
+key = "compute.f.a260k_pflops"
+value = "10.2"
+chapter = "20"
+note = "6 x 260,032 x 6,553,600,000"
+
+[[calc]]
+key = "compute.f.c11m_pflops"
+value = "68.4"
+chapter = "20"
+note = "6 x 11,408,256 x 999,424,000"
+
+[[calc]]
+key = "compute.f.d26m_pflops"
+value = "77.8"
+chapter = "20"
+note = "6 x 25,960,960 x 499,712,000"
+
+[[calc]]
+key = "compute.d26m_over_c11m"
+value = "1.14"
+chapter = "20"
+note = "D used 1.14x the training compute of C and still ended 0.8% higher"
+
+[[calc]]
+key = "compute.params.d26m_over_c11m"
+value = "2.28"
+chapter = "20"
+note = "25,960,960 / 11,408,256"
+
+[[calc]]
+key = "compute.tpp.c11m_over_d26m"
+value = "4.55"
+chapter = "20"
+note = "87.6 / 19.25 tokens per parameter"

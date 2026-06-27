@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="val bpb against training tokens per parameter: A-260K at twenty-five thousand tokens per parameter scores 0.808979, C-11M at about eighty-eight scores 0.436430, D-26M at nineteen scores 0.439991, against the twenty-tokens-per-parameter line">
+<text x="24" y="24" fill="currentColor" font-size="12" opacity="0.85">bigger does not always win: val bpb against tokens per parameter</text>
+<text x="24" y="44" fill="currentColor" font-size="11" opacity="0.7">each dot is one config evaluated on the same gpt4-clean val bytes</text>
+<circle cx="29" cy="66" r="4.5" fill="currentColor" opacity="0.75"/>
+<text x="40" y="70" fill="currentColor" font-size="11">D-26M 0.439991</text>
+<circle cx="244" cy="66" r="4.5" fill="currentColor" opacity="0.75"/>
+<text x="255" y="70" fill="currentColor" font-size="11">C-11M 0.436430</text>
+<circle cx="459" cy="66" r="4.5" fill="currentColor" opacity="0.75"/>
+<text x="470" y="70" fill="currentColor" font-size="11">A-260K 0.808979</text>
+<path d="M110 252 H700" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M110 252 V96" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M154.4 96 V252" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity="0.65"/>
+<text x="160.4" y="90" fill="currentColor" font-size="11" opacity="0.85">twenty tokens per parameter</text>
+<circle cx="152.0" cy="238.1" r="6" fill="currentColor" opacity="0.7"/>
+<circle cx="249.0" cy="239.4" r="6" fill="currentColor" opacity="0.7"/>
+<circle cx="611.7" cy="110.2" r="6" fill="currentColor" opacity="0.7"/>
+<text x="405" y="292" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">training tokens per parameter (log scale)</text>
+<text x="26" y="175" fill="currentColor" font-size="11" opacity="0.85" transform="rotate(-90 26 175)">val bpb</text>
+<text x="24" y="312" fill="currentColor" font-size="11" opacity="0.7">D-26M saw half the tokens of C-11M and ends 0.8% above it; B-1M was a throughput config with no val run</text>
+</svg>

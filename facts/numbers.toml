@@ -1575,3 +1575,168 @@ kind = "report"
 source = "reports/2024-06-08-samples.md"
 sha256 = "b2eb4c1ef9034c7a8a59d6c51e2069497360132af6c81279aaba82ce17302a3f"
 chapter = "24"
+
+# --- chapter 20: the D-26M optional 0.5B-token run (report 2026-06-20) ---
+
+[[number]]
+key = "d26m.params"
+value = "25,960,960"
+kind = "report"
+source = "reports/2026-06-20-d26m.md"
+sha256 = "211f51d1a98674689a4f6b7b9895c4a4dab53a31e96d7e5164e3cc51acdd7656"
+chapter = "20"
+
+[[number]]
+key = "d26m.val_loss"
+value = "1.121691"
+kind = "report"
+source = "reports/2026-06-20-d26m.md"
+sha256 = "211f51d1a98674689a4f6b7b9895c4a4dab53a31e96d7e5164e3cc51acdd7656"
+chapter = "20"
+
+[[number]]
+key = "d26m.val_ppl"
+value = "3.070040"
+kind = "report"
+source = "reports/2026-06-20-d26m.md"
+sha256 = "211f51d1a98674689a4f6b7b9895c4a4dab53a31e96d7e5164e3cc51acdd7656"
+chapter = "20"
+
+[[number]]
+key = "d26m.val_bpb"
+value = "0.439991"
+kind = "report"
+source = "reports/2026-06-20-d26m.md"
+sha256 = "211f51d1a98674689a4f6b7b9895c4a4dab53a31e96d7e5164e3cc51acdd7656"
+chapter = "20"
+
+[[number]]
+key = "d26m.tokens"
+value = "499,712,000"
+kind = "report"
+source = "reports/2026-06-20-d26m.md"
+sha256 = "211f51d1a98674689a4f6b7b9895c4a4dab53a31e96d7e5164e3cc51acdd7656"
+chapter = "20"
+
+[[number]]
+key = "d26m.steps"
+value = "15250"
+kind = "report"
+source = "reports/2026-06-20-d26m.md"
+sha256 = "211f51d1a98674689a4f6b7b9895c4a4dab53a31e96d7e5164e3cc51acdd7656"
+chapter = "20"
+
+[[number]]
+key = "d26m.wall_inloop_s"
+value = "3,320.14"
+kind = "report"
+source = "reports/2026-06-20-d26m.md"
+sha256 = "211f51d1a98674689a4f6b7b9895c4a4dab53a31e96d7e5164e3cc51acdd7656"
+chapter = "20"
+
+[[number]]
+key = "d26m.tok_s"
+value = "150,509"
+kind = "report"
+source = "reports/2026-06-20-d26m.md"
+sha256 = "211f51d1a98674689a4f6b7b9895c4a4dab53a31e96d7e5164e3cc51acdd7656"
+chapter = "20"
+
+[[number]]
+key = "d26m.ms_iter"
+value = "217.6"
+kind = "report"
+source = "reports/2026-06-20-d26m.md"
+sha256 = "211f51d1a98674689a4f6b7b9895c4a4dab53a31e96d7e5164e3cc51acdd7656"
+chapter = "20"
+
+[[number]]
+key = "d26m.tflops"
+value = "23.444"
+kind = "report"
+source = "reports/2026-06-20-d26m.md"
+sha256 = "211f51d1a98674689a4f6b7b9895c4a4dab53a31e96d7e5164e3cc51acdd7656"
+chapter = "20"
+
+[[number]]
+key = "d26m.peak_gb"
+value = "5.647"
+kind = "report"
+source = "reports/2026-06-20-d26m.md"
+sha256 = "211f51d1a98674689a4f6b7b9895c4a4dab53a31e96d7e5164e3cc51acdd7656"
+chapter = "20"
+
+[[number]]
+key = "d26m.ckpt_mb"
+value = "298"
+kind = "report"
+source = "reports/2026-06-20-d26m.md"
+sha256 = "211f51d1a98674689a4f6b7b9895c4a4dab53a31e96d7e5164e3cc51acdd7656"
+chapter = "20"
+
+[[number]]
+key = "d26m.final_loss"
+value = "1.111429"
+kind = "report"
+source = "reports/2026-06-20-d26m.md"
+sha256 = "211f51d1a98674689a4f6b7b9895c4a4dab53a31e96d7e5164e3cc51acdd7656"
+chapter = "20"
+
+[[number]]
+key = "d26m.bin1"
+value = "1.081654"
+kind = "report"
+source = "reports/2026-06-20-d26m.md"
+sha256 = "211f51d1a98674689a4f6b7b9895c4a4dab53a31e96d7e5164e3cc51acdd7656"
+chapter = "20"
+
+[[number]]
+key = "d26m.bin2"
+value = "1.132562"
+kind = "report"
+source = "reports/2026-06-20-d26m.md"
+sha256 = "211f51d1a98674689a4f6b7b9895c4a4dab53a31e96d7e5164e3cc51acdd7656"
+chapter = "20"
+
+[[number]]
+key = "d26m.bin3"
+value = "1.187084"
+kind = "report"
+source = "reports/2026-06-20-d26m.md"
+sha256 = "211f51d1a98674689a4f6b7b9895c4a4dab53a31e96d7e5164e3cc51acdd7656"
+chapter = "20"
+
+# --- chapter 20: the rule of thumb as a literature number ---
+
+[[number]]
+key = "lit.chinchilla.tpp"
+value = "20"
+kind = "literature"
+source = "Hoffmann et al. 2022, Training Compute-Optimal Large Language Models (Chinchilla)"
+chapter = "20"
+
+# --- chapter 20: C-11M per-position bins for the profile comparison ---
+
+[[number]]
+key = "cmp.c11m.bin1"
+value = "1.077903"
+kind = "report"
+source = "reports/2026-04-25-c11m.md"
+sha256 = "13dbaea99e29fce67761e42d8214991720217d65a3f51f281cf8b873c62fbf16"
+chapter = "20"
+
+[[number]]
+key = "cmp.c11m.bin2"
+value = "1.122389"
+kind = "report"
+source = "reports/2026-04-25-c11m.md"
+sha256 = "13dbaea99e29fce67761e42d8214991720217d65a3f51f281cf8b873c62fbf16"
+chapter = "20"
+
+[[number]]
+key = "cmp.c11m.bin3"
+value = "1.166630"
+kind = "report"
+source = "reports/2026-04-25-c11m.md"
+sha256 = "13dbaea99e29fce67761e42d8214991720217d65a3f51f281cf8b873c62fbf16"
+chapter = "20"

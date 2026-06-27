@@ -14,6 +14,7 @@
 - [17 · RoPE: relative position](17-rope-relative-position/index.md)
 - [18 · Residual, RMSNorm, SwiGLU, GQA](18-residual-rmsnorm-swiglu-gqa/index.md)
 - [19 · The parameter ledger](19-the-parameter-ledger/index.md)
+- [20 · Does bigger always win?](20-does-bigger-always-win/index.md)
 - [21 · The same experiment on three GPUs](21-the-same-experiment-on-three-gpus/index.md)
 - [22 · Throughput and compile](22-throughput-and-compile/index.md)
 - [23 · Sampling: temperature, top-p](23-sampling-temperature-top-p/index.md)
