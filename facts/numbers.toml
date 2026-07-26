@@ -1740,3 +1740,72 @@ kind = "report"
 source = "reports/2026-04-25-c11m.md"
 sha256 = "13dbaea99e29fce67761e42d8214991720217d65a3f51f281cf8b873c62fbf16"
 chapter = "20"
+
+# --- chapter 1: the sample prompt pack and the two-step next-token table ---
+
+[[number]]
+key = "c11m.samples.max_new_tokens"
+value = "128"
+kind = "report"
+source = "reports/2026-07-25-samples.md"
+sha256 = "70f79d9fd31d28955df3157a8f3131df57662d5c31d497ed55c8a5c8923e76ca"
+chapter = "1"
+
+[[number]]
+key = "c11m.samples.top_p"
+value = "0.9"
+kind = "report"
+source = "reports/2026-07-25-samples.md"
+sha256 = "70f79d9fd31d28955df3157a8f3131df57662d5c31d497ed55c8a5c8923e76ca"
+chapter = "1"
+
+[[number]]
+key = "c11m.samples.temperature"
+value = "1.0"
+kind = "report"
+source = "reports/2026-07-25-samples.md"
+sha256 = "70f79d9fd31d28955df3157a8f3131df57662d5c31d497ed55c8a5c8923e76ca"
+chapter = "1"
+
+[[number]]
+key = "c11m.samples.seed_base"
+value = "1234"
+kind = "report"
+source = "reports/2026-07-25-samples.md"
+sha256 = "70f79d9fd31d28955df3157a8f3131df57662d5c31d497ed55c8a5c8923e76ca"
+chapter = "1"
+
+[[number]]
+key = "fig_01_1.step1.top1_p"
+value = "0.94"
+kind = "experiment"
+source = "01-1-next-token.md"
+chapter = "1"
+
+[[number]]
+key = "fig_01_1.step1.top2_p"
+value = "0.06"
+kind = "experiment"
+source = "01-1-next-token.md"
+chapter = "1"
+
+[[number]]
+key = "fig_01_1.step2.top1_p"
+value = "0.73"
+kind = "experiment"
+source = "01-1-next-token.md"
+chapter = "1"
+
+[[number]]
+key = "fig_01_1.step2.top2_p"
+value = "0.23"
+kind = "experiment"
+source = "01-1-next-token.md"
+chapter = "1"
+
+[[number]]
+key = "fig_01_1.step2.top3_p"
+value = "0.03"
+kind = "experiment"
+source = "01-1-next-token.md"
+chapter = "1"
