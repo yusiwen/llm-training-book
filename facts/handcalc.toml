@@ -1494,3 +1494,40 @@ key = "compute.tpp.c11m_over_d26m"
 value = "4.55"
 chapter = "20"
 note = "87.6 / 19.25 tokens per parameter"
+
+# --- E4 single-story overfit (chapter 11 / 24): the run's own four losses ---
+[[calc]]
+key = "e4.params"
+value = "123,712"
+chapter = "11"
+note = "T7 config: d=64, L=2, V=512, tied"
+
+[[calc]]
+key = "e4.steps"
+value = "100"
+chapter = "11"
+note = "one fixed 128-token window, AdamW lr 3e-3"
+
+[[calc]]
+key = "e4.story.step1"
+value = "6.2821"
+chapter = "11"
+note = "loss on the story before training (ln 512 = 6.2383)"
+
+[[calc]]
+key = "e4.story.step100"
+value = "0.0157"
+chapter = "11"
+note = "loss on the same story after 100 steps"
+
+[[calc]]
+key = "e4.other.before"
+value = "6.2374"
+chapter = "11"
+note = "loss on a different story, before"
+
+[[calc]]
+key = "e4.other.after"
+value = "7.9667"
+chapter = "11"
+note = "loss on that story after: it rose, above the uniform line"
