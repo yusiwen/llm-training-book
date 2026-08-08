@@ -1531,3 +1531,22 @@ key = "e4.other.after"
 value = "7.9667"
 chapter = "11"
 note = "loss on that story after: it rose, above the uniform line"
+
+# --- chapter 5: E3 base-model continuation counts ---
+[[calc]]
+key = "e3.prompts"
+value = "5"
+chapter = "5"
+note = "instruction-shaped prompts in experiments/E3_base_continuation.py"
+
+[[calc]]
+key = "e3.max_new_tokens"
+value = "32"
+chapter = "5"
+note = "greedy budget per prompt"
+
+[[calc]]
+key = "e3.answered"
+value = "0"
+chapter = "5"
+note = "prompts the base model answered (all five were continued as story text)"
