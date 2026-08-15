@@ -1550,3 +1550,76 @@ key = "e3.answered"
 value = "0"
 chapter = "5"
 note = "prompts the base model answered (all five were continued as story text)"
+
+# --- chapter 11 / figure 11-1: E4 trajectory and reference lines ---
+[[calc]]
+key = "e4.uniform_ln512"
+value = "6.2383"
+chapter = "11"
+note = "ln 512: the loss of a model that guesses uniformly over a 512-piece vocabulary"
+
+[[calc]]
+key = "e4.target"
+value = "0.05"
+chapter = "11"
+note = "the T7 overfit threshold: the story's loss must drop below it"
+
+[[calc]]
+key = "e4.cross_step"
+value = "70"
+chapter = "11"
+note = "first ten-step checkpoint below 0.05 (E4 --trajectory: 0.0383 at step 70)"
+
+[[calc]]
+key = "e4.traj.10"
+value = "4.1182"
+chapter = "11"
+note = "E4 --trajectory: loss on the shown story after 10 steps"
+
+[[calc]]
+key = "e4.traj.20"
+value = "2.4062"
+chapter = "11"
+note = "E4 --trajectory: loss on the shown story after 20 steps"
+
+[[calc]]
+key = "e4.traj.30"
+value = "1.1686"
+chapter = "11"
+note = "E4 --trajectory: loss on the shown story after 30 steps"
+
+[[calc]]
+key = "e4.traj.40"
+value = "0.4467"
+chapter = "11"
+note = "E4 --trajectory: loss on the shown story after 40 steps"
+
+[[calc]]
+key = "e4.traj.50"
+value = "0.1662"
+chapter = "11"
+note = "E4 --trajectory: loss on the shown story after 50 steps"
+
+[[calc]]
+key = "e4.traj.60"
+value = "0.0704"
+chapter = "11"
+note = "E4 --trajectory: loss on the shown story after 60 steps"
+
+[[calc]]
+key = "e4.traj.70"
+value = "0.0383"
+chapter = "11"
+note = "E4 --trajectory: loss on the shown story after 70 steps"
+
+[[calc]]
+key = "e4.traj.80"
+value = "0.0255"
+chapter = "11"
+note = "E4 --trajectory: loss on the shown story after 80 steps"
+
+[[calc]]
+key = "e4.traj.90"
+value = "0.0193"
+chapter = "11"
+note = "E4 --trajectory: loss on the shown story after 90 steps"

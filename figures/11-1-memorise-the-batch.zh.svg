@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-label="E4 单故事过拟合：所见 128 词元故事的损失百步内从 6.2821 降到 0.0157，另一篇故事的损失从 6.2374 升到 7.9667，高于均匀猜测线 6.2383">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">把这一批背下来</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">E4：在一条故事上训 100 步，T7 配置（123,712 参数），CPU</text>
+<path d="M96 288 H720" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M96 64 V288" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
+<text x="24" y="66" fill="currentColor" font-size="11" opacity="0.85">下一个词元的损失（纳特每词元）</text>
+<text x="398" y="312" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">第 1 步 → 第 100 步（固定 128 词元窗口，不加载数据）</text>
+<path d="M96 113.3 H700" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity="0.7"/>
+<text x="700" y="127.3" fill="currentColor" font-size="11" text-anchor="end" opacity="0.85">均匀猜测，ln 512 = 6.2383</text>
+<path d="M96 286.6 H700" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5" opacity="0.55"/>
+<text x="100" y="278.6" fill="currentColor" font-size="11" opacity="0.8">T7 阈值，损失 &lt; 0.05</text>
+<path d="M96.0 112.1 L150.9 172.7 L211.9 220.6 L272.9 255.3 L333.9 275.5 L394.9 283.3 L456.0 286.0 L517.0 286.9 L578.0 287.3 L639.0 287.5 L700.0 287.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="96.0" cy="112.1" r="2.6" fill="currentColor"/>
+<circle cx="150.9" cy="172.7" r="2.6" fill="currentColor"/>
+<circle cx="639.0" cy="287.5" r="2.6" fill="currentColor"/>
+<circle cx="700.0" cy="287.6" r="2.6" fill="currentColor"/>
+<text x="96" y="102.1" fill="currentColor" font-size="13">所见的故事，6.2821 →</text>
+<text x="700" y="275.6" fill="currentColor" font-size="13" text-anchor="end">0.0157</text>
+<path d="M96.0 113.4 L700.0 64.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="7 4" opacity="0.85"/>
+<circle cx="96.0" cy="113.4" r="2.6" fill="currentColor"/>
+<circle cx="700.0" cy="64.9" r="2.6" fill="currentColor"/>
+<text x="700" y="54.9" fill="currentColor" font-size="13" text-anchor="end">另一篇故事，6.2374 → 7.9667</text>
+<text x="24" y="322" fill="currentColor" font-size="11" opacity="0.7">没见过的故事最后高过均匀线：这个玩具把一般统计换成了那一条故事</text>
+</svg>

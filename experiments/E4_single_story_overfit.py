@@ -37,6 +37,7 @@ BLOCK = 128
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--tinyllm", default=None, help="TinyLLM checkout (default: ../TinyLLM)")
+    ap.add_argument("--trajectory", action="store_true", help="print the story loss every ten steps (figure 11-1)")
     args = ap.parse_args()
 
     root = Path(args.tinyllm) if args.tinyllm else Path(__file__).resolve().parent.parent.parent / "TinyLLM"
@@ -94,6 +95,7 @@ def main() -> int:
 
     other_before = loss_on(other)
     first = last = None
+    traj: list[tuple[int, float]] = []
     for step in range(STEPS):
         opt.zero_grad(set_to_none=True)
         _, loss, _ = model(story, labels=story)
@@ -103,11 +105,16 @@ def main() -> int:
         if step == 0:
             first = float(loss.detach())
         last = float(loss.detach())
+        if args.trajectory and step % 10 == 9:
+            traj.append((step + 1, float(loss.detach())))
     other_after = loss_on(other)
 
     print(f"story: {story.shape[1]} tokens from data/processed/train.txt (tok512, BOS/EOS included)")
     print(f"other: {other.shape[1]} tokens from data/processed/val.txt")
     print(f"loss on the story:   step 1 {first:.4f}  ->  step {STEPS} {last:.4f}")
+    if args.trajectory:
+        traj.insert(0, (1, first))
+        print("trajectory (step: loss): " + "  ".join(f"{n}: {v:.4f}" for n, v in traj))
     print(f"loss on the other story: before {other_before:.4f}  ->  after {other_after:.4f}")
     assert first > 1.0
     assert last < 0.05, f"overfit failed: final story loss {last:.4f}"

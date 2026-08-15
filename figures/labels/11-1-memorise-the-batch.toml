@@ -1,0 +1,10 @@
+aria = { en = "E4 single-story overfit: loss on the shown 128-token story falls from 6.2821 to 0.0157 in 100 steps, while a different story's loss rises from 6.2374 to 7.9667, above the uniform-guess line 6.2383", zh = "E4 单故事过拟合：所见 128 词元故事的损失百步内从 6.2821 降到 0.0157，另一篇故事的损失从 6.2374 升到 7.9667，高于均匀猜测线 6.2383" }
+head = { en = "memorise the batch", zh = "把这一批背下来" }
+sub = { en = "E4: 100 steps on one story, T7 config (123,712 params), CPU", zh = "E4：在一条故事上训 100 步，T7 配置（123,712 参数），CPU" }
+yaxis = { en = "loss on the next token (nats per token)", zh = "下一个词元的损失（纳特每词元）" }
+xaxis = { en = "step 1 → 100 (one fixed 128-token window, no data loading)", zh = "第 1 步 → 第 100 步（固定 128 词元窗口，不加载数据）" }
+story = { en = "the story shown, 6.2821 →", zh = "所见的故事，6.2821 →" }
+other = { en = "a different story, 6.2374 → 7.9667", zh = "另一篇故事，6.2374 → 7.9667" }
+uniform = { en = "uniform guess, ln 512 =", zh = "均匀猜测，ln 512 =" }
+target = { en = "T7 threshold, loss <", zh = "T7 阈值，损失 <" }
+foot_note = { en = "the unseen story ends above the uniform line: the toy traded the general statistics for one story", zh = "没见过的故事最后高过均匀线：这个玩具把一般统计换成了那一条故事" }
