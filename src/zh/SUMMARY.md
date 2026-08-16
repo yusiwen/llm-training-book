@@ -10,6 +10,7 @@
 - [8 · 梯度下降](08-gradient-descent/index.md)
 - [9 · 一次训练步](09-one-training-step/index.md)
 - [10 · 学习率与一次扫参](10-learning-rate-and-a-sweep/index.md)
+- [11 · 过拟合与 dropout](11-overfitting-and-dropout/index.md)
 - [12 · 语料与它的模板](12-the-corpus-and-its-templates/index.md)
 - [14 · 从 .txt 到 .bin](14-from-txt-to-bin/index.md)
 - [16 · 注意力与因果掩码](16-attention-and-the-causal-mask/index.md)
