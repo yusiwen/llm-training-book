@@ -44,6 +44,7 @@ def main() -> int:
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--max-new-tokens", type=int, default=MAX_NEW_TOKENS)
     ap.add_argument("--tinyllm", default=None, help="TinyLLM checkout (default: ../TinyLLM)")
+    ap.add_argument("--probs", action="store_true", help="for prompt 1 print each chosen token's probability (figure 25-1)")
     args = ap.parse_args()
 
     import os
@@ -70,6 +71,32 @@ def main() -> int:
     ckpt = torch.load("runs/archive/c11m-v0.1.pt", map_location="cpu")
     model.load_state_dict(ckpt["model_state_dict"], strict=True)
     model = model.to(args.device)
+
+    if args.probs:
+        import torch.nn.functional as F
+
+        ids0 = [BOS_ID, *tok.encode(PROMPTS[0])]
+        out0 = torch.tensor([ids0])
+        past0 = None
+        ps0, eos0, pieces0 = [], [], []
+        with torch.no_grad():
+            for _ in range(args.max_new_tokens):
+                if past0 is None:
+                    logits0, _, present0 = model(out0, use_cache=True)
+                else:
+                    logits0, _, present0 = model(out0[:, -1:], past_kv=past0, use_cache=True)
+                past0 = present0
+                pr = F.softmax(logits0[0, -1].float(), dim=-1)
+                tid0 = int(pr.argmax())
+                ps0.append(float(pr[tid0]))
+                eos0.append(float(pr[EOS_ID]))
+                pieces0.append(tok.sp.id_to_piece(tid0))
+                out0 = torch.cat((out0, torch.tensor([[tid0]])), dim=1)
+        print("probs for prompt 1 (token: p):")
+        print("  " + "  ".join(f"{pc!r}: {v:.4f}" for pc, v in zip(pieces0, ps0)))
+        print(f"  p(chosen) min {min(ps0):.4f}  max {max(ps0):.4f};  p(EOS) max {max(eos0):.4f}")
+        print("  first ten p: " + "  ".join(f"{v:.4f}" for v in ps0[:10]))
+        return 0
 
     same = 0
     for i, prompt in enumerate(PROMPTS):

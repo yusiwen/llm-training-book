@@ -22,3 +22,4 @@
 - [22 · Throughput and compile](22-throughput-and-compile/index.md)
 - [23 · Sampling: temperature, top-p](23-sampling-temperature-top-p/index.md)
 - [24 · Memorization or generalization](24-memorization-or-generalization/index.md)
+- [25 · Why a base model cannot chat](25-why-a-base-model-cannot-chat/index.md)

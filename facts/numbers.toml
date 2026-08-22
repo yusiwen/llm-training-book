@@ -1809,3 +1809,39 @@ value = "0.03"
 kind = "experiment"
 source = "01-1-next-token.md"
 chapter = "1"
+
+# --- chapter 25 / figure 25-1: per-token probabilities of E3 prompt 1 ---
+[[number]]
+key = "fig_25_1.tokens"
+value = "32"
+kind = "experiment"
+source = "E3.md"
+chapter = "25"
+
+[[number]]
+key = "fig_25_1.first_p"
+value = "0.1421"
+kind = "experiment"
+source = "E3.md"
+chapter = "25"
+
+[[number]]
+key = "fig_25_1.p_min"
+value = "0.1106"
+kind = "experiment"
+source = "E3.md"
+chapter = "25"
+
+[[number]]
+key = "fig_25_1.p_max"
+value = "0.8191"
+kind = "experiment"
+source = "E3.md"
+chapter = "25"
+
+[[number]]
+key = "fig_25_1.eos_p_max"
+value = "0.0022"
+kind = "experiment"
+source = "E3.md"
+chapter = "25"

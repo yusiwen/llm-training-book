@@ -1,0 +1,10 @@
+aria = { en = "E3 prompt 1 continued greedily for 32 tokens by the base C-11M: every token is a free continuation of one text — no role boundary, no turn end; the chosen token's probability ranges 0.1106 to 0.8191 and p(EOS) is at most 0.0022 at every step", zh = "E3 提示 1 被基础 C-11M 贪心续写 32 个词元：每个词元都是一段文本的自然后续——没有角色边界、没有回合结束；所选词元的概率在 0.1106 到 0.8191 之间，每步 p(EOS) 至多 0.0022" }
+head = { en = "a base model has nowhere to stop", zh = "基础模型没有可以停下的地方" }
+sub = { en = "E3 prompt 1, greedy 32 tokens, archived C-11M checkpoint, CPU fp32", zh = "E3 提示 1，贪心 32 词元，归档的 C-11M 检查点，CPU fp32" }
+prompt = { en = "prompt — one text, no role marker, exactly what pretraining saw", zh = "提示——一段文本、没有角色标记，只是预训练见过的那种东西" }
+strip = { en = "bar = probability of the token the model chose at that step (32 steps, none a turn end)", zh = "柱＝该步模型所选词元的概率（32 步，没有一次是回合结束）" }
+first = { en = "first chosen token, p =", zh = "第一个所选词元，p =" }
+eos = { en = "highest p(EOS) anywhere in the 32 steps =", zh = "32 步里 p(EOS) 的最高值 =" }
+minmax = { en = "p(chosen) spans", zh = "p(所选词元) 范围" }
+cont = { en = "continuation: Quick! He was so excited to go to the capital. He ran to the capport and saw a big, white", zh = "续写：Quick! He was so excited to go to the capital. He ran to the capport and saw a big, white" }
+foot_note = { en = "no Q→A prior, no end-of-turn token, no role boundary: the loss never saw any of the three", zh = "没有问答先验、没有回合结束词元、没有角色边界：损失这三样都没见过" }
