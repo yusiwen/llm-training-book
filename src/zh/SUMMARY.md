@@ -22,3 +22,4 @@
 - [22 · 吞吐与编译](22-throughput-and-compile/index.md)
 - [23 · 采样：温度与 top-p](23-sampling-temperature-top-p/index.md)
 - [24 · 记忆还是泛化](24-memorization-or-generalization/index.md)
+- [25 · 基础模型为什么不能聊天](25-why-a-base-model-cannot-chat/index.md)
