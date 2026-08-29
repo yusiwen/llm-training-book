@@ -1845,3 +1845,123 @@ value = "0.0022"
 kind = "experiment"
 source = "E3.md"
 chapter = "25"
+
+# --- chapter 26 / figure 26-1: the token ids of the E5 template render ---
+[[number]]
+key = "fig_26_1.id.1"
+value = "1"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"
+
+[[number]]
+key = "fig_26_1.id.2"
+value = "2"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"
+
+[[number]]
+key = "fig_26_1.id.285"
+value = "285"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"
+
+[[number]]
+key = "fig_26_1.id.296"
+value = "296"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"
+
+[[number]]
+key = "fig_26_1.id.309"
+value = "309"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"
+
+[[number]]
+key = "fig_26_1.id.316"
+value = "316"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"
+
+[[number]]
+key = "fig_26_1.id.388"
+value = "388"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"
+
+[[number]]
+key = "fig_26_1.id.561"
+value = "561"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"
+
+[[number]]
+key = "fig_26_1.id.651"
+value = "651"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"
+
+[[number]]
+key = "fig_26_1.id.714"
+value = "714"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"
+
+[[number]]
+key = "fig_26_1.id.1975"
+value = "1975"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"
+
+[[number]]
+key = "fig_26_1.id.1979"
+value = "1979"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"
+
+[[number]]
+key = "fig_26_1.id.1983"
+value = "1983"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"
+
+[[number]]
+key = "fig_26_1.id.1984"
+value = "1984"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"
+
+[[number]]
+key = "fig_26_1.id.2008"
+value = "2008"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"
+
+[[number]]
+key = "fig_26_1.id.2030"
+value = "2030"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"
+
+[[number]]
+key = "fig_26_1.id.2033"
+value = "2033"
+kind = "experiment"
+source = "E5.md"
+chapter = "26"

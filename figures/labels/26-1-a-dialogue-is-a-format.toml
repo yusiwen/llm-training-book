@@ -1,0 +1,13 @@
+aria = { en = "the E5 chat template rendered with tok2048: 21 token chips in two turns, each with its piece and id; boundaries BOS 1 / EOS 2, role words spelled out as five pieces each, content three and four pieces", zh = "用 tok2048 渲染的 E5 聊天模板：两轮共 21 个词元块，各带片文本与 id；边界是 BOS 1 / EOS 2，角色词拼成各 5 片，内容分别是 3 片与 4 片" }
+head = { en = "a dialogue is a format", zh = "对话是一种格式" }
+sub = { en = "E5: <s> User: Hi! </s> <s> Assistant: Hello! </s> rendered with tok2048 (vocab 2048, unk 0, bos 1, eos 2)", zh = "E5：<s> User: Hi! </s> <s> Assistant: Hello! </s> 用 tok2048 渲染（词表 2048、unk 0、bos 1、eos 2）" }
+turn1 = { en = "turn 1 — user: 2 boundaries + 5 role pieces + 3 content pieces", zh = "第 1 轮——用户：2 个边界 + 5 个角色片 + 3 个内容片" }
+turn2 = { en = "turn 2 — assistant: 2 boundaries + 5 role pieces + 4 content pieces", zh = "第 2 轮——助手：2 个边界 + 5 个角色片 + 4 个内容片" }
+leg_boundary = { en = "boundary: BOS 1 / EOS 2", zh = "边界：BOS 1 / EOS 2" }
+leg_role = { en = "role marker pieces (User:, Assistant:)", zh = "角色标记片（User:、Assistant:）" }
+leg_content = { en = "content pieces (Hi!, Hello!)", zh = "内容片（Hi!、Hello!）" }
+ids_line = { en = "ids underneath each chip: 1 1975 2033 1984 285 2030 309 1983 2008 2 | 1 388 561 651 714 2030 316 296 1979 2008 2", zh = "每个块下面是对应 id：1 1975 2033 1984 285 2030 309 1983 2008 2 | 1 388 561 651 714 2030 316 296 1979 2008 2" }
+pieces_line = { en = "role words are ordinary pieces: 'User' is ▁ U s er (4), 'Assistant' is ▁A ss ist ant (4)", zh = "角色词是普通片：'User' 是 ▁ U s er（4 片），'Assistant' 是 ▁A ss ist ant（4 片）" }
+total_line = { en = "tokens in the whole render:", zh = "整段渲染的词元数：" }
+share_line = { en = "share of the render spent on the two role markers:", zh = "两个角色标记占整段渲染的比例：" }
+foot_note = { en = "no reserved role tokens in tok2048: roles are text, so the model reads them as words and pays tokens for them", zh = "tok2048 里没有保留的角色词元：角色就是文本，模型把它当词来读，也要为它付词元" }

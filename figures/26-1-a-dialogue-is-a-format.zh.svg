@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-label="用 tok2048 渲染的 E5 聊天模板：两轮共 21 个词元块，各带片文本与 id；边界是 BOS 1 / EOS 2，角色词拼成各 5 片，内容分别是 3 片与 4 片">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">对话是一种格式</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">E5：&lt;s&gt; User: Hi! &lt;/s&gt; &lt;s&gt; Assistant: Hello! &lt;/s&gt; 用 tok2048 渲染（词表 2048、unk 0、bos 1、eos 2）</text>
+<text x="24" y="82" fill="currentColor" font-size="12" opacity="0.9">第 1 轮——用户：2 个边界 + 5 个角色片 + 3 个内容片</text>
+<rect x="24.0" y="92.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.55"/>
+<text x="47.0" y="107.0" fill="currentColor" font-size="11" text-anchor="middle">&lt;s&gt;</text>
+<text x="47.0" y="120.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">1</text>
+<rect x="76.0" y="92.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.26"/>
+<text x="99.0" y="107.0" fill="currentColor" font-size="11" text-anchor="middle">▁</text>
+<text x="99.0" y="120.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">1975</text>
+<rect x="128.0" y="92.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.26"/>
+<text x="151.0" y="107.0" fill="currentColor" font-size="11" text-anchor="middle">U</text>
+<text x="151.0" y="120.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">2033</text>
+<rect x="180.0" y="92.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.26"/>
+<text x="203.0" y="107.0" fill="currentColor" font-size="11" text-anchor="middle">s</text>
+<text x="203.0" y="120.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">1984</text>
+<rect x="232.0" y="92.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.26"/>
+<text x="255.0" y="107.0" fill="currentColor" font-size="11" text-anchor="middle">er</text>
+<text x="255.0" y="120.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">285</text>
+<rect x="284.0" y="92.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.26"/>
+<text x="307.0" y="107.0" fill="currentColor" font-size="11" text-anchor="middle">:</text>
+<text x="307.0" y="120.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">2030</text>
+<rect x="336.0" y="92.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.11"/>
+<text x="359.0" y="107.0" fill="currentColor" font-size="11" text-anchor="middle">▁H</text>
+<text x="359.0" y="120.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">309</text>
+<rect x="388.0" y="92.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.11"/>
+<text x="411.0" y="107.0" fill="currentColor" font-size="11" text-anchor="middle">i</text>
+<text x="411.0" y="120.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">1983</text>
+<rect x="440.0" y="92.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.11"/>
+<text x="463.0" y="107.0" fill="currentColor" font-size="11" text-anchor="middle">!</text>
+<text x="463.0" y="120.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">2008</text>
+<rect x="492.0" y="92.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.55"/>
+<text x="515.0" y="107.0" fill="currentColor" font-size="11" text-anchor="middle">&lt;/s&gt;</text>
+<text x="515.0" y="120.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">2</text>
+<text x="24" y="164" fill="currentColor" font-size="12" opacity="0.9">第 2 轮——助手：2 个边界 + 5 个角色片 + 4 个内容片</text>
+<rect x="24.0" y="174.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.55"/>
+<text x="47.0" y="189.0" fill="currentColor" font-size="11" text-anchor="middle">&lt;s&gt;</text>
+<text x="47.0" y="202.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">1</text>
+<rect x="76.0" y="174.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.26"/>
+<text x="99.0" y="189.0" fill="currentColor" font-size="11" text-anchor="middle">▁A</text>
+<text x="99.0" y="202.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">388</text>
+<rect x="128.0" y="174.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.26"/>
+<text x="151.0" y="189.0" fill="currentColor" font-size="11" text-anchor="middle">ss</text>
+<text x="151.0" y="202.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">561</text>
+<rect x="180.0" y="174.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.26"/>
+<text x="203.0" y="189.0" fill="currentColor" font-size="11" text-anchor="middle">ist</text>
+<text x="203.0" y="202.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">651</text>
+<rect x="232.0" y="174.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.26"/>
+<text x="255.0" y="189.0" fill="currentColor" font-size="11" text-anchor="middle">ant</text>
+<text x="255.0" y="202.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">714</text>
+<rect x="284.0" y="174.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.26"/>
+<text x="307.0" y="189.0" fill="currentColor" font-size="11" text-anchor="middle">:</text>
+<text x="307.0" y="202.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">2030</text>
+<rect x="336.0" y="174.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.11"/>
+<text x="359.0" y="189.0" fill="currentColor" font-size="11" text-anchor="middle">▁He</text>
+<text x="359.0" y="202.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">316</text>
+<rect x="388.0" y="174.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.11"/>
+<text x="411.0" y="189.0" fill="currentColor" font-size="11" text-anchor="middle">ll</text>
+<text x="411.0" y="202.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">296</text>
+<rect x="440.0" y="174.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.11"/>
+<text x="463.0" y="189.0" fill="currentColor" font-size="11" text-anchor="middle">o</text>
+<text x="463.0" y="202.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">1979</text>
+<rect x="492.0" y="174.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.11"/>
+<text x="515.0" y="189.0" fill="currentColor" font-size="11" text-anchor="middle">!</text>
+<text x="515.0" y="202.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">2008</text>
+<rect x="544.0" y="174.0" width="46.0" height="34" rx="3" fill="currentColor" opacity="0.55"/>
+<text x="567.0" y="189.0" fill="currentColor" font-size="11" text-anchor="middle">&lt;/s&gt;</text>
+<text x="567.0" y="202.0" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">2</text>
+<rect x="24.0" y="244.0" width="18" height="14" rx="2" fill="currentColor" opacity="0.55"/>
+<text x="50.0" y="256.0" fill="currentColor" font-size="11" opacity="0.85">边界：BOS 1 / EOS 2</text>
+<rect x="260.0" y="244.0" width="18" height="14" rx="2" fill="currentColor" opacity="0.26"/>
+<text x="286.0" y="256.0" fill="currentColor" font-size="11" opacity="0.85">角色标记片（User:、Assistant:）</text>
+<rect x="496.0" y="244.0" width="18" height="14" rx="2" fill="currentColor" opacity="0.11"/>
+<text x="522.0" y="256.0" fill="currentColor" font-size="11" opacity="0.85">内容片（Hi!、Hello!）</text>
+<path d="M24 286 H736" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.4"/>
+<text x="24" y="308" fill="currentColor" font-size="11" opacity="0.85">每个块下面是对应 id：1 1975 2033 1984 285 2030 309 1983 2008 2 | 1 388 561 651 714 2030 316 296 1979 2008 2</text>
+<text x="24" y="328" fill="currentColor" font-size="11" opacity="0.85">角色词是普通片：'User' 是 ▁ U s er（4 片），'Assistant' 是 ▁A ss ist ant（4 片）</text>
+<text x="24" y="348" fill="currentColor" font-size="11" opacity="0.85">整段渲染的词元数： 21</text>
+<text x="24" y="368" fill="currentColor" font-size="11" opacity="0.85">两个角色标记占整段渲染的比例： 47.6%</text>
+<text x="24" y="390" fill="currentColor" font-size="11" opacity="0.7">tok2048 里没有保留的角色词元：角色就是文本，模型把它当词来读，也要为它付词元</text>
+</svg>

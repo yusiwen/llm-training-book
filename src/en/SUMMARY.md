@@ -23,3 +23,4 @@
 - [23 · Sampling: temperature, top-p](23-sampling-temperature-top-p/index.md)
 - [24 · Memorization or generalization](24-memorization-or-generalization/index.md)
 - [25 · Why a base model cannot chat](25-why-a-base-model-cannot-chat/index.md)
+- [26 · A dialogue is a format](26-a-dialogue-is-a-format/index.md)
