@@ -23,3 +23,4 @@
 - [23 · 采样：温度与 top-p](23-sampling-temperature-top-p/index.md)
 - [24 · 记忆还是泛化](24-memorization-or-generalization/index.md)
 - [25 · 基础模型为什么不能聊天](25-why-a-base-model-cannot-chat/index.md)
+- [26 · 对话是一种格式](26-a-dialogue-is-a-format/index.md)
