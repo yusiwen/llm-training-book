@@ -24,3 +24,4 @@
 - [24 · Memorization or generalization](24-memorization-or-generalization/index.md)
 - [25 · Why a base model cannot chat](25-why-a-base-model-cannot-chat/index.md)
 - [26 · A dialogue is a format](26-a-dialogue-is-a-format/index.md)
+- [27 · Where SFT data comes from](27-where-sft-data-comes-from/index.md)

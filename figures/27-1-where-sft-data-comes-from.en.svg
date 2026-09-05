@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="where SFT data comes from: raw source, filter, instruction pairs; three sources with size and licence — LIMA 1,000 curated human examples, smol-smoltalk 484,570 synthetic rows (apache-2.0), TinyLLM's 5,000 reserved rows (CDLA-Sharing-1.0, phase 2, not run)">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">where SFT data comes from</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">three sources, three sizes, three licences — and one of them is not run here</text>
+<rect x="24" y="66" width="200" height="36" rx="4" fill="currentColor" opacity="0.08"/>
+<text x="124" y="89" fill="currentColor" font-size="12" text-anchor="middle">raw source</text>
+<path d="M230 84 H274" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M268 79 L276 84 L268 89" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<rect x="280" y="66" width="200" height="36" rx="4" fill="currentColor" opacity="0.08"/>
+<text x="380" y="89" fill="currentColor" font-size="12" text-anchor="middle">filter &amp; format</text>
+<path d="M486 84 H530" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M524 79 L532 84 L524 89" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<rect x="536" y="66" width="200" height="36" rx="4" fill="currentColor" opacity="0.08"/>
+<text x="636" y="89" fill="currentColor" font-size="12" text-anchor="middle">instruction pairs</text>
+<rect x="24" y="132" width="232" height="176" rx="6" fill="currentColor" opacity="0.06"/>
+<rect x="24" y="132" width="232" height="176" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+<text x="38" y="158" fill="currentColor" font-size="12" opacity="0.9">LIMA — human curated</text>
+<text x="38" y="196" fill="currentColor" font-size="14">1,000</text>
+<text x="38" y="218" fill="currentColor" font-size="11" opacity="0.75">examples, curated by hand</text>
+<path d="M38 232 H242" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.4"/>
+<text x="38" y="256" fill="currentColor" font-size="11" opacity="0.75">LICENCE</text>
+<text x="38" y="278" fill="currentColor" font-size="12">check the dataset card</text>
+<rect x="264" y="132" width="232" height="176" rx="6" fill="currentColor" opacity="0.06"/>
+<rect x="264" y="132" width="232" height="176" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+<text x="278" y="158" fill="currentColor" font-size="12" opacity="0.9">smol-smoltalk — synthetic</text>
+<text x="278" y="196" fill="currentColor" font-size="14">484,570</text>
+<text x="278" y="218" fill="currentColor" font-size="11" opacity="0.75">rows, teacher-generated</text>
+<path d="M278 232 H482" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.4"/>
+<text x="278" y="256" fill="currentColor" font-size="11" opacity="0.75">LICENCE</text>
+<text x="278" y="278" fill="currentColor" font-size="12">apache</text>
+<rect x="504" y="132" width="232" height="176" rx="6" fill="currentColor" opacity="0.06"/>
+<rect x="504" y="132" width="232" height="176" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+<text x="518" y="158" fill="currentColor" font-size="12" opacity="0.9">TinyLLM — reserved rows</text>
+<text x="518" y="196" fill="currentColor" font-size="14">5,000</text>
+<text x="518" y="218" fill="currentColor" font-size="11" opacity="0.75">rows held for phase 2 (not run)</text>
+<path d="M518 232 H722" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.4"/>
+<text x="518" y="256" fill="currentColor" font-size="11" opacity="0.75">LICENCE</text>
+<text x="518" y="278" fill="currentColor" font-size="12">CDLA-Sharing-1.0 (corpus)</text>
+<text x="24" y="332" fill="currentColor" font-size="11" opacity="0.75">sizes are not comparable: 1,000 curated examples and 484,570 synthetic rows are different design points, not a ranking</text>
+<text x="24" y="352" fill="currentColor" font-size="11" opacity="0.75">the book reports TinyLLM's phase 2 as planned, not measured — nothing in this figure was trained here</text>
+<text x="24" y="372" fill="currentColor" font-size="11" opacity="0.7">sources: LIMA (Zhou et al.); smol-smoltalk card (HuggingFaceTB); TinyLLM README roadmap; licence version in the text</text>
+<text x="24" y="404" fill="currentColor" font-size="11" opacity="0.7">licence is a column, not a footnote: it decides whether the pairs can be shipped with the model</text>
+</svg>

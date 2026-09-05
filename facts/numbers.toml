@@ -1965,3 +1965,40 @@ value = "2033"
 kind = "experiment"
 source = "E5.md"
 chapter = "26"
+
+# --- chapter 27 / figure 27-1: SFT data sources cited in the chapter ---
+[[number]]
+key = "lit.lima.examples"
+value = "1,000"
+kind = "literature"
+source = "Zhou et al. 2023, LIMA: Less Is More for Alignment (arXiv:2305.11206)"
+chapter = "27"
+
+[[number]]
+key = "lit.smoltalk.rows"
+value = "484,570"
+kind = "literature"
+source = "HuggingFaceTB/smol-smoltalk dataset card (arXiv:2502.02737): train 460,341 + test 24,229"
+chapter = "27"
+
+[[number]]
+key = "lit.smoltalk.train"
+value = "460,341"
+kind = "literature"
+source = "HuggingFaceTB/smol-smoltalk dataset card, train split"
+chapter = "27"
+
+# --- chapter 27: the two arXiv identifiers cited in prose ---
+[[number]]
+key = "lit.lima.arxiv"
+value = "2305.11206"
+kind = "literature"
+source = "Zhou et al. 2023, LIMA: Less Is More for Alignment"
+chapter = "27"
+
+[[number]]
+key = "lit.smoltalk.arxiv"
+value = "2502.02737"
+kind = "literature"
+source = "Allal et al. 2025, SmolLM2 / HuggingFaceTB/smol-smoltalk"
+chapter = "27"
