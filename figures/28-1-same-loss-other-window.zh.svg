@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-label="E6 只算回答的损失玩具：五个目标，两个提示目标标 -1（各 0.693147），三个回答目标被计分（1.386294、2.079442、2.772589）；全词元均值 1.524924（困惑度 4.594793）除 5，只算回答均值 2.079442（困惑度 8）除 3；比值 1.363636">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">同一个损失，另一个窗口</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">E6 玩具：p = 1/2、1/2（提示），1/4、1/8、1/16（回答）；labels = -1 把提示掩掉</text>
+<rect x="30" y="64" width="134" height="92" rx="4" fill="currentColor" opacity="0.26"/>
+<text x="97" y="84" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">提示目标</text>
+<text x="97" y="112" fill="currentColor" font-size="14" text-anchor="middle">0.693147</text>
+<text x="97" y="132" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">标签 -1（被排除）</text>
+<text x="97" y="148" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">-log p（纳特）</text>
+<rect x="176" y="64" width="134" height="92" rx="4" fill="currentColor" opacity="0.26"/>
+<text x="243" y="84" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">提示目标</text>
+<text x="243" y="112" fill="currentColor" font-size="14" text-anchor="middle">0.693147</text>
+<text x="243" y="132" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">标签 -1（被排除）</text>
+<text x="243" y="148" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">-log p（纳特）</text>
+<rect x="322" y="64" width="134" height="92" rx="4" fill="currentColor" opacity="0.08"/>
+<text x="389" y="84" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">回答目标</text>
+<text x="389" y="112" fill="currentColor" font-size="14" text-anchor="middle">1.386294</text>
+<text x="389" y="132" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">被计分</text>
+<text x="389" y="148" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">-log p（纳特）</text>
+<rect x="468" y="64" width="134" height="92" rx="4" fill="currentColor" opacity="0.08"/>
+<text x="535" y="84" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">回答目标</text>
+<text x="535" y="112" fill="currentColor" font-size="14" text-anchor="middle">2.079442</text>
+<text x="535" y="132" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">被计分</text>
+<text x="535" y="148" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">-log p（纳特）</text>
+<rect x="614" y="64" width="134" height="92" rx="4" fill="currentColor" opacity="0.08"/>
+<text x="681" y="84" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">回答目标</text>
+<text x="681" y="112" fill="currentColor" font-size="14" text-anchor="middle">2.772589</text>
+<text x="681" y="132" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">被计分</text>
+<text x="681" y="148" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">-log p（纳特）</text>
+<path d="M120 430 H700" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="24" y="190" fill="currentColor" font-size="11" opacity="0.85">被计分目标上 -log p 的均值（纳特每目标）</text>
+<rect x="200" y="292.8" width="150" height="137.2" rx="3" fill="currentColor" opacity="0.36"/>
+<text x="275" y="270.8" fill="currentColor" font-size="13" text-anchor="middle">1.524924</text>
+<text x="275" y="285.8" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.75">4.594793 困惑度</text>
+<text x="275" y="450" fill="currentColor" font-size="12" text-anchor="middle">全词元</text>
+<text x="275" y="468" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.75">5 被计分目标数</text>
+<rect x="470" y="242.9" width="150" height="187.1" rx="3" fill="currentColor" opacity="0.36"/>
+<text x="545" y="220.9" fill="currentColor" font-size="13" text-anchor="middle">2.079442</text>
+<text x="545" y="235.9" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.75">8.000000 困惑度</text>
+<text x="545" y="450" fill="currentColor" font-size="12" text-anchor="middle">只算回答</text>
+<text x="545" y="468" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.75">3 被计分目标数</text>
+<text x="700" y="470" fill="currentColor" font-size="11" text-anchor="end" opacity="0.85">只算回答 / 全词元 = 1.363636</text>
+<text x="24" y="502" fill="currentColor" font-size="11" opacity="0.7">掩码同时离开求和与计数：同样的 -log p，换了个分母（5 → 3）</text>
+</svg>

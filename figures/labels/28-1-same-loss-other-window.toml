@@ -1,0 +1,15 @@
+aria = { en = "E6 response-only loss toy: five targets, two prompt targets labelled -1 (0.693147 each) and three response targets scored (1.386294, 2.079442, 2.772589); all tokens mean 1.524924 (ppl 4.594793) over 5, response only mean 2.079442 (ppl 8) over 3; ratio 1.363636", zh = "E6 只算回答的损失玩具：五个目标，两个提示目标标 -1（各 0.693147），三个回答目标被计分（1.386294、2.079442、2.772589）；全词元均值 1.524924（困惑度 4.594793）除 5，只算回答均值 2.079442（困惑度 8）除 3；比值 1.363636" }
+head = { en = "same loss, other window", zh = "同一个损失，另一个窗口" }
+sub = { en = "E6 toy: p = 1/2, 1/2 (prompt), 1/4, 1/8, 1/16 (response); labels = -1 masks the prompt", zh = "E6 玩具：p = 1/2、1/2（提示），1/4、1/8、1/16（回答）；labels = -1 把提示掩掉" }
+t_prompt = { en = "prompt target", zh = "提示目标" }
+t_resp = { en = "response target", zh = "回答目标" }
+masked = { en = "label -1 (excluded)", zh = "标签 -1（被排除）" }
+scored = { en = "scored", zh = "被计分" }
+neglog = { en = "-log p (nats)", zh = "-log p（纳特）" }
+yaxis = { en = "mean -log p over the scored targets (nats per target)", zh = "被计分目标上 -log p 的均值（纳特每目标）" }
+bar_all = { en = "all tokens", zh = "全词元" }
+bar_resp = { en = "response only", zh = "只算回答" }
+ppl = { en = "ppl", zh = "困惑度" }
+targets = { en = "scored targets", zh = "被计分目标数" }
+ratio = { en = "response-only / all =", zh = "只算回答 / 全词元 =" }
+foot_note = { en = "the mask leaves the sum and the count: same -log p, a different denominator (5 → 3)", zh = "掩码同时离开求和与计数：同样的 -log p，换了个分母（5 → 3）" }
