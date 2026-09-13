@@ -25,3 +25,4 @@
 - [25 · 基础模型为什么不能聊天](25-why-a-base-model-cannot-chat/index.md)
 - [26 · 对话是一种格式](26-a-dialogue-is-a-format/index.md)
 - [27 · SFT 数据从哪里来](27-where-sft-data-comes-from/index.md)
+- [28 · SFT 目标：同一个损失，另一个窗口](28-sft-objective-same-loss-other-window/index.md)
