@@ -48,9 +48,10 @@ feature, not a coincidence: synthetic data can be generated under terms its auth
 *Derived from your own corpus.* TinyLLM's roadmap says it plainly: Phase 2 is "SFT on C-11M using
 template instruction pairs derived from the corpus; the `runs/archive/c11m-v0.1.pt` checkpoint is
 the intended starting point." The source of the pairs is the same TinyStories corpus the base
-model read (chapter 12), transformed by a template into questions and answers — the reserved rows
+model read (chapter 12), transformed by a template into questions and answers — while the reserved rows
 5,000–9,999, {{num:splits.reserved.stories}} stories that pretraining was not allowed to see
-(chapter 13). This is the cheapest option in bytes and the one with the closest link to the book's
+(chapter 13), are kept for the *evaluation* of that fine-tune (the Phase 1 → Phase 2 contract
+in `TinyLLM-plan` PLAN §6), not as its training pairs. This is the cheapest option in bytes and the one with the closest link to the book's
 own evidence; it is also the one with the narrowest range: a story tells you what the model can
 imitate, not that it can answer questions whose answers are nowhere in the corpus (chapter 25's
 knowledge point).
@@ -145,8 +146,8 @@ python3 -c "import json; d=json.load(open('data/manifest.json')); print(d['row_s
 It prints the reserved range and how many rows were skipped; then read the roadmap in `README.md`
 and the mask test in `tests/test_model.py`. The exercise is to decide, on paper: which of the
 three sources in Figure 27-1 would you use for TinyLLM's Phase 2, and what would you check before
-the first step? A defensible answer names the template (chapter 26), the rows (reserved, not
-train), the mask (`labels = -1` on the prompt), the init checkpoint (`--init-from
+the first step? A defensible answer names the template (chapter 26), the pair source (template pairs derived
+from the corpus, not the reserved rows — those are the Phase 2 evaluation set), the mask (`labels = -1` on the prompt), the init checkpoint (`--init-from
 runs/archive/c11m-v0.1.pt`) and the licence of the corpus the pairs were derived from, plus the contamination check.
 
 A little arithmetic to make the choice concrete. {{num:lit.lima.examples}} pairs of about two
@@ -180,8 +181,8 @@ pretraining rows the model already memorised (chapter 24's probe is the check th
 ### Self-check
 
 1. Name the three sources in Figure 27-1 and one property each that the other two do not have.
-2. Why are the {{num:splits.reserved.stories}} reserved rows the right source for Phase 2 pairs and
-   not the 2.7M training rows?
+2. What are the {{num:splits.reserved.stories}} reserved rows kept for, and why must a pair set not
+   be drawn from them?
 3. Which line in `tinyllm/` implements the mask, and which test pins it?
 4. Write the two sums of the formula and say what each one tells you about a schedule.
 5. A colleague proposes LIMA's {{num:lit.lima.examples}} pairs as the Phase 2 dataset. Which

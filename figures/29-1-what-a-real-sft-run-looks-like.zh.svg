@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-label="示意图，未实测：指令对上的 SFT 损失很快下降并变平，而在故事切分上重测的预训练验证损失上升——遗忘">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">一次真实的 SFT 跑起来是什么样</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">一次运行会打印出来的两条曲线的形状；坐标不按比例</text>
+<rect x="24" y="74" width="348" height="258" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="40" y="94" fill="currentColor" font-size="11" opacity="0.85">指令对上的 SFT 损失</text>
+<path d="M64 286 V112 H352" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.7"/>
+<path d="M80 130 C150 210 190 272 260 278 L328 280" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="40" y="308" fill="currentColor" font-size="11" opacity="0.8">先骤降，然后变平——把这些对过拟合是正常的</text>
+<text x="40" y="324" fill="currentColor" font-size="11" opacity="0.6">SFT 步数 →（几个 epoch）</text>
+<rect x="388" y="74" width="348" height="258" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="404" y="94" fill="currentColor" font-size="11" opacity="0.85">微调之后重测的预训练验证损失</text>
+<path d="M428 286 V112 H716" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.7"/>
+<path d="M428 250 C500 242 540 222 610 196 L716 168" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="7 4"/>
+<text x="404" y="308" fill="currentColor" font-size="11" opacity="0.8">上升：SFT 损失看不见它</text>
+<text x="404" y="324" fill="currentColor" font-size="11" opacity="0.6">同一个模型，微调前 → 微调后</text>
+<rect x="247" y="352" width="266" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
+<text x="380" y="372" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.9">示意图——未实测</text>
+<text x="24" y="406" fill="currentColor" font-size="11" opacity="0.7">TinyLLM 还没跑过 SFT：本章引用文献，并把这张图片标注为示意</text>
+</svg>

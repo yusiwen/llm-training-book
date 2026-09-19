@@ -40,8 +40,9 @@ evidence: — (literature)
 
 *从自己的语料派生。* TinyLLM 的路线图说得很直白：第二阶段是“SFT on C-11M using template instruction
 pairs derived from the corpus; the `runs/archive/c11m-v0.1.pt` checkpoint is the intended starting
-point.”。对的来源就是基础模型读过的同一份 TinyStories 语料（第 12 章），经模板变成问题与回答——保留的行
-5,000–9,999，那 {{num:splits.reserved.stories}} 条预训练不许看见的故事（第 13 章）。这是字节上最便宜的
+point.”。对的来源就是基础模型读过的同一份 TinyStories 语料（第 12 章），经模板变成问题与回答——而保留的行 5,000–9,999、那 {{num:splits.reserved.stories}} 条预训练不许
+看见的故事（第 13 章）是留给这次微调**评估**用的（由 `TinyLLM-plan` PLAN §6 的第一阶段→第二阶段
+契约规定），不是它的训练对。这是字节上最便宜的
 选项，也是与本书自身证据联系最紧的选项；同时它的范围最窄：故事能告诉你模型能模仿什么，而不是它能回答答
 案不在语料里的问题（第 25 章的知识点）。
 
@@ -125,7 +126,7 @@ python3 -c "import json; d=json.load(open('data/manifest.json')); print(d['row_s
 
 它印出保留区间的范围与跳过了多少行；然后读 `README.md` 的路线图与 `tests/test_model.py` 里的掩码测试。
 练习是在纸上决定：图 27-1 的三个来源里，你会用哪一个做 TinyLLM 第二阶段，以及第一步之前要查什么？站得
-住的答案会点出模板（第 26 章）、行（保留行，不是 train）、掩码（提示上 `labels = -1`）、初始检查点
+住的答案会点出模板（第 26 章）、对的来源（从语料派生的模板对，而不是保留行——那是第二阶段的评估集）、掩码（提示上 `labels = -1`）、初始检查点
 （`--init-from runs/archive/c11m-v0.1.pt`）以及派生对的语料的许可，再加上污染检查。
 
 一点算术让这个选择更具体。{{num:lit.lima.examples}} 对、每对约两百个回答词元，是二十万个被计分词元——在
@@ -151,7 +152,7 @@ apache-2.0 许可也是它价值的一部分；一份没有写许可的合成集
 ### 自测
 
 1. 说出图 27-1 的三个来源，并各写一条另外两个没有的性质。
-2. 为什么 {{num:splits.reserved.stories}} 行保留行是第二阶段对的正确来源，而不是那 2.7M 训练行？
+2. 那保留区的 {{num:splits.reserved.stories}} 行是为谁留的？为什么对不能从它们里抽？
 3. `tinyllm/` 哪一行实现了掩码？哪个测试把它钉住？
 4. 写出公式里的两个求和，并说明每一个告诉了你日程的什么。
 5. 一位同事提议用 LIMA 的 {{num:lit.lima.examples}} 对作为第二阶段数据集。第 29–30 章计划里的哪个评估

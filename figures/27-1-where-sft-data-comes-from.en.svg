@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="where SFT data comes from: raw source, filter, instruction pairs; three sources with size and licence — LIMA 1,000 curated human examples, smol-smoltalk 484,570 synthetic rows (apache-2.0), TinyLLM's 5,000 reserved rows (CDLA-Sharing-1.0, phase 2, not run)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="where SFT data comes from: raw source, filter, instruction pairs; three sources with size and licence — LIMA 1,000 curated human examples, smol-smoltalk 484,570 synthetic rows (apache-2.0), TinyLLM's 5,000 reserved rows held for phase 2 evaluation (CDLA-Sharing-1.0, not run)">
 <text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">where SFT data comes from</text>
 <text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">three sources, three sizes, three licences — and one of them is not run here</text>
 <rect x="24" y="66" width="200" height="36" rx="4" fill="currentColor" opacity="0.08"/>
@@ -31,7 +31,7 @@
 <rect x="504" y="132" width="232" height="176" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
 <text x="518" y="158" fill="currentColor" font-size="12" opacity="0.9">TinyLLM — reserved rows</text>
 <text x="518" y="196" fill="currentColor" font-size="14">5,000</text>
-<text x="518" y="218" fill="currentColor" font-size="11" opacity="0.75">rows held for phase 2 (not run)</text>
+<text x="518" y="218" fill="currentColor" font-size="11" opacity="0.75">rows held for phase 2 evaluation</text>
 <path d="M518 232 H722" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.4"/>
 <text x="518" y="256" fill="currentColor" font-size="11" opacity="0.75">LICENCE</text>
 <text x="518" y="278" fill="currentColor" font-size="12">CDLA-Sharing-1.0 (corpus)</text>

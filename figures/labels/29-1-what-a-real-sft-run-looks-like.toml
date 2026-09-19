@@ -1,0 +1,11 @@
+aria = { en = "schematic, not measured: the SFT loss on the pairs falls fast and flattens, while the pretraining validation loss re-measured on the story split rises — forgetting", zh = "示意图，未实测：指令对上的 SFT 损失很快下降并变平，而在故事切分上重测的预训练验证损失上升——遗忘" }
+head = { en = "what a real SFT run looks like", zh = "一次真实的 SFT 跑起来是什么样" }
+sub = { en = "the shape of two curves a run will print; no axis is to scale", zh = "一次运行会打印出来的两条曲线的形状；坐标不按比例" }
+left_title = { en = "SFT loss on the instruction pairs", zh = "指令对上的 SFT 损失" }
+left_note = { en = "falls fast, then flattens — overfitting the pairs is normal", zh = "先骤降，然后变平——把这些对过拟合是正常的" }
+right_title = { en = "pretraining val loss, re-measured after the fine-tune", zh = "微调之后重测的预训练验证损失" }
+right_note = { en = "rises: the SFT loss does not see this", zh = "上升：SFT 损失看不见它" }
+x_left = { en = "SFT steps → (a handful of epochs)", zh = "SFT 步数 →（几个 epoch）" }
+x_right = { en = "same model, before → after the fine-tune", zh = "同一个模型，微调前 → 微调后" }
+stamp = { en = "schematic — not measured", zh = "示意图——未实测" }
+foot_note = { en = "TinyLLM has not run SFT: this chapter cites the literature and marks the picture as a cartoon", zh = "TinyLLM 还没跑过 SFT：本章引用文献，并把这张图片标注为示意" }
