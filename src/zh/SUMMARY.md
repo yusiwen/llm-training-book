@@ -26,3 +26,4 @@
 - [26 · 对话是一种格式](26-a-dialogue-is-a-format/index.md)
 - [27 · SFT 数据从哪里来](27-where-sft-data-comes-from/index.md)
 - [28 · SFT 目标：同一个损失，另一个窗口](28-sft-objective-same-loss-other-window/index.md)
+- [29 · 一次真实的 SFT 跑起来是什么样](29-what-a-real-sft-run-shows/index.md)
