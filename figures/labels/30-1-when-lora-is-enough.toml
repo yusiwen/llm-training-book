@@ -1,0 +1,11 @@
+aria = { en = "bar chart comparing trainable weights and AdamW state for full fine-tuning and a low-rank adapter on C-11M; the LoRA bars are a sliver", zh = "条形图：C-11M 上全参微调与低秩适配器的可训练权重和 AdamW 状态对比；LoRA 的条形只是一条细线" }
+head = { en = "full fine-tune vs LoRA on C-11M", zh = "C-11M 上的全参微调与 LoRA" }
+sub = { en = "trainable weights (fp32) and AdamW state on the same base model, in MB", zh = "同一个基座模型上的可训练权重（fp32）与 AdamW 状态，单位 MB" }
+full_head = { en = "full fine-tune — every weight is trainable", zh = "全参微调——每个权重都可训练" }
+lora_head = { en = "LoRA, rank 8 — attention projections only", zh = "LoRA，秩 8——只适配注意力投影矩阵" }
+w_label = { en = "trainable weights", zh = "可训练权重" }
+opt_label = { en = "AdamW state (two moments)", zh = "AdamW 状态（一阶矩、二阶矩）" }
+box_full = { en = "full fine-tune: weights + AdamW state", zh = "全参微调：权重 + AdamW 状态" }
+box_lora = { en = "LoRA, rank 8: weights + AdamW state", zh = "LoRA，秩 8：权重 + AdamW 状态" }
+unit = { en = "MB", zh = "MB" }
+foot_note = { en = "paper arithmetic on configs/c11m.yaml — not a training run", zh = "按 configs/c11m.yaml 手算的账——没有在这里跑过训练" }

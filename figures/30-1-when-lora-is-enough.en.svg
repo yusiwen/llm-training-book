@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-label="bar chart comparing trainable weights and AdamW state for full fine-tuning and a low-rank adapter on C-11M; the LoRA bars are a sliver">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">full fine-tune vs LoRA on C-11M</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">trainable weights (fp32) and AdamW state on the same base model, in MB</text>
+<text x="24" y="76" fill="currentColor" font-size="12" opacity="0.85">full fine-tune — every weight is trainable</text>
+<path d="M250 82 V258" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/>
+<rect x="250" y="88" width="210.0" height="24" rx="3" fill="currentColor" opacity="0.42"/>
+<text x="24" y="104" fill="currentColor" font-size="11" opacity="0.85">trainable weights</text>
+<text x="736" y="104" fill="currentColor" font-size="11" text-anchor="end">43.52 MB</text>
+<rect x="250" y="126" width="420.0" height="24" rx="3" fill="currentColor" opacity="0.22"/>
+<text x="24" y="142" fill="currentColor" font-size="11" opacity="0.85">AdamW state (two moments)</text>
+<text x="736" y="142" fill="currentColor" font-size="11" text-anchor="end">87.04 MB</text>
+<text x="24" y="184" fill="currentColor" font-size="12" opacity="0.85">LoRA, rank 8 — attention projections only</text>
+<rect x="250" y="194" width="2.8" height="24" rx="3" fill="currentColor" opacity="0.42"/>
+<text x="24" y="210" fill="currentColor" font-size="11" opacity="0.85">trainable weights</text>
+<text x="736" y="210" fill="currentColor" font-size="11" text-anchor="end">0.56 MB</text>
+<rect x="250" y="232" width="5.5" height="24" rx="3" fill="currentColor" opacity="0.22"/>
+<text x="24" y="248" fill="currentColor" font-size="11" opacity="0.85">AdamW state (two moments)</text>
+<text x="736" y="248" fill="currentColor" font-size="11" text-anchor="end">1.13 MB</text>
+<rect x="24" y="284" width="348" height="64" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="40" y="308" fill="currentColor" font-size="11" opacity="0.8">full fine-tune: weights + AdamW state</text>
+<text x="40" y="334" fill="currentColor" font-size="14">130.56 MB</text>
+<rect x="388" y="284" width="348" height="64" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="404" y="308" fill="currentColor" font-size="11" opacity="0.8">LoRA, rank 8: weights + AdamW state</text>
+<text x="404" y="334" fill="currentColor" font-size="14">1.69 MB</text>
+<text x="24" y="380" fill="currentColor" font-size="11" opacity="0.7">paper arithmetic on configs/c11m.yaml — not a training run</text>
+</svg>

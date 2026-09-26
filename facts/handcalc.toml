@@ -1654,3 +1654,135 @@ key = "e6.neglog.5"
 value = "2.772589"
 chapter = "28"
 note = "t5 response, p = 1/16"
+
+# --- chapter 30 / figure 30-1: full fine-tune vs LoRA on C-11M (paper arithmetic) --------
+# Shapes from configs/c11m.yaml: d_model 384, n_layer 6, hidden_dim 1,024, tie_embedding so
+# 11,408,256 parameters. LoRA: rank r on the four attention projections (wq, wk, wv, wo) of
+# each block, each 384 x 384; r(d_in + d_out) = 8 x 768 = 6,144 per matrix.
+# MB is 2^20 bytes (the unit the reports use): weights fp32 4 B/param, AdamW 2 moments 8 B/param.
+
+[[calc]]
+key = "lora.c11m.rank"
+value = "8"
+chapter = "30"
+note = "rank r of the worked example"
+
+[[calc]]
+key = "lora.c11m.per_matrix"
+value = "6,144"
+chapter = "30"
+note = "r(d_in + d_out) = 8 x (384 + 384)"
+
+[[calc]]
+key = "lora.c11m.per_layer"
+value = "24,576"
+chapter = "30"
+note = "four attention projections x 6,144"
+
+[[calc]]
+key = "lora.c11m.params"
+value = "147,456"
+chapter = "30"
+note = "6 blocks x 24,576"
+
+[[calc]]
+key = "lora.c11m.share"
+value = "1.29"
+chapter = "30"
+note = "percent of 11,408,256"
+
+[[calc]]
+key = "lora.c11m.w_mb"
+value = "0.56"
+chapter = "30"
+note = "147,456 x 4 B = 589,824 B; also the adapter-only checkpoint"
+
+[[calc]]
+key = "lora.c11m.opt_mb"
+value = "1.13"
+chapter = "30"
+note = "147,456 x 8 B = 1,179,648 B = 1.125 MiB, rounded"
+
+[[calc]]
+key = "lora.c11m.total_mb"
+value = "1.69"
+chapter = "30"
+note = "0.5625 + 1.125 MiB"
+
+[[calc]]
+key = "lora.full.w_mb"
+value = "43.52"
+chapter = "30"
+note = "11,408,256 x 4 B = 43.52 MiB"
+
+[[calc]]
+key = "lora.full.opt_mb"
+value = "87.04"
+chapter = "30"
+note = "11,408,256 x 8 B = 87.04 MiB"
+
+[[calc]]
+key = "lora.full.total_mb"
+value = "130.56"
+chapter = "30"
+note = "43.52 + 87.04 MiB; the measured ckpt.pt is 131 MB"
+
+[[calc]]
+key = "lora.ratio"
+value = "77.37"
+chapter = "30"
+note = "11,408,256 / 147,456 (and the MB ratio)"
+
+[[calc]]
+key = "lora.ckpt_ratio"
+value = "232.9"
+chapter = "30"
+note = "131 MB measured checkpoint / 0.56 MB adapter weights"
+
+[[calc]]
+key = "lora.r4.params"
+value = "73,728"
+chapter = "30"
+note = "rank 4, attention only"
+
+[[calc]]
+key = "lora.r4.share"
+value = "0.65"
+chapter = "30"
+note = "percent of 11,408,256"
+
+[[calc]]
+key = "lora.r16.params"
+value = "294,912"
+chapter = "30"
+note = "rank 16, attention only"
+
+[[calc]]
+key = "lora.r16.share"
+value = "2.59"
+chapter = "30"
+note = "percent of 11,408,256"
+
+[[calc]]
+key = "lora.r32.params"
+value = "589,824"
+chapter = "30"
+note = "rank 32, attention only"
+
+[[calc]]
+key = "lora.r32.share"
+value = "5.17"
+chapter = "30"
+note = "percent of 11,408,256"
+
+[[calc]]
+key = "lora.all.params"
+value = "350,208"
+chapter = "30"
+note = "rank 8 on all seven projections per block (attention + gate/up/down)"
+
+[[calc]]
+key = "lora.all.share"
+value = "3.07"
+chapter = "30"
+note = "percent of 11,408,256"

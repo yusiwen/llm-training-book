@@ -27,3 +27,4 @@
 - [27 · Where SFT data comes from](27-where-sft-data-comes-from/index.md)
 - [28 · SFT objective: same loss, other window](28-sft-objective-same-loss-other-window/index.md)
 - [29 · What a real SFT run shows](29-what-a-real-sft-run-shows/index.md)
+- [30 · When LoRA is enough](30-when-lora-is-enough/index.md)
