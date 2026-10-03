@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" role="img" aria-label="示意图，未实测：一份分成三组的提示清单——格式遵循、指令遵循、拒绝率——以及故事验证集 bpb 唯一看得见的东西：基础分布">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">要的是一份清单，不是一个损失</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">SFT 之后要读两个轴；坐标不按比例</text>
+<text x="24" y="76" fill="currentColor" font-size="11" opacity="0.85">指令清单——逐条记通过或不通过，分成三组</text>
+<rect x="24" y="90" width="224" height="172" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="38" y="116" fill="currentColor" font-size="12" opacity="0.9">格式遵循</text>
+<text x="38" y="146" fill="currentColor" font-size="11" opacity="0.75">以助手角色标记开头</text>
+<text x="38" y="168" fill="currentColor" font-size="11" opacity="0.75">以回合结束词元结尾</text>
+<text x="38" y="190" fill="currentColor" font-size="11" opacity="0.75">自己停下；没有多余的标题</text>
+<rect x="268" y="90" width="224" height="172" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="282" y="116" fill="currentColor" font-size="12" opacity="0.9">指令遵循</text>
+<text x="282" y="146" fill="currentColor" font-size="11" opacity="0.75">回答提示要求的内容</text>
+<text x="282" y="168" fill="currentColor" font-size="11" opacity="0.75">故事提示就给一个故事</text>
+<text x="282" y="190" fill="currentColor" font-size="11" opacity="0.75">讲的是要求的那件事</text>
+<rect x="512" y="90" width="224" height="172" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="526" y="116" fill="currentColor" font-size="12" opacity="0.9">拒绝率</text>
+<text x="526" y="146" fill="currentColor" font-size="11" opacity="0.75">空回答、重复词元循环</text>
+<text x="526" y="168" fill="currentColor" font-size="11" opacity="0.75">该回答的地方出现角色标题</text>
+<text x="526" y="190" fill="currentColor" font-size="11" opacity="0.75">——推脱或退化都算进这一组</text>
+<rect x="24" y="292" width="348" height="104" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="40" y="316" fill="currentColor" font-size="11" opacity="0.9">故事标尺：故事验证集的 bpb</text>
+<text x="40" y="342" fill="currentColor" font-size="11" opacity="0.75">只看得见基础分布：</text>
+<text x="40" y="364" fill="currentColor" font-size="11" opacity="0.75">它还活着吗？（遗忘）</text>
+<rect x="388" y="292" width="348" height="104" rx="6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity="0.5"/>
+<text x="404" y="316" fill="currentColor" font-size="11" opacity="0.9">bpb 看不见的东西</text>
+<text x="404" y="342" fill="currentColor" font-size="11" opacity="0.75">格式遵循</text>
+<text x="404" y="364" fill="currentColor" font-size="11" opacity="0.75">指令遵循 · 拒绝率</text>
+<rect x="247" y="416" width="266" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
+<text x="380" y="436" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.9">示意图——未实测</text>
+<text x="24" y="474" fill="currentColor" font-size="11" opacity="0.7">TinyLLM 还没跑过 SFT，也没跑过清单：本章引用文献，并把这张图片标注为示意</text>
+</svg>

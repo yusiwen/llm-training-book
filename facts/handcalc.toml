@@ -1786,3 +1786,28 @@ key = "lora.all.share"
 value = "3.07"
 chapter = "30"
 note = "percent of 11,408,256"
+
+# --- chapter 31: the proposed 50-prompt checklist (a design, not a run) ---
+[[calc]]
+key = "eval.checklist.prompts"
+value = "50"
+chapter = "31"
+note = "proposed checklist size (20 format + 20 instruction + 10 refusal); design in chapter 31, not a run"
+
+[[calc]]
+key = "eval.checklist.format"
+value = "20"
+chapter = "31"
+note = "format-compliance prompts in the proposed checklist"
+
+[[calc]]
+key = "eval.checklist.instruction"
+value = "20"
+chapter = "31"
+note = "instruction-following prompts in the proposed checklist"
+
+[[calc]]
+key = "eval.checklist.refusal"
+value = "10"
+chapter = "31"
+note = "refusal-rate prompts in the proposed checklist"

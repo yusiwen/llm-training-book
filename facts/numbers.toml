@@ -2002,3 +2002,44 @@ value = "2502.02737"
 kind = "literature"
 source = "Allal et al. 2025, SmolLM2 / HuggingFaceTB/smol-smoltalk"
 chapter = "27"
+
+# --- chapter 31: one-shot held-out test (rows 0-4,999) and the Phase 2 reserved rows ---
+[[number]]
+key = "test.a260k.bpb"
+value = "0.815216"
+kind = "report"
+source = "reports/2026-11-07-test-once.md"
+sha256 = "18105d254e6881d5d46206b2664efc09112865e5aee669c7108ffaa05959bbe2"
+chapter = "31"
+
+[[number]]
+key = "test.c11m.bpb"
+value = "0.440552"
+kind = "report"
+source = "reports/2026-11-07-test-once.md"
+sha256 = "18105d254e6881d5d46206b2664efc09112865e5aee669c7108ffaa05959bbe2"
+chapter = "31"
+
+[[number]]
+key = "test.c11m.loss"
+value = "1.121975"
+kind = "report"
+source = "reports/2026-11-07-test-once.md"
+sha256 = "18105d254e6881d5d46206b2664efc09112865e5aee669c7108ffaa05959bbe2"
+chapter = "31"
+
+[[number]]
+key = "test.a260k.bpb_delta"
+value = "0.006237"
+kind = "report"
+source = "reports/2026-11-07-test-once.md"
+sha256 = "18105d254e6881d5d46206b2664efc09112865e5aee669c7108ffaa05959bbe2"
+chapter = "31"
+
+[[number]]
+key = "test.c11m.bpb_delta"
+value = "0.004122"
+kind = "report"
+source = "reports/2026-11-07-test-once.md"
+sha256 = "18105d254e6881d5d46206b2664efc09112865e5aee669c7108ffaa05959bbe2"
+chapter = "31"

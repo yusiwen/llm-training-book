@@ -1,0 +1,24 @@
+aria = { en = "schematic, not measured: a checklist of prompts in three buckets — format compliance, instruction following, refusal rate — beside the one thing validation bpb on stories can see, the base distribution", zh = "示意图，未实测：一份分成三组的提示清单——格式遵循、指令遵循、拒绝率——以及故事验证集 bpb 唯一看得见的东西：基础分布" }
+head = { en = "a checklist, not a loss", zh = "要的是一份清单，不是一个损失" }
+sub = { en = "after SFT, read two axes; no axis is to scale", zh = "SFT 之后要读两个轴；坐标不按比例" }
+checklist_title = { en = "the instruction checklist — per-item pass/fail, three buckets", zh = "指令清单——逐条记通过或不通过，分成三组" }
+c1_title = { en = "format compliance", zh = "格式遵循" }
+c1_l1 = { en = "begins with the assistant role", zh = "以助手角色标记开头" }
+c1_l2 = { en = "ends with the turn-end token", zh = "以回合结束词元结尾" }
+c1_l3 = { en = "stops on its own; no second header", zh = "自己停下；没有多余的标题" }
+c2_title = { en = "instruction following", zh = "指令遵循" }
+c2_l1 = { en = "answers what the prompt asks", zh = "回答提示要求的内容" }
+c2_l2 = { en = "for a story prompt: a story", zh = "故事提示就给一个故事" }
+c2_l3 = { en = "about the requested subject", zh = "讲的是要求的那件事" }
+c3_title = { en = "refusal rate", zh = "拒绝率" }
+c3_l1 = { en = "empty answer, token loop,", zh = "空回答、重复词元循环" }
+c3_l2 = { en = "role header where the answer", zh = "该回答的地方出现角色标题" }
+c3_l3 = { en = "should be — decline or collapse", zh = "——推脱或退化都算进这一组" }
+sees_title = { en = "the story ruler: val bpb on stories", zh = "故事标尺：故事验证集的 bpb" }
+sees_l1 = { en = "sees only the base distribution:", zh = "只看得见基础分布：" }
+sees_l2 = { en = "did it survive? (forgetting)", zh = "它还活着吗？（遗忘）" }
+blind_title = { en = "what val bpb cannot see", zh = "bpb 看不见的东西" }
+blind_l1 = { en = "format compliance", zh = "格式遵循" }
+blind_l2 = { en = "instruction following · refusal rate", zh = "指令遵循 · 拒绝率" }
+stamp = { en = "schematic — not measured", zh = "示意图——未实测" }
+foot_note = { en = "TinyLLM has not run SFT or a checklist: this chapter cites the literature and marks the picture as a cartoon", zh = "TinyLLM 还没跑过 SFT，也没跑过清单：本章引用文献，并把这张图片标注为示意" }

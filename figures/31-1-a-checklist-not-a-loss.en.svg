@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" role="img" aria-label="schematic, not measured: a checklist of prompts in three buckets — format compliance, instruction following, refusal rate — beside the one thing validation bpb on stories can see, the base distribution">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">a checklist, not a loss</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">after SFT, read two axes; no axis is to scale</text>
+<text x="24" y="76" fill="currentColor" font-size="11" opacity="0.85">the instruction checklist — per-item pass/fail, three buckets</text>
+<rect x="24" y="90" width="224" height="172" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="38" y="116" fill="currentColor" font-size="12" opacity="0.9">format compliance</text>
+<text x="38" y="146" fill="currentColor" font-size="11" opacity="0.75">begins with the assistant role</text>
+<text x="38" y="168" fill="currentColor" font-size="11" opacity="0.75">ends with the turn-end token</text>
+<text x="38" y="190" fill="currentColor" font-size="11" opacity="0.75">stops on its own; no second header</text>
+<rect x="268" y="90" width="224" height="172" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="282" y="116" fill="currentColor" font-size="12" opacity="0.9">instruction following</text>
+<text x="282" y="146" fill="currentColor" font-size="11" opacity="0.75">answers what the prompt asks</text>
+<text x="282" y="168" fill="currentColor" font-size="11" opacity="0.75">for a story prompt: a story</text>
+<text x="282" y="190" fill="currentColor" font-size="11" opacity="0.75">about the requested subject</text>
+<rect x="512" y="90" width="224" height="172" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="526" y="116" fill="currentColor" font-size="12" opacity="0.9">refusal rate</text>
+<text x="526" y="146" fill="currentColor" font-size="11" opacity="0.75">empty answer, token loop,</text>
+<text x="526" y="168" fill="currentColor" font-size="11" opacity="0.75">role header where the answer</text>
+<text x="526" y="190" fill="currentColor" font-size="11" opacity="0.75">should be — decline or collapse</text>
+<rect x="24" y="292" width="348" height="104" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="40" y="316" fill="currentColor" font-size="11" opacity="0.9">the story ruler: val bpb on stories</text>
+<text x="40" y="342" fill="currentColor" font-size="11" opacity="0.75">sees only the base distribution:</text>
+<text x="40" y="364" fill="currentColor" font-size="11" opacity="0.75">did it survive? (forgetting)</text>
+<rect x="388" y="292" width="348" height="104" rx="6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity="0.5"/>
+<text x="404" y="316" fill="currentColor" font-size="11" opacity="0.9">what val bpb cannot see</text>
+<text x="404" y="342" fill="currentColor" font-size="11" opacity="0.75">format compliance</text>
+<text x="404" y="364" fill="currentColor" font-size="11" opacity="0.75">instruction following · refusal rate</text>
+<rect x="247" y="416" width="266" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
+<text x="380" y="436" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.9">schematic — not measured</text>
+<text x="24" y="474" fill="currentColor" font-size="11" opacity="0.7">TinyLLM has not run SFT or a checklist: this chapter cites the literature and marks the picture as a cartoon</text>
+</svg>
