@@ -1811,3 +1811,162 @@ key = "eval.checklist.refusal"
 value = "10"
 chapter = "31"
 note = "refusal-rate prompts in the proposed checklist"
+
+# --- chapter 32: the Bradley-Terry toy on two pairs (a hand calculation, not a run) ----------
+# Pair 1 scores (arbitrary reward units): chosen 1.20, rejected 0.40; pair 2: chosen 0.50,
+# rejected 1.70. Loss = ln(1 + exp(-margin)) = -ln sigma(margin), gradient dL/d(margin) = sigma - 1.
+[[calc]]
+key = "rm.pair1.chosen"
+value = "1.20"
+chapter = "32"
+note = "toy reward score of the chosen response in pair 1 (arbitrary units; a hand calculation)"
+
+[[calc]]
+key = "rm.pair1.rejected"
+value = "0.40"
+chapter = "32"
+note = "toy reward score of the rejected response in pair 1"
+
+[[calc]]
+key = "rm.pair1.margin"
+value = "0.80"
+chapter = "32"
+note = "1.20 - 0.40, the margin delta = r(chosen) - r(rejected) for pair 1"
+
+[[calc]]
+key = "rm.pair1.exp"
+value = "0.449329"
+chapter = "32"
+note = "exp(-0.80), first step of the loss"
+
+[[calc]]
+key = "rm.pair1.denom"
+value = "1.449329"
+chapter = "32"
+note = "1 + exp(-0.80) = 1 / sigma(0.80)"
+
+[[calc]]
+key = "rm.pair1.sigma"
+value = "0.689974"
+chapter = "32"
+note = "sigma(0.80) = 1 / (1 + exp(-0.80)): the model's probability that the chosen response wins"
+
+[[calc]]
+key = "rm.pair1.loss"
+value = "0.371101"
+chapter = "32"
+note = "ln(1 + exp(-0.80)) = -ln sigma(0.80)"
+
+[[calc]]
+key = "rm.pair1.grad"
+value = "-0.310026"
+chapter = "32"
+note = "dL/d(margin) = sigma(0.80) - 1"
+
+[[calc]]
+key = "rm.pair1.push"
+value = "0.310026"
+chapter = "32"
+note = "|dL/d(margin)| for pair 1: the step the chosen score gets up and the rejected down"
+
+[[calc]]
+key = "rm.pair2.chosen"
+value = "0.50"
+chapter = "32"
+note = "toy reward score of the chosen response in pair 2 (the pair the RM ranks the wrong way)"
+
+[[calc]]
+key = "rm.pair2.rejected"
+value = "1.70"
+chapter = "32"
+note = "toy reward score of the rejected response in pair 2"
+
+[[calc]]
+key = "rm.pair2.margin"
+value = "-1.20"
+chapter = "32"
+note = "0.50 - 1.70, a negative margin: the RM prefers the response the human rejected"
+
+[[calc]]
+key = "rm.pair2.exp"
+value = "3.320117"
+chapter = "32"
+note = "exp(1.20), first step of the loss for the negative margin"
+
+[[calc]]
+key = "rm.pair2.denom"
+value = "4.320117"
+chapter = "32"
+note = "1 + exp(1.20) = 1 / sigma(-1.20)"
+
+[[calc]]
+key = "rm.pair2.sigma"
+value = "0.231475"
+chapter = "32"
+note = "sigma(-1.20): the model's probability that the chosen response wins"
+
+[[calc]]
+key = "rm.pair2.loss"
+value = "1.463282"
+chapter = "32"
+note = "ln(1 + exp(1.20)) = -ln sigma(-1.20)"
+
+[[calc]]
+key = "rm.pair2.grad"
+value = "-0.768525"
+chapter = "32"
+note = "dL/d(margin) = sigma(-1.20) - 1"
+
+[[calc]]
+key = "rm.pair2.push"
+value = "0.768525"
+chapter = "32"
+note = "|dL/d(margin)| for pair 2: a wrong-way pair pulls harder than a right-way one"
+
+[[calc]]
+key = "rm.mean.loss"
+value = "0.917192"
+chapter = "32"
+note = "(0.371101 + 1.463282) / 2, the two-pair mean loss"
+
+[[calc]]
+key = "rm.tie.loss"
+value = "0.693147"
+chapter = "32"
+note = "ln 2, the loss at margin 0 (the RM is a coin flip on the pair)"
+
+[[calc]]
+key = "rm.margin2.loss"
+value = "0.126928"
+chapter = "32"
+note = "ln(1 + exp(-2.0)): the loss at margin 2.0, comfortably right"
+
+[[calc]]
+key = "rm.holdout.pairs"
+value = "4"
+chapter = "32"
+note = "toy held-out set: four pairs with margins 2.10, 0.40, -0.90, 1.30 (design in chapter 32)"
+
+[[calc]]
+key = "rm.holdout.correct"
+value = "3"
+chapter = "32"
+note = "of the four held-out pairs, three have a positive margin"
+
+[[calc]]
+key = "rm.holdout.accuracy"
+value = "0.75"
+chapter = "32"
+note = "3 / 4 held-out pair accuracy: the fraction of pairs the RM ranks the right way"
+
+[[calc]]
+key = "rm.head.params"
+value = "385"
+chapter = "32"
+note = "a scalar head on C-11M: d_model 384 + 1 bias"
+
+[[calc]]
+key = "rm.head.share"
+value = "0.0034"
+chapter = "32"
+note = "385 / 11,408,256 as a percent: the head's share of the base parameter count"

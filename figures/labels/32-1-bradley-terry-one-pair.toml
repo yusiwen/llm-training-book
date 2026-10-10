@@ -1,0 +1,10 @@
+aria = { en = "Bradley-Terry pair loss against the margin: the curve falls from above two at a negative margin through 0.693147 at a tie to 0.371101 at margin 0.80; the reversed pair at 1.463282 is marked", zh = "Bradley-Terry 一对偏好对的损失随间隔变化：曲线从负间隔处的两以上，经过平局处的 0.693147，降到间隔 0.80 处的 0.371101；排反的一对在 1.463282 处标出" }
+head = { en = "Bradley–Terry, one preference pair", zh = "Bradley–Terry，一对偏好对" }
+sub = { en = "the pair loss against the margin; the reward model's two toy pairs marked on the curve", zh = "一对偏好对的损失随间隔的变化；曲线上标出本章奖励模型的两对玩具样本" }
+xaxis = { en = "margin Δ = r(chosen) − r(rejected)", zh = "间隔 Δ = r(chosen) − r(rejected)" }
+yaxis = { en = "loss −ln σ(Δ)", zh = "损失 −ln σ(Δ)" }
+tie = { en = "a tie: 0.693147", zh = "平局：0.693147" }
+pt_good = { en = "the pair: 0.80 → 0.371101", zh = "这一对：0.80 → 0.371101" }
+pt_bad = { en = "the reversed pair: 1.463282", zh = "排反的一对：1.463282" }
+foot_note = { en = "hand calculation on a two-pair toy — TinyLLM has no reward model: the curve is the exact pair loss ln(1 + e^−Δ)", zh = "两对玩具样本上的手算——TinyLLM 里没有奖励模型：曲线是精确的成对损失 ln(1 + e^−Δ)" }
+foot_note2 = { en = "the reward model's scale is arbitrary: only the margin Δ — a difference of two scores — enters the loss", zh = "奖励模型的刻度是任意的：进入损失的只有间隔 Δ，即两个得分之差" }
