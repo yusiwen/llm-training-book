@@ -30,3 +30,4 @@
 - [30 · When LoRA is enough](30-when-lora-is-enough/index.md)
 - [31 · Evaluating after SFT](31-evaluating-after-sft/index.md)
 - [32 · The reward model](32-the-reward-model/index.md)
+- [33 · PPO and the KL leash](33-ppo-and-the-kl-leash/index.md)

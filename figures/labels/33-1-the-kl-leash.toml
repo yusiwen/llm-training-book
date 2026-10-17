@@ -1,0 +1,26 @@
+aria = { en = "schematic, not measured: the RLHF loop — the policy generates responses, the reward model scores them, the critic supplies a baseline, and a KL spring ties the policy to the frozen SFT reference", zh = "示意图，未实测：RLHF 循环——策略生成回答，奖励模型打分，评论家给出基线，一条 KL 弹簧把策略和冻结的 SFT 参考模型连在一起" }
+head = { en = "the KL leash", zh = "KL 缰绳" }
+sub = { en = "four models around one PPO update; no axis, no numbers, no scale", zh = "一次 PPO 更新周围的四个模型；没有坐标、没有数字、不按比例" }
+pol_title = { en = "policy π_θ", zh = "策略 π_θ" }
+pol_l1 = { en = "generates the responses", zh = "生成回答" }
+pol_l2 = { en = "the only model the reward trains", zh = "唯一被奖励训练的模型" }
+rm_title = { en = "reward model r_φ", zh = "奖励模型 r_φ" }
+rm_l1 = { en = "scores a whole response", zh = "给整段回答打分" }
+rm_l2 = { en = "frozen — its score is a proxy", zh = "冻结——它给出的分数是一个代理" }
+ref_title = { en = "reference π_ref", zh = "参考模型 π_ref" }
+ref_l1 = { en = "frozen copy of the SFT model", zh = "SFT 模型的冻结副本" }
+ref_l2 = { en = "the anchor of the leash", zh = "缰绳的锚点" }
+adv_title = { en = "advantage + clip", zh = "优势 + 裁剪" }
+adv_l1 = { en = "A_t = return − baseline", zh = "A_t = 回报 − 基线" }
+adv_l2 = { en = "clip the ratio ρ_t", zh = "裁剪比值 ρ_t" }
+crit_title = { en = "critic V_ψ", zh = "评论家 V_ψ" }
+crit_l1 = { en = "predicts the expected return", zh = "预测期望回报" }
+crit_l2 = { en = "supplies the baseline for A_t", zh = "为 A_t 提供基线" }
+spring_title = { en = "KL leash", zh = "KL 缰绳" }
+spring_formula = { en = "β · KL(π_θ ‖ π_ref)", zh = "β · KL(π_θ ‖ π_ref)" }
+arr_responses = { en = "responses y", zh = "回答 y" }
+arr_score = { en = "score", zh = "得分" }
+arr_baseline = { en = "baseline", zh = "基线" }
+arr_update = { en = "PPO update", zh = "PPO 更新" }
+stamp = { en = "schematic — not measured", zh = "示意图——未实测" }
+foot_note = { en = "TinyLLM has no PPO, no critic and no reward model: this picture is a cartoon of the literature, not a run", zh = "TinyLLM 没有 PPO、没有评论家、也没有奖励模型：这张图是文献的示意，不是一次运行" }

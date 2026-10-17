@@ -1970,3 +1970,311 @@ key = "rm.head.share"
 value = "0.0034"
 chapter = "32"
 note = "385 / 11,408,256 as a percent: the head's share of the base parameter count"
+
+# --- chapter 33: PPO clip toy, KL toy and the four-model memory count ---
+
+[[calc]]
+key = "ppo.eps"
+value = "0.2"
+chapter = "33"
+note = "clip range used for the worked toy (a design constant, not a measurement)"
+
+[[calc]]
+key = "ppo.clip.low"
+value = "0.8"
+chapter = "33"
+note = "1 - eps"
+
+[[calc]]
+key = "ppo.clip.high"
+value = "1.2"
+chapter = "33"
+note = "1 + eps"
+
+[[calc]]
+key = "ppo.toy.ratio"
+value = "1.3"
+chapter = "33"
+note = "toy probability ratio pi_new / pi_old for one token"
+
+[[calc]]
+key = "ppo.toy.ratio.clipped"
+value = "1.2"
+chapter = "33"
+note = "ratio 1.3 clipped into [0.8, 1.2]"
+
+[[calc]]
+key = "ppo.toy.adv_pos"
+value = "1.0"
+chapter = "33"
+note = "toy positive advantage"
+
+[[calc]]
+key = "ppo.toy.adv_neg"
+value = "-1.0"
+chapter = "33"
+note = "toy negative advantage"
+
+[[calc]]
+key = "ppo.toy.pos.rA"
+value = "1.3"
+chapter = "33"
+note = "unclipped term r*A = 1.3 * 1.0"
+
+[[calc]]
+key = "ppo.toy.pos.clipA"
+value = "1.2"
+chapter = "33"
+note = "clipped term clip(r)*A = 1.2 * 1.0"
+
+[[calc]]
+key = "ppo.toy.pos.min"
+value = "1.2"
+chapter = "33"
+note = "min(1.3, 1.2): the positive-advantage term is clipped"
+
+[[calc]]
+key = "ppo.toy.neg.rA"
+value = "-1.3"
+chapter = "33"
+note = "unclipped term r*A = 1.3 * (-1.0)"
+
+[[calc]]
+key = "ppo.toy.neg.clipA"
+value = "-1.2"
+chapter = "33"
+note = "clipped term clip(r)*A = 1.2 * (-1.0)"
+
+[[calc]]
+key = "ppo.toy.neg.min"
+value = "-1.3"
+chapter = "33"
+note = "min(-1.3, -1.2): the negative-advantage term is not clipped"
+
+[[calc]]
+key = "ppo.toy.grad_neg"
+value = "-1.0"
+chapter = "33"
+note = "unclipped branch d(rA)/dr = A = -1.0"
+
+[[calc]]
+key = "ppo.toy.low.ratio"
+value = "0.7"
+chapter = "33"
+note = "toy ratio on the other side of the trust region"
+
+[[calc]]
+key = "ppo.toy.low.pos.rA"
+value = "0.7"
+chapter = "33"
+note = "unclipped term 0.7 * 1.0"
+
+[[calc]]
+key = "ppo.toy.low.pos.clipA"
+value = "0.8"
+chapter = "33"
+note = "clipped term 0.8 * 1.0"
+
+[[calc]]
+key = "ppo.toy.low.pos.min"
+value = "0.7"
+chapter = "33"
+note = "min(0.7, 0.8): negative side, positive advantage, not clipped"
+
+[[calc]]
+key = "ppo.toy.low.neg.rA"
+value = "-0.7"
+chapter = "33"
+note = "unclipped term 0.7 * (-1.0)"
+
+[[calc]]
+key = "ppo.toy.low.neg.clipA"
+value = "-0.8"
+chapter = "33"
+note = "clipped term 0.8 * (-1.0)"
+
+[[calc]]
+key = "ppo.toy.low.neg.min"
+value = "-0.8"
+chapter = "33"
+note = "min(-0.7, -0.8): clipped, no reward for pushing further below 0.8"
+
+[[calc]]
+key = "ppo.beta"
+value = "0.1"
+chapter = "33"
+note = "leash strength in the worked KL example"
+
+[[calc]]
+key = "ppo.kl.p1"
+value = "0.50"
+chapter = "33"
+note = "toy policy probability of token 1"
+
+[[calc]]
+key = "ppo.kl.p2"
+value = "0.30"
+chapter = "33"
+note = "toy policy probability of token 2"
+
+[[calc]]
+key = "ppo.kl.p3"
+value = "0.20"
+chapter = "33"
+note = "toy policy probability of token 3"
+
+[[calc]]
+key = "ppo.kl.q1"
+value = "0.40"
+chapter = "33"
+note = "toy reference probability of token 1"
+
+[[calc]]
+key = "ppo.kl.q2"
+value = "0.40"
+chapter = "33"
+note = "toy reference probability of token 2"
+
+[[calc]]
+key = "ppo.kl.q3"
+value = "0.20"
+chapter = "33"
+note = "toy reference probability of token 3"
+
+[[calc]]
+key = "ppo.kl.term1"
+value = "0.111572"
+chapter = "33"
+note = "0.50 * ln(0.50 / 0.40)"
+
+[[calc]]
+key = "ppo.kl.term2"
+value = "-0.086305"
+chapter = "33"
+note = "0.30 * ln(0.30 / 0.40)"
+
+[[calc]]
+key = "ppo.kl.term3"
+value = "0"
+chapter = "33"
+note = "0.20 * ln(1) = 0"
+
+[[calc]]
+key = "ppo.kl.total"
+value = "0.025267"
+chapter = "33"
+note = "KL(policy || reference) over the three-token toy: sum of terms"
+
+[[calc]]
+key = "ppo.kl.penalty"
+value = "0.002527"
+chapter = "33"
+note = "beta * KL = 0.1 * 0.025267"
+
+[[calc]]
+key = "ppo.reward"
+value = "1.0"
+chapter = "33"
+note = "toy reward-model score before the KL penalty"
+
+[[calc]]
+key = "ppo.net"
+value = "0.997473"
+chapter = "33"
+note = "reward minus beta * KL = 1.0 - 0.002527"
+
+[[calc]]
+key = "ppo.logratio1"
+value = "0.223144"
+chapter = "33"
+note = "per-token log ratio ln(0.50 / 0.40)"
+
+[[calc]]
+key = "ppo.logratio2"
+value = "-0.287682"
+chapter = "33"
+note = "per-token log ratio ln(0.30 / 0.40)"
+
+[[calc]]
+key = "ppo.kl.reverse"
+value = "0.025815"
+chapter = "33"
+note = "KL(reference || policy) on the same toy: not equal to KL(policy || reference)"
+
+[[calc]]
+key = "ppo.kl2.p1"
+value = "0.70"
+chapter = "33"
+note = "farther toy policy probability of token 1"
+
+[[calc]]
+key = "ppo.kl2.p2"
+value = "0.20"
+chapter = "33"
+note = "farther toy policy probability of token 2"
+
+[[calc]]
+key = "ppo.kl2.p3"
+value = "0.10"
+chapter = "33"
+note = "farther toy policy probability of token 3"
+
+[[calc]]
+key = "ppo.kl2.term1"
+value = "0.391731"
+chapter = "33"
+note = "0.70 * ln(0.70 / 0.40)"
+
+[[calc]]
+key = "ppo.kl2.term2"
+value = "-0.138629"
+chapter = "33"
+note = "0.20 * ln(0.20 / 0.40)"
+
+[[calc]]
+key = "ppo.kl2.term3"
+value = "-0.069315"
+chapter = "33"
+note = "0.10 * ln(0.10 / 0.20)"
+
+[[calc]]
+key = "ppo.kl2.total"
+value = "0.183787"
+chapter = "33"
+note = "KL(farther policy || reference) over the three-token toy"
+
+[[calc]]
+key = "ppo.kl2.penalty"
+value = "0.018379"
+chapter = "33"
+note = "beta * KL = 0.1 * 0.183787"
+
+[[calc]]
+key = "ppo.kl2.net"
+value = "0.981621"
+chapter = "33"
+note = "reward minus beta * KL for the farther policy = 1.0 - 0.018379"
+
+[[calc]]
+key = "ppo.copy.bytes"
+value = "45,633,024"
+chapter = "33"
+note = "one fp32 copy of C-11M: 11,408,256 parameters * 4 bytes"
+
+[[calc]]
+key = "ppo.copy.mib"
+value = "43.519"
+chapter = "33"
+note = "one fp32 copy in MiB: 45,633,024 / 1,048,576"
+
+[[calc]]
+key = "ppo.four.bytes"
+value = "182,532,096"
+chapter = "33"
+note = "four fp32 copies (policy, reference, reward model, critic): 4 * 45,633,024 bytes"
+
+[[calc]]
+key = "ppo.four.mib"
+value = "174.076"
+chapter = "33"
+note = "four fp32 copies in MiB: 182,532,096 / 1,048,576"
