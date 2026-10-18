@@ -30,3 +30,4 @@
 - [30 · LoRA 什么时候够用](30-when-lora-is-enough/index.md)
 - [31 · SFT 之后怎么评估](31-evaluating-after-sft/index.md)
 - [32 · 奖励模型](32-the-reward-model/index.md)
+- [33 · PPO 与 KL 缰绳](33-ppo-and-the-kl-leash/index.md)
