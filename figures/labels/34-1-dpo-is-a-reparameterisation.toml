@@ -1,0 +1,15 @@
+aria = { en = "hand calculation on a toy: one preference pair through two paths — a reward model scores it, or the policy's own log-ratio to a frozen reference does; both give margin 0.80 and loss 0.371101", zh = "玩具上的手算：同一对偏好对走两条路——要么由奖励模型打分，要么由策略相对冻结参考模型的对数比值；两条路都得到间隔 0.80 与损失 0.371101" }
+head = { en = "DPO is a re-parameterisation", zh = "DPO 是一次重新参数化" }
+sub = { en = "one preference pair, two paths to the same margin; every number is the chapter's toy", zh = "一对偏好对，两条路到达同一个间隔；每个数字都来自本章的玩具" }
+ppo_title = { en = "the PPO path", zh = "PPO 那条路" }
+ppo_l1 = { en = "the policy writes the pair", zh = "策略写出这一对回答" }
+ppo_l2 = { en = "a frozen reward model scores it", zh = "由冻结的奖励模型打分" }
+margin_lbl = { en = "margin r(y_w) − r(y_l)", zh = "间隔 r(y_w) − r(y_l)" }
+dpo_title = { en = "the DPO path", zh = "DPO 这条路" }
+dpo_l1 = { en = "policy and frozen reference", zh = "策略与冻结的参考模型" }
+dpo_l2 = { en = "implicit reward β ln(π_θ/π_ref)", zh = "隐式奖励 β ln(π_θ/π_ref)" }
+margin_lbl2 = { en = "margin β · Δ", zh = "间隔 β · Δ" }
+loss_title = { en = "one pair loss", zh = "同一个成对损失" }
+loss_l2 = { en = "same margin, same loss as the reward-model chapter", zh = "与奖励模型那章相同的间隔、相同的损失" }
+foot_note = { en = "hand calculation on a toy — TinyLLM has no DPO: no preference pairs, no reference copy, no pair loss", zh = "玩具上的手算——TinyLLM 里没有 DPO：没有偏好对、没有参考副本、没有成对损失" }
+foot_note2 = { en = "the paths differ in what is kept: a reward model and a sampler on the left, a frozen reference on the right", zh = "两条路的区别在于保留了什么：左边保留奖励模型和采样循环，右边保留一份冻结的参考模型" }

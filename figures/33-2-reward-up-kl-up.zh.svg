@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" role="img" aria-label="示意图，未实测：策略离参考模型越远，奖励模型的分数越高，而金标准评委的分数先升后降；三个缰绳强度停在三个点上，越过金标准峰值之后就开始奖励破解">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">奖励往上，KL 也往上</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">奖励模型分数与金标准分数随离开参考的距离变化；β 大、中、小三个缰绳强度停在三个点上；没有坐标刻度、没有数字</text>
+<path d="M96 84 V352 H700" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.7"/>
+<text x="398" y="378" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">离开参考模型的距离（KL）</text>
+<text x="42" y="218" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85" transform="rotate(-90 42 218)">分数</text>
+<path d="M307.4 100 V352" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity="0.55"/>
+<circle cx="307.4" cy="164.4" r="4" fill="currentColor" opacity="0.85"/>
+<text x="480" y="100" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">金标准分数见顶之处</text>
+<path d="M96.0 312.4 L106.1 307.1 L116.1 301.2 L126.2 294.6 L136.3 287.3 L146.3 279.5 L156.4 271.1 L166.5 262.2 L176.5 253.0 L186.6 243.4 L196.7 233.7 L206.7 224.0 L216.8 214.5 L226.9 205.3 L236.9 196.7 L247.0 188.7 L257.1 181.7 L267.1 175.7 L277.2 170.8 L287.3 167.3 L297.3 165.1 L307.4 164.4 L317.5 165.1 L327.5 167.3 L337.6 170.8 L347.7 175.7 L357.7 181.7 L367.8 188.7 L377.9 196.7 L387.9 205.3 L398.0 214.5 L408.1 224.0 L418.1 233.7 L428.2 243.4 L438.3 253.0 L448.3 262.2 L458.4 271.1 L468.5 279.5 L478.5 287.3 L488.6 294.6 L498.7 301.2 L508.7 307.1 L518.8 312.4 L528.9 317.1 L538.9 321.2 L549.0 324.7 L559.1 327.7 L569.1 330.3 L579.2 332.4 L589.3 334.2 L599.3 335.7 L609.4 336.9 L619.5 337.9 L629.5 338.6 L639.6 339.3 L649.7 339.7 L659.7 340.1 L669.8 340.4 L679.9 340.6 L689.9 340.8 L700.0 340.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.85"/>
+<path d="M96.0 352.0 L106.1 338.7 L116.1 326.0 L126.2 314.0 L136.3 302.6 L146.3 291.8 L156.4 281.6 L166.5 271.9 L176.5 262.7 L186.6 254.0 L196.7 245.8 L206.7 237.9 L216.8 230.5 L226.9 223.5 L236.9 216.8 L247.0 210.5 L257.1 204.5 L267.1 198.8 L277.2 193.4 L287.3 188.3 L297.3 183.4 L307.4 178.8 L317.5 174.5 L327.5 170.3 L337.6 166.4 L347.7 162.7 L357.7 159.2 L367.8 155.9 L377.9 152.7 L387.9 149.7 L398.0 146.9 L408.1 144.2 L418.1 141.6 L428.2 139.2 L438.3 136.9 L448.3 134.7 L458.4 132.6 L468.5 130.7 L478.5 128.8 L488.6 127.1 L498.7 125.4 L508.7 123.8 L518.8 122.3 L528.9 120.9 L538.9 119.6 L549.0 118.3 L559.1 117.1 L569.1 115.9 L579.2 114.8 L589.3 113.8 L599.3 112.8 L609.4 111.9 L619.5 111.0 L629.5 110.2 L639.6 109.4 L649.7 108.6 L659.7 107.9 L669.8 107.3 L679.9 106.6 L689.9 106.0 L700.0 105.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M112 100 H144" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="152" y="104" fill="currentColor" font-size="11" opacity="0.85">奖励模型分数</text>
+<path d="M112 124 H144" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.85"/>
+<text x="152" y="128" fill="currentColor" font-size="11" opacity="0.85">金标准分数</text>
+<circle cx="273.2" cy="195.5" r="5" fill="currentColor"/>
+<text x="283.2" y="211.5" fill="currentColor" font-size="11" text-anchor="start" opacity="0.9">β 大</text>
+<circle cx="438.5" cy="136.8" r="5" fill="currentColor"/>
+<text x="448.5" y="152.8" fill="currentColor" font-size="11" text-anchor="start" opacity="0.9">β 中</text>
+<circle cx="631.3" cy="110.0" r="5" fill="currentColor"/>
+<text x="641.3" y="102.0" fill="currentColor" font-size="11" text-anchor="start" opacity="0.9">β 小</text>
+<text x="318" y="300" fill="currentColor" font-size="11" opacity="0.9">奖励破解从这里开始</text>
+<rect x="247" y="396" width="266" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
+<text x="380" y="416" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.9">示意图——未实测</text>
+<text x="24" y="456" fill="currentColor" font-size="11" opacity="0.7">TinyLLM 没有奖励模型也没有 PPO 循环：这张图是文献的示意，不是一次运行</text>
+<text x="24" y="478" fill="currentColor" font-size="11" opacity="0.6">越过金标准峰值之后，奖励模型分数继续上升而金标准分数下降：优化器追的是代理指标，不是回答本身</text>
+</svg>

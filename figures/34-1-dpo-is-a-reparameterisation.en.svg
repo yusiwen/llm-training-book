@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-label="hand calculation on a toy: one preference pair through two paths — a reward model scores it, or the policy's own log-ratio to a frozen reference does; both give margin 0.80 and loss 0.371101">
+<defs><marker id="m341" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">DPO is a re-parameterisation</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">one preference pair, two paths to the same margin; every number is the chapter's toy</text>
+<rect x="30" y="76" width="330" height="172" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="46" y="104" fill="currentColor" font-size="12" opacity="0.9">the PPO path</text>
+<text x="46" y="130" fill="currentColor" font-size="11" opacity="0.75">the policy writes the pair</text>
+<text x="46" y="152" fill="currentColor" font-size="11" opacity="0.75">a frozen reward model scores it</text>
+<text x="46" y="204" fill="currentColor" font-size="11" opacity="0.75">margin r(y_w) − r(y_l)</text>
+<text x="46" y="232" fill="currentColor" font-size="13" opacity="0.95">0.80</text>
+<rect x="400" y="76" width="330" height="172" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="416" y="104" fill="currentColor" font-size="12" opacity="0.9">the DPO path</text>
+<text x="416" y="130" fill="currentColor" font-size="11" opacity="0.75">policy and frozen reference</text>
+<text x="416" y="152" fill="currentColor" font-size="11" opacity="0.75">implicit reward β ln(π_θ/π_ref)</text>
+<text x="416" y="204" fill="currentColor" font-size="11" opacity="0.75">margin β · Δ</text>
+<text x="416" y="232" fill="currentColor" font-size="13" opacity="0.95">β Δ = 0.5 × 1.60 = 0.80</text>
+<path d="M195 256 L330 320" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m341)"/>
+<path d="M565 256 L430 320" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m341)"/>
+<rect x="210" y="324" width="340" height="112" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.8"/>
+<text x="226" y="352" fill="currentColor" font-size="12" opacity="0.9">one pair loss</text>
+<text x="226" y="382" fill="currentColor" font-size="13" opacity="0.95">−ln σ(0.80) = 0.371101</text>
+<text x="226" y="408" fill="currentColor" font-size="12" opacity="0.85">σ = 0.689974   push = 0.155013</text>
+<text x="226" y="428" fill="currentColor" font-size="11" opacity="0.7">same margin, same loss as the reward-model chapter</text>
+<text x="24" y="470" fill="currentColor" font-size="11" opacity="0.7">hand calculation on a toy — TinyLLM has no DPO: no preference pairs, no reference copy, no pair loss</text>
+<text x="24" y="492" fill="currentColor" font-size="11" opacity="0.6">the paths differ in what is kept: a reward model and a sampler on the left, a frozen reference on the right</text>
+</svg>

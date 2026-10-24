@@ -31,3 +31,4 @@
 - [31 · Evaluating after SFT](31-evaluating-after-sft/index.md)
 - [32 · The reward model](32-the-reward-model/index.md)
 - [33 · PPO and the KL leash](33-ppo-and-the-kl-leash/index.md)
+- [34 · DPO](34-dpo/index.md)

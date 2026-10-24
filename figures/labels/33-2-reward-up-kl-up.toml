@@ -1,0 +1,15 @@
+aria = { en = "schematic, not measured: the reward-model score rises as the policy moves away from the reference while a gold judge's score peaks and falls; three leash strengths stop at three points, and past the gold peak reward hacking starts", zh = "示意图，未实测：策略离参考模型越远，奖励模型的分数越高，而金标准评委的分数先升后降；三个缰绳强度停在三个点上，越过金标准峰值之后就开始奖励破解" }
+head = { en = "reward up, KL up", zh = "奖励往上，KL 也往上" }
+sub = { en = "reward-model score and a gold score against distance from the reference; three leash strengths — β large, medium, small — stop at three points; no axis, no numbers", zh = "奖励模型分数与金标准分数随离开参考的距离变化；β 大、中、小三个缰绳强度停在三个点上；没有坐标刻度、没有数字" }
+xaxis = { en = "distance from the reference (KL)", zh = "离开参考模型的距离（KL）" }
+yaxis = { en = "score", zh = "分数" }
+proxy = { en = "reward model score", zh = "奖励模型分数" }
+gold = { en = "gold score", zh = "金标准分数" }
+peak = { en = "where the gold score peaks", zh = "金标准分数见顶之处" }
+stop_hi = { en = "β large", zh = "β 大" }
+stop_mid = { en = "β medium", zh = "β 中" }
+stop_lo = { en = "β small", zh = "β 小" }
+hack = { en = "reward hacking starts here", zh = "奖励破解从这里开始" }
+stamp = { en = "schematic — not measured", zh = "示意图——未实测" }
+foot_note = { en = "TinyLLM has no reward model and no PPO loop: this picture is a cartoon of the literature, not a run", zh = "TinyLLM 没有奖励模型也没有 PPO 循环：这张图是文献的示意，不是一次运行" }
+foot_note2 = { en = "past the gold peak the reward-model score keeps rising while the gold score falls: the optimiser chases the proxy, not the answers", zh = "越过金标准峰值之后，奖励模型分数继续上升而金标准分数下降：优化器追的是代理指标，不是回答本身" }

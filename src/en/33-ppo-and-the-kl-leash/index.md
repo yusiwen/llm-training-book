@@ -72,6 +72,15 @@ step away from the SFT distribution cost something, so only moves that gain rewa
 they cost in distance are worth taking. It is a safety valve, and it is also the thing that keeps
 the model speaking like a language model.
 
+Figure 33-2 draws that trade: the reward model's score rises with distance while a gold score falls.
+
+<figure>
+{{#include ../../../figures/33-2-reward-up-kl-up.en.svg}}
+</figure>
+
+Figure 33-2 · reward up, KL up — three leash strengths and where reward hacking starts;
+**schematic — not measured**
+
 ## The formula
 
 The whole objective of RLHF from preferences is one line:
