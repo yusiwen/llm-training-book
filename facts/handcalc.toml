@@ -2662,3 +2662,197 @@ key = "dpo.holdout.step"
 value = "0.125"
 chapter = "34"
 note = "one flipped held-out pair moves the accuracy by 1 / 8"
+
+# --- chapter 35: GRPO group-normalised advantage, clip toy and model count (a hand calculation, not a run) ---
+
+[[calc]]
+key = "grpo.r1"
+value = "1"
+chapter = "35"
+note = "reward of the first answer in the toy group: passes the checker"
+
+[[calc]]
+key = "grpo.r2"
+value = "0"
+chapter = "35"
+note = "reward of the second answer: fails"
+
+[[calc]]
+key = "grpo.r3"
+value = "0"
+chapter = "35"
+note = "reward of the third answer: fails"
+
+[[calc]]
+key = "grpo.r4"
+value = "0"
+chapter = "35"
+note = "reward of the fourth answer: fails"
+
+[[calc]]
+key = "grpo.mean"
+value = "0.25"
+chapter = "35"
+note = "group mean of (1, 0, 0, 0)"
+
+[[calc]]
+key = "grpo.dev1"
+value = "0.75"
+chapter = "35"
+note = "deviation of the passing answer: 1 - 0.25"
+
+[[calc]]
+key = "grpo.dev2"
+value = "-0.25"
+chapter = "35"
+note = "deviation of each failing answer: 0 - 0.25"
+
+[[calc]]
+key = "grpo.std.sample"
+value = "0.5"
+chapter = "35"
+note = "sample std (n-1) of the four deviations"
+
+[[calc]]
+key = "grpo.std.pop"
+value = "0.433013"
+chapter = "35"
+note = "population std (n) of the four deviations"
+
+[[calc]]
+key = "grpo.adv1"
+value = "1.5"
+chapter = "35"
+note = "advantage of the passing answer, n-1 convention: 0.75 / 0.5"
+
+[[calc]]
+key = "grpo.adv2"
+value = "-0.5"
+chapter = "35"
+note = "advantage of each failing answer, n-1 convention: -0.25 / 0.5"
+
+[[calc]]
+key = "grpo.adv.sum"
+value = "0.0"
+chapter = "35"
+note = "the four group-normalised advantages sum to zero"
+
+[[calc]]
+key = "grpo.adv.pop1"
+value = "1.732051"
+chapter = "35"
+note = "advantage of the passing answer, n convention: 0.75 / 0.433013"
+
+[[calc]]
+key = "grpo.adv.pop2"
+value = "-0.57735"
+chapter = "35"
+note = "advantage of each failing answer, n convention"
+
+[[calc]]
+key = "grpo.adv.ratio"
+value = "1.154701"
+chapter = "35"
+note = "adv.pop1 / adv1: the same step is 1.154701 times larger under the n convention"
+
+[[calc]]
+key = "grpo.flat.mean"
+value = "1.0"
+chapter = "35"
+note = "mean of the flat group (1, 1, 1, 1)"
+
+[[calc]]
+key = "grpo.flat.std"
+value = "0.0"
+chapter = "35"
+note = "std of the flat group: division by zero, guarded to zero advantage"
+
+[[calc]]
+key = "grpo.flat.adv"
+value = "0.0"
+chapter = "35"
+note = "advantage of every answer in the flat group"
+
+[[calc]]
+key = "grpo.step.pos.rA"
+value = "1.95"
+chapter = "35"
+note = "rho*A = 1.3 * 1.5"
+
+[[calc]]
+key = "grpo.step.pos.clipA"
+value = "1.8"
+chapter = "35"
+note = "clip(1.3)*A = 1.2 * 1.5"
+
+[[calc]]
+key = "grpo.step.pos.min"
+value = "1.8"
+chapter = "35"
+note = "min(rho*A, clip(rho)*A) for rho 1.3, A 1.5: clipped"
+
+[[calc]]
+key = "grpo.step.neg.rA"
+value = "-0.65"
+chapter = "35"
+note = "rho*A = 1.3 * (-0.5)"
+
+[[calc]]
+key = "grpo.step.neg.clipA"
+value = "-0.6"
+chapter = "35"
+note = "clip(1.3)*A = 1.2 * (-0.5)"
+
+[[calc]]
+key = "grpo.step.neg.min"
+value = "-0.65"
+chapter = "35"
+note = "min for rho 1.3, A -0.5: unclipped"
+
+[[calc]]
+key = "grpo.step.low.pos.rA"
+value = "1.05"
+chapter = "35"
+note = "rho*A = 0.7 * 1.5"
+
+[[calc]]
+key = "grpo.step.low.pos.clipA"
+value = "1.2"
+chapter = "35"
+note = "clip(0.7)*A = 0.8 * 1.5"
+
+[[calc]]
+key = "grpo.step.low.pos.min"
+value = "1.05"
+chapter = "35"
+note = "min for rho 0.7, A 1.5: unclipped (pulled back)"
+
+[[calc]]
+key = "grpo.step.low.neg.rA"
+value = "-0.35"
+chapter = "35"
+note = "rho*A = 0.7 * (-0.5)"
+
+[[calc]]
+key = "grpo.step.low.neg.clipA"
+value = "-0.4"
+chapter = "35"
+note = "clip(0.7)*A = 0.8 * (-0.5)"
+
+[[calc]]
+key = "grpo.step.low.neg.min"
+value = "-0.4"
+chapter = "35"
+note = "min for rho 0.7, A -0.5: clipped"
+
+[[calc]]
+key = "grpo.three.bytes"
+value = "136,899,072"
+chapter = "35"
+note = "three fp32 copies of C-11M (policy, reference, reward model): 3 * 45,633,024 bytes"
+
+[[calc]]
+key = "grpo.three.mib"
+value = "130.557"
+chapter = "35"
+note = "three fp32 copies in MiB: 136,899,072 / 1,048,576"

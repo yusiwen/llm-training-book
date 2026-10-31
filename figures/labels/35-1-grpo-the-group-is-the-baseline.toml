@@ -1,0 +1,28 @@
+aria = { en = "schematic, not measured: GRPO samples a group of answers to one prompt, a checker scores each, the group mean and standard deviation turn the scores into advantages, and those enter the clipped surrogate with a KL leash; the critic and the learned reward model are gone", zh = "示意图，未实测：GRPO 对同一条提示采样一组回答，一个检查器逐个打分，组的均值与标准差把分数变成优势，再送进带 KL 缰绳的裁剪替代目标；评论家和学出来的奖励模型都去掉了" }
+head = { en = "GRPO: the group is the baseline", zh = "GRPO：组就是基线" }
+sub = { en = "one prompt, a group of answers, a program for a reward", zh = "一条提示、一组回答、一个程序当奖励" }
+models_head = { en = "the four models of PPO \u2014 two of them are gone", zh = "PPO 的四个模型——其中两个已经去掉" }
+pol_t = { en = "the policy \u03c0_\u03b8", zh = "策略 \u03c0_\u03b8" }
+pol_l = { en = "trained; writes the group", zh = "被训练；写出这一组" }
+ref_t = { en = "the frozen reference", zh = "冻结的参考模型" }
+ref_l = { en = "anchors the KL leash", zh = "锚住 KL 缰绳" }
+cr_t = { en = "critic V_\u03c8", zh = "评论家 V_\u03c8" }
+cr_l = { en = "gone: no value model", zh = "去掉了：没有价值模型" }
+rm_t = { en = "reward model", zh = "奖励模型" }
+rm_l = { en = "gone: a checker instead", zh = "去掉了：改用一个检查器" }
+step_head = { en = "one GRPO step", zh = "一步 GRPO" }
+prompt_t = { en = "one prompt q", zh = "一条提示 q" }
+prompt_l1 = { en = "sample a group", zh = "采样一组回答" }
+prompt_l2 = { en = "the old policy writes G answers", zh = "旧策略写出 G 个回答" }
+check_t = { en = "a checker scores each", zh = "一个检查器逐个打分" }
+check_l1 = { en = "math answer or code tests", zh = "数学答案或代码测试" }
+check_l2 = { en = "pass or fail", zh = "通过或失败" }
+stat_t = { en = "group statistics", zh = "组内统计" }
+stat_l1 = { en = "mean and spread of the r_i", zh = "r_i 的均值与离散程度" }
+stat_l2 = { en = "A_i = (r_i \u2212 mean) / std", zh = "A_i = (r_i \u2212 均值) / 标准差" }
+obj_t = { en = "the clipped surrogate, unchanged from PPO", zh = "裁剪替代目标，与 PPO 相同" }
+obj_l1 = { en = "min(\u03c1_i A_i, clip(\u03c1_i) A_i) \u2212 \u03b2 KL to the frozen reference", zh = "min(\u03c1_i A_i, clip(\u03c1_i) A_i) \u2212 \u03b2 KL（相对冻结的参考模型）" }
+obj_l2 = { en = "ratio \u03c1_i = \u03c0_\u03b8(o_i|q) / \u03c0_old(o_i|q)", zh = "比值 \u03c1_i = \u03c0_\u03b8(o_i|q) / \u03c0_old(o_i|q)" }
+stamp = { en = "schematic \u2014 not measured", zh = "示意图——未实测" }
+foot1 = { en = "no critic: the group mean is the baseline; no reward model: a program is the reward", zh = "没有评论家：组的均值就是基线；没有奖励模型：程序就是奖励" }
+foot2 = { en = "TinyLLM has no GRPO: no rollouts, no checker, no critic, no reward model", zh = "TinyLLM 没有 GRPO：没有 rollout、没有检查器、没有评论家、没有奖励模型" }

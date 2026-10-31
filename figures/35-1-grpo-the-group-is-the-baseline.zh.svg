@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" role="img" aria-label="示意图，未实测：GRPO 对同一条提示采样一组回答，一个检查器逐个打分，组的均值与标准差把分数变成优势，再送进带 KL 缰绳的裁剪替代目标；评论家和学出来的奖励模型都去掉了">
+<defs><marker id="m351" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">GRPO：组就是基线</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">一条提示、一组回答、一个程序当奖励</text>
+<text x="24" y="78" fill="currentColor" font-size="11" opacity="0.7">PPO 的四个模型——其中两个已经去掉</text>
+<rect x="24" y="88" width="168" height="62" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="36" y="112" fill="currentColor" font-size="12" opacity="0.9">策略 π_θ</text>
+<text x="36" y="134" fill="currentColor" font-size="11" opacity="0.75">被训练；写出这一组</text>
+<rect x="200" y="88" width="168" height="62" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="212" y="112" fill="currentColor" font-size="12" opacity="0.9">冻结的参考模型</text>
+<text x="212" y="134" fill="currentColor" font-size="11" opacity="0.75">锚住 KL 缰绳</text>
+<rect x="376" y="88" width="168" height="62" rx="6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity="0.45"/>
+<text x="388" y="112" fill="currentColor" font-size="12" opacity="0.45">评论家 V_ψ</text>
+<text x="388" y="134" fill="currentColor" font-size="11" opacity="0.45">去掉了：没有价值模型</text>
+<rect x="552" y="88" width="168" height="62" rx="6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity="0.45"/>
+<text x="564" y="112" fill="currentColor" font-size="12" opacity="0.45">奖励模型</text>
+<text x="564" y="134" fill="currentColor" font-size="11" opacity="0.45">去掉了：改用一个检查器</text>
+<text x="24" y="180" fill="currentColor" font-size="11" opacity="0.7">一步 GRPO</text>
+<rect x="24" y="192" width="190" height="112" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="36" y="216" fill="currentColor" font-size="12" opacity="0.9">一条提示 q</text>
+<text x="36" y="238" fill="currentColor" font-size="11" opacity="0.75">采样一组回答</text>
+<text x="36" y="258" fill="currentColor" font-size="11" opacity="0.75">旧策略写出 G 个回答</text>
+<rect x="256" y="192" width="210" height="112" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="268" y="216" fill="currentColor" font-size="12" opacity="0.9">一个检查器逐个打分</text>
+<text x="268" y="238" fill="currentColor" font-size="11" opacity="0.75">数学答案或代码测试</text>
+<text x="268" y="258" fill="currentColor" font-size="11" opacity="0.75">通过或失败</text>
+<rect x="506" y="192" width="230" height="112" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="518" y="216" fill="currentColor" font-size="12" opacity="0.9">组内统计</text>
+<text x="518" y="238" fill="currentColor" font-size="11" opacity="0.75">r_i 的均值与离散程度</text>
+<text x="518" y="258" fill="currentColor" font-size="11" opacity="0.75">A_i = (r_i − 均值) / 标准差</text>
+<path d="M214 248 H252" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m351)"/>
+<path d="M466 248 H502" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m351)"/>
+<path d="M621 304 V332" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m351)"/>
+<rect x="24" y="338" width="712" height="96" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.8"/>
+<text x="40" y="364" fill="currentColor" font-size="12" opacity="0.9">裁剪替代目标，与 PPO 相同</text>
+<text x="40" y="392" fill="currentColor" font-size="13" opacity="0.95">min(ρ_i A_i, clip(ρ_i) A_i) − β KL（相对冻结的参考模型）</text>
+<text x="40" y="416" fill="currentColor" font-size="11" opacity="0.75">比值 ρ_i = π_θ(o_i|q) / π_old(o_i|q)</text>
+<rect x="247" y="452" width="266" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
+<text x="380" y="472" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.9">示意图——未实测</text>
+<text x="24" y="512" fill="currentColor" font-size="11" opacity="0.7">没有评论家：组的均值就是基线；没有奖励模型：程序就是奖励</text>
+<text x="24" y="534" fill="currentColor" font-size="11" opacity="0.6">TinyLLM 没有 GRPO：没有 rollout、没有检查器、没有评论家、没有奖励模型</text>
+</svg>

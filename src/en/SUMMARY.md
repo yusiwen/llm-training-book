@@ -32,3 +32,4 @@
 - [32 · The reward model](32-the-reward-model/index.md)
 - [33 · PPO and the KL leash](33-ppo-and-the-kl-leash/index.md)
 - [34 · DPO](34-dpo/index.md)
+- [35 · GRPO and verifiable rewards](35-grpo-and-verifiable-rewards/index.md)
