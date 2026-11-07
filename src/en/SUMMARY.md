@@ -33,3 +33,4 @@
 - [33 · PPO and the KL leash](33-ppo-and-the-kl-leash/index.md)
 - [34 · DPO](34-dpo/index.md)
 - [35 · GRPO and verifiable rewards](35-grpo-and-verifiable-rewards/index.md)
+- [36 · The post-training map](36-the-post-training-map/index.md)

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 652" role="img" aria-label="schematic, not measured: the post-training map — three layers stacked on one base model. Supervised fine-tuning imitates, preference scoring ranks two answers, verifiable rewards check an answer with a program. Each layer lists what it needs, what it can fix, what it cannot fix and what it costs; distillation feeds a stronger teacher's outputs back into the SFT layer">
+<defs><marker id="m361" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<text x="24" y="28" fill="currentColor" font-size="14" opacity="0.9">the post-training map</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">one base model, three layers: each fixes one gap and leaves the next for the layer below</text>
+<rect x="24" y="64" width="680" height="112" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+<path d="M150 72 V168" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+<text x="36" y="92" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">SFT</text>
+<text x="36" y="112" fill="currentColor" font-size="11" opacity="0.75">imitate</text>
+<text x="36" y="144" fill="currentColor" font-size="11" opacity="0.65">cost: text pairs</text>
+<text x="36" y="160" fill="currentColor" font-size="11" opacity="0.65">one model, same loss</text>
+<text x="160" y="86" fill="currentColor" font-size="11" opacity="0.6">needs</text>
+<text x="160" y="110" fill="currentColor" font-size="11" opacity="0.85">instruction–response pairs</text>
+<text x="160" y="128" fill="currentColor" font-size="11" opacity="0.85">a chat template with roles</text>
+<text x="160" y="146" fill="currentColor" font-size="11" opacity="0.85">a label mask on the prompt</text>
+<text x="344" y="86" fill="currentColor" font-size="11" opacity="0.6">goal — what it can fix</text>
+<text x="344" y="110" fill="currentColor" font-size="11" opacity="0.85">the format: roles, turn ends</text>
+<text x="344" y="128" fill="currentColor" font-size="11" opacity="0.85">when to stop, how to answer</text>
+<text x="344" y="146" fill="currentColor" font-size="11" opacity="0.85">the style of a reply</text>
+<text x="528" y="86" fill="currentColor" font-size="11" opacity="0.6">limit — what it cannot fix</text>
+<text x="528" y="110" fill="currentColor" font-size="11" opacity="0.85">no new facts it never saw</text>
+<text x="528" y="128" fill="currentColor" font-size="11" opacity="0.85">no notion of a right answer</text>
+<text x="528" y="146" fill="currentColor" font-size="11" opacity="0.85">fluent is not the same as true</text>
+<rect x="24" y="200" width="680" height="112" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+<path d="M150 208 V304" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+<text x="36" y="228" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">preference</text>
+<text x="36" y="248" fill="currentColor" font-size="11" opacity="0.75">score</text>
+<text x="36" y="280" fill="currentColor" font-size="11" opacity="0.65">cost: pair lists</text>
+<text x="36" y="296" fill="currentColor" font-size="11" opacity="0.65">two or more copies</text>
+<text x="160" y="222" fill="currentColor" font-size="11" opacity="0.6">needs</text>
+<text x="160" y="246" fill="currentColor" font-size="11" opacity="0.85">pairs: chosen, rejected</text>
+<text x="160" y="264" fill="currentColor" font-size="11" opacity="0.85">the same chat template</text>
+<text x="160" y="282" fill="currentColor" font-size="11" opacity="0.85">a frozen reference copy</text>
+<text x="344" y="222" fill="currentColor" font-size="11" opacity="0.6">goal — what it can fix</text>
+<text x="344" y="246" fill="currentColor" font-size="11" opacity="0.85">prefer the better of two</text>
+<text x="344" y="264" fill="currentColor" font-size="11" opacity="0.85">climb a score (PPO), or fit</text>
+<text x="344" y="282" fill="currentColor" font-size="11" opacity="0.85">the pair itself (DPO)</text>
+<text x="528" y="222" fill="currentColor" font-size="11" opacity="0.6">limit — what it cannot fix</text>
+<text x="528" y="246" fill="currentColor" font-size="11" opacity="0.85">a judge is another guess</text>
+<text x="528" y="264" fill="currentColor" font-size="11" opacity="0.85">reward hacking at the edge</text>
+<text x="528" y="282" fill="currentColor" font-size="11" opacity="0.85">cannot check truth</text>
+<rect x="24" y="336" width="680" height="112" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+<path d="M150 344 V440" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+<text x="36" y="364" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">RLVR</text>
+<text x="36" y="384" fill="currentColor" font-size="11" opacity="0.75">verify</text>
+<text x="36" y="416" fill="currentColor" font-size="11" opacity="0.65">cost: G samples</text>
+<text x="36" y="432" fill="currentColor" font-size="11" opacity="0.65">plus a checker</text>
+<text x="160" y="358" fill="currentColor" font-size="11" opacity="0.6">needs</text>
+<text x="160" y="382" fill="currentColor" font-size="11" opacity="0.85">a checker: a program,</text>
+<text x="160" y="400" fill="currentColor" font-size="11" opacity="0.85">not a model</text>
+<text x="160" y="418" fill="currentColor" font-size="11" opacity="0.85">a group of answers per prompt</text>
+<text x="344" y="358" fill="currentColor" font-size="11" opacity="0.6">goal — what it can fix</text>
+<text x="344" y="382" fill="currentColor" font-size="11" opacity="0.85">truth where a program checks</text>
+<text x="344" y="400" fill="currentColor" font-size="11" opacity="0.85">math answers, code tests</text>
+<text x="344" y="418" fill="currentColor" font-size="11" opacity="0.85">a measurable pass rate</text>
+<text x="528" y="358" fill="currentColor" font-size="11" opacity="0.6">limit — what it cannot fix</text>
+<text x="528" y="382" fill="currentColor" font-size="11" opacity="0.85">only as good as the checker</text>
+<text x="528" y="400" fill="currentColor" font-size="11" opacity="0.85">no checker, no reward</text>
+<text x="528" y="418" fill="currentColor" font-size="11" opacity="0.85">open-ended text is out</text>
+<path d="M364 176 V196" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m361)"/>
+<path d="M364 312 V332" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m361)"/>
+<rect x="24" y="472" width="680" height="76" rx="6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.8"/>
+<text x="36" y="496" fill="currentColor" font-size="12" opacity="0.9">distillation / synthetic data — plugs into the top layer</text>
+<text x="36" y="518" fill="currentColor" font-size="11" opacity="0.8">a stronger teacher's outputs become SFT pairs (the synthetic source)</text>
+<text x="36" y="536" fill="currentColor" font-size="11" opacity="0.8">a run's own checker-passed answers become next round's pairs</text>
+<path d="M704 510 H724 V120 H708" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#m361)"/>
+<rect x="247" y="564" width="266" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
+<text x="380" y="584" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.9">schematic — not measured</text>
+<text x="24" y="620" fill="currentColor" font-size="11" opacity="0.7">the base model is the floor: its loss has no term for obeying</text>
+<text x="24" y="640" fill="currentColor" font-size="11" opacity="0.6">TinyLLM has no post-training code yet: the contract adds only SFT</text>
+</svg>

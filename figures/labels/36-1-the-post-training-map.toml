@@ -1,0 +1,51 @@
+aria = { en = "schematic, not measured: the post-training map — three layers stacked on one base model. Supervised fine-tuning imitates, preference scoring ranks two answers, verifiable rewards check an answer with a program. Each layer lists what it needs, what it can fix, what it cannot fix and what it costs; distillation feeds a stronger teacher's outputs back into the SFT layer", zh = "示意图，未实测：后训练地图——一个基础模型上叠三层。监督微调负责模仿，偏好打分给两个回答排序，可验证的奖励用一个程序检查答案。每一层列出它需要什么、能修什么、修不了什么、代价是什么；蒸馏把更强老师的输出送回 SFT 层" }
+head = { en = "the post-training map", zh = "后训练地图" }
+sub = { en = "one base model, three layers: each fixes one gap and leaves the next for the layer below", zh = "一个基础模型，三层：每层补上一个缺口，把下一个留给下面一层" }
+t1 = { en = "SFT", zh = "监督微调" }
+v1 = { en = "imitate", zh = "模仿" }
+c1a = { en = "cost: text pairs", zh = "代价：文本对" }
+c1b = { en = "one model, same loss", zh = "一个模型，同一个损失" }
+n_head = { en = "needs", zh = "需要" }
+g_head = { en = "goal — what it can fix", zh = "目标——能修什么" }
+l_head = { en = "limit — what it cannot fix", zh = "极限——修不了什么" }
+n1a = { en = "instruction–response pairs", zh = "指令—回答对" }
+n1b = { en = "a chat template with roles", zh = "带角色的对话模板" }
+n1c = { en = "a label mask on the prompt", zh = "在提示上盖一层标签掩码" }
+g1a = { en = "the format: roles, turn ends", zh = "格式：角色、回合结束符" }
+g1b = { en = "when to stop, how to answer", zh = "何时停下、怎么回答" }
+g1c = { en = "the style of a reply", zh = "回答的风格" }
+l1a = { en = "no new facts it never saw", zh = "加不进它没见过的知识" }
+l1b = { en = "no notion of a right answer", zh = "没有\"正确答案\"这个概念" }
+l1c = { en = "fluent is not the same as true", zh = "顺口不等于正确" }
+t2 = { en = "preference", zh = "偏好" }
+v2 = { en = "score", zh = "打分" }
+c2a = { en = "cost: pair lists", zh = "代价：比较对" }
+c2b = { en = "two or more copies", zh = "两份或更多副本" }
+n2a = { en = "pairs: chosen, rejected", zh = "偏好对：选中的、被拒的" }
+n2b = { en = "the same chat template", zh = "同一个对话模板" }
+n2c = { en = "a frozen reference copy", zh = "一份冻结的参考副本" }
+g2a = { en = "prefer the better of two", zh = "在两个回答里偏向更好的" }
+g2b = { en = "climb a score (PPO), or fit", zh = "爬一个分数（PPO），或直接拟合" }
+g2c = { en = "the pair itself (DPO)", zh = "这对数据本身（DPO）" }
+l2a = { en = "a judge is another guess", zh = "裁判也只是另一个猜测" }
+l2b = { en = "reward hacking at the edge", zh = "到边缘时奖励会被钻空子" }
+l2c = { en = "cannot check truth", zh = "验不了真值" }
+t3 = { en = "RLVR", zh = "RLVR" }
+v3 = { en = "verify", zh = "验证" }
+c3a = { en = "cost: G samples", zh = "代价：G 个采样" }
+c3b = { en = "plus a checker", zh = "再加一个检查器" }
+n3a = { en = "a checker: a program,", zh = "检查器：一个程序，" }
+n3b = { en = "not a model", zh = "不是模型" }
+n3c = { en = "a group of answers per prompt", zh = "每条提示的一组回答" }
+g3a = { en = "truth where a program checks", zh = "程序能验的地方才有真值" }
+g3b = { en = "math answers, code tests", zh = "数学答案、代码测试" }
+g3c = { en = "a measurable pass rate", zh = "可测量的通过率" }
+l3a = { en = "only as good as the checker", zh = "上限就是这个检查器" }
+l3b = { en = "no checker, no reward", zh = "没有检查器就没有奖励" }
+l3c = { en = "open-ended text is out", zh = "开放式的文本用不上" }
+d_head = { en = "distillation / synthetic data — plugs into the top layer", zh = "蒸馏 / 合成数据——插在最上面一层" }
+d_l1 = { en = "a stronger teacher's outputs become SFT pairs (the synthetic source)", zh = "更强老师的输出变成 SFT 数据对（合成数据的来源）" }
+d_l2 = { en = "a run's own checker-passed answers become next round's pairs", zh = "这一轮自己通过检查器的回答，变成下一轮的数据对" }
+stamp = { en = "schematic — not measured", zh = "示意图——未实测" }
+foot1 = { en = "the base model is the floor: its loss has no term for obeying", zh = "基础模型是地板：它的损失里没有一项要求听话" }
+foot2 = { en = "TinyLLM has no post-training code yet: the contract adds only SFT", zh = "TinyLLM 还没有后训练代码：合同只增加了 SFT" }
