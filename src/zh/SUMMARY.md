@@ -33,3 +33,4 @@
 - [33 · PPO 与 KL 缰绳](33-ppo-and-the-kl-leash/index.md)
 - [34 · DPO：不用奖励模型的偏好学习](34-dpo/index.md)
 - [35 · GRPO 与可验证的奖励](35-grpo-and-verifiable-rewards/index.md)
+- [36 · 后训练地图](36-the-post-training-map/index.md)

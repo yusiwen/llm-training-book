@@ -93,10 +93,10 @@ with data a better model — or a verified round — produced.
 
 ## The formula
 
-Every objective in Part VII is one line with one switch. The left bracket is the cross-entropy
-of chapter 4 with chapter 28's mask; the right bracket is the term only the upper layers add.
+Every objective in Part VII is one line with one switch. The first term is the cross-entropy of
+chapter 4 with chapter 28's mask; the second term is what only the upper layers add.
 
-$$ \mathcal{L}_{\text{post}}(\theta) = \underbrace{-\frac{1}{N}\sum_{i=1}^{N}\frac{1}{|T_i|}\sum_{t \in T_i} \log \pi_\theta\big(y_{i,t} \mid x_i, y_{i,<t}\big)}_{\text{chapters 4 and 28: one loss; the mask decides } T_i} \;+\; \underbrace{\mathbf{1}[\text{layer} \ge \text{preference}]\,\mathcal{R}(\theta)}_{\text{zero for SFT and distillation}} $$
+$$ L_{\text{post}}(\theta) = \underset{\text{chapters 4 and 28: one loss; the mask decides } T_i}{-\frac{1}{N}\sum_{i=1}^{N}\frac{1}{|T_i|}\sum_{t \in T_i} \log \pi_\theta\big(y_{i,t} \mid x_i, y_{i,<t}\big)} \quad + \quad \underset{\text{zero for SFT and distillation}}{\mathbf{1}[\text{layer} \ge \text{preference}] \cdot \mathcal{R}(\theta)} $$
 
 Read every symbol. $\theta$ is the weights being trained; $N$ is the number of training pairs;
 $x_i$ is a prompt, $y_i$ its target answer, and $T_i$ the set of positions the mask keeps — every
