@@ -2043,3 +2043,139 @@ kind = "report"
 source = "reports/2026-11-07-test-once.md"
 sha256 = "18105d254e6881d5d46206b2664efc09112865e5aee669c7108ffaa05959bbe2"
 chapter = "31"
+
+# --- chapter 13: the one-shot test report, split row boundaries ---
+[[number]]
+key = "test.a260k.loss"
+value = "1.582209"
+kind = "report"
+source = "reports/2026-11-07-test-once.md"
+sha256 = "18105d254e6881d5d46206b2664efc09112865e5aee669c7108ffaa05959bbe2"
+chapter = "13"
+note = "A-260K one-shot test loss (nats/token)"
+
+[[number]]
+key = "test.a260k.ppl"
+value = "4.865694"
+kind = "report"
+source = "reports/2026-11-07-test-once.md"
+sha256 = "18105d254e6881d5d46206b2664efc09112865e5aee669c7108ffaa05959bbe2"
+chapter = "13"
+note = "A-260K one-shot test perplexity"
+
+[[number]]
+key = "test.c11m.ppl"
+value = "3.070913"
+kind = "report"
+source = "reports/2026-11-07-test-once.md"
+sha256 = "18105d254e6881d5d46206b2664efc09112865e5aee669c7108ffaa05959bbe2"
+chapter = "13"
+note = "C-11M one-shot test perplexity"
+
+[[number]]
+key = "test.c11m.tokens"
+value = "1,100,097"
+kind = "report"
+source = "reports/2026-11-07-test-once.md"
+sha256 = "18105d254e6881d5d46206b2664efc09112865e5aee669c7108ffaa05959bbe2"
+chapter = "13"
+note = "test rows tokenized with tok2048"
+
+[[number]]
+key = "test.a260k.scored_targets"
+value = "1,438,197"
+kind = "report"
+source = "reports/2026-11-07-test-once.md"
+sha256 = "18105d254e6881d5d46206b2664efc09112865e5aee669c7108ffaa05959bbe2"
+chapter = "13"
+note = "A-260K scored targets on test rows"
+
+[[number]]
+key = "test.c11m.scored_targets"
+value = "1,094,958"
+kind = "report"
+source = "reports/2026-11-07-test-once.md"
+sha256 = "18105d254e6881d5d46206b2664efc09112865e5aee669c7108ffaa05959bbe2"
+chapter = "13"
+note = "C-11M scored targets on test rows"
+
+[[number]]
+key = "test.a260k.windows"
+value = "5,332"
+kind = "report"
+source = "reports/2026-11-07-test-once.md"
+sha256 = "18105d254e6881d5d46206b2664efc09112865e5aee669c7108ffaa05959bbe2"
+chapter = "13"
+note = "A-260K evaluation windows on test rows"
+
+[[number]]
+key = "test.c11m.windows"
+value = "5,139"
+kind = "report"
+source = "reports/2026-11-07-test-once.md"
+sha256 = "18105d254e6881d5d46206b2664efc09112865e5aee669c7108ffaa05959bbe2"
+chapter = "13"
+note = "C-11M evaluation windows on test rows"
+
+[[number]]
+key = "splits.test.end"
+value = "4,999"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "13"
+note = "last test row (0-4,999)"
+
+[[number]]
+key = "splits.reserved.start"
+value = "5,000"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "13"
+note = "first reserved row (5,000-9,999)"
+
+[[number]]
+key = "splits.reserved.end"
+value = "9,999"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "13"
+note = "last reserved row (5,000-9,999)"
+
+[[number]]
+key = "splits.val.start"
+value = "10,000"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "13"
+note = "first val row (10,000-19,999)"
+
+[[number]]
+key = "splits.val.end"
+value = "19,999"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "13"
+note = "last val row (10,000-19,999)"
+
+[[number]]
+key = "splits.train.start"
+value = "20,000"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "13"
+note = "first train row (20,000+)"
+
+[[number]]
+key = "splits.train.end"
+value = "2,732,633"
+kind = "report"
+source = "reports/2026-03-21-splits.md"
+sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
+chapter = "13"
+note = "last train row (20,000-2,732,633)"

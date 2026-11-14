@@ -1,0 +1,18 @@
+aria = { en = "touched once: train rows are read throughout, validation rows decide every selection, test rows 0-4,999 are opened once; beneath it val and test bpb for A-260K (0.808979 to 0.815216, delta 0.006237) and C-11M (0.436430 to 0.440552, delta 0.004122), with the 0.70 gate", zh = "只碰一次：训练行从头读到尾，验证行参与每一次选择，测试行 0–4,999 只打开一次；下面是 A-260K 与 C-11M 的验证与测试 bpb（0.808979→0.815216，差 0.006237；0.436430→0.440552，差 0.004122），以及 0.70 的那道门" }
+head = { en = "touched once: the test block was scored once, at the end", zh = "只碰一次：测试块只在最后被打过一次分" }
+sub = { en = "top: three reads of the file; bottom: what the one opening said, val bpb beside test bpb", zh = "上：对这份文件的三次读取；下：那一次打开说了什么，验证 bpb 与测试 bpb 并排" }
+train_title = { en = "training set", zh = "训练集" }
+train_note = { en = "read throughout", zh = "从头读到尾" }
+val_title = { en = "validation set", zh = "验证集" }
+val_note = { en = "read per checkpoint, decides", zh = "每个检查点都读，做取舍" }
+test_title = { en = "test set", zh = "测试集" }
+test_note = { en = "opened once, scored once", zh = "只打开一次，只打一次分" }
+res_head = { en = "what the one opening said: validation bpb beside test bpb", zh = "那一次打开的结果：验证 bpb 与测试 bpb 并排" }
+res_sub = { en = "bits per byte, lower is better; the gap is small and positive", zh = "每字节比特，越低越好；差距很小且为正" }
+m1 = { en = "A-260K", zh = "A-260K" }
+m2 = { en = "C-11M", zh = "C-11M" }
+val_name = { en = "val", zh = "验证" }
+test_name = { en = "test", zh = "测试" }
+bpb = { en = "bpb", zh = "bpb" }
+gate_label = { en = "gate", zh = "门" }
+foot_note = { en = "selection used the validation rows; the test rows were never used for tuning, and rows 5,000-9,999 were never read", zh = "选择只用验证行；测试行从未用于调参，第 5,000–9,999 行从未被读过" }

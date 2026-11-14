@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-label="touched once: train rows are read throughout, validation rows decide every selection, test rows 0-4,999 are opened once; beneath it val and test bpb for A-260K (0.808979 to 0.815216, delta 0.006237) and C-11M (0.436430 to 0.440552, delta 0.004122), with the 0.70 gate">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">touched once: the test block was scored once, at the end</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">top: three reads of the file; bottom: what the one opening said, val bpb beside test bpb</text>
+<rect x="24" y="70" width="216" height="80" rx="6" fill="none" stroke="currentColor" stroke-width="1.0" opacity="0.55" stroke-dasharray="5 4"/>
+<text x="38" y="94" fill="currentColor" font-size="12" opacity="0.9">training set</text>
+<text x="38" y="116" fill="currentColor" font-size="11" opacity="0.85">20,000+</text>
+<text x="38" y="136" fill="currentColor" font-size="11" opacity="0.7">read throughout</text>
+<rect x="272" y="70" width="216" height="80" rx="6" fill="none" stroke="currentColor" stroke-width="1.0" opacity="0.55" stroke-dasharray="5 4"/>
+<text x="286" y="94" fill="currentColor" font-size="12" opacity="0.9">validation set</text>
+<text x="286" y="116" fill="currentColor" font-size="11" opacity="0.85">10,000–19,999</text>
+<text x="286" y="136" fill="currentColor" font-size="11" opacity="0.7">read per checkpoint, decides</text>
+<rect x="520" y="70" width="216" height="80" rx="6" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
+<text x="534" y="94" fill="currentColor" font-size="12" opacity="0.9">test set</text>
+<text x="534" y="116" fill="currentColor" font-size="11" opacity="0.85">0–4,999</text>
+<text x="534" y="136" fill="currentColor" font-size="11" opacity="0.7">opened once, scored once</text>
+<path d="M240 110 H272" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7"/><path d="M266 106 L272 110 L266 114" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+<path d="M488 110 H520" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7"/><path d="M514 106 L520 110 L514 114" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+<text x="40" y="186" fill="currentColor" font-size="12" opacity="0.9">what the one opening said: validation bpb beside test bpb</text>
+<text x="40" y="206" fill="currentColor" font-size="11" opacity="0.7">bits per byte, lower is better; the gap is small and positive</text>
+<text x="24" y="300" fill="currentColor" font-size="12" opacity="0.9">A-260K</text>
+<rect x="100" y="246.7" width="56" height="113.3" rx="2" fill="currentColor" opacity="0.35"/>
+<text x="128" y="238.7" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.9">0.808979</text>
+<text x="128" y="378" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.75">val</text>
+<rect x="168" y="245.9" width="56" height="114.1" rx="2" fill="currentColor" opacity="0.55"/>
+<text x="196" y="237.9" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.9">0.815216</text>
+<text x="196" y="378" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.75">test</text>
+<text x="256" y="300" fill="currentColor" font-size="11" opacity="0.85">Δ +0.006237 bpb</text>
+<text x="380" y="300" fill="currentColor" font-size="12" opacity="0.9">C-11M</text>
+<rect x="456" y="298.9" width="56" height="61.1" rx="2" fill="currentColor" opacity="0.35"/>
+<text x="484" y="290.9" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.9">0.436430</text>
+<text x="484" y="378" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.75">val</text>
+<rect x="524" y="298.3" width="56" height="61.7" rx="2" fill="currentColor" opacity="0.55"/>
+<text x="552" y="290.3" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.9">0.440552</text>
+<text x="552" y="378" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.75">test</text>
+<text x="612" y="300" fill="currentColor" font-size="11" opacity="0.85">Δ +0.004122 bpb</text>
+<path d="M40 360 H720" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M40 262.0 H720" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity="0.7"/>
+<text x="720" y="254.0" fill="currentColor" font-size="11" text-anchor="end" opacity="0.85">gate 0.70</text>
+<text x="24" y="400" fill="currentColor" font-size="11" opacity="0.7">selection used the validation rows; the test rows were never used for tuning, and rows 5,000-9,999 were never read</text>
+</svg>

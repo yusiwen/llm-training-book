@@ -12,6 +12,7 @@
 - [10 · Learning rate and a sweep](10-learning-rate-and-a-sweep/index.md)
 - [11 · Overfitting and dropout](11-overfitting-and-dropout/index.md)
 - [12 · The corpus and its templates](12-the-corpus-and-its-templates/index.md)
+- [13 · Splits and the one-shot test](13-splits-and-the-one-shot-test/index.md)
 - [14 · From .txt to .bin](14-from-txt-to-bin/index.md)
 - [16 · Attention and the causal mask](16-attention-and-the-causal-mask/index.md)
 - [17 · RoPE: relative position](17-rope-relative-position/index.md)

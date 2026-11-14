@@ -1,0 +1,13 @@
+aria = { en = "the row map of the 2,732,634-row gpt4-clean file: test rows 0-4,999, reserved rows 5,000-9,999, val rows 10,000-19,999, train rows 20,000-2,732,633, with the first 20,000 rows enlarged", zh = "2,732,634 行 gpt4-clean 文件的行图：测试集第 0–4,999 行、保留行 5,000–9,999、验证集 10,000–19,999、训练集 20,000–2,732,633 行；最前面的 20,000 行被放大" }
+head = { en = "the row map: four disjoint ranges, frozen before training", zh = "行图：四段互不重叠的行范围，在训练之前就冻住" }
+sub = { en = "one parquet file, split by row index; the top bar is the whole file, the lower bar is the head enlarged", zh = "一个 parquet 文件按行号切分；上面一条是整份文件，下面一条是最前面那一段的放大" }
+whole_title = { en = "the whole file", zh = "整份文件" }
+rows_word = { en = "rows", zh = "行" }
+train_name = { en = "training set", zh = "训练集" }
+stories = { en = "stories", zh = "篇故事" }
+zoomed_title = { en = "zoomed: the first", zh = "放大：文件最前面的" }
+test_name = { en = "test set", zh = "测试集" }
+reserved_name = { en = "reserved", zh = "保留行" }
+val_name = { en = "validation set", zh = "验证集" }
+untouched = { en = "untouched", zh = "从未读取" }
+foot_note = { en = "the whole evaluation apparatus sits in the first 20,000 of 2,732,634 rows; Phase 2 gets the reserved block as its own untouched stories", zh = "整套评估装置只占 2,732,634 行里最前面的 20,000 行；保留行留给第二阶段，作为它自己从未被读过的故事" }

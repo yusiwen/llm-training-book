@@ -2856,3 +2856,27 @@ key = "grpo.three.mib"
 value = "130.557"
 chapter = "35"
 note = "three fp32 copies in MiB: 136,899,072 / 1,048,576"
+
+[[calc]]
+key = "splits.row.origin"
+value = "0"
+chapter = "13"
+note = "row index origin of the parquet file; the four ranges start at row 0"
+
+[[calc]]
+key = "splits.head.rows"
+value = "20,000"
+chapter = "13"
+note = "test 5,000 + reserved 5,000 + val 10,000 rows at the head of the file"
+
+[[calc]]
+key = "splits.head.share"
+value = "0.73"
+chapter = "13"
+note = "20,000 / 2,732,634 as a percent"
+
+[[calc]]
+key = "splits.train.share"
+value = "99.27"
+chapter = "13"
+note = "2,712,634 / 2,732,634 as a percent"
