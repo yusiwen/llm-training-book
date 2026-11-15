@@ -12,6 +12,7 @@
 - [10 · 学习率与一次扫参](10-learning-rate-and-a-sweep/index.md)
 - [11 · 过拟合与 dropout](11-overfitting-and-dropout/index.md)
 - [12 · 语料与它的模板](12-the-corpus-and-its-templates/index.md)
+- [13 · 切分与只考一次的测试](13-splits-and-the-one-shot-test/index.md)
 - [14 · 从 .txt 到 .bin](14-from-txt-to-bin/index.md)
 - [16 · 注意力与因果掩码](16-attention-and-the-causal-mask/index.md)
 - [17 · RoPE：相对位置](17-rope-relative-position/index.md)
