@@ -1,0 +1,35 @@
+aria = { en = "the gate as a chain: ruff, pytest (62 passed, 4 skipped), the determinism smoke (final loss 4.853927 in 9.34 s), the config hash the run prints, and the report, with the failure each link catches written under it", zh = "闸门是一条链：ruff、pytest（62 通过，4 跳过）、确定性的 smoke（最后一次损失 4.853927，耗时 9.34 秒）、运行打印的 config hash、以及报告；每一环下面写着它坏了会是什么样" }
+head = { en = "the gate: one script, five links, one exit code", zh = "这道闸门：一个脚本，五环相扣，一个退出码" }
+sub = { en = "verify.sh runs its three checks in order, then the run prints its own hash, then the report quotes both", zh = "verify.sh 按顺序跑完三步检查，然后运行打印自己的哈希，最后报告把两者都引下来" }
+ruff_title = { en = "ruff", zh = "ruff" }
+ruff_sub = { en = "style", zh = "代码风格" }
+ruff_val = { en = "clean", zh = "干净" }
+ruff_sub2 = { en = "style check", zh = "风格检查" }
+ruff_f1 = { en = "an unused import", zh = "有多余的导入" }
+ruff_f2 = { en = "or a syntax slip", zh = "或有语法错误" }
+pytest_title = { en = "pytest", zh = "pytest" }
+pytest_sub = { en = "the suite", zh = "测试套件" }
+passed_word = { en = "passed", zh = "通过" }
+skipped_word = { en = "skipped", zh = "跳过" }
+pytest_f1 = { en = "an invariant broke", zh = "某条不变式破了" }
+pytest_f2 = { en = "(hash or shape)", zh = "（哈希或形状）" }
+smoke_title = { en = "smoke", zh = "smoke" }
+smoke_sub = { en = "tiny CPU run, twice", zh = "CPU 小跑两次" }
+wall_word = { en = "s wall", zh = "秒" }
+smoke_f1 = { en = "runs disagree", zh = "两次结果不一致" }
+smoke_f2 = { en = "or the loss is nan", zh = "或损失是 nan" }
+hash_title = { en = "config hash", zh = "config hash" }
+hash_sub = { en = "identity", zh = "身份" }
+hash_val = { en = "CONFIG_HASH", zh = "CONFIG_HASH" }
+hash_sub2 = { en = "from the run", zh = "由运行打印" }
+hash_f1 = { en = "a knob changed", zh = "改了某个旋钮" }
+hash_f2 = { en = "since the report", zh = "报告里就对不上" }
+report_title = { en = "report", zh = "报告" }
+report_sub = { en = "receipts", zh = "凭证" }
+report_val = { en = "four hashes", zh = "四个哈希" }
+report_sub2 = { en = "with each number", zh = "配在每个数字旁" }
+report_f1 = { en = "no hash beside", zh = "数字旁边没有" }
+report_f2 = { en = "a number", zh = "哈希就不算凭证" }
+gate_label = { en = "the gate: three checks, in order, until one fails", zh = "闸门：三步检查，依次通过，直到有一环断掉" }
+receipt_label = { en = "the receipt: quoted in the report", zh = "凭证：写进报告的那几行" }
+foot_note = { en = "only the smoke runs the training loop; the hashes are what a report prints beside its numbers", zh = "只有 smoke 这一环会真的跑训练循环；哈希是报告配在每个数字旁边的东西" }

@@ -2880,3 +2880,21 @@ key = "splits.train.share"
 value = "99.27"
 chapter = "13"
 note = "2,712,634 / 2,732,634 as a percent"
+
+[[calc]]
+key = "gate.smoke.diff"
+value = "0.000000"
+chapter = "15"
+note = "4.853927 - 4.853927: the two FINAL_LOSS values verify.sh compares"
+
+[[calc]]
+key = "gate.tolerance"
+value = "0.000001"
+chapter = "15"
+note = "the tolerance in verify.sh, abs(a - b) < 1e-6 (strict), written as a decimal"
+
+[[calc]]
+key = "gate.smoke.gb10_delta"
+value = "0.000081"
+chapter = "15"
+note = "4.854008 (GB10 smoke) - 4.853927 (CPU gate smoke): the sixth-decimals gap across devices"

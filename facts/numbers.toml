@@ -2179,3 +2179,50 @@ source = "reports/2026-03-21-splits.md"
 sha256 = "538a338d82e478f1ab77d0b276898dd15e8de60d7598f3726403ae5537910864"
 chapter = "13"
 note = "last train row (20,000-2,732,633)"
+
+# --- the gate: verify.sh on a clean clone and on the full checkout (chapter 15) ---------------
+
+[[number]]
+key = "gate.v0_1.tests_passed"
+value = "62"
+kind = "report"
+source = "reports/gate-v0.1.md"
+sha256 = "1223d580ee0ce6ada28075fb278651acdb1c5099fcfb9b76d998455c5c8cc381"
+chapter = "15"
+note = "clean-clone verify.sh: 62 passed"
+
+[[number]]
+key = "gate.v0_1.tests_skipped"
+value = "4"
+kind = "report"
+source = "reports/gate-v0.1.md"
+sha256 = "1223d580ee0ce6ada28075fb278651acdb1c5099fcfb9b76d998455c5c8cc381"
+chapter = "15"
+note = "clean-clone verify.sh: 4 skipped (no data split, no transformers, no checkpoint, no tok512 data)"
+
+[[number]]
+key = "gate.v0_1.smoke_loss"
+value = "4.853927"
+kind = "report"
+source = "reports/gate-v0.1.md"
+sha256 = "1223d580ee0ce6ada28075fb278651acdb1c5099fcfb9b76d998455c5c8cc381"
+chapter = "15"
+note = "determinism smoke: 4.853927/4.853927 (20 CPU steps, seed 0, twice)"
+
+[[number]]
+key = "gate.v0_1.wall_seconds"
+value = "9.34"
+kind = "report"
+source = "reports/gate-v0.1.md"
+sha256 = "1223d580ee0ce6ada28075fb278651acdb1c5099fcfb9b76d998455c5c8cc381"
+chapter = "15"
+note = "clean-clone verify.sh wall time (GB10 CPU)"
+
+[[number]]
+key = "gate.clean_clone.manifest_files"
+value = "22"
+kind = "report"
+source = "reports/2026-10-17-gate.md"
+sha256 = "cfa787aa405f304587263398aa5bbca90fd278915dcec8c1f0663eb69faeaaec"
+chapter = "15"
+note = "manifest files re-hashed by the data-artifact test on a full local checkout"

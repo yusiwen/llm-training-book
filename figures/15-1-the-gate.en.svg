@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-label="the gate as a chain: ruff, pytest (62 passed, 4 skipped), the determinism smoke (final loss 4.853927 in 9.34 s), the config hash the run prints, and the report, with the failure each link catches written under it">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">the gate: one script, five links, one exit code</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">verify.sh runs its three checks in order, then the run prints its own hash, then the report quotes both</text>
+<rect x="24" y="76" width="128" height="180" rx="6" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.55"/>
+<text x="36" y="100" fill="currentColor" font-size="13" opacity="0.95">ruff</text>
+<text x="36" y="120" fill="currentColor" font-size="11" opacity="0.65">style</text>
+<path d="M36 134 H140" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+<text x="36" y="162" fill="currentColor" font-size="14" opacity="0.95">clean</text>
+<text x="36" y="182" fill="currentColor" font-size="11" opacity="0.8">style check</text>
+<path d="M36 198 H140" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+<text x="36" y="220" fill="currentColor" font-size="11" opacity="0.6">an unused import</text>
+<text x="36" y="238" fill="currentColor" font-size="11" opacity="0.6">or a syntax slip</text>
+<rect x="170" y="76" width="128" height="180" rx="6" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.55"/>
+<text x="182" y="100" fill="currentColor" font-size="13" opacity="0.95">pytest</text>
+<text x="182" y="120" fill="currentColor" font-size="11" opacity="0.65">the suite</text>
+<path d="M182 134 H286" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+<text x="182" y="162" fill="currentColor" font-size="14" opacity="0.95">62 passed</text>
+<text x="182" y="182" fill="currentColor" font-size="11" opacity="0.8">4 skipped</text>
+<path d="M182 198 H286" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+<text x="182" y="220" fill="currentColor" font-size="11" opacity="0.6">an invariant broke</text>
+<text x="182" y="238" fill="currentColor" font-size="11" opacity="0.6">(hash or shape)</text>
+<rect x="316" y="76" width="128" height="180" rx="6" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.55"/>
+<text x="328" y="100" fill="currentColor" font-size="13" opacity="0.95">smoke</text>
+<text x="328" y="120" fill="currentColor" font-size="11" opacity="0.65">tiny CPU run, twice</text>
+<path d="M328 134 H432" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+<text x="328" y="162" fill="currentColor" font-size="14" opacity="0.95">4.853927</text>
+<text x="328" y="182" fill="currentColor" font-size="11" opacity="0.8">9.34 s wall</text>
+<path d="M328 198 H432" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+<text x="328" y="220" fill="currentColor" font-size="11" opacity="0.6">runs disagree</text>
+<text x="328" y="238" fill="currentColor" font-size="11" opacity="0.6">or the loss is nan</text>
+<rect x="462" y="76" width="128" height="180" rx="6" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.55"/>
+<text x="474" y="100" fill="currentColor" font-size="13" opacity="0.95">config hash</text>
+<text x="474" y="120" fill="currentColor" font-size="11" opacity="0.65">identity</text>
+<path d="M474 134 H578" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+<text x="474" y="162" fill="currentColor" font-size="14" opacity="0.95">CONFIG_HASH</text>
+<text x="474" y="182" fill="currentColor" font-size="11" opacity="0.8">from the run</text>
+<path d="M474 198 H578" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+<text x="474" y="220" fill="currentColor" font-size="11" opacity="0.6">a knob changed</text>
+<text x="474" y="238" fill="currentColor" font-size="11" opacity="0.6">since the report</text>
+<rect x="608" y="76" width="128" height="180" rx="6" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.55"/>
+<text x="620" y="100" fill="currentColor" font-size="13" opacity="0.95">report</text>
+<text x="620" y="120" fill="currentColor" font-size="11" opacity="0.65">receipts</text>
+<path d="M620 134 H724" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+<text x="620" y="162" fill="currentColor" font-size="14" opacity="0.95">four hashes</text>
+<text x="620" y="182" fill="currentColor" font-size="11" opacity="0.8">with each number</text>
+<path d="M620 198 H724" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+<text x="620" y="220" fill="currentColor" font-size="11" opacity="0.6">no hash beside</text>
+<text x="620" y="238" fill="currentColor" font-size="11" opacity="0.6">a number</text>
+<path d="M154 160 H169" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+<path d="M163 156 L169 160 L163 164" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+<path d="M300 160 H315" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+<path d="M309 156 L315 160 L309 164" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+<path d="M446 160 H461" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+<path d="M455 156 L461 160 L455 164" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+<path d="M592 160 H607" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+<path d="M601 156 L607 160 L601 164" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+<path d="M24 264 H444" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+<path d="M462 264 H734" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+<text x="24" y="284" fill="currentColor" font-size="11" opacity="0.85">the gate: three checks, in order, until one fails</text>
+<text x="462" y="284" fill="currentColor" font-size="11" opacity="0.85">the receipt: quoted in the report</text>
+<text x="24" y="320" fill="currentColor" font-size="11" opacity="0.7">only the smoke runs the training loop; the hashes are what a report prints beside its numbers</text>
+</svg>
