@@ -14,6 +14,7 @@
 - [12 · 语料与它的模板](12-the-corpus-and-its-templates/index.md)
 - [13 · 切分与只考一次的测试](13-splits-and-the-one-shot-test/index.md)
 - [14 · 从 .txt 到 .bin](14-from-txt-to-bin/index.md)
+- [15 · 可复现性与闸门](15-reproducibility-and-the-gate/index.md)
 - [16 · 注意力与因果掩码](16-attention-and-the-causal-mask/index.md)
 - [17 · RoPE：相对位置](17-rope-relative-position/index.md)
 - [18 · 残差、RMSNorm、SwiGLU、GQA](18-residual-rmsnorm-swiglu-gqa/index.md)
