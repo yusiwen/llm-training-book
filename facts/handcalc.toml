@@ -2898,3 +2898,15 @@ key = "gate.smoke.gb10_delta"
 value = "0.000081"
 chapter = "15"
 note = "4.854008 (GB10 smoke) - 4.853927 (CPU gate smoke): the sixth-decimals gap across devices"
+
+[[calc]]
+key = "fm.e4.drop"
+value = "6.2664"
+chapter = "37"
+note = "E4 shown-story loss fall: 6.2821 - 0.0157 = 6.2664 nats per token"
+
+[[calc]]
+key = "fm.e4.rise"
+value = "1.7293"
+chapter = "37"
+note = "E4 untouched-story loss rise: 7.9667 - 6.2374 = 1.7293 nats per token"

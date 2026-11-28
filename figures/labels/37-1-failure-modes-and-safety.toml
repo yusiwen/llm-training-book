@@ -1,0 +1,62 @@
+aria = { en = "schematic, not measured: nine failure modes in a three-by-three grid — prompt-format failure, memorisation or leak, overfitting, reward hacking, sycophancy, verbosity bias, mode collapse, refusal or over-refusal, hallucination — each with a symptom, a cause and the chapter that teaches it, above a strip noting that evaluation is blind to all of them", zh = "示意图，未实测：三行三列共九种失败模式——提示格式失败、记忆化与泄漏、过拟合、奖励破解、谄媚、冗长偏置、模式坍塌、拒绝与过度拒绝、幻觉——每种给出症状、原因和讲这个机制的章节，下面一条写着评估对这九种全都看不见" }
+head = { en = "failure modes and safety — one objective, nine ways to fail", zh = "失败模式与安全——同一个目标，九种失败方式" }
+sub = { en = "each box: symptom, cause (chapter), the fix's own failure; no box is fitted, no axis is a scale", zh = "每个框：症状、原因（章节）、修法自己的失败；没有拟合，没有坐标刻度" }
+
+f1_title = { en = "prompt-format failure", zh = "提示格式失败" }
+f1_s = { en = "continues text, ignores the question", zh = "接着写文本，不回答问题" }
+f1_c = { en = "the loss has no term for obeying", zh = "损失里没有“服从”这一项" }
+f1_f = { en = "SFT installs form, not truth", zh = "SFT 装上格式，装不上事实" }
+f1_tag = { en = "ch25", zh = "ch25" }
+
+f2_title = { en = "memorisation / leak", zh = "记忆化与泄漏" }
+f2_s = { en = "a verbatim run in the output", zh = "输出里有逐字重复的一段" }
+f2_c = { en = "copying lowers the loss", zh = "抄写降低损失" }
+f2_f = { en = "a probe measures, not forbids", zh = "探针只测量，不禁止" }
+f2_tag = { en = "ch24", zh = "ch24" }
+
+f3_title = { en = "overfitting", zh = "过拟合" }
+f3_s = { en = "train loss falls, val loss rises", zh = "训练损失下降，验证损失上升" }
+f3_c = { en = "the average fits one window", zh = "平均只拟合了一个窗口" }
+f3_f = { en = "a val split sees it, does not fix it", zh = "验证集看得见，治不了" }
+f3_tag = { en = "ch11", zh = "ch11" }
+
+f4_title = { en = "reward hacking", zh = "奖励破解" }
+f4_s = { en = "score climbs, answers get worse", zh = "分数上升，回答变差" }
+f4_c = { en = "the reward is only a proxy", zh = "奖励只是一个代理指标" }
+f4_f = { en = "a KL leash prices distance, not truth", zh = "KL 缰绳只给距离定价" }
+f4_tag = { en = "ch32–ch33", zh = "ch32–ch33" }
+
+f5_title = { en = "sycophancy", zh = "谄媚" }
+f5_s = { en = "agrees with a false claim", zh = "附和用户的错误说法" }
+f5_c = { en = "approval is what pairs reward", zh = "偏好对奖励的是认可" }
+f5_f = { en = "the judge can be wrong too", zh = "评委也会错" }
+f5_tag = { en = "ch32", zh = "ch32" }
+
+f6_title = { en = "verbosity bias", zh = "冗长偏置" }
+f6_s = { en = "the longer answer wins", zh = "更长的回答赢" }
+f6_c = { en = "more tokens collect more margin", zh = "词元更多，间隔更大" }
+f6_f = { en = "a length penalty is a new proxy", zh = "长度惩罚是新的代理指标" }
+f6_tag = { en = "ch34", zh = "ch34" }
+
+f7_title = { en = "mode collapse", zh = "模式坍塌" }
+f7_s = { en = "one bland reply to every prompt", zh = "对每条提示都回同样的话" }
+f7_c = { en = "climbing a single scalar", zh = "只爬一个标量" }
+f7_f = { en = "a leash only slows the drift", zh = "缰绳只是放慢漂移" }
+f7_tag = { en = "ch33 · ch35", zh = "ch33 · ch35" }
+
+f8_title = { en = "refusal / over-refusal", zh = "拒绝与过度拒绝" }
+f8_s = { en = "declines a benign request", zh = "拒绝一个无害请求" }
+f8_c = { en = "refusal is learned from pairs", zh = "拒绝是从对子里学来的" }
+f8_f = { en = "a filter is not a safety property", zh = "过滤器不是安全属性" }
+f8_tag = { en = "ch29 · ch30", zh = "ch29 · ch30" }
+
+f9_title = { en = "hallucination", zh = "幻觉" }
+f9_s = { en = "invents a confident answer", zh = "自信地编一个答案" }
+f9_c = { en = "unknown prompt, no I-don't-know", zh = "不知道的提示，没有“我不知道”" }
+f9_f = { en = "a checker knows only its key", zh = "校验器只知道自己的答案" }
+f9_tag = { en = "ch25", zh = "ch25" }
+
+strip = { en = "evaluation is blind to all nine: the loss reads its own window, and one pass rate hides the bucket (ch31)", zh = "评估对这九种全都看不见：损失只读自己的窗口，一个通过率会把分组藏起来（ch31）" }
+stamp = { en = "schematic — not measured", zh = "示意图——未实测" }
+foot1 = { en = "TinyLLM trains a tiny model on children's stories: no truthfulness, refusal or safety property is claimed", zh = "TinyLLM 只在儿童故事上训练小模型：不声称任何真实性、拒绝或安全属性" }
+foot2 = { en = "each box is a mechanism this book has already taught; the chapter names the check and what would show up", zh = "每个框都是本书讲过的机制；正文给出本地检查以及它会显示什么" }

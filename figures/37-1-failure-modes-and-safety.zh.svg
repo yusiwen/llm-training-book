@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 700" role="img" aria-label="示意图，未实测：三行三列共九种失败模式——提示格式失败、记忆化与泄漏、过拟合、奖励破解、谄媚、冗长偏置、模式坍塌、拒绝与过度拒绝、幻觉——每种给出症状、原因和讲这个机制的章节，下面一条写着评估对这九种全都看不见">
+<text x="24" y="28" fill="currentColor" font-size="14" opacity="0.9">失败模式与安全——同一个目标，九种失败方式</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">每个框：症状、原因（章节）、修法自己的失败；没有拟合，没有坐标刻度</text>
+<rect x="24" y="70" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="38" y="92" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">提示格式失败</text>
+<text x="38" y="116" fill="currentColor" font-size="11" opacity="0.82">接着写文本，不回答问题</text>
+<text x="38" y="136" fill="currentColor" font-size="11" opacity="0.78">损失里没有“服从”这一项</text>
+<text x="38" y="158" fill="currentColor" font-size="11" opacity="0.7">SFT 装上格式，装不上事实</text>
+<text x="38" y="180" fill="currentColor" font-size="11" opacity="0.58">ch25</text>
+<rect x="268" y="70" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="282" y="92" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">记忆化与泄漏</text>
+<text x="282" y="116" fill="currentColor" font-size="11" opacity="0.82">输出里有逐字重复的一段</text>
+<text x="282" y="136" fill="currentColor" font-size="11" opacity="0.78">抄写降低损失</text>
+<text x="282" y="158" fill="currentColor" font-size="11" opacity="0.7">探针只测量，不禁止</text>
+<text x="282" y="180" fill="currentColor" font-size="11" opacity="0.58">ch24</text>
+<rect x="512" y="70" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="526" y="92" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">过拟合</text>
+<text x="526" y="116" fill="currentColor" font-size="11" opacity="0.82">训练损失下降，验证损失上升</text>
+<text x="526" y="136" fill="currentColor" font-size="11" opacity="0.78">平均只拟合了一个窗口</text>
+<text x="526" y="158" fill="currentColor" font-size="11" opacity="0.7">验证集看得见，治不了</text>
+<text x="526" y="180" fill="currentColor" font-size="11" opacity="0.58">ch11</text>
+<rect x="24" y="228" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="38" y="250" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">奖励破解</text>
+<text x="38" y="274" fill="currentColor" font-size="11" opacity="0.82">分数上升，回答变差</text>
+<text x="38" y="294" fill="currentColor" font-size="11" opacity="0.78">奖励只是一个代理指标</text>
+<text x="38" y="316" fill="currentColor" font-size="11" opacity="0.7">KL 缰绳只给距离定价</text>
+<text x="38" y="338" fill="currentColor" font-size="11" opacity="0.58">ch32–ch33</text>
+<rect x="268" y="228" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="282" y="250" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">谄媚</text>
+<text x="282" y="274" fill="currentColor" font-size="11" opacity="0.82">附和用户的错误说法</text>
+<text x="282" y="294" fill="currentColor" font-size="11" opacity="0.78">偏好对奖励的是认可</text>
+<text x="282" y="316" fill="currentColor" font-size="11" opacity="0.7">评委也会错</text>
+<text x="282" y="338" fill="currentColor" font-size="11" opacity="0.58">ch32</text>
+<rect x="512" y="228" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="526" y="250" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">冗长偏置</text>
+<text x="526" y="274" fill="currentColor" font-size="11" opacity="0.82">更长的回答赢</text>
+<text x="526" y="294" fill="currentColor" font-size="11" opacity="0.78">词元更多，间隔更大</text>
+<text x="526" y="316" fill="currentColor" font-size="11" opacity="0.7">长度惩罚是新的代理指标</text>
+<text x="526" y="338" fill="currentColor" font-size="11" opacity="0.58">ch34</text>
+<rect x="24" y="386" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="38" y="408" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">模式坍塌</text>
+<text x="38" y="432" fill="currentColor" font-size="11" opacity="0.82">对每条提示都回同样的话</text>
+<text x="38" y="452" fill="currentColor" font-size="11" opacity="0.78">只爬一个标量</text>
+<text x="38" y="474" fill="currentColor" font-size="11" opacity="0.7">缰绳只是放慢漂移</text>
+<text x="38" y="496" fill="currentColor" font-size="11" opacity="0.58">ch33 · ch35</text>
+<rect x="268" y="386" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="282" y="408" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">拒绝与过度拒绝</text>
+<text x="282" y="432" fill="currentColor" font-size="11" opacity="0.82">拒绝一个无害请求</text>
+<text x="282" y="452" fill="currentColor" font-size="11" opacity="0.78">拒绝是从对子里学来的</text>
+<text x="282" y="474" fill="currentColor" font-size="11" opacity="0.7">过滤器不是安全属性</text>
+<text x="282" y="496" fill="currentColor" font-size="11" opacity="0.58">ch29 · ch30</text>
+<rect x="512" y="386" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="526" y="408" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">幻觉</text>
+<text x="526" y="432" fill="currentColor" font-size="11" opacity="0.82">自信地编一个答案</text>
+<text x="526" y="452" fill="currentColor" font-size="11" opacity="0.78">不知道的提示，没有“我不知道”</text>
+<text x="526" y="474" fill="currentColor" font-size="11" opacity="0.7">校验器只知道自己的答案</text>
+<text x="526" y="496" fill="currentColor" font-size="11" opacity="0.58">ch25</text>
+<rect x="24" y="548" width="712" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity="0.6"/>
+<text x="380" y="572" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">评估对这九种全都看不见：损失只读自己的窗口，一个通过率会把分组藏起来（ch31）</text>
+<rect x="247" y="602" width="266" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
+<text x="380" y="621" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.9">示意图——未实测</text>
+<text x="24" y="656" fill="currentColor" font-size="11" opacity="0.7">TinyLLM 只在儿童故事上训练小模型：不声称任何真实性、拒绝或安全属性</text>
+<text x="24" y="676" fill="currentColor" font-size="11" opacity="0.6">每个框都是本书讲过的机制；正文给出本地检查以及它会显示什么</text>
+</svg>

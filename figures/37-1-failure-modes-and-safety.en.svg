@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 700" role="img" aria-label="schematic, not measured: nine failure modes in a three-by-three grid — prompt-format failure, memorisation or leak, overfitting, reward hacking, sycophancy, verbosity bias, mode collapse, refusal or over-refusal, hallucination — each with a symptom, a cause and the chapter that teaches it, above a strip noting that evaluation is blind to all of them">
+<text x="24" y="28" fill="currentColor" font-size="14" opacity="0.9">failure modes and safety — one objective, nine ways to fail</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">each box: symptom, cause (chapter), the fix's own failure; no box is fitted, no axis is a scale</text>
+<rect x="24" y="70" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="38" y="92" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">prompt-format failure</text>
+<text x="38" y="116" fill="currentColor" font-size="11" opacity="0.82">continues text, ignores the question</text>
+<text x="38" y="136" fill="currentColor" font-size="11" opacity="0.78">the loss has no term for obeying</text>
+<text x="38" y="158" fill="currentColor" font-size="11" opacity="0.7">SFT installs form, not truth</text>
+<text x="38" y="180" fill="currentColor" font-size="11" opacity="0.58">ch25</text>
+<rect x="268" y="70" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="282" y="92" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">memorisation / leak</text>
+<text x="282" y="116" fill="currentColor" font-size="11" opacity="0.82">a verbatim run in the output</text>
+<text x="282" y="136" fill="currentColor" font-size="11" opacity="0.78">copying lowers the loss</text>
+<text x="282" y="158" fill="currentColor" font-size="11" opacity="0.7">a probe measures, not forbids</text>
+<text x="282" y="180" fill="currentColor" font-size="11" opacity="0.58">ch24</text>
+<rect x="512" y="70" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="526" y="92" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">overfitting</text>
+<text x="526" y="116" fill="currentColor" font-size="11" opacity="0.82">train loss falls, val loss rises</text>
+<text x="526" y="136" fill="currentColor" font-size="11" opacity="0.78">the average fits one window</text>
+<text x="526" y="158" fill="currentColor" font-size="11" opacity="0.7">a val split sees it, does not fix it</text>
+<text x="526" y="180" fill="currentColor" font-size="11" opacity="0.58">ch11</text>
+<rect x="24" y="228" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="38" y="250" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">reward hacking</text>
+<text x="38" y="274" fill="currentColor" font-size="11" opacity="0.82">score climbs, answers get worse</text>
+<text x="38" y="294" fill="currentColor" font-size="11" opacity="0.78">the reward is only a proxy</text>
+<text x="38" y="316" fill="currentColor" font-size="11" opacity="0.7">a KL leash prices distance, not truth</text>
+<text x="38" y="338" fill="currentColor" font-size="11" opacity="0.58">ch32–ch33</text>
+<rect x="268" y="228" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="282" y="250" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">sycophancy</text>
+<text x="282" y="274" fill="currentColor" font-size="11" opacity="0.82">agrees with a false claim</text>
+<text x="282" y="294" fill="currentColor" font-size="11" opacity="0.78">approval is what pairs reward</text>
+<text x="282" y="316" fill="currentColor" font-size="11" opacity="0.7">the judge can be wrong too</text>
+<text x="282" y="338" fill="currentColor" font-size="11" opacity="0.58">ch32</text>
+<rect x="512" y="228" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="526" y="250" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">verbosity bias</text>
+<text x="526" y="274" fill="currentColor" font-size="11" opacity="0.82">the longer answer wins</text>
+<text x="526" y="294" fill="currentColor" font-size="11" opacity="0.78">more tokens collect more margin</text>
+<text x="526" y="316" fill="currentColor" font-size="11" opacity="0.7">a length penalty is a new proxy</text>
+<text x="526" y="338" fill="currentColor" font-size="11" opacity="0.58">ch34</text>
+<rect x="24" y="386" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="38" y="408" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">mode collapse</text>
+<text x="38" y="432" fill="currentColor" font-size="11" opacity="0.82">one bland reply to every prompt</text>
+<text x="38" y="452" fill="currentColor" font-size="11" opacity="0.78">climbing a single scalar</text>
+<text x="38" y="474" fill="currentColor" font-size="11" opacity="0.7">a leash only slows the drift</text>
+<text x="38" y="496" fill="currentColor" font-size="11" opacity="0.58">ch33 · ch35</text>
+<rect x="268" y="386" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="282" y="408" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">refusal / over-refusal</text>
+<text x="282" y="432" fill="currentColor" font-size="11" opacity="0.82">declines a benign request</text>
+<text x="282" y="452" fill="currentColor" font-size="11" opacity="0.78">refusal is learned from pairs</text>
+<text x="282" y="474" fill="currentColor" font-size="11" opacity="0.7">a filter is not a safety property</text>
+<text x="282" y="496" fill="currentColor" font-size="11" opacity="0.58">ch29 · ch30</text>
+<rect x="512" y="386" width="224" height="146" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+<text x="526" y="408" fill="currentColor" font-size="12" font-weight="bold" opacity="0.95">hallucination</text>
+<text x="526" y="432" fill="currentColor" font-size="11" opacity="0.82">invents a confident answer</text>
+<text x="526" y="452" fill="currentColor" font-size="11" opacity="0.78">unknown prompt, no I-don't-know</text>
+<text x="526" y="474" fill="currentColor" font-size="11" opacity="0.7">a checker knows only its key</text>
+<text x="526" y="496" fill="currentColor" font-size="11" opacity="0.58">ch25</text>
+<rect x="24" y="548" width="712" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity="0.6"/>
+<text x="380" y="572" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">evaluation is blind to all nine: the loss reads its own window, and one pass rate hides the bucket (ch31)</text>
+<rect x="247" y="602" width="266" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
+<text x="380" y="621" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.9">schematic — not measured</text>
+<text x="24" y="656" fill="currentColor" font-size="11" opacity="0.7">TinyLLM trains a tiny model on children's stories: no truthfulness, refusal or safety property is claimed</text>
+<text x="24" y="676" fill="currentColor" font-size="11" opacity="0.6">each box is a mechanism this book has already taught; the chapter names the check and what would show up</text>
+</svg>
