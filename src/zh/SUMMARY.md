@@ -36,3 +36,4 @@
 - [34 · DPO：不用奖励模型的偏好学习](34-dpo/index.md)
 - [35 · GRPO 与可验证的奖励](35-grpo-and-verifiable-rewards/index.md)
 - [36 · 后训练地图](36-the-post-training-map/index.md)
+- [37 · 失败模式与安全](37-failure-modes-and-safety/index.md)
