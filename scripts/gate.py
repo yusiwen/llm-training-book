@@ -43,6 +43,7 @@ BANDS = {"en": (1800, 2800), "zh": (3000, 4300)}  # en words, zh 汉字; calibra
 APPENDIX_G = "appendix/g-route-ledger"
 
 CHAPTER_DIR_RE = re.compile(r"^\d\d-[a-z0-9-]+$")
+APPENDIX_DIR_RE = re.compile(r"^appendix/[a-z0-9-]+$")
 LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
 MARKER_RE = re.compile(r"\{\{num:([A-Za-z0-9_.\-]+)\}\}")
 INCLUDE_RE = re.compile(r"\{\{#include\s+([^}]+?)\s*\}\}")
@@ -66,6 +67,13 @@ def read(path: Path) -> str:
 
 
 def chapter_dirs(root: Path, lang: str) -> dict[str, Path]:
+    """Every authored page of one edition, keyed by its slug.
+
+    A chapter is `src/<lang>/<NN-slug>/index.md`; an appendix is
+    `src/<lang>/appendix/<x-slug>/index.md` (slug `appendix/<x-slug>`). Appendices take part in
+    parity, status and template checks like chapters; only the word band exempts them
+    (AUTHORING.md §6).
+    """
     base = root / "src" / lang
     if not base.is_dir():
         return {}
@@ -74,6 +82,13 @@ def chapter_dirs(root: Path, lang: str) -> dict[str, Path]:
         index = d / "index.md"
         if d.is_dir() and CHAPTER_DIR_RE.match(d.name) and index.exists():
             out[d.name] = index
+    appendix = base / "appendix"
+    if appendix.is_dir():
+        for d in sorted(appendix.iterdir()):
+            rel = f"appendix/{d.name}"
+            index = d / "index.md"
+            if d.is_dir() and APPENDIX_DIR_RE.match(rel) and index.exists():
+                out[rel] = index
     return out
 
 
@@ -283,7 +298,9 @@ def g5_template(root: Path, bands: dict[str, tuple[int, int]]) -> list[str]:
             status = front(text).get("status", "")
             low, high = bands.get(lang, (0, 10**9))
             n = count_units(text, lang)
-            if status in BANDED and not (low <= n <= high):
+            # Appendices and the preface have no word band (AUTHORING.md §6); the template still
+            # holds there, so a missing heading or Self-check in an appendix is reported above.
+            if status in BANDED and not slug.startswith("appendix/") and not (low <= n <= high):
                 unit = "汉字" if lang == "zh" else "words"
                 errs.append(f"G5: {lang}/{slug}: {n} {unit} is outside the band {low}-{high}")
     return errs
@@ -585,6 +602,84 @@ evidence: —
 3. 第三问。
 """
 
+FIXTURE_APPENDIX_EN = """<!--
+status: draft
+kind: demo
+evidence: standards/glossary.toml
+-->
+
+# Appendix A · A demo appendix
+
+## The question
+
+One question.
+
+## Intuition first
+
+One intuition.
+
+## The formula
+
+One rule.
+
+## Where to look in TinyLLM
+
+One file.
+
+## The lab
+
+One command.
+
+## Three common misreadings
+
+One misreading.
+
+### Self-check
+
+1. First.
+2. Second.
+3. Third.
+"""
+
+FIXTURE_APPENDIX_ZH = """<!--
+status: draft
+kind: demo
+evidence: standards/glossary.toml
+-->
+
+# 附录 A · 演示附录
+
+## 问题
+
+一句话。
+
+## 先建立直觉
+
+一点直觉。
+
+## 公式
+
+一条规则。
+
+## 在 TinyLLM 里看哪里
+
+一个文件。
+
+## 动手
+
+一条命令。
+
+## 三条常见误解
+
+一条误解。
+
+### 自测
+
+1. 第一问。
+2. 第二问。
+3. 第三问。
+"""
+
 FIXTURE_SVG_EN = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 120" role="img" aria-label="a demo figure">
 <text x="20" y="40" fill="currentColor" font-size="13">loss</text>
 <text x="20" y="70" fill="currentColor" font-size="13">1.204</text>
@@ -607,8 +702,14 @@ def _write(path: Path, text: str) -> None:
 def _fixture(root: Path) -> None:
     _write(root / "src/en/00-alpha/index.md", FIXTURE_EN)
     _write(root / "src/zh/00-alpha/index.md", FIXTURE_ZH)
-    _write(root / "src/en/SUMMARY.md", "# Summary\n\n- [A minimum chapter](00-alpha/index.md)\n")
-    _write(root / "src/zh/SUMMARY.md", "# Summary\n\n- [一个最小章节](00-alpha/index.md)\n")
+    _write(root / "src/en/appendix/a-demo/index.md", FIXTURE_APPENDIX_EN)
+    _write(root / "src/zh/appendix/a-demo/index.md", FIXTURE_APPENDIX_ZH)
+    _write(root / "src/en/SUMMARY.md",
+           "# Summary\n\n- [A minimum chapter](00-alpha/index.md)\n"
+           "- [Appendix A · A demo appendix](appendix/a-demo/index.md)\n")
+    _write(root / "src/zh/SUMMARY.md",
+           "# Summary\n\n- [一个最小章节](00-alpha/index.md)\n"
+           "- [附录 A · 演示附录](appendix/a-demo/index.md)\n")
     _write(root / "facts/numbers.toml", "# empty in the fixture\n")
     _write(root / "facts/handcalc.toml",
            '[[calc]]\nkey = "demo.calc"\nvalue = "1.204"\nchapter = "00"\n')
@@ -703,6 +804,17 @@ def selftest() -> int:
 
     cases = [
         ("zh chapter missing", drop_zh, "exists in src/en but not in src/zh"),
+        ("appendix missing in zh",
+         lambda r: (shutil.rmtree(r / "src/zh/appendix/a-demo"),
+                    _write(r / "src/zh/SUMMARY.md", "# Summary\n\n- [一个最小章节](00-alpha/index.md)\n")),
+         "appendix/a-demo exists in src/en but not in src/zh"),
+        ("appendix heading missing",
+         lambda r: (_write(r / "src/en/appendix/a-demo/index.md",
+                           FIXTURE_APPENDIX_EN.replace("## The lab", "## The experiments"))),
+         "appendix/a-demo: missing heading"),
+        ("pending appendix also in zh",
+         lambda r: (_write(r / "facts/pending.toml", 'slugs = ["appendix/a-demo"]\n')),
+         "pending slug appendix/a-demo also exists in src/zh"),
         ("two pending slugs",
          lambda r: (_write(r / "facts/pending.toml", 'slugs = ["00-alpha", "01-beta"]\n')),
          "at most one is allowed"),
