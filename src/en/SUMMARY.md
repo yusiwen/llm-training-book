@@ -38,3 +38,4 @@
 - [36 · The post-training map](36-the-post-training-map/index.md)
 - [37 · Failure modes and safety](37-failure-modes-and-safety/index.md)
 - [Appendix A · Glossary](appendix/a-glossary/index.md)
+- [Appendix B · Formula sheet](appendix/b-formula-sheet/index.md)
