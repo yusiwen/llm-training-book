@@ -38,3 +38,4 @@
 - [36 · 后训练地图](36-the-post-training-map/index.md)
 - [37 · 失败模式与安全](37-failure-modes-and-safety/index.md)
 - [附录 A · 术语表](appendix/a-glossary/index.md)
+- [附录 B · 公式表](appendix/b-formula-sheet/index.md)
