@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 322" role="img" aria-label="同一句话的三种切法：48 个字符、16 个 tok512 词元、13 个 tok2048 词元">
+<text x="24" y="38" fill="currentColor" font-size="14">Lily found a shiny red robot under the big tree.</text>
+<rect x="20" y="52" width="720" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="32" y="75" fill="currentColor" font-size="12">字符</text>
+<text x="130" y="75" fill="currentColor" font-size="12">48</text>
+<rect x="20" y="96" width="720" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="32" y="119" fill="currentColor" font-size="12">tok512</text>
+<text x="120" y="119" fill="currentColor" font-size="12">16</text>
+<text x="150" y="119" fill="currentColor" font-size="11">▁Lily · ▁found · ▁a · ▁sh · in · y · ▁red · ▁ro · b · ot · ▁u · nder · ▁the · ▁big · ▁tree · .</text>
+<rect x="20" y="140" width="720" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="32" y="163" fill="currentColor" font-size="12">tok2048</text>
+<text x="120" y="163" fill="currentColor" font-size="12">13</text>
+<text x="150" y="163" fill="currentColor" font-size="11">▁Lily · ▁found · ▁a · ▁shiny · ▁red · ▁ro · b · ot · ▁under · ▁the · ▁big · ▁tree · .</text>
+<text x="24" y="198" fill="currentColor" font-size="12" opacity="0.85">两种切法分歧的地方</text>
+<text x="24" y="218" fill="currentColor" font-size="11">▁sh · in · y  -&gt;  ▁shiny        ▁u · nder  -&gt;  ▁under</text>
+<text x="24" y="250" fill="currentColor" font-size="12" opacity="0.85">验证集上的每字节词元数</text>
+<text x="24" y="274" fill="currentColor" font-size="13">tok512: 0.356228</text>
+<text x="360" y="274" fill="currentColor" font-size="13">tok2048: 0.271892</text>
+<text x="24" y="306" fill="currentColor" font-size="12" opacity="0.85">没见过的字母：tok512 给 &lt;unk&gt;，tok2048 退回字节</text>
+</svg>

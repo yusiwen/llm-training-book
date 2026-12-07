@@ -2,6 +2,7 @@
 
 - [0 · What this book answers](00-what-this-book-answers/index.md)
 - [1 · The model guesses the next token](01-the-model-guesses-the-next-token/index.md)
+- [2 · Text becomes numbers](02-text-becomes-numbers/index.md)
 - [5 · The loss has no term for obeying](05-the-loss-has-no-term-for-obeying/index.md)
 - [3 · A probability table](03-a-probability-table/index.md)
 - [4 · Cross-entropy](04-cross-entropy/index.md)

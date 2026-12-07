@@ -1,0 +1,7 @@
+aria = { en = "one sentence cut three ways: 48 characters, 16 tok512 pieces, 13 tok2048 pieces", zh = "同一句话的三种切法：48 个字符、16 个 tok512 词元、13 个 tok2048 词元" }
+chars_label = { en = "characters", zh = "字符" }
+tok512_label = { en = "tok512", zh = "tok512" }
+tok2048_label = { en = "tok2048", zh = "tok2048" }
+diff_label = { en = "where the two cuts differ", zh = "两种切法分歧的地方" }
+tpb_label = { en = "tokens per byte on the validation split", zh = "验证集上的每字节词元数" }
+fallback_label = { en = "unseen letters: tok512 gives <unk>, tok2048 falls back to bytes", zh = "没见过的字母：tok512 给 <unk>，tok2048 退回字节" }

@@ -2226,3 +2226,81 @@ source = "reports/2026-10-17-gate.md"
 sha256 = "cfa787aa405f304587263398aa5bbca90fd278915dcec8c1f0663eb69faeaaec"
 chapter = "15"
 note = "manifest files re-hashed by the data-artifact test on a full local checkout"
+
+# --- chapter 2: tokenizers, vocabulary budgets and the validation ratio ------------------------
+
+[[number]]
+key = "era_b.tok2048.byte_pieces"
+value = "256"
+kind = "report"
+source = "docs/data-migration.md"
+sha256 = "489fe51dea6e376df57dba6d4e72bb99082735bfc674c8317e9e44cf42dec139"
+chapter = "2"
+note = "tok2048 keeps 256 byte pieces; tok512 has none"
+
+[[number]]
+key = "era_b.tok2048.merges"
+value = "1,789"
+kind = "report"
+source = "docs/data-migration.md"
+sha256 = "489fe51dea6e376df57dba6d4e72bb99082735bfc674c8317e9e44cf42dec139"
+chapter = "2"
+note = "BPE merges in the era-B tok2048 vocabulary"
+
+[[number]]
+key = "tokenizer.tok512.vocab"
+value = "512"
+kind = "report"
+source = "docs/tokenizer.md"
+sha256 = "bdbb233c2ec2c3aa7c57a14c04f8806c7d85d39d9a24d53b8c83292ebcf5437f"
+chapter = "2"
+note = "3 reserved ids + 509 learned pieces"
+
+[[number]]
+key = "tokenizer.tok2048.vocab"
+value = "2048"
+kind = "report"
+source = "docs/tokenizer.md"
+sha256 = "bdbb233c2ec2c3aa7c57a14c04f8806c7d85d39d9a24d53b8c83292ebcf5437f"
+chapter = "2"
+note = "3 reserved ids + 256 byte pieces + 1,789 merges"
+
+[[number]]
+key = "fig_02_1.chars"
+value = "48"
+kind = "experiment"
+source = "02-1-tokenize.md"
+chapter = "2"
+note = "characters (and ASCII bytes) in the Figure 2-1 sentence"
+
+[[number]]
+key = "fig_02_1.tok512.pieces"
+value = "16"
+kind = "experiment"
+source = "02-1-tokenize.md"
+chapter = "2"
+note = "tok512 pieces for the Figure 2-1 sentence"
+
+[[number]]
+key = "fig_02_1.tok2048.pieces"
+value = "13"
+kind = "experiment"
+source = "02-1-tokenize.md"
+chapter = "2"
+note = "tok2048 pieces for the Figure 2-1 sentence"
+
+[[number]]
+key = "fig_02_1.tok512.unk_cafe"
+value = "2"
+kind = "experiment"
+source = "02-1-tokenize.md"
+chapter = "2"
+note = "<unk> count on cafe naive under tok512"
+
+[[number]]
+key = "fig_02_1.tok2048.unk_cafe"
+value = "0"
+kind = "experiment"
+source = "02-1-tokenize.md"
+chapter = "2"
+note = "no unknown id under tok2048 (byte fallback)"
