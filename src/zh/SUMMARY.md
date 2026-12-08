@@ -2,6 +2,7 @@
 
 - [0 · 这本书回答什么](00-what-this-book-answers/index.md)
 - [1 · 模型只猜下一个词元](01-the-model-guesses-the-next-token/index.md)
+- [2 · 文本变成数字](02-text-becomes-numbers/index.md)
 - [5 · 损失里没有“听话”这一项](05-the-loss-has-no-term-for-obeying/index.md)
 - [3 · 一张概率表](03-a-probability-table/index.md)
 - [4 · 交叉熵](04-cross-entropy/index.md)
