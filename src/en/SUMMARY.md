@@ -41,3 +41,4 @@
 - [Appendix A · Glossary](appendix/a-glossary/index.md)
 - [Appendix B · Formula sheet](appendix/b-formula-sheet/index.md)
 - [Appendix C · Command index](appendix/c-command-index/index.md)
+- [Appendix D · Provenance](appendix/d-provenance/index.md)
