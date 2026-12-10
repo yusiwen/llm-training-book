@@ -41,3 +41,4 @@
 - [附录 A · 术语表](appendix/a-glossary/index.md)
 - [附录 B · 公式表](appendix/b-formula-sheet/index.md)
 - [附录 C · 命令索引](appendix/c-command-index/index.md)
+- [附录 D · 数据来源](appendix/d-provenance/index.md)
