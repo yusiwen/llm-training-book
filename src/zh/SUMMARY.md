@@ -42,3 +42,4 @@
 - [附录 B · 公式表](appendix/b-formula-sheet/index.md)
 - [附录 C · 命令索引](appendix/c-command-index/index.md)
 - [附录 D · 数据来源](appendix/d-provenance/index.md)
+- [附录 E · 二十条常见误解](appendix/e-misreadings/index.md)
