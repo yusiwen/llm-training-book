@@ -99,7 +99,7 @@ appendix D: zh table matches facts
 
 <!-- BEGIN GENERATED: provenance -->
 
-### 报告数字——233 行
+### 报告数字——234 行
 
 #### 第 0 章——12 行
 
@@ -196,10 +196,11 @@ appendix D: zh table matches facts
 | `exp.lr_sweep.train_3e4` | `2.592699` | report | `reports/2025-02-08-lr-sweep.md` | `ed7f2dc5ef40` |
 | `exp.lr_sweep.warmup` | `100` | report | `reports/2025-02-08-lr-sweep.md` | `ed7f2dc5ef40` |
 
-#### 第 12 章——20 行
+#### 第 12 章——21 行
 
 | 键 | 值 | 类型 | 来源 | sha256 |
 |---|---|---|---|---|
+| `data.corpus.bytes` | `672825299` | report | `data/manifest.json` | `028d9a2e1bef` |
 | `notes.leak.dropped` | `6,601` | report | `docs/data-notes.md` | `3eb238330d3f` |
 | `notes.probe.max_run` | `35` | report | `docs/data-notes.md` | `3eb238330d3f` |
 | `notes.probe.min_run` | `12` | report | `docs/data-notes.md` | `3eb238330d3f` |

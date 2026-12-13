@@ -2304,3 +2304,13 @@ kind = "experiment"
 source = "02-1-tokenize.md"
 chapter = "2"
 note = "no unknown id under tok2048 (byte fallback)"
+
+# --- appendix F: the era-B corpus file, as pinned in the data manifest ---
+[[number]]
+key = "data.corpus.bytes"
+value = "672825299"
+kind = "report"
+source = "data/manifest.json"
+sha256 = "028d9a2e1bef16580845d99955b0f8d037cf4f3fba476663e5ee5aaca56dde76"
+chapter = "12"
+note = "raw gpt4-clean parquet bytes; the manifest prints it without thousands separators (Appendix F)"

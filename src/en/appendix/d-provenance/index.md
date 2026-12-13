@@ -168,7 +168,7 @@ The generated tables follow.
 
 <!-- BEGIN GENERATED: provenance -->
 
-### Report numbers — 233 rows
+### Report numbers — 234 rows
 
 #### Chapter 0 — 12 rows
 
@@ -265,10 +265,11 @@ The generated tables follow.
 | `exp.lr_sweep.train_3e4` | `2.592699` | report | `reports/2025-02-08-lr-sweep.md` | `ed7f2dc5ef40` |
 | `exp.lr_sweep.warmup` | `100` | report | `reports/2025-02-08-lr-sweep.md` | `ed7f2dc5ef40` |
 
-#### Chapter 12 — 20 rows
+#### Chapter 12 — 21 rows
 
 | Key | Value | Kind | Source | sha256 |
 |---|---|---|---|---|
+| `data.corpus.bytes` | `672825299` | report | `data/manifest.json` | `028d9a2e1bef` |
 | `notes.leak.dropped` | `6,601` | report | `docs/data-notes.md` | `3eb238330d3f` |
 | `notes.probe.max_run` | `35` | report | `docs/data-notes.md` | `3eb238330d3f` |
 | `notes.probe.min_run` | `12` | report | `docs/data-notes.md` | `3eb238330d3f` |
