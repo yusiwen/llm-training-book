@@ -43,3 +43,4 @@
 - [附录 C · 命令索引](appendix/c-command-index/index.md)
 - [附录 D · 数据来源](appendix/d-provenance/index.md)
 - [附录 E · 二十条常见误解](appendix/e-misreadings/index.md)
+- [附录 F · 数据与许可](appendix/f-data-and-licence/index.md)
