@@ -14,8 +14,9 @@ before each of them could be called a measurement?
 This appendix is the ledger behind the book's route chapters. It adds no measurement and runs no
 training. It states the gate rule that binds a route chapter (G4), names the nine chapters the
 plan calls R, prints for each one the claim it makes today, the evidence floor the plan sets, and
-the artifact TinyLLM does not have; and it records, in plain words, why every one of those
-chapters carries the badge `kind: demo` today rather than `kind: route`. Every command in the lab
+the artifact TinyLLM does not have; and it records, in plain words, why eight of those nine
+chapters carry the badge `kind: demo` today while the ninth — chapter 38, written after this page
+landed — carries `kind: route`. Every command in the lab
 is read-only; both repositories are read where they stand.
 
 ## Intuition first
@@ -109,11 +110,11 @@ measurement would supply — the adapter's score on a held-out checklist beside 
 fine-tune's — because neither run exists. The arithmetic answers "how big is the adapter"; it
 cannot answer "is rank 8 enough", and "enough" is the chapter's question.
 
-### Why the nine chapters say demo today
+### Why eight chapters say demo and chapter 38 says route
 
 The plan calls these chapters R, and the plan's gate line says an R chapter must appear here and
 must carry no report or experiment number. Both halves point the same way, and today the book
-cannot satisfy the second half. Seven of the eight R chapters already written — 27, 29, 30, 31,
+cannot satisfy the second half. Seven of the eight R chapters written before chapter 38 — 27, 29, 30, 31,
 33, 36 and 37 — carry at least one marker that resolves to a `report` or `experiment` record: the
 reserved row count, C-11M's parameter count and checkpoint size, the one-shot test bpb, the
 memorisation probe. Those numbers are not wrong. They belong to Phase 1's measurements, and the
@@ -123,12 +124,15 @@ seven would fail G4's number test; before this page existed it would have failed
 as well, since the gate refuses route chapters when Appendix G is missing, so `demo` was the only
 kind available.
 
-So the badge today is `demo`, and it is honest: these chapters rest on cited literature, on hand
-arithmetic, and on Phase 1 numbers used as dimensions. G4 does not bind them yet. One exception
+So the badge today is `demo` for those seven, and it is honest: they rest on cited literature, on
+hand arithmetic, and on Phase 1 numbers used as dimensions. G4 does not bind them yet. One exception
 stands out. Chapter 35's markers are hand calculations only, so on G4's number test alone it
 could be declared `route` once this page lands; its front block keeps `demo`, and the ledger
 records the difference. Chapter 35 is the first flip a later edition can make without waiting for
-a run, and it is still a flip to make.
+a run, and it is still a flip to make. Chapter 38, the ninth, was written after this page existed
+and was written to the rule: its front block declares `kind: route`, it holds no report or
+experiment marker, and its slug is printed below. Nothing else changed — chapters 27 to 37 still
+borrow Phase 1 numbers as dimensions, and a borrowed number is still a report number.
 
 ### Badges and the first flip
 
@@ -144,7 +148,7 @@ D is `kind: demo`, M is `measured`, R is `route`.
 | 35 | D | R, or M | `route` is a one-line edit today; M needs a rollout and a verifier |
 | 36 | D | M | the last to flip: at least two layers with reports |
 | 37 | D | M | a post-trained model to fail, and a probe per failure |
-| 38 | D, planned R | R | the row that writes it declares `route` |
+| 38 | R | M | an SFT report, a checklist, and the reserved rows scored |
 
 A later edition flips these chapters on evidence, in one of two directions. A chapter whose floor
 is built flips to `measured`: the report exists in `reports/`, its numbers get `kind = report`
@@ -152,8 +156,8 @@ records with a source path and a sha256, the `evidence` line names the report, a
 swaps its borrowed dimension for the new result. A chapter that is still unrun flips to `route`:
 it must already say "not run here", it must hold no report or experiment marker, and it must be
 named on this page — which is why the nine slugs are printed here in full. Chapter 38 is the
-first chapter that will declare `route` on the day it is written; the flips above it wait for
-Phase 2, and what Phase 2 runs is the thing the next section lists.
+first chapter to declare `route`, on the day it was written; the flips above it wait for Phase 2,
+and what Phase 2 runs is the thing the next section lists.
 
 ## Where to look in TinyLLM
 
@@ -199,7 +203,7 @@ need. Neither is a measurement, and neither is a reward.
 | 35 | `grpo-and-verifiable-rewards` | Group mean and spread by hand, advantages under two standard-deviation conventions, the flat group, three copies in memory ({{num:grpo.three.mib}} MiB); no verifier in the repository | `— (literature)`; `kind: demo` | a rollout loop, a verifier program, a trainer — the cheapest missing piece here is a `checker`, not a model |
 | 36 | `the-post-training-map` | One loss plus one layer term; the mask decides which positions count (E6's ratio {{num:e6.ratio}}); the cost of each layer in copies of the model; distillation enters at layer 1 | `— (literature)`; `kind: demo` | every layer above SFT: no `sft.py`, no reward model, no verifier, no distillation code |
 | 37 | `failure-modes-and-safety` | One loss, with no term for truth or obedience, produces the whole failure list; E4's drop {{num:fm.e4.drop}} against its rise {{num:fm.e4.rise}}; nine failure rows, four probeable today; the gap between validation and one-shot test bpb | `— (literature)`; `kind: demo` | a post-trained model to fail; probes for reward hacking, sycophancy, verbosity, over-refusal |
-| 38 | `tinyllm-phase-2-route` | The route itself, planned: start from C-11M with `--init-from`, templated pairs from the corpus, a labels mask on the prompt, evaluation on the reserved rows, an `sft` block in the manifest; additive, no Phase 1 edit | `TinyLLM-plan` v1.10 §6; planned `kind: route` | all three files (`sft.py`, `build_sft_data.py`, `sft-c11m.yaml`) and the run that would make the other eight measurable |
+| 38 | `tinyllm-phase-2-route` | The route itself, planned: start from C-11M with `--init-from`, templated pairs from the corpus, a labels mask on the prompt, evaluation on the reserved rows, an `sft` block in the manifest; additive, no Phase 1 edit | `TinyLLM-plan` v1.10 §6; `kind: route` | all three files (`sft.py`, `build_sft_data.py`, `sft-c11m.yaml`) and the run that would make the other eight measurable |
 
 The floors column is copied from the plan's chapter table, where every R chapter's floor is the
 single word "literature" until an artifact exists. That is the whole contract of the ledger: an R
@@ -256,12 +260,13 @@ python3 -c "import re,pathlib,tomllib;s='27 29 30 31 33 35 36 37 38'.split();n={
 35 demo 0
 36 demo 1
 37 demo 13
+38 route 0
 ```
 
-Read the third column against G4. Every chapter is `demo`; seven carry at least one report or
-experiment marker and chapter 35 carries none. When chapter 38's row lands the same command prints
-a ninth line, and G4 will be reading it: a `route` in the middle with anything but a `0` at the
-end would be a gate error, not a style question. The exercise is to take one row — say 31, the
+Read the third column against G4. The first eight are `demo`: seven carry at least one report or
+experiment marker and chapter 35 carries none. The ninth line is chapter 38, a `route` with a `0`
+at the end — the pair G4 requires, and anything else there would be a gate error, not a style
+question. The exercise is to take one row — say 31, the
 checklist chapter — and write on paper the header of the report that would empty its cell: config
 hash, manifest sha256, tokenizer sha256, checkpoint sha256, the split it was scored on, and the
 mask. Anything you cannot fill is a fact the ledger is still missing.

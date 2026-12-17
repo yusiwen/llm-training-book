@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 612" role="img" aria-label="示意图，未实测：TinyLLM 第二阶段路线——C-11M 检查点、保留行、模板化的指令对、带标签掩码的监督微调、评估，一列排开，上面盖着「未运行」的章">
+<text x="24" y="28" fill="currentColor" font-size="14" opacity="0.9">第二阶段：路线</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">这是合同，不是结果——五个路标，一个都没有跑过</text>
+<circle cx="12" cy="114" r="5" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.85"/>
+<rect x="24" y="72" width="500" height="84" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+<text x="40" y="96" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">C-11M 检查点</text>
+<text x="40" y="116" fill="currentColor" font-size="11" opacity="0.8">--init-from 只载入权重</text>
+<text x="40" y="131" fill="currentColor" font-size="11" opacity="0.8">新的优化器，从第零步开始</text>
+<text x="40" y="146" fill="currentColor" font-size="11" opacity="0.8">v0.1 归档的那份权重，就是留在这里用的</text>
+<path d="M12 119 V209" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
+<circle cx="12" cy="214" r="5" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.85"/>
+<rect x="24" y="172" width="500" height="84" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+<text x="40" y="196" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">保留行</text>
+<text x="40" y="216" fill="currentColor" font-size="11" opacity="0.8">第一阶段从未读过的那一段</text>
+<text x="40" y="231" fill="currentColor" font-size="11" opacity="0.8">合同把它留给这一阶段</text>
+<text x="40" y="246" fill="currentColor" font-size="11" opacity="0.8">只用于评估：第一阶段没有任何脚本碰过它</text>
+<path d="M12 219 V309" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
+<circle cx="12" cy="314" r="5" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.85"/>
+<rect x="24" y="272" width="500" height="84" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+<text x="40" y="296" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">模板化的数据对</text>
+<text x="40" y="316" fill="currentColor" font-size="11" opacity="0.8">故事原文走一遍对话模板</text>
+<text x="40" y="331" fill="currentColor" font-size="11" opacity="0.8">一段提示、一段回答，再加一个掩码</text>
+<text x="40" y="346" fill="currentColor" font-size="11" opacity="0.8">写它们的那个脚本还不存在</text>
+<path d="M12 319 V409" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
+<circle cx="12" cy="414" r="5" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.85"/>
+<rect x="24" y="372" width="500" height="84" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+<text x="40" y="396" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">带标签掩码的监督微调</text>
+<text x="40" y="416" fill="currentColor" font-size="11" opacity="0.8">提示位置上的标签被盖掉</text>
+<text x="40" y="431" fill="currentColor" font-size="11" opacity="0.8">损失只在回答位置上取平均</text>
+<text x="40" y="446" fill="currentColor" font-size="11" opacity="0.8">同一个交叉熵，换一个窗口</text>
+<path d="M12 419 V509" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
+<circle cx="12" cy="514" r="5" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.85"/>
+<rect x="24" y="472" width="500" height="84" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+<text x="40" y="496" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">评估</text>
+<text x="40" y="516" fill="currentColor" font-size="11" opacity="0.8">先在验证集上重测故事标尺</text>
+<text x="40" y="531" fill="currentColor" font-size="11" opacity="0.8">再拿保留行上的检查表打分</text>
+<text x="40" y="546" fill="currentColor" font-size="11" opacity="0.8">这一轮训练从没见过的提示</text>
+<text x="548" y="96" fill="currentColor" font-size="12" opacity="0.9">合同要加的三个文件</text>
+<text x="552" y="118" fill="currentColor" font-size="11" opacity="0.85">tinyllm/sft.py</text>
+<text x="552" y="134" fill="currentColor" font-size="11" opacity="0.85">scripts/build_sft_data.py</text>
+<text x="552" y="150" fill="currentColor" font-size="11" opacity="0.85">configs/sft-c11m.yaml</text>
+<text x="548" y="188" fill="currentColor" font-size="12" opacity="0.9">TinyLLM 里已有的</text>
+<text x="552" y="210" fill="currentColor" font-size="11" opacity="0.85">train.py --init-from</text>
+<text x="552" y="226" fill="currentColor" font-size="11" opacity="0.85">损失上接受标签掩码</text>
+<text x="552" y="242" fill="currentColor" font-size="11" opacity="0.85">data/processed 里逐故事原文</text>
+<rect x="548" y="270" width="188" height="66" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.8"/>
+<text x="642" y="298" fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle" opacity="0.95">未运行</text>
+<text x="642" y="318" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.8">示意图——未实测</text>
+<text x="548" y="362" fill="currentColor" font-size="11" opacity="0.7">没有跑、没有报告、没有数字</text>
+<text x="548" y="378" fill="currentColor" font-size="11" opacity="0.7">本版里一处都没量过</text>
+<text x="24" y="580" fill="currentColor" font-size="11" opacity="0.7">第一到第二阶段的合同：只做加法，不改第一阶段任何一行</text>
+<text x="24" y="598" fill="currentColor" font-size="11" opacity="0.6">上面每个路标，都在等它那个文件先存在</text>
+</svg>
