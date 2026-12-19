@@ -1,7 +1,7 @@
 [book]
 title = "Learning LLM Training the Hard Way"
 authors = ["Siwen Yu"]
-description = "Training a small language model from scratch in Python: the loss, the data, the optimiser, and what post-training changes"
+description = "Training a small language model from scratch in Python: the loss, the data, the optimiser, and what post-training changes — 39 chapters, English and Chinese"
 language = "en"
 src = "src/en"
 text-direction = "ltr"
