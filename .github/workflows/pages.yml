@@ -38,11 +38,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Check out the reference implementation beside it
-        uses: actions/checkout@v7
-        with:
-          repository: yusiwen/TinyLLM
-          path: ../TinyLLM
-          fetch-depth: 1
+        run: git clone --depth 1 https://github.com/yusiwen/TinyLLM ../TinyLLM
 
       - name: Install Nix
         uses: cachix/install-nix-action@v31
