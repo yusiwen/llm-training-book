@@ -34,7 +34,7 @@ evidence: — (hand calculation)
 
 从第 33 章针对单条提示 $x$ 的目标写起：策略下的期望奖励，减去缰绳。
 
-$$ \max_\pi \quad \mathbb{E}_{y \sim \pi(\cdot \mid x)}[r(x, y)] - \beta \\, \mathrm{KL}\big(\pi(\cdot \mid x) \Vert \pi_{\text{ref}}(\cdot \mid x)\big) $$
+$$ \max\_\pi \quad \mathbb{E}\_{y \sim \pi(\cdot \mid x)}[r(x, y)] - \beta \\, \mathrm{KL}\big(\pi(\cdot \mid x) \Vert \pi\_{\text{ref}}(\cdot \mid x)\big) $$
 
 这个优化有闭式解，而这正是全部诀窍。最大值取在
 

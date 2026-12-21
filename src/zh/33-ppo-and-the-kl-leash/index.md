@@ -40,11 +40,11 @@ evidence: — (literature)
 
 从偏好出发的 RLHF 目标只有一行：
 
-$$ \max_\theta \quad \mathbb{E}_{x \sim D,\quad y \sim \pi_\theta(\cdot \mid x)}\big[r_\phi(x, y)\big] - \beta \mathrm{KL}\big(\pi_\theta(\cdot \mid x) \Vert \pi_{\text{ref}}(\cdot \mid x)\big) $$
+$$ \max\_\theta \quad \mathbb{E}\_{x \sim D,\quad y \sim \pi\_\theta(\cdot \mid x)}\big[r\_\phi(x, y)\big] - \beta \mathrm{KL}\big(\pi\_\theta(\cdot \mid x) \Vert \pi\_{\text{ref}}(\cdot \mid x)\big) $$
 
 逐项读。$x$ 是从提示集合 $D$ 里抽出的提示；$y$ 是从当前策略 $\pi_\theta$ 采样的完整回答，不是来自固定数据集；$r_\phi(x,y)$ 是冻结奖励模型给出的标量；$\pi_{\text{ref}}$ 是冻结的 SFT 策略；$\beta > 0$ 是缰绳的强度；KL 散度衡量策略的分布离开了参考多远：
 
-$$ \mathrm{KL}(\pi_\theta \Vert \pi_{\text{ref}}) = \mathbb{E}_{y \sim \pi_\theta}\Big[\ln \frac{\pi_\theta(y \mid x)}{\pi_{\text{ref}}(y \mid x)}\Big] $$
+$$ \mathrm{KL}(\pi\_\theta \Vert \pi\_{\text{ref}}) = \mathbb{E}\_{y \sim \pi\_\theta}\Big[\ln \frac{\pi\_\theta(y \mid x)}{\pi\_{\text{ref}}(y \mid x)}\Big] $$
 
 对语言模型来说，一段回答的概率是各个词元概率的乘积，所以回答的对数比值可以拆成对词元求和。这就是为什么实现里可以把惩罚逐词元地减掉：设 $y_t$ 是位置 $t$ 的词元，
 

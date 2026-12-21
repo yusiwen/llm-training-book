@@ -128,7 +128,7 @@ different jobs: one guards the data, the other guards the decision process.
 
 The quantity the report computes is the validation-to-test gap in bits per byte:
 
-$$ \Delta_{\text{val} \to \text{test}} = \mathrm{bpb}_{\text{test}} - \mathrm{bpb}_{\text{val}} $$
+$$ \Delta\_{\text{val} \to \text{test}} = \mathrm{bpb}\_{\text{test}} - \mathrm{bpb}\_{\text{val}} $$
 
 with $\mathrm{bpb}$ the bits-per-byte figure of chapter 6 — the mean loss in nats per token
 divided by $\ln 2$, multiplied by that split's tokens per byte. A positive $\Delta$ means the

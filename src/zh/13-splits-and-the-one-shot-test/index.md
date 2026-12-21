@@ -59,7 +59,7 @@ TinyLLM 的第二代语料——karpathy 的 gpt4-clean 小故事——是按**�
 
 报告算的量是验证到测试的每字节比特差：
 
-$$ \Delta_{\text{val} \to \text{test}} = \mathrm{bpb}_{\text{test}} - \mathrm{bpb}_{\text{val}} $$
+$$ \Delta\_{\text{val} \to \text{test}} = \mathrm{bpb}\_{\text{test}} - \mathrm{bpb}\_{\text{val}} $$
 
 其中 $\mathrm{bpb}$ 是第 6 章的每字节比特——平均损失（纳特每词元）除以 $\ln 2$，再乘该切分的每字节词元数。$\Delta$ 为正表示测试切分每字节花掉的比特比验证多，为负表示更少。两个模型各用自己的分词器，但 bpb 把两者放到同一个按字节计的标尺上，所以两个差可以互相比较。
 

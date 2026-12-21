@@ -85,7 +85,7 @@ Figure 33-2 · reward up, KL up — three leash strengths and where reward hacki
 
 The whole objective of RLHF from preferences is one line:
 
-$$ \max_\theta \quad \mathbb{E}_{x \sim D,\quad y \sim \pi_\theta(\cdot \mid x)}\big[r_\phi(x, y)\big] - \beta \mathrm{KL}\big(\pi_\theta(\cdot \mid x) \Vert \pi_{\text{ref}}(\cdot \mid x)\big) $$
+$$ \max\_\theta \quad \mathbb{E}\_{x \sim D,\quad y \sim \pi\_\theta(\cdot \mid x)}\big[r\_\phi(x, y)\big] - \beta \mathrm{KL}\big(\pi\_\theta(\cdot \mid x) \Vert \pi\_{\text{ref}}(\cdot \mid x)\big) $$
 
 Read it piece by piece. $x$ is a prompt drawn from a prompt set $D$; $y$ is a complete response
 sampled from the current policy $\pi_\theta$ (not from a fixed dataset); $r_\phi(x,y)$ is the
@@ -93,7 +93,7 @@ frozen reward model's scalar; $\pi_{\text{ref}}$ is the frozen SFT policy; $\bet
 leash strength; and the KL divergence measures how far the policy's distribution has moved from
 the reference's:
 
-$$ \mathrm{KL}(\pi_\theta \Vert \pi_{\text{ref}}) = \mathbb{E}_{y \sim \pi_\theta}\Big[\ln \frac{\pi_\theta(y \mid x)}{\pi_{\text{ref}}(y \mid x)}\Big] $$
+$$ \mathrm{KL}(\pi\_\theta \Vert \pi\_{\text{ref}}) = \mathbb{E}\_{y \sim \pi\_\theta}\Big[\ln \frac{\pi\_\theta(y \mid x)}{\pi\_{\text{ref}}(y \mid x)}\Big] $$
 
 For a language model the response probability is a product of token probabilities, so the log
 ratio of a response is a sum over its tokens. That is why implementations can subtract the

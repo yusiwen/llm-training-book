@@ -97,7 +97,7 @@ chat model's probability is still $p_\theta(x_t \mid x_{<t})$, but the prefix no
 `<|user|>` or its equivalent, and the fine-tuning data makes the distribution after that prefix
 the assistant's turn:
 
-$$ \mathcal{L}_{\text{SFT}}(\theta) = \frac{1}{N_{\text{resp}}} \sum_{(x,t) \in D_{\text{SFT}}:\ t \in \text{response}} -\ln p_\theta(x_t \mid x_{<t}) $$
+$$ \mathcal{L}\_{\text{SFT}}(\theta) = \frac{1}{N\_{\text{resp}}} \sum\_{(x,t) \in D\_{\text{SFT}}:\ t \in \text{response}} -\ln p\_\theta(x\_t \mid x\_{<t}) $$
 
 Same $-\ln p$, different window (chapter 28 measures the difference on a toy). The end-of-turn
 is not a new mechanism either: it is a token whose probability is trained up on the position that

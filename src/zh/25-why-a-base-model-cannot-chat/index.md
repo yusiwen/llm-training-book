@@ -79,7 +79,7 @@ $$ p_\theta(x_t \mid x_{<t}) \quad\text{estimated on}\quad (x, t) \sim D_{\text{
 章）：特殊词元、回合结束词元、一段系统块。聊天模型的概率仍然是 $p_\theta(x_t \mid x_{<t})$，只是前缀里现
 在带着 `<|user|>` 或类似物，而微调数据让那个前缀之后的分布成为助手的回合：
 
-$$ \mathcal{L}_{\text{SFT}}(\theta) = \frac{1}{N_{\text{resp}}} \sum_{(x,t) \in D_{\text{SFT}}:\ t \in \text{response}} -\ln p_\theta(x_t \mid x_{<t}) $$
+$$ \mathcal{L}\_{\text{SFT}}(\theta) = \frac{1}{N\_{\text{resp}}} \sum\_{(x,t) \in D\_{\text{SFT}}:\ t \in \text{response}} -\ln p\_\theta(x\_t \mid x\_{<t}) $$
 
 同样一个 $-\ln p$，不同的窗口（第 28 章在一个玩具上量了这个差别）。回合结束也不是什么新机制：它就是一个
 词元，它的概率在结束一个回答的那个位置上被训高——同一个 EOS id，只是现在数据把它放在每一轮末尾。E3 的

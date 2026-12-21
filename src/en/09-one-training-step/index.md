@@ -141,7 +141,7 @@ scales each micro-batch's loss by `loss / t.grad_accum` before back-propagation,
 optimizer once at the end — so the accumulated gradient is the mean over the effective batch of
 `batch_size × grad_accum` samples. Tokens per step becomes a product of three factors:
 
-$$ \text{tokens per step} = \text{batch} \times \text{block} \times \text{grad\\_accum} $$
+$$ \text{tokens per step} = \text{batch} \times \text{block} \times \text{grad\_accum} $$
 
 The loop's docstring says the same thing and adds the eval rule: "Each optimizer step consumes
 `train.grad_accum` micro-batches and scales each micro loss by 1 / grad_accum before backward.

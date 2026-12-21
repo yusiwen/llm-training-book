@@ -72,12 +72,12 @@ evidence: — (literature)
 三行式子把这次运行的记账变得精确。SFT 损失是第 28 章那个带掩码的均值；遗忘是微调前后两个预训练损失
 之差：
 
-$$ \mathcal{L}_{\text{SFT}}(\theta) = \frac{\sum_p -\ln p_\theta(x_t \mid x_{<t}) m_t}{\sum_p m_t}, \qquad \Delta_{\text{forget}} = L_{\text{pre}}(\theta_{\text{after}}) - L_{\text{pre}}(\theta_{\text{before}}) $$
+$$ \mathcal{L}\_{\text{SFT}}(\theta) = \frac{\sum\_p -\ln p\_\theta(x\_t \mid x\_{<t}) m\_t}{\sum\_p m\_t}, \qquad \Delta\_{\text{forget}} = L\_{\text{pre}}(\theta\_{\text{after}}) - L\_{\text{pre}}(\theta\_{\text{before}}) $$
 
 其中求和跑遍对的各个位置，$m_t$ 在回答词元上为 1。若批次里混入比例为 $\lambda$ 的预训练数据，该步的
 目标就是凸组合：
 
-$$ \mathcal{L}(\theta) = (1 - \lambda) \, \mathcal{L}_{\text{SFT}}(\theta) + \lambda \, \mathcal{L}_{\text{pre}}(\theta) $$
+$$ \mathcal{L}(\theta) = (1 - \lambda) \, \mathcal{L}\_{\text{SFT}}(\theta) + \lambda \, \mathcal{L}\_{\text{pre}}(\theta) $$
 
 $\lambda = 0$ 是纯微调，$\lambda = 1$ 是完全不微调；有价值的是小的非零 $\lambda$，而它的交换在两项评估上
 都看得见：更大的 $\lambda$ 让 $L_{\text{pre}}$ 更贴近它的基础值、同时拖慢 SFT 那一侧的学习。Epoch 数是第

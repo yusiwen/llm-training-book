@@ -62,7 +62,7 @@ both reaching one pair loss; **hand calculation, not a measurement**
 Start from chapter 33's objective for a single prompt $x$: expected reward under the policy, minus
 the leash.
 
-$$ \max_\pi \quad \mathbb{E}_{y \sim \pi(\cdot \mid x)}[r(x, y)] - \beta \\, \mathrm{KL}\big(\pi(\cdot \mid x) \Vert \pi_{\text{ref}}(\cdot \mid x)\big) $$
+$$ \max\_\pi \quad \mathbb{E}\_{y \sim \pi(\cdot \mid x)}[r(x, y)] - \beta \\, \mathrm{KL}\big(\pi(\cdot \mid x) \Vert \pi\_{\text{ref}}(\cdot \mid x)\big) $$
 
 This one has a closed-form solution, and that is the whole trick. The maximum is at
 

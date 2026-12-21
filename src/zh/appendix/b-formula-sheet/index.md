@@ -37,7 +37,7 @@ evidence: facts/handcalc.toml
 | 9 | $N = L\left(2d^2 + 2 d d_{kv} + 3 d h + 2d\right) + d + V d$ | $L$ 层、宽度 $d$、键值宽度 $d_{kv}$、MLP 宽度 $h$、词表 $V$；嵌入与输出头共享 | 7, 19 |
 | 10 | $\mathrm{Attn}(Q,K,V) = \mathrm{softmax}\left(\frac{Q K^\top}{\sqrt{d_k}} + M\right) V$ | $d_k$ 是头宽；$M$ 在 $j \le i$ 处为 $0$、上方为 $-\infty$；缩放让分数留在合适范围 | 16 |
 | 11 | $\begin{pmatrix} x' \\\\ y' \end{pmatrix} = \begin{pmatrix} \cos m\theta_i & -\sin m\theta_i \\\\ \sin m\theta_i & \cos m\theta_i \end{pmatrix} \begin{pmatrix} x \\\\ y \end{pmatrix}$ | 位置 $m$ 的向量里第 $i$ 对通道；$\theta_i = 10000^{-2i/d}$；只作用于查询和键 | 17 |
-| 12 | $\mathcal{L}_{\text{SFT}} = \frac{\sum m_t (-\ln p_\theta(x_t \mid x_{<t}))}{\sum m_t}$ | $m_t = 1$ 当且仅当 $t$ 在回答里，否则为 $0$；分母只数参与计分的词元 | 28 |
+| 12 | $\mathcal{L}\_{\text{SFT}} = \frac{\sum m\_t (-\ln p\_\theta(x\_t \mid x\_{<t}))}{\sum m\_t}$ | $m_t = 1$ 当且仅当 $t$ 在回答里，否则为 $0$；分母只数参与计分的词元 | 28 |
 | 13 | $L = -\ln\sigma(\Delta) = \ln(1 + e^{-\Delta})$, $\Delta = r(x,y_+) - r(x,y_-)$ | $\sigma(z) = 1/(1+e^{-z})$；$y_+$ 是被选项、$y_-$ 是被拒项；$\frac{dL}{d\Delta} = \sigma(\Delta) - 1$ | 32 |
 | 14 | $\max_\theta \mathbb{E}[r_\phi(x,y)] - \beta  \mathrm{KL}(\pi_\theta \Vert \pi_{\text{ref}})$ | $y$ 从 $\pi_\theta$ 采样；$r_\phi$ 是冻结的奖励模型；$\beta$ 是缰绳强度 | 33 |
 | 15 | $\pi^*(y \mid x) = \frac{1}{Z(x)} \pi_{\text{ref}}(y \mid x) e^{r(x,y)/\beta}$, $L_{\text{DPO}} = -\ln\sigma(\beta[\Delta_w - \Delta_l])$ | $\Delta_w = \ln\frac{\pi_\theta(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)}$，$\Delta_l$ 同理；$Z$ 在一对里抵消 | 34 |

@@ -57,7 +57,7 @@ SFT 目标就是预训练损失加上两处改动：数据换成指令-回答对
 
 把掩码写成指示函数，两个目标就共用一条式子：
 
-$$ \mathcal{L}_{\text{SFT}}(\theta) = \frac{\sum_{(x,t) \in D_{\text{SFT}}} m_t \left(-\ln p_\theta(x_t \mid x_{<t})\right)}{\sum_{(x,t) \in D_{\text{SFT}}} m_t}, \qquad m_t = 1 \text{ if } t \in \text{response, else } 0 $$
+$$ \mathcal{L}\_{\text{SFT}}(\theta) = \frac{\sum\_{(x,t) \in D\_{\text{SFT}}} m\_t \left(-\ln p\_\theta(x\_t \mid x\_{<t})\right)}{\sum\_{(x,t) \in D\_{\text{SFT}}} m\_t}, \qquad m\_t = 1 \text{ if } t \in \text{response, else } 0 $$
 
 分母是被计分目标的个数，不是所有位置的个数——这就是它与第 4 章公式的差别。在 E6 的玩具上，全词元目标有
 {{num:e6.targets.all}} 个目标、均值 {{num:e6.all.nats}} 纳特；只算回答的目标有 {{num:e6.targets.resp}}

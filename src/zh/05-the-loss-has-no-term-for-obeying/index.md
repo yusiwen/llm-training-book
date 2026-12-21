@@ -73,7 +73,7 @@ $$ \mathcal{L}(\theta) = \frac{1}{N} \sum_{(x, t) \in D} -\ln p_\theta\left(x_t 
 
 同一个记号下，监督微调的目标长什么样？同一个公式，换一个 $D$，再在位置上加一个掩码（第 28 章）：
 
-$$ \mathcal{L}_{\text{SFT}}(\theta) = \frac{1}{N_{\text{resp}}} \sum_{(x, t) \in D_{\text{SFT}}:\ t \in \text{response}} -\ln p_\theta\left(x_t \mid x_{<t}\right) $$
+$$ \mathcal{L}\_{\text{SFT}}(\theta) = \frac{1}{N\_{\text{resp}}} \sum\_{(x, t) \in D\_{\text{SFT}}:\ t \in \text{response}} -\ln p\_\theta\left(x\_t \mid x\_{<t}\right) $$
 
 损失项没有变——还是同一个 $-\ln p$——但数据现在在正确的地方含有回答文本，而且只给回答位置计分。这就是
 全部机制：SFT 的目标里也同样没有“服从项”。指令跟随是通过数据的内容与被计分的位置进入模型的，不是通过

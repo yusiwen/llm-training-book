@@ -110,7 +110,7 @@ for step in range(steps):
 器迈一步——于是累积出来的梯度就是大小为 `batch_size × grad_accum` 的有效批上的平均。每步词元数也从一个
 乘积变成三个因子相乘：
 
-$$ \text{每步词元数} = \text{批} \times \text{块} \times \text{grad\\_accum} $$
+$$ \text{每步词元数} = \text{批} \times \text{块} \times \text{grad\_accum} $$
 
 循环的文档字符串把同一件事写全，还补上了评估规则：“每个优化器步消耗 `train.grad_accum` 个微批，反向之前
 每个微批损失除以 `grad_accum`；`tokens` 计的是每一个微批的词元。`eval_fn(step)` 会在

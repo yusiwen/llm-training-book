@@ -66,7 +66,7 @@ why the two stages are stacked rather than merged.
 
 Write the mask as an indicator and both objectives share one expression:
 
-$$ \mathcal{L}_{\text{SFT}}(\theta) = \frac{\sum_{(x,t) \in D_{\text{SFT}}} m_t \left(-\ln p_\theta(x_t \mid x_{<t})\right)}{\sum_{(x,t) \in D_{\text{SFT}}} m_t}, \qquad m_t = 1 \text{ if } t \in \text{response, else } 0 $$
+$$ \mathcal{L}\_{\text{SFT}}(\theta) = \frac{\sum\_{(x,t) \in D\_{\text{SFT}}} m\_t \left(-\ln p\_\theta(x\_t \mid x\_{<t})\right)}{\sum\_{(x,t) \in D\_{\text{SFT}}} m\_t}, \qquad m\_t = 1 \text{ if } t \in \text{response, else } 0 $$
 
 The denominator is the count of scored targets, not the count of all positions — that is the
 difference from chapter 4's formula. On E6's toy the all-tokens objective has

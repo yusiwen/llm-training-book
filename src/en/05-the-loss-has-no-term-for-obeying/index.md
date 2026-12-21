@@ -88,7 +88,7 @@ loss is perfectly happy with the model that predicts it.
 What would a supervised fine-tuning objective look like in the same notation? The same formula,
 on a different $D$ and with a mask over the positions (chapter 28):
 
-$$ \mathcal{L}_{\text{SFT}}(\theta) = \frac{1}{N_{\text{resp}}} \sum_{(x, t) \in D_{\text{SFT}}:\ t \in \text{response}} -\ln p_\theta\left(x_t \mid x_{<t}\right) $$
+$$ \mathcal{L}\_{\text{SFT}}(\theta) = \frac{1}{N\_{\text{resp}}} \sum\_{(x, t) \in D\_{\text{SFT}}:\ t \in \text{response}} -\ln p\_\theta\left(x\_t \mid x\_{<t}\right) $$
 
 The loss term is unchanged — the same $-\ln p$ — but the data now contains answer text in the
 right places, and only the response positions are scored. That is the entire mechanism: no

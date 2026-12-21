@@ -89,12 +89,12 @@ compute today, on any checkpoint, with code that already exists.
 Three lines make the run's bookkeeping exact. The SFT loss is chapter 28's masked mean; the
 forgetting is a difference of pretraining losses measured before and after:
 
-$$ \mathcal{L}_{\text{SFT}}(\theta) = \frac{\sum_p -\ln p_\theta(x_t \mid x_{<t}) m_t}{\sum_p m_t}, \qquad \Delta_{\text{forget}} = L_{\text{pre}}(\theta_{\text{after}}) - L_{\text{pre}}(\theta_{\text{before}}) $$
+$$ \mathcal{L}\_{\text{SFT}}(\theta) = \frac{\sum\_p -\ln p\_\theta(x\_t \mid x\_{<t}) m\_t}{\sum\_p m\_t}, \qquad \Delta\_{\text{forget}} = L\_{\text{pre}}(\theta\_{\text{after}}) - L\_{\text{pre}}(\theta\_{\text{before}}) $$
 
 where the sums run over the pair positions and $m_t$ is 1 on response tokens. If the batches mix
 a fraction $\lambda$ of pretraining data, the step's objective is a convex combination:
 
-$$ \mathcal{L}(\theta) = (1 - \lambda) \, \mathcal{L}_{\text{SFT}}(\theta) + \lambda \, \mathcal{L}_{\text{pre}}(\theta) $$
+$$ \mathcal{L}(\theta) = (1 - \lambda) \, \mathcal{L}\_{\text{SFT}}(\theta) + \lambda \, \mathcal{L}\_{\text{pre}}(\theta) $$
 
 with $\lambda = 0$ the pure fine-tune and $\lambda = 1$ no fine-tune at all; the interesting choices
 are small nonzero $\lambda$, and the trade is visible in the two evaluations: larger $\lambda$
