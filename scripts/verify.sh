@@ -40,6 +40,9 @@ run "gate"            $PY scripts/gate.py --quiet
 
 if [ -f src/en/SUMMARY.md ] && [ -f src/zh/SUMMARY.md ]; then
   run "build"           bash scripts/build.sh
+  # Math is checked on the built pages: the markdown pass has already run there, so this is
+  # where a subscript pair turned into <em> or a stray \_ becomes visible.
+  run "math"            $PY scripts/check-math.py --quiet
 
   echo
   echo "== build assertions =="

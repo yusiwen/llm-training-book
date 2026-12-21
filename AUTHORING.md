@@ -156,3 +156,12 @@ one backslash in front of punctuation while leaving `\x` before a letter alone. 
 
 Getting this wrong fails silently and only in the rendered page (a comma where a thin space should be,
 a matrix printed on one line), so check a formula in the built HTML after adding one.
+
+**Underscores are markdown, not just math.** CommonMark runs over the page before MathJax sees it, so
+a formula with two subscript underscores (`\mathcal{L}_{\text{SFT}}` … `N_{\text{resp}}`) gets `<em>`
+slapped into the middle of the math and renders as nothing. When a formula has more than one
+underlined group, escape each subscript underscore as `\_` in the source — the escaper turns it back
+into the `_` MathJax wants. Never write `\_` *inside* `\text{...}` (MathJax prints the backslash);
+inside `\text{}` a plain underscore is safe, so `\text{grad_accum}` needs no escape when it is the
+only one in the formula. `scripts/check-math.py` (step `math` in verify.sh) scans the built pages and
+fails on `<em>` inside math, on a stray `\_`, and on control characters in the sources.
