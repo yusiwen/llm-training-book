@@ -1,0 +1,77 @@
+name: Publish the book
+
+# Verifies the repository with the same script a human runs locally (scripts/verify.sh),
+# builds both editions with mdBook from flake.nix, and publishes the site to GitHub Pages.
+#
+# Where it appears: the custom domain yusiwen.cn is set on the user site (yusiwen.github.io),
+# and GitHub serves every project site of the same account under it, so this book lands at
+# https://yusiwen.cn/llm-training-book/ . Nothing here writes a CNAME file, and it must not: a
+# CNAME file in this repository would claim the apex domain for this project and fight the user
+# site.
+#
+# The TinyLLM checkout beside this repo is what `scripts/check-numbers.py` reads to re-verify
+# every printed number against the report file it cites; without it that step is skipped.
+#
+# One-time setup in the repository: Settings -> Pages -> Source: GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deployments race; do not cancel one that is already publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the book
+        uses: actions/checkout@v7
+
+      - name: Check out the reference implementation beside it
+        uses: actions/checkout@v7
+        with:
+          repository: yusiwen/TinyLLM
+          path: ../TinyLLM
+          fetch-depth: 1
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          nix_path: nixpkgs=channel:nixos-unstable
+
+      # One step: gate selftest, figures, number markers, number sources, Appendix D drift
+      # check, the gate, both builds and the build assertions all belong to verify.sh.
+      - name: Verify and build
+        run: nix develop --command bash scripts/verify.sh
+
+      - name: Configure Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+
+      - name: Upload the site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: book
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

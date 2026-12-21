@@ -8,6 +8,7 @@
 [![Chapters: 39](https://img.shields.io/badge/chapters-39-lightgrey)](#)
 [![Editions: English + 中文](https://img.shields.io/badge/text-English%20%2B%20%E4%B8%AD%E6%96%87-blue)](#)
 [![Release: v1.0](https://img.shields.io/badge/release-v1.0-blue)](#)
+[![Publish the book](https://github.com/yusiwen/llm-training-book/actions/workflows/pages.yml/badge.svg)](https://github.com/yusiwen/llm-training-book/actions/workflows/pages.yml)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-green)](LICENSE-BOOK.md)
 [![Reference model](https://img.shields.io/badge/reference-TinyLLM-orange)](https://github.com/yusiwen/TinyLLM)
 
@@ -38,6 +39,12 @@ bash scripts/verify.sh       # the whole gate: self-test, facts, both builds
 pinned flake, so a laptop and CI take the same path. The scripts need only Python's
 standard library; the book's own experiments (E1–E6) additionally need the sibling TinyLLM
 package.
+
+CI (`.github/workflows/pages.yml`) runs the same `scripts/verify.sh` and publishes the
+built site to GitHub Pages. To re-check every printed number against the report file it
+cites, clone the reference implementation as a sibling checkout —
+`git clone https://github.com/yusiwen/TinyLLM ../TinyLLM` — which is exactly what CI does;
+without it the number-source step is skipped rather than failed.
 
 ## Reading order
 
