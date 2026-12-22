@@ -43,6 +43,7 @@ BANDS = {"en": (1800, 2800), "zh": (3000, 4300)}  # en words, zh 汉字; calibra
 APPENDIX_G = "appendix/g-route-ledger"
 
 CHAPTER_DIR_RE = re.compile(r"^\d\d-[a-z0-9-]+$")
+PREFACE = "preface"
 APPENDIX_DIR_RE = re.compile(r"^appendix/[a-z0-9-]+$")
 LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
 MARKER_RE = re.compile(r"\{\{num:([A-Za-z0-9_.\-]+)\}\}")
@@ -69,10 +70,10 @@ def read(path: Path) -> str:
 def chapter_dirs(root: Path, lang: str) -> dict[str, Path]:
     """Every authored page of one edition, keyed by its slug.
 
-    A chapter is `src/<lang>/<NN-slug>/index.md`; an appendix is
-    `src/<lang>/appendix/<x-slug>/index.md` (slug `appendix/<x-slug>`). Appendices take part in
-    parity, status and template checks like chapters; only the word band exempts them
-    (AUTHORING.md §6).
+    A chapter is `src/<lang>/<NN-slug>/index.md`, the preface is `src/<lang>/preface/index.md`
+    (slug `preface`), and an appendix is `src/<lang>/appendix/<x-slug>/index.md` (slug
+    `appendix/<x-slug>`). The preface and the appendices take part in parity, status and
+    template checks like chapters; only the word band exempts them (AUTHORING.md §6).
     """
     base = root / "src" / lang
     if not base.is_dir():
@@ -80,7 +81,7 @@ def chapter_dirs(root: Path, lang: str) -> dict[str, Path]:
     out: dict[str, Path] = {}
     for d in sorted(base.iterdir()):
         index = d / "index.md"
-        if d.is_dir() and CHAPTER_DIR_RE.match(d.name) and index.exists():
+        if d.is_dir() and (CHAPTER_DIR_RE.match(d.name) or d.name == PREFACE) and index.exists():
             out[d.name] = index
     appendix = base / "appendix"
     if appendix.is_dir():
@@ -298,9 +299,9 @@ def g5_template(root: Path, bands: dict[str, tuple[int, int]]) -> list[str]:
             status = front(text).get("status", "")
             low, high = bands.get(lang, (0, 10**9))
             n = count_units(text, lang)
-            # Appendices and the preface have no word band (AUTHORING.md §6); the template still
-            # holds there, so a missing heading or Self-check in an appendix is reported above.
-            if status in BANDED and not slug.startswith("appendix/") and not (low <= n <= high):
+            # The preface and the appendices have no word band (AUTHORING.md §6); the template
+            # still holds there, so a missing heading or Self-check is reported above.
+            if status in BANDED and not slug.startswith("appendix/") and slug != PREFACE and not (low <= n <= high):
                 unit = "汉字" if lang == "zh" else "words"
                 errs.append(f"G5: {lang}/{slug}: {n} {unit} is outside the band {low}-{high}")
     return errs
@@ -602,6 +603,85 @@ evidence: —
 3. 第三问。
 """
 
+# The preface is a page like a chapter for the template (G5) but has no word band (AUTHORING §6).
+PREFACE_FIXTURE_EN = """<!--
+status: draft
+kind: demo
+evidence: —
+-->
+
+# Preface
+
+## The question
+
+Why does this page exist?
+
+## Intuition first
+
+It explains the book.
+
+## The formula
+
+{{num:demo.calc}}
+
+## Where to look in TinyLLM
+
+`tinyllm/train.py`.
+
+## The lab
+
+Run it.
+
+## Three common misreadings
+
+Wrong, then right.
+
+### Self-check
+
+1. a
+2. b
+3. c
+"""
+
+PREFACE_FIXTURE_ZH = """<!--
+status: draft
+kind: demo
+evidence: —
+-->
+
+# 前言
+
+## 问题
+
+这一页为什么存在？
+
+## 先建立直觉
+
+它解释这本书。
+
+## 公式
+
+{{num:demo.calc}}
+
+## 在 TinyLLM 里看哪里
+
+`tinyllm/train.py`。
+
+## 动手
+
+跑一次。
+
+## 三条常见误解
+
+错，然后对。
+
+### 自测
+
+1. 甲
+2. 乙
+3. 丙
+"""
+
 FIXTURE_APPENDIX_EN = """<!--
 status: draft
 kind: demo
@@ -771,14 +851,20 @@ Wrong, then right.
 
 
 def _case(name: str, mutate, expect: str) -> bool:
+    """A fixture must fail with a message containing `expect`. expect="" means it must pass."""
     tmp = Path(tempfile.mkdtemp(prefix="gate-fixture-"))
     try:
         _fixture(tmp)
         mutate(tmp)
         errs = run_all(tmp, SELFTEST_BANDS)
-        ok = any(expect in e for e in errs)
-        if not ok:
-            print(f"  [selftest] {name}: expected an error containing {expect!r}, got {errs!r}")
+        if expect:
+            ok = any(expect in e for e in errs)
+            if not ok:
+                print(f"  [selftest] {name}: expected an error containing {expect!r}, got {errs!r}")
+        else:
+            ok = not errs
+            if not ok:
+                print(f"  [selftest] {name}: expected a clean fixture, got {errs!r}")
         return ok
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -844,6 +930,27 @@ def selftest() -> int:
                     _write(r / "src/zh/00-alpha/index.md",
                            FIXTURE_ZH.replace("kind: measured", "kind: route"))),
          "Appendix G"),
+        ("preface heading missing",
+         lambda r: (_write(r / "src/en/preface/index.md",
+                           PREFACE_FIXTURE_EN.replace("## The formula", "## The recipe")),
+                    _write(r / "src/zh/preface/index.md", PREFACE_FIXTURE_ZH),
+                    _write(r / "src/en/SUMMARY.md",
+                           "# Summary\n\n- [Preface](preface/index.md)\n- [A](00-alpha/index.md)\n"
+                           "- [Appendix A](appendix/a-demo/index.md)\n"),
+                    _write(r / "src/zh/SUMMARY.md",
+                           "# Summary\n\n- [前言](preface/index.md)\n- [A](00-alpha/index.md)\n"
+                           "- [附录 A](appendix/a-demo/index.md)\n")),
+         "preface: missing heading"),
+        ("preface shorter than the band is clean",
+         lambda r: (_write(r / "src/en/preface/index.md", PREFACE_FIXTURE_EN),
+                    _write(r / "src/zh/preface/index.md", PREFACE_FIXTURE_ZH),
+                    _write(r / "src/en/SUMMARY.md",
+                           "# Summary\n\n- [Preface](preface/index.md)\n- [A](00-alpha/index.md)\n"
+                           "- [Appendix A](appendix/a-demo/index.md)\n"),
+                    _write(r / "src/zh/SUMMARY.md",
+                           "# Summary\n\n- [前言](preface/index.md)\n- [A](00-alpha/index.md)\n"
+                           "- [附录 A](appendix/a-demo/index.md)\n")),
+         ""),
         ("heading missing",
          lambda r: (_write(r / "src/en/00-alpha/index.md",
                             FIXTURE_EN.replace("## The lab", "## The experiments"))),

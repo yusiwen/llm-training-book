@@ -43,6 +43,12 @@ calculus beyond "slope".
 Rules that the gate checks (G5): all six headings present, in this order; the file opens
 with the front block below; word band (§6).
 
+The preface (`src/<lang>/preface/index.md`, slug `preface`) and the appendices
+(`appendix/<x-slug>/index.md`) are pages like any other for these rules: six blocks,
+front block, Self-check — only the word band exempts them (§6). In `SUMMARY.md` the parts
+are `# ` headings (`# Part I · From one guess to one number`, `# Appendices`), the preface
+is the first entry, and every chapter and appendix appears exactly once, in order.
+
 Front block — first lines of the file, before the H1:
 
 ```
