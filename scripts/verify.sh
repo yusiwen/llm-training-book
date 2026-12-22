@@ -36,6 +36,7 @@ else
   echo; echo "== number sources == skipped (scripts/check-numbers.py not in this row yet)"
 fi
 run "appendix d"       $PY scripts/gen_appendix_d.py --check
+run "figure index"     $PY scripts/gen_figure_index.py --check
 run "gate"            $PY scripts/gate.py --quiet
 
 if [ -f src/en/SUMMARY.md ] && [ -f src/zh/SUMMARY.md ]; then

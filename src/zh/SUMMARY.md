@@ -74,3 +74,4 @@
 - [附录 E · 二十条常见误解](appendix/e-misreadings/index.md)
 - [附录 F · 数据与许可](appendix/f-data-and-licence/index.md)
 - [附录 G · ROUTE 台账](appendix/g-route-ledger/index.md)
+- [附录 H · 图示索引](appendix/h-figure-index/index.md)

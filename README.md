@@ -78,7 +78,7 @@ pointers; every R chapter is ledgered in Appendix G with the evidence it would n
 | `facts/` | `numbers.toml` (every printed number and its report), `handcalc.toml`, `pending.toml`, `experiments/` |
 | `experiments/` | the six book experiments (E1–E6), which import the sibling TinyLLM package |
 | `standards/glossary.toml` | the glossary; Appendix A and the Chinese figure labels come from it |
-| `scripts/` | `build.sh`, `verify.sh`, `gate.py` (G1–G8), number expansion, figure rendering, the Appendix D generator |
+| `scripts/` | `build.sh`, `verify.sh`, `gate.py` (G1–G8), number expansion, figure rendering, the Appendix D and Appendix H generators |
 | `AUTHORING.md`, `REVIEW.md` | the writing contract and the six human review checks |
 
 ## Book status
@@ -99,9 +99,9 @@ front block, and `scripts/gate.py` checks it against the numbers the chapter pri
 | VI Post-training I: SFT | 25–31 | D · D · D · D · D · D · D |
 | VII Post-training II: preference and RL | 32–38 | D · D · D · D · D · D · R |
 
-A preface, 39 chapters in the eight parts listed above, 7 appendices (A glossary · B
+A preface, 39 chapters in the eight parts listed above, 8 appendices (A glossary · B
 formula sheet · C command index · D provenance · E misreadings · F data and licence · G
-route ledger). Chapter 38 is the only chapter that declares `kind: route`, and its figure is
+route ledger · H index of figures). Chapter 38 is the only chapter that declares `kind: route`, and its figure is
 stamped **NOT RUN**: TinyLLM's Phase 2 contract exists in its plan, the run does not exist
 yet. Appendix G records, chapter by chapter, what that run would have to produce.
 
