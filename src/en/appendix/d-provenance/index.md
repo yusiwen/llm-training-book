@@ -571,7 +571,14 @@ The generated tables follow.
 | `lit.smoltalk.rows` | `484,570` | literature | `HuggingFaceTB/smol-smoltalk dataset card (arXiv:2502.02737): train 460,341 + test 24,229` | `—` |
 | `lit.smoltalk.train` | `460,341` | literature | `HuggingFaceTB/smol-smoltalk dataset card, train split` | `—` |
 
-### Hand calculations — 476 rows
+### Hand calculations — 478 rows
+
+#### Chapter 0 — 2 rows
+
+| Key | Value | Kind | Source | sha256 |
+|---|---|---|---|---|
+| `metrics.inv_e` | `0.367879` | handcalc | `facts/handcalc.toml` | `—` |
+| `metrics.log2_e` | `1.442695` | handcalc | `facts/handcalc.toml` | `—` |
 
 #### Chapter 3 — 13 rows
 

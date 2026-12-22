@@ -502,7 +502,14 @@ appendix D: zh table matches facts
 | `lit.smoltalk.rows` | `484,570` | literature | `HuggingFaceTB/smol-smoltalk dataset card (arXiv:2502.02737): train 460,341 + test 24,229` | `—` |
 | `lit.smoltalk.train` | `460,341` | literature | `HuggingFaceTB/smol-smoltalk dataset card, train split` | `—` |
 
-### 手算——476 行
+### 手算——478 行
+
+#### 第 0 章——2 行
+
+| 键 | 值 | 类型 | 来源 | sha256 |
+|---|---|---|---|---|
+| `metrics.inv_e` | `0.367879` | handcalc | `facts/handcalc.toml` | `—` |
+| `metrics.log2_e` | `1.442695` | handcalc | `facts/handcalc.toml` | `—` |
 
 #### 第 3 章——13 行
 

@@ -924,6 +924,18 @@ chapter = "6"
 note = "ln 2, the nats-to-bits factor"
 
 [[calc]]
+key = "metrics.inv_e"
+value = "0.367879"
+chapter = "0"
+note = "1/e, the probability whose surprisal -ln p is exactly one nat"
+
+[[calc]]
+key = "metrics.log2_e"
+value = "1.442695"
+chapter = "0"
+note = "log2 e: bits per nat"
+
+[[calc]]
 key = "metrics.a260k.nats_per_byte"
 value = "0.560741"
 chapter = "6"
