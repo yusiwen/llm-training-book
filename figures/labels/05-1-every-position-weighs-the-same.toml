@@ -1,0 +1,9 @@
+aria = { en = "five target cards under two bands: two prompt positions (0.693147 and 0.693147) and three response positions (1.386294, 2.079442, 2.772589), one bar per target of its -log p, with a dashed line at the mean 1.524924 across all five", zh = "两个带子下面的五张目标卡：两个提示位置（0.693147 和 0.693147）与三个回答位置（1.386294、2.079442、2.772589），每张卡一根柱表示它的 -log p，虚线画在五个目标的平均 1.524924 处" }
+head = { en = "every position weighs the same", zh = "每个位置一视同仁" }
+sub = { en = "E6 toy: p = 1/2, 1/2 (prompt), 1/4, 1/8, 1/16 (response); every target counted once", zh = "E6 玩具：p = 1/2、1/2（提示），1/4、1/8、1/16（回答）；每个目标只算一次" }
+band_prompt = { en = "prompt (2 targets)", zh = "提示（2 个目标）" }
+band_resp = { en = "response (3 targets)", zh = "回答（3 个目标）" }
+target = { en = "target", zh = "目标" }
+mean_word = { en = "mean", zh = "平均" }
+yaxis = { en = "bar height = -log p of the true token (nats)", zh = "柱高 = 真词元的 -log p（纳特）" }
+foot_note = { en = "the pretraining loss is a mean over positions: nothing in it is a term for obeying", zh = "预训练损失是在位置上取的平均：里面没有任何一项是关于服从的" }

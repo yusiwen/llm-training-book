@@ -67,10 +67,19 @@ scale and hardware; Parts VI and VII are post-training. Two shorter routes work 
 train models and want the argument, read chapters 4, 5 and 6 and then the last part — the claim of
 chapter 5, that the pretraining loss contains no term for obeying, is what Parts VI and VII are
 about. If you want to *see* it rather than read it, every chapter's lab is one command or one hand
-calculation, and the figures can be re-drawn from the scripts. There are seven appendices: a
+calculation, and the figures can be re-drawn from the scripts. There are eight appendices: a
 glossary, a formula sheet, an index of every command in the book, a provenance table for every
-number, a list of common misreadings, a note on data and licence, and a ledger of the chapters that
-are routes rather than measurements.
+number, a list of common misreadings, a note on data and licence, a ledger of the chapters that
+are routes rather than measurements, and an index of every figure in the book.
+
+Figure 0-2 is the same route drawn as a map: eight parts, the one question each answers, and a
+footer for the appendices and the three kinds of chapter.
+
+<figure>
+{{#include ../../../figures/00-2-the-route-through-the-book.en.svg}}
+</figure>
+
+Figure 0-2 · The route through the book — eight parts, one question each: the map, the four bricks, the knobs, the data, inside the model, scale and devices, SFT, and preference and reinforcement learning
 
 What you need is less than a beginner fears: a Python you can run, and the patience to do one
 multiplication by hand per chapter. No calculus is assumed — a derivative appears once, in chapter 8,

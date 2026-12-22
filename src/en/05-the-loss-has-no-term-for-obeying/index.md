@@ -20,6 +20,17 @@ had there. There is no term for "the user asked a question and the text answered
 "the instruction was followed", no term that even mentions an instruction. The loss is a
 statement about the training text; it cannot ask for anything the training text does not contain.
 
+The mean is the whole of it, and the figure draws it on the smallest example that shows the
+shape: five targets, one bar each, one dashed line at their average — and no bar, no label and
+no line that could stand for a rule being followed.
+
+<figure>
+{{#include ../../../figures/05-1-every-position-weighs-the-same.en.svg}}
+</figure>
+
+Figure 5-1 · every position weighs the same — the five-target toy of chapter 28: two prompt
+positions and three response positions, each counted once, mean −log p {{num:e6.all.nats}}
+
 Chapter 1's samples show what the training text contained: tiny stories. So the most likely
 continuation after any prefix is the most story-like one — and that is what you get when you
 prompt with a question. Experiment E3 asked the archived C-11M checkpoint five instruction-shaped
@@ -102,6 +113,17 @@ shows it on a five-target toy: masking the two prompt positions removes them fro
 *and* from the denominator, so the mean is over the response tokens alone. That is why two SFT
 runs cannot be compared with a pretraining loss without knowing which positions were scored —
 E6's numbers show the two objectives giving different losses from the same probabilities.
+
+The figure takes those same five targets and crosses the two prompt ones out: every bar and
+every number stays where it was, and only what gets divided by what has moved.
+
+<figure>
+{{#include ../../../figures/05-2-what-would-have-to-change.en.svg}}
+</figure>
+
+Figure 5-2 · what would have to change — the same five targets with the two prompt positions
+labelled −1: the mean is over the three response targets only, {{num:e6.resp.nats}} nats with a
+ratio of {{num:e6.ratio}} to the all-token mean (chapter 28)
 
 ## Where to look in TinyLLM
 

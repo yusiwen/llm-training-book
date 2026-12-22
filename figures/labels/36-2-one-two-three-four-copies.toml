@@ -1,0 +1,15 @@
+aria = { en = "one, two, three, four copies of C-11M in fp32 memory: SFT one copy at 43.519 MiB, DPO two at 87.038, GRPO with a learned reward model three at 130.557, PPO four at 174.076; GRPO with a checker's reward drops back to two copies", zh = "fp32 内存里 C-11M 的一份、两份、三份、四份拷贝：监督微调一份 43.519 MiB，DPO 两份 87.038，配学出来的奖励模型的 GRPO 三份 130.557，PPO 四份 174.076；换成检查器的 GRPO 回到两份" }
+head = { en = "one, two, three, four copies", zh = "一份、两份、三份、四份拷贝" }
+sub = { en = "C-11M in fp32, weights only — one copy", zh = "fp32 下的 C-11M，只算权重——一份拷贝" }
+bytes = { en = "bytes", zh = "字节" }
+mib = { en = "MiB", zh = "MiB" }
+r_sft = { en = "SFT — one copy", zh = "监督微调——一份拷贝" }
+r_dpo = { en = "DPO — two copies", zh = "DPO——两份拷贝" }
+r_grpo = { en = "GRPO — three copies", zh = "GRPO——三份拷贝" }
+r_ppo = { en = "PPO — four copies", zh = "PPO——四份拷贝" }
+r_gchk = { en = "GRPO + checker — two copies", zh = "GRPO 加检查器——两份拷贝" }
+in_grpo = { en = "learned reward model", zh = "学出来的奖励模型" }
+in_ppo = { en = "policy, reference, reward model, critic", zh = "策略、参考模型、奖励模型、评论家" }
+in_ghost = { en = "no reward model", zh = "没有奖励模型" }
+foot_note = { en = "bars are weights only: no gradients, no optimizer states, no activations", zh = "柱形只算权重：不含梯度、优化器状态和激活值" }
+foot_note2 = { en = "three copies = policy + reference + learned reward model; a checker replaces the model and the count drops to two", zh = "三份 = 策略 + 参考 + 学出来的奖励模型；换成检查器就去掉这个模型，份数回到两份" }

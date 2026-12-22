@@ -1,0 +1,13 @@
+aria = { en = "two horizontal bars on one scale: tied, one 32,768-number table shared by the input and the output head plus the rest, 260,032 parameters; untied, a second 32,768-number output table plus the same rest, 292,800 parameters; the extra copy is 32,768 and the shared table is 12.6% of the model", zh = "同一把尺子上的两根横条：共享时输入和输出头共用一张含 32,768 个数的表，加上其余部分共 260,032 个参数；不共享时再加一张 32,768 个数的输出表，加上同样的其余部分共 292,800 个参数；多出来的拷贝是 32,768，共享的这张表占模型的 12.6%" }
+head = { en = "tied vs untied embedding", zh = "共享与不共享嵌入" }
+sub = { en = "tie_embedding true against false: the output head reuses the input table, or reads a second copy", zh = "tie_embedding 为 true 与 false：输出头复用输入表，或者再读一份拷贝" }
+tied = { en = "tied: one table, read twice", zh = "共享：一张表，读两遍" }
+untied = { en = "untied: a second output table", zh = "不共享：多一张输出表" }
+emb_word = { en = "one table", zh = "一张表" }
+input_word = { en = "input", zh = "输入" }
+output_word = { en = "output head", zh = "输出头" }
+rest = { en = "the rest of the model: blocks + final norm", zh = "模型的其余部分：块 + 收尾范数" }
+extra = { en = "the extra copy", zh = "多出来的拷贝" }
+share_pre = { en = "one shared table is", zh = "这一张共享表占模型的" }
+share_post = { en = "% of the model", zh = "%" }
+foot_note = { en = "untied pays for a second copy of the same table: the input and the output head stop sharing one set of numbers", zh = "不共享就是为同一张表再付一份拷贝：输入与输出头不再共用一组数" }

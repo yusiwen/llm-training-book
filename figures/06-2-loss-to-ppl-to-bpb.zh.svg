@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 292" role="img" aria-label="一个模型、三把尺子：A-260K 的 1.574107 纳特每词元经 exp(损失) 得到困惑度 4.826432，再除以 ln 2 并乘 0.356228 词元每字节得到 0.808979 每字节比特数；困惑度经 ln(p) 除以 ln 2 再乘词元每字节也到达同一个 bpb">
+<defs><marker id="m062" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">一个模型，三把尺子</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">A-260K 在 gpt4-clean 上，同一趟评估的三种换算</text>
+<rect x="25" y="112" width="170" height="68" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.55"/>
+<text x="110" y="138" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.85">损失（纳特每词元）</text>
+<text x="110" y="164" fill="currentColor" font-size="14" text-anchor="middle">1.574107</text>
+<rect x="295" y="112" width="170" height="68" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.55"/>
+<text x="380" y="138" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.85">困惑度</text>
+<text x="380" y="164" fill="currentColor" font-size="14" text-anchor="middle">4.826432</text>
+<rect x="565" y="112" width="170" height="68" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.55"/>
+<text x="650" y="138" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.85">每字节比特数</text>
+<text x="650" y="164" fill="currentColor" font-size="14" text-anchor="middle">0.808979</text>
+<path d="M195 146 L293 146" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m062)"/>
+<text x="245" y="137" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">exp(损失)</text>
+<path d="M465 146 L563 146" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m062)"/>
+<text x="515" y="134" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">ln(p) ÷ ln 2</text>
+<text x="515" y="166" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">× 词元每字节</text>
+<path d="M110 180 V224 H650 V182" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m062)"/>
+<text x="380" y="214" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">÷ ln 2，再乘 0.356228 词元每字节</text>
+<text x="24" y="268" fill="currentColor" font-size="11" opacity="0.7">同一趟评估、同一个损失：困惑度是它的另一种写法，bpb 则是同一个损失乘上分词器的因子</text>
+</svg>

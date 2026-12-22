@@ -52,6 +52,15 @@ per block is {{num:lora.c11m.per_layer}}, and six blocks is {{num:lora.c11m.para
 same rank on more matrices costs proportionally more: adding the three MLP projections (`gate`,
 `up`, `down`) raises the adapter to {{num:lora.all.params}} parameters ({{num:lora.all.share}}%).
 
+Figure 30-2 draws the two thin matrices beside the frozen one: $B$ of shape $d \times r$ and $A$ of
+shape $r \times d$, whose product is the correction added to $W$.
+
+<figure>
+{{#include ../../../figures/30-2-lora-is-two-thin-matrices.en.svg}}
+</figure>
+
+Figure 30-2 · A LoRA adapter is two thin matrices — W stays frozen; B and A of rank {{num:lora.c11m.rank}} touch each attention projection ({{num:lora.c11m.per_matrix}} parameters per matrix, {{num:lora.c11m.params}} in all)
+
 *Why the memory falls.* The bill has three parts per trainable parameter. Weights are four
 bytes each in fp32 (half of that in bf16, but the optimizer states are the bulk). AdamW
 keeps two moments per trainable parameter, four bytes each: {{num:lora.full.opt_mb}} MB for a

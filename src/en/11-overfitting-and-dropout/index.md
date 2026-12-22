@@ -70,6 +70,15 @@ trade, not an oversight: with tens of millions of tokens and one or two passes o
 noise in the forward pass mostly costs throughput (chapter 22), while the regularisation job has
 moved to weight decay and to the data itself.
 
+Figure 11-2 draws the two passes side by side: the training pass masks a few of the eight attention
+units and scales the survivors; the evaluation pass keeps all eight.
+
+<figure>
+{{#include ../../../figures/11-2-dropout-trains-then-forgets.en.svg}}
+</figure>
+
+Figure 11-2 · Dropout during training and none at eval — a fresh random mask of attention outputs at every step (p = {{num:era_a.a260k.dropout}} here); at eval every unit is on
+
 The one place dropout is *certainly* not used is the evaluation path. `tinyllm/evaluate.py` calls
 `model.eval()` before scoring (line 62), `train.py` puts the model back into `model.train()` for
 the next step (line 189). If you ever see validation numbers flicker between runs of the same

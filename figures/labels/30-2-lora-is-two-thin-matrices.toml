@@ -1,0 +1,11 @@
+aria = { en = "a LoRA adapter beside a frozen weight matrix: W is d by d and frozen, B is d by r and A is r by d, and their product is added to W; a ledger column gives rank r = 8, 6,144 parameters per matrix, 24,576 per block of four projections, and 147,456 in total", zh = "冻结的权重矩阵旁边的 LoRA 适配器：W 是 d × d 且被冻结，B 是 d × r，A 是 r × d，两者相乘后加到 W 上；右边的账列给出秩 r = 8、每个矩阵 6,144 个参数、四个投影一个块 24,576 个、合计 147,456 个" }
+head = { en = "a LoRA adapter is two thin matrices", zh = "LoRA 适配器是两个细矩阵" }
+sub = { en = "one attention projection: W is frozen, ΔW = B · A is trained", zh = "一个注意力投影：W 冻结，只训练 ΔW = B · A" }
+frozen = { en = "frozen", zh = "冻结" }
+delta = { en = "W frozen · B and A trained", zh = "W 冻结 · 只训练 B 与 A" }
+bill = { en = "the bill for one projection", zh = "一个投影的账" }
+rank_lbl = { en = "rank r", zh = "秩 r" }
+mat_lbl = { en = "one matrix", zh = "一个矩阵" }
+layer_lbl = { en = "one block, four projections", zh = "一个块，四个投影" }
+total_lbl = { en = "adapter total, six blocks", zh = "适配器合计，六个块" }
+train_note = { en = "optimizer state only for B and A", zh = "只有 B 和 A 有优化器状态" }

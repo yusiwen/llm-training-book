@@ -1,0 +1,11 @@
+aria = { en = "what the clip does: the clipped surrogate against the probability ratio r; with a positive advantage the objective rises linearly and is flat at 1.2 past the ratio 1.2; with a negative advantage it is flat at -0.8 below the ratio 0.8 and then falls linearly; the two kinks sit at 0.8 and 1.2 (1 - eps and 1 + eps)", zh = "裁剪做了什么：裁剪替代目标随概率比值 r 的变化；正优势时目标线性上升，比值过了 1.2 之后停在 1.2 的平线上；负优势时在比值 0.8 以下停在 -0.8 的平线上，之后再线性下降；两个拐点在 0.8 与 1.2（1 − ε 与 1 + ε）" }
+head = { en = "what the clip does", zh = "裁剪做了什么" }
+sub = { en = "the clipped surrogate min(rA, clip(r)A) against the ratio r", zh = "裁剪替代目标 min(rA, clip(r)A) 随比值 r 的变化" }
+band = { en = "the trust region", zh = "信赖域" }
+pos_adv = { en = "positive advantage", zh = "正优势" }
+neg_adv = { en = "negative advantage", zh = "负优势" }
+yaxis = { en = "clipped objective (toy units)", zh = "裁剪后的目标（玩具单位）" }
+xaxis = { en = "probability ratio r", zh = "概率比值 r" }
+lo_lab = { en = "1 − ε", zh = "1 − ε" }
+hi_lab = { en = "1 + ε", zh = "1 + ε" }
+foot_note = { en = "positive advantage: the objective rises with the ratio and is flat past the upper kink; negative advantage: flat below the lower kink, then it falls", zh = "正优势：目标随比值上升，过了上面的拐点就是平的；负优势：在下面的拐点以下是平的，之后再下降" }

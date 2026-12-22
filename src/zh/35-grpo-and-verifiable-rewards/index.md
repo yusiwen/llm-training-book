@@ -42,7 +42,13 @@ $$ J_{\text{GRPO}}(\theta) = \mathbb{E}\Bigg[\frac{1}{G}\sum_{i=1}^{G}\Big(\min\
 
 逐个符号读。$q$ 是一条提示；$G$ 是组的大小，是一个设计常数——下面的玩具里取四；$o_i$ 是第 $i$ 个完整回答，$r_i$ 是检查器给它的奖励；均值和标准差只在这一组的 $G$ 个奖励上计算；$A_i$ 是组归一化的优势；$\rho_i$ 是新策略对整段回答的概率除以旧策略的；$\varepsilon$ 是第 33 章的裁剪范围；$\beta$ 是第 33 章的缰绳强度；$\pi_{\text{ref}}$ 是冻结的 SFT 副本。真正的实现里，KL 项按词元求和，旧策略的对数概率跟批次一起存下来，而不是再多留一份模型；下面的玩具根本不算 KL，直接沿用第 33 章的数字。GRPO 只改了 PPO 的一行——优势从哪里来。裁剪、缰绳、参考模型和 on-policy 批次都留着。
 
-在一个四元组上做归一化。取奖励 $({{num:grpo.r1}}, {{num:grpo.r2}}, {{num:grpo.r3}}, {{num:grpo.r4}})$。均值是 {{num:grpo.mean}}，四个偏差是 {{num:grpo.dev1}}、{{num:grpo.dev2}}、{{num:grpo.dev2}}、{{num:grpo.dev2}}。不做任何归一化时，这些偏差就是"只用均值当基线"会给出的优势：通过的那个回答值 {{num:grpo.dev1}}，每个没通过的 {{num:grpo.dev2}}。它们的样本标准差（$n-1$ 的约定）是 {{num:grpo.std.sample}}，除下去得到优势 $({{num:grpo.adv1}}, {{num:grpo.adv2}}, {{num:grpo.adv2}}, {{num:grpo.adv2}})$，加起来是 {{num:grpo.adv.sum}}。换用总体标准差 {{num:grpo.std.pop}} 去除，同一个回答拿到 ${{num:grpo.adv.pop1}}$，每个失败拿 ${{num:grpo.adv.pop2}}$——同一组，步子大了 {{num:grpo.adv.ratio}} 倍。这个约定是一种选择，不是装饰；不写明用哪一种的代码不可复现。
+在一个四元组上做归一化。取奖励 $({{num:grpo.r1}}, {{num:grpo.r2}}, {{num:grpo.r3}}, {{num:grpo.r4}})$。均值是 {{num:grpo.mean}}，四个偏差是 {{num:grpo.dev1}}、{{num:grpo.dev2}}、{{num:grpo.dev2}}、{{num:grpo.dev2}}。不做任何归一化时，这些偏差就是"只用均值当基线"会给出的优势：通过的那个回答值 {{num:grpo.dev1}}，每个没通过的 {{num:grpo.dev2}}。它们的样本标准差（$n-1$ 的约定）是 {{num:grpo.std.sample}}，除下去得到优势 $({{num:grpo.adv1}}, {{num:grpo.adv2}}, {{num:grpo.adv2}}, {{num:grpo.adv2}})$，加起来是 {{num:grpo.adv.sum}}。换用总体标准差 {{num:grpo.std.pop}} 去除，同一个回答拿到 ${{num:grpo.adv.pop1}}$，每个失败拿 ${{num:grpo.adv.pop2}}$——同一组，步子大了 {{num:grpo.adv.ratio}} 倍。这个约定是一种选择，不是装饰；不写明用哪一种的代码不可复现。图 35-2 把这一组摆成三行数字。
+
+<figure>
+{{#include ../../../figures/35-2-the-group-in-numbers.zh.svg}}
+</figure>
+
+图 35-2 · 把一组答案算成数字——四个奖励（{{num:grpo.r1}}、{{num:grpo.r2}}、{{num:grpo.r3}}、{{num:grpo.r4}}）对均值 {{num:grpo.mean}} 给出偏差 {{num:grpo.dev1}} 与 {{num:grpo.dev2}}；除以样本标准差 {{num:grpo.std.sample}} 之后变成优势 {{num:grpo.adv1}} 与 {{num:grpo.adv2}}
 
 再看"平"的那一组。给四个回答都打上检查器给正确答案的那个分数：均值是 {{num:grpo.flat.mean}}，每个偏差都是零，标准差是 {{num:grpo.flat.std}}，除数是零。每个实现都会为这种情况加保护，给四个回答都返回 {{num:grpo.flat.adv}}。比保护更值得注意的是后果：一个模型每个样本都通过的提示，和一个每个样本都失败的提示，在这一个批次里都教不了任何东西。有用的提示是那种有对有错的；也正是"一组四个"让标准差的噪声这么大——三个失败里侥幸对一个，值 {{num:grpo.adv1}}，而不是奖励 1。一步的大小取决于同组另外三个回答。
 

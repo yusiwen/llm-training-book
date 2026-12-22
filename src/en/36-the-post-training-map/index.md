@@ -124,7 +124,15 @@ $\ln 2 = {{num:dpo.init.loss}}$, the tie value chapter 32 also computed
 ({{num:rm.tie.loss}}). GRPO with a learned reward model keeps three at {{num:grpo.three.mib}}
 MiB; with a checker the reward model goes and two remain. The reward model's head is cheap in
 parameters — {{num:rm.head.params}} parameters, {{num:rm.head.share}}% of C-11M — so what layer 2
-really costs is the pairs and the judge's mistakes, not the head.
+really costs is the pairs and the judge's mistakes, not the head. Figure 36-2 lines the counts up.
+
+<figure>
+{{#include ../../../figures/36-2-one-two-three-four-copies.en.svg}}
+</figure>
+
+Figure 36-2 · every layer is another copy of C-11M in memory — one fp32 copy is
+{{num:ppo.copy.mib}} MiB: SFT one, DPO two at {{num:dpo.two.mib}}, GRPO three at
+{{num:grpo.three.mib}}, PPO four at {{num:ppo.four.mib}}
 
 ## Where to look in TinyLLM
 

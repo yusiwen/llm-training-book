@@ -45,6 +45,15 @@ $A$ 从小的随机数开始，$B$ 从零开始，所以第 0 步时 $B A$ 是�
 {{num:lora.c11m.share}}%。同一个秩挂在更多矩阵上就按比例更贵：把三个 MLP 投影（`gate`、`up`、
 `down`）也加上，适配器变成 {{num:lora.all.params}} 个参数（{{num:lora.all.share}}%）。
 
+图 30-2 把两个细矩阵画在冻结的那个矩阵旁边：形状 $d \times r$ 的 $B$ 与形状 $r \times d$ 的 $A$，
+相乘之后就是加到 $W$ 上的修正。
+
+<figure>
+{{#include ../../../figures/30-2-lora-is-two-thin-matrices.zh.svg}}
+</figure>
+
+图 30-2 · LoRA 适配器是两个细矩阵——W 保持冻结；秩为 {{num:lora.c11m.rank}} 的 B 与 A 挂在每个注意力投影上（每个矩阵 {{num:lora.c11m.per_matrix}} 个参数，合计 {{num:lora.c11m.params}} 个）
+
 *内存为什么降下来。* 每个可训练参数有三份账。权重在 fp32 里每个占四字节（bf16 减半，但优化器状态
 才是大头）。AdamW 为每个可训练参数保存两个矩，每个四字节：全参微调是 {{num:lora.full.opt_mb}} MB，
 这个 LoRA 适配器是 {{num:lora.c11m.opt_mb}} MB。梯度是可训练权重的又一份拷贝。于是全参微调是

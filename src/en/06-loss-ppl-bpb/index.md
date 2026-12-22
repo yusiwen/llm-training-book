@@ -102,6 +102,19 @@ A-260K, {{num:metrics.c11m.nats_per_byte}} for C-11M), and dividing that by $\ln
 Since {{num:era_a.tok512.tokens_per_byte}} / $\ln 2$ = {{num:metrics.a260k.per_nat}}, any per-token loss on
 `tok512` can be turned into bpb by one multiplication.
 
+The figure draws that same pass as a triangle: the one measured number on the left, the two
+derived rulers on the right, and each arrow labelled with the arithmetic that turns one into the
+other.
+
+<figure>
+{{#include ../../../figures/06-2-loss-to-ppl-to-bpb.en.svg}}
+</figure>
+
+Figure 6-2 · loss → perplexity → bits per byte — one model, three rulers:
+{{num:cmp.a260k.val_loss}} nats per token, {{num:cmp.a260k.val_ppl}} perplexity,
+{{num:era_b.a260k_clean.val_bpb}} bits per byte, with the tokenizer factor {{num:splits.val.tpb}}
+tokens per byte on the arrow
+
 ## Where to look in TinyLLM
 
 `tinyllm/evaluate.py` is where the three numbers are produced, and its module docstring states

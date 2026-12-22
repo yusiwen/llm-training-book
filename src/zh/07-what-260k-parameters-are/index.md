@@ -104,6 +104,15 @@ $$ 5 \times ({{num:a260k.params.qo}} + {{num:a260k.params.kv}} + {{num:a260k.par
 把 `tie_embedding` 设成 false，最后一项就翻倍——下面表里那个不共享的数
 {{num:a260k.params.untied}} 就是这么来的。
 
+这张图把两次计数放在同一把尺子上：上面是那张表只算一次的共享版本，下面是同一张表算两次的不共享版本，差出来的正好是一张表——{{num:a260k.params.emb}} 个数，占共享模型的 {{num:a260k.params.share_emb}}%。
+
+<figure>
+{{#include ../../../figures/07-2-tied-vs-untied-embedding.zh.svg}}
+</figure>
+
+图 7-2 · 共享与不共享嵌入——同一个 260K 模型：一张 {{num:a260k.params.emb}} 个数的表读两遍
+就是 {{num:a260k.params.total}} 个参数；再加一张表则是 {{num:a260k.params.untied}}
+
 把每一项具体乘出来，手算就是四步：$2d^2 = 2 \times 64 \times 64 = {{num:a260k.params.qo}}$；
 $2 d d_{kv} = 2 \times 64 \times {{num:a260k.params.kv_dim}} = {{num:a260k.params.kv}}$；
 $3 d h = 3 \times 64 \times {{num:a260k.params.hidden_dim}} = {{num:a260k.params.mlp_layer}}$；

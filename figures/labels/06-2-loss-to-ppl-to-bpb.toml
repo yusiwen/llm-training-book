@@ -1,0 +1,12 @@
+aria = { en = "one model, three rulers: A-260K's 1.574107 nats per token becomes perplexity 4.826432 through exp(loss), and 0.808979 bits per byte by dividing by ln 2 and multiplying by 0.356228 tokens per byte; perplexity reaches the same bpb through ln(p) over ln 2 times tokens per byte", zh = "一个模型、三把尺子：A-260K 的 1.574107 纳特每词元经 exp(损失) 得到困惑度 4.826432，再除以 ln 2 并乘 0.356228 词元每字节得到 0.808979 每字节比特数；困惑度经 ln(p) 除以 ln 2 再乘词元每字节也到达同一个 bpb" }
+head = { en = "one model, three rulers", zh = "一个模型，三把尺子" }
+sub = { en = "A-260K on gpt4-clean, the same pass converted three ways", zh = "A-260K 在 gpt4-clean 上，同一趟评估的三种换算" }
+n_loss = { en = "loss (nats per token)", zh = "损失（纳特每词元）" }
+n_ppl = { en = "perplexity", zh = "困惑度" }
+n_bpb = { en = "bits per byte", zh = "每字节比特数" }
+op_exp = { en = "exp(loss)", zh = "exp(损失)" }
+op_ppb_l1 = { en = "ln(p) ÷ ln 2", zh = "ln(p) ÷ ln 2" }
+op_ppb_l2 = { en = "× tokens/byte", zh = "× 词元每字节" }
+op_bpb_pre = { en = "÷ ln 2, then ×", zh = "÷ ln 2，再乘" }
+op_bpb_post = { en = "tokens per byte", zh = "词元每字节" }
+foot_note = { en = "one pass, one loss: perplexity is a re-expression of it, and bpb is the same loss with the tokenizer factor", zh = "同一趟评估、同一个损失：困惑度是它的另一种写法，bpb 则是同一个损失乘上分词器的因子" }

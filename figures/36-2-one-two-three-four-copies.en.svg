@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" role="img" aria-label="one, two, three, four copies of C-11M in fp32 memory: SFT one copy at 43.519 MiB, DPO two at 87.038, GRPO with a learned reward model three at 130.557, PPO four at 174.076; GRPO with a checker's reward drops back to two copies">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">one, two, three, four copies</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">C-11M in fp32, weights only — one copy = 11,408,256 × 4 bytes = 43.519 MiB</text>
+<text x="24" y="108" fill="currentColor" font-size="12" opacity="0.9">SFT — one copy</text>
+<rect x="250" y="90" width="82.5" height="26" rx="3" fill="currentColor" opacity="0.42"/>
+<text x="596" y="108" fill="currentColor" font-size="12">43.519 MiB</text>
+<text x="24" y="152" fill="currentColor" font-size="12" opacity="0.9">DPO — two copies</text>
+<rect x="250" y="134" width="165.0" height="26" rx="3" fill="currentColor" opacity="0.30"/>
+<text x="596" y="152" fill="currentColor" font-size="12">87.038 MiB</text>
+<text x="24" y="196" fill="currentColor" font-size="12" opacity="0.9">GRPO — three copies</text>
+<rect x="250" y="178" width="247.5" height="26" rx="3" fill="currentColor" opacity="0.30"/>
+<text x="262" y="196" fill="currentColor" font-size="11" opacity="0.95">learned reward model</text>
+<text x="596" y="196" fill="currentColor" font-size="12">130.557 MiB</text>
+<text x="24" y="240" fill="currentColor" font-size="12" opacity="0.9">PPO — four copies</text>
+<rect x="250" y="222" width="330.0" height="26" rx="3" fill="currentColor" opacity="0.42"/>
+<text x="262" y="240" fill="currentColor" font-size="11" opacity="0.95">policy, reference, reward model, critic</text>
+<text x="596" y="240" fill="currentColor" font-size="12">174.076 MiB</text>
+<text x="24" y="284" fill="currentColor" font-size="12" opacity="0.9">GRPO + checker — two copies</text>
+<rect x="250" y="266" width="165.0" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.8"/>
+<text x="262" y="284" fill="currentColor" font-size="11" opacity="0.8">no reward model</text>
+<text x="596" y="284" fill="currentColor" font-size="12" opacity="0.85">87.038 MiB</text>
+<text x="24" y="330" fill="currentColor" font-size="11" opacity="0.7">bars are weights only: no gradients, no optimizer states, no activations</text>
+<text x="24" y="352" fill="currentColor" font-size="11" opacity="0.7">three copies = policy + reference + learned reward model; a checker replaces the model and the count drops to two</text>
+</svg>

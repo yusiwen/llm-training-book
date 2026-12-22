@@ -1,0 +1,9 @@
+aria = { en = "dropout in training and at eval: a row of eight attention units with two crossed out during training, a note that each step draws a fresh mask and the kept units are scaled by 1/(1-p) with p = 0.05, and below it the same eight units all active at eval with no mask and no scaling", zh = "训练时与评估时的 dropout：八个注意力单元，训练时有两个被划掉，并注明每一步都重抽掩码、留下的单元乘以 1/(1-p)，这里 p = 0.05；下面是同样的八个单元，评估时全部开着，没有掩码也不缩放" }
+head = { en = "dropout: on in training, off at eval", zh = "dropout：训练时开，评估时关" }
+sub = { en = "the attention output of one block, eight units", zh = "一个块的注意力输出，八个单元" }
+train = { en = "during training", zh = "训练时" }
+rate = { en = "p = 0.05", zh = "p = 0.05" }
+mask_note = { en = "each step draws a fresh mask; the kept units are scaled by 1/(1-p)", zh = "每一步都重抽一个新掩码；留下的单元乘以 1/(1-p)" }
+eval = { en = "at eval (model.eval())", zh = "评估时（model.eval()）" }
+eval_note = { en = "no mask and no scaling: every unit is on", zh = "没有掩码，也不缩放：每个单元都开着" }
+foot = { en = "in TinyLLM only the attention output carries dropout", zh = "在 TinyLLM 里只有注意力输出带 dropout" }

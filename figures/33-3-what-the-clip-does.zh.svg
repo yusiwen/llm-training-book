@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" role="img" aria-label="裁剪做了什么：裁剪替代目标随概率比值 r 的变化；正优势时目标线性上升，比值过了 1.2 之后停在 1.2 的平线上；负优势时在比值 0.8 以下停在 -0.8 的平线上，之后再线性下降；两个拐点在 0.8 与 1.2（1 − ε 与 1 + ε）">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">裁剪做了什么</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">裁剪替代目标 min(rA, clip(r)A) 随比值 r 的变化</text>
+<rect x="257.5" y="90" width="295.0" height="260" fill="currentColor" opacity="0.07"/>
+<text x="405" y="106" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.75">信赖域</text>
+<path d="M110 90 V350 H700" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.7"/>
+<path d="M110 220 H700" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity="0.45"/>
+<text x="34" y="220" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85" transform="rotate(-90 34 220)">裁剪后的目标（玩具单位）</text>
+<text x="405" y="414" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">概率比值 r</text>
+<path d="M257.5 90 V350" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity="0.45"/>
+<text x="257.5" y="370" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">1 − ε</text>
+<path d="M552.5 90 V350" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity="0.45"/>
+<text x="552.5" y="370" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">1 + ε</text>
+<text x="257.5" y="388" fill="currentColor" font-size="12" text-anchor="middle">0.8</text>
+<text x="552.5" y="388" fill="currentColor" font-size="12" text-anchor="middle">1.2</text>
+<text x="98" y="126.5" fill="currentColor" font-size="11" text-anchor="end" opacity="0.8">1.2</text>
+<text x="98" y="224.0" fill="currentColor" font-size="11" text-anchor="end" opacity="0.8">0</text>
+<text x="98" y="289.0" fill="currentColor" font-size="11" text-anchor="end" opacity="0.8">-0.8</text>
+<path d="M110.0 171.2 L552.5 122.5 L700.0 122.5" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M110.0 285.0 L257.5 285.0 L700.0 333.8" fill="none" stroke="currentColor" stroke-width="2" opacity="0.75"/>
+<circle cx="552.5" cy="122.5" r="4.5" fill="currentColor"/>
+<circle cx="257.5" cy="285.0" r="4.5" fill="currentColor"/>
+<text x="626" y="112.5" fill="currentColor" font-size="11" text-anchor="middle">正优势</text>
+<text x="188" y="269.0" fill="currentColor" font-size="11" text-anchor="middle">负优势</text>
+<text x="24" y="438" fill="currentColor" font-size="11" opacity="0.7">正优势：目标随比值上升，过了上面的拐点就是平的；负优势：在下面的拐点以下是平的，之后再下降</text>
+</svg>

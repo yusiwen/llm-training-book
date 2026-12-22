@@ -10,7 +10,7 @@ evidence: — (literature)
 
 第 32 章造出了一个会给回答打分的评委，第 29 章得到了一个会写回答的 SFT 模型。怎样训练这个语言模型去爬评委的分数，同时不让它的语言垮掉——又是什么拦住了它去钻评委的空子？
 
-这是一章文献章——**未在这里跑过**。TinyLLM 里没有强化学习代码：没有 PPO 模块，没有评论家，没有参考策略，没有奖励模型，也没有偏好对；第一到第二阶段的合同只增加一个 SFT 模块，强化学习循环是更后面的想法。下面所有数字都是在玩具上的手算，并用 `python3` 复核过；图是一张示意图，不是实测。文献来源是 Schulman 等（2017）的 PPO、Christiano 等（2017）与 Stiennon 等（2020）的偏好优化，以及 Ouyang 等（2022）在大规模上搭起的 SFT → 奖励模型 → PPO 流水线。
+这是一章文献章——**未在这里跑过**。TinyLLM 里没有强化学习代码：没有 PPO 模块，没有评论家，没有参考策略，没有奖励模型，也没有偏好对；第一到第二阶段的合同只增加一个 SFT 模块，强化学习循环是更后面的想法。下面所有数字都是在玩具上的手算，并用 `python3` 复核过；第一张图是示意图，不是实测。文献来源是 Schulman 等（2017）的 PPO、Christiano 等（2017）与 Stiennon 等（2020）的偏好优化，以及 Ouyang 等（2022）在大规模上搭起的 SFT → 奖励模型 → PPO 流水线。
 
 ## 先建立直觉
 
@@ -62,7 +62,13 @@ $$ \rho_t(\theta) = \frac{\pi_\theta(y_t \mid x, y_{<t})}{\pi_{\text{old}}(y_t \
 
 优势需要一个基线，这就是评论家的活：$A_t = Q(s_t, y_t) - V_\psi(s_t)$，其中回报 $Q$ 来自奖励 $R$，减去评论家的预测 $V_\psi(s_t)$ 是为了降方差。实际实现里优势估计常用广义优势估计（GAE）——把评论家的单步预测与完整采样的回报按权重混合，由 $\lambda$ 控制；$\lambda$ 小则更信评论家、偏差大，$\lambda$ 大则更信采样、噪声大。对语言模型的回答来说，奖励出现在末尾一次，KL 惩罚落在每个词元上，回报就是累计起来的塑形奖励；评论家是 transformer 的另一份副本再加一个标量头（在 C-11M 上是 {{num:rm.head.params}} 个参数，与第 32 章的奖励头形状相同）。
 
-现在手算裁剪。取一个比值 $\rho = {{num:ppo.toy.ratio}}$，$\varepsilon = {{num:ppo.eps}}$。裁剪范围是 $[{{num:ppo.clip.low}}, {{num:ppo.clip.high}}]$，所以裁剪后的比值是 {{num:ppo.toy.ratio.clipped}}。如果优势为正，$A = {{num:ppo.toy.adv_pos}}$，两项分别是 $\rho A = {{num:ppo.toy.pos.rA}}$ 与 $\operatorname{clip}(\rho)A = {{num:ppo.toy.pos.clipA}}$，取最小值得到 {{num:ppo.toy.pos.min}}：目标被裁剪，经过比值的梯度为零，再把这个概率往上推不会多拿任何东西。如果优势为负，$A = {{num:ppo.toy.adv_neg}}$，两项是 ${{num:ppo.toy.neg.rA}}$ 与 ${{num:ppo.toy.neg.clipA}}$，最小值是 {{num:ppo.toy.neg.min}}——没有被裁，经过比值的梯度是 ${{num:ppo.toy.grad_neg}}$，所以一个比预期更差的词元如果变得更可能，仍然要挨罚。看另一侧，$\rho = {{num:ppo.toy.low.ratio}}$ 时，正优势的那一项是 {{num:ppo.toy.low.pos.min}}（没裁：模型把一个好动作的概率拉低要受罚），负优势的那一项是 {{num:ppo.toy.low.neg.min}}（裁了：再往下压也不给额外奖励）。这个最小值只拿掉“朝已经有利的方向继续跑出信赖域”的激励——它是停止牌，不是给奖励封顶。
+现在手算裁剪。取一个比值 $\rho = {{num:ppo.toy.ratio}}$，$\varepsilon = {{num:ppo.eps}}$。裁剪范围是 $[{{num:ppo.clip.low}}, {{num:ppo.clip.high}}]$，所以裁剪后的比值是 {{num:ppo.toy.ratio.clipped}}。如果优势为正，$A = {{num:ppo.toy.adv_pos}}$，两项分别是 $\rho A = {{num:ppo.toy.pos.rA}}$ 与 $\operatorname{clip}(\rho)A = {{num:ppo.toy.pos.clipA}}$，取最小值得到 {{num:ppo.toy.pos.min}}：目标被裁剪，经过比值的梯度为零，再把这个概率往上推不会多拿任何东西。如果优势为负，$A = {{num:ppo.toy.adv_neg}}$，两项是 ${{num:ppo.toy.neg.rA}}$ 与 ${{num:ppo.toy.neg.clipA}}$，最小值是 {{num:ppo.toy.neg.min}}——没有被裁，经过比值的梯度是 ${{num:ppo.toy.grad_neg}}$，所以一个比预期更差的词元如果变得更可能，仍然要挨罚。看另一侧，$\rho = {{num:ppo.toy.low.ratio}}$ 时，正优势的那一项是 {{num:ppo.toy.low.pos.min}}（没裁：模型把一个好动作的概率拉低要受罚），负优势的那一项是 {{num:ppo.toy.low.neg.min}}（裁了：再往下压也不给额外奖励）。这个最小值只拿掉“朝已经有利的方向继续跑出信赖域”的激励——它是停止牌，不是给奖励封顶。图 33-3 把两条分支画在同一张坐标上。
+
+<figure>
+{{#include ../../../figures/33-3-what-the-clip-does.zh.svg}}
+</figure>
+
+图 33-3 · 裁剪做了什么——比值 r 被拦在 {{num:ppo.clip.low}} 与 {{num:ppo.clip.high}} 之间：高过 {{num:ppo.clip.high}} 之后目标不再奖励更大的比值（正优势），低于 {{num:ppo.clip.low}} 时负优势的比值也不再被惩罚
 
 本书工具箱里唯一真正新的项，就落在这里。第 1 章到第 31 章训练的都是同一个损失：观测到的词元的 $-\ln p$（第 28 章只是遮住了哪些词元算数）；第 32 章虽然学了一个标量，训练的仍然是一对对已观测标签。这里的目标不再是观测到的词元，而是奖励 $r_\phi$ 减去缰绳 $\beta \mathrm{KL}$，策略自己的概率以比值 $\rho_t$ 的形式出现，对着旧策略和参考策略比。第 5 章说偏好学习会加上全书唯一真正新的项；这个奖励加 KL 的对子就是它。
 

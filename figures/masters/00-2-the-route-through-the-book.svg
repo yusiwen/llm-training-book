@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 472" role="img" aria-label="{{aria}}">
+<text x="24" y="30" fill="currentColor" font-size="13">{{head}}</text>
+<text x="24" y="50" fill="currentColor" font-size="11" opacity="0.75">{{sub}}</text>
+<rect x="20" y="64" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="88" fill="currentColor" font-size="11" opacity="0.75">{{tag0}}</text>
+<text x="104" y="88" fill="currentColor" font-size="13">{{n0}}</text>
+<text x="424" y="88" fill="currentColor" font-size="12" opacity="0.85">{{q0}}</text>
+<rect x="20" y="108" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="132" fill="currentColor" font-size="11" opacity="0.75">{{tag1}}</text>
+<text x="104" y="132" fill="currentColor" font-size="13">{{n1}}</text>
+<text x="424" y="132" fill="currentColor" font-size="12" opacity="0.85">{{q1}}</text>
+<rect x="20" y="152" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="176" fill="currentColor" font-size="11" opacity="0.75">{{tag2}}</text>
+<text x="104" y="176" fill="currentColor" font-size="13">{{n2}}</text>
+<text x="424" y="176" fill="currentColor" font-size="12" opacity="0.85">{{q2}}</text>
+<rect x="20" y="196" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="220" fill="currentColor" font-size="11" opacity="0.75">{{tag3}}</text>
+<text x="104" y="220" fill="currentColor" font-size="13">{{n3}}</text>
+<text x="424" y="220" fill="currentColor" font-size="12" opacity="0.85">{{q3}}</text>
+<rect x="20" y="240" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="264" fill="currentColor" font-size="11" opacity="0.75">{{tag4}}</text>
+<text x="104" y="264" fill="currentColor" font-size="13">{{n4}}</text>
+<text x="424" y="264" fill="currentColor" font-size="12" opacity="0.85">{{q4}}</text>
+<rect x="20" y="284" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="308" fill="currentColor" font-size="11" opacity="0.75">{{tag5}}</text>
+<text x="104" y="308" fill="currentColor" font-size="13">{{n5}}</text>
+<text x="424" y="308" fill="currentColor" font-size="12" opacity="0.85">{{q5}}</text>
+<rect x="20" y="328" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="352" fill="currentColor" font-size="11" opacity="0.75">{{tag6}}</text>
+<text x="104" y="352" fill="currentColor" font-size="13">{{n6}}</text>
+<text x="424" y="352" fill="currentColor" font-size="12" opacity="0.85">{{q6}}</text>
+<rect x="20" y="372" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="396" fill="currentColor" font-size="11" opacity="0.75">{{tag7}}</text>
+<text x="104" y="396" fill="currentColor" font-size="13">{{n7}}</text>
+<text x="424" y="396" fill="currentColor" font-size="12" opacity="0.85">{{q7}}</text>
+<path d="M20 424 H740" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
+<text x="24" y="444" fill="currentColor" font-size="11" opacity="0.8">{{foot1}}</text>
+<text x="24" y="462" fill="currentColor" font-size="11" opacity="0.75">{{foot2}}</text>
+</svg>

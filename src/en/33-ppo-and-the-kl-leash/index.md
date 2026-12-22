@@ -15,7 +15,7 @@ falling apart — and what stops it from gaming the judge instead?
 This is a literature chapter — **not run here**. TinyLLM has no reinforcement-learning code: no
 PPO module, no critic, no reference policy, no reward model, and no preference pairs. The
 Phase 1 → Phase 2 contract adds only an SFT module; an RL loop is a later idea. Everything
-numeric below is a hand calculation on a toy, re-checked with `python3`, and the figure is a
+numeric below is a hand calculation on a toy, re-checked with `python3`; the first figure is a
 schematic, not a measurement. The sources are Schulman et al. (2017) for PPO, Christiano et al.
 (2017) and Stiennon et al. (2020) for preference optimisation, and Ouyang et al. (2022) for the
 SFT → reward model → PPO pipeline at scale.
@@ -41,7 +41,7 @@ its job is to predict the expected return from a prefix, so the update knows whe
 did better or worse than expected. Only the policy and the critic are trained. The other two
 stand still.
 
-The loop runs like this. Give the policy a prompt $x$ and let it generate an answer $y$ token by
+The loop: give the policy a prompt $x$ and let it generate an answer $y$ token by
 token. The reward model scores the finished answer. The reference model's probabilities for
 those same tokens give the leash term; the critic gives a baseline. Their combination is the
 advantage and the clipped PPO objective, which updates the policy a little. Then the loop
@@ -103,8 +103,8 @@ $$ R(x, y) = r_\phi(x, y) - \beta \sum_{t=1}^{|y|} \ln \frac{\pi_\theta(y_t \mid
 
 This $R(x,y)$ is the score the policy actually climbs. Each token where the policy is more
 confident than the reference pays a price; its expectation under the policy is
-$\beta \mathrm{KL}$. The phrase "per-token KL penalty" means exactly this sum, not a separate
-regulariser bolted onto the optimizer.
+$\beta \mathrm{KL}$. The phrase "per-token KL penalty" means this sum, not a separate
+regulariser bolted on.
 
 Work the KL part by hand. Let a policy over three tokens be
 $\pi = ({{num:ppo.kl.p1}}, {{num:ppo.kl.p2}}, {{num:ppo.kl.p3}})$ and the reference be
@@ -119,9 +119,8 @@ is not symmetric: the reversed $\mathrm{KL}(\pi_{\text{ref}} \Vert \pi)$ is
 $({{num:ppo.kl2.p1}}, {{num:ppo.kl2.p2}}, {{num:ppo.kl2.p3}})$: its terms are
 {{num:ppo.kl2.term1}}, {{num:ppo.kl2.term2}} and {{num:ppo.kl2.term3}}, the divergence rises to
 {{num:ppo.kl2.total}}, the penalty at the same $\beta$ is {{num:ppo.kl2.penalty}}, and the net
-score falls to {{num:ppo.kl2.net}}. The demonstration is tiny, but it carries the shape: a
-policy that puts much more mass on one token pays a much larger tax and keeps correspondingly
-less of the reward.
+score falls to {{num:ppo.kl2.net}}. The demonstration is tiny but carries the shape: a
+policy that puts much more mass on one token pays a larger tax and keeps less of the reward.
 
 PPO is the algorithm that climbs this objective without stepping off the cliff. It needs one
 more quantity, the probability ratio between the new policy and the old policy that generated
@@ -163,10 +162,19 @@ $\rho = {{num:ppo.toy.low.ratio}}$, a positive-advantage term is {{num:ppo.toy.l
 (not clipped: the model is penalised for pulling away from a good action), while a
 negative-advantage term is {{num:ppo.toy.low.neg.min}} (clipped: no extra reward for pushing
 further down). The min removes only the incentive to leave the trust region in the direction
-that already helps — it is a stop sign, not a cap on the reward.
+that already helps — it is a stop sign, not a cap on the reward. Figure 33-3 puts both
+branches on one axis.
 
-This is where the single new term in the book's toolbox finally lives. Chapters 1 through 31
-all trained on the same loss, $-\ln p$ of an observed token (chapter 28 only masked which tokens
+<figure>
+{{#include ../../../figures/33-3-what-the-clip-does.en.svg}}
+</figure>
+
+Figure 33-3 · what the clip does — the ratio r is fenced between {{num:ppo.clip.low}} and
+{{num:ppo.clip.high}}: past {{num:ppo.clip.high}} the objective stops rewarding a bigger ratio
+(positive advantage) and below {{num:ppo.clip.low}} a negative-advantage ratio stops being penalised
+
+This is where the book's single new term finally lives. Chapters 1 to 31 trained the same loss,
+$-\ln p$ of an observed token (chapter 28 only masked which tokens
 counted); chapter 32 learned a scalar but still trained it on pairs of observed labels. Here
 the target is no longer an observed token at all: it is the reward $r_\phi$ minus the leash
 $\beta \mathrm{KL}$, and the policy's own probabilities appear as ratios $\rho_t$ against its
@@ -239,7 +247,7 @@ The first line is the clip bounds and the clipped ratio; the second is the four 
 {{num:ppo.toy.low.ratio}} with positive then negative advantage). The third is the two token
 log-ratios; the fourth is KL, its penalty at β = {{num:ppo.beta}} and the net reward for the
 closer policy; the fifth does the same for the farther policy; the sixth is the reversed KL.
-Every number also has a hand-calculation record in `facts/handcalc.toml`.
+Every number has a hand-calculation record in `facts/handcalc.toml`.
 
 Now the repository check. In `~/git/TinyLLM`:
 
@@ -248,9 +256,8 @@ ls tinyllm/*.py
 grep -rnEi '\b(ppo|reward|preference|critic|advantage|rlhf|dpo|kl_penalty)\b' tinyllm/ configs/ tests/ | wc -l
 ```
 
-It prints the eight module names and then `0`. The second line is the whole of TinyLLM's RL
-support: nothing in the package, configs or tests matches any of those words. The first line
-shows there is no `sft.py`, no `ppo.py`, no `reward.py` and no `value.py`.
+It prints the eight module names and then `0`: nothing in the package, configs or tests matches
+any of those words, and there is no `sft.py`, `ppo.py`, `reward.py` or `value.py`.
 
 The exercise is to build the missing pieces on paper. Take a two-token response with the toy
 distributions above. Write the shaped reward $R$ with β = {{num:ppo.beta}}, compute KL by hand,

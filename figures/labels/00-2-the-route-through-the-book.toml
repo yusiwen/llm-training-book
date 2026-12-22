@@ -1,0 +1,29 @@
+aria = { en = "the route through the book as a map of eight parts, from before we start to preference and reinforcement learning, each named with the one question it answers; a footer names the appendices and the three kinds of chapter: measured, demo and route", zh = "这本书的路线图：八个部分，从开始之前到偏好与强化学习，每部分写着它回答的那一个问题；页脚标出附录和三类章节：measured、demo、route" }
+head = { en = "the route through the book", zh = "这本书的路线图" }
+sub = { en = "eight parts, one question each", zh = "八个部分，每部分只回答一个问题" }
+tag0 = { en = "Part 0", zh = "Part 0" }
+n0 = { en = "Before we start", zh = "开始之前" }
+q0 = { en = "what is moving, and what is being counted", zh = "什么在动，又在数什么" }
+tag1 = { en = "Part I", zh = "第 I 部" }
+n1 = { en = "From one guess to one number (the words)", zh = "从一次猜测到一个数（词）" }
+q1 = { en = "how a sentence becomes a probability table", zh = "一句话怎么变成一张概率表" }
+tag2 = { en = "Part II", zh = "第 II 部" }
+n2 = { en = "Training is turning knobs", zh = "训练就是拧旋钮" }
+q2 = { en = "which knobs walk the loss downhill", zh = "哪些旋钮把损失往山下走" }
+tag3 = { en = "Part III", zh = "第 III 部" }
+n3 = { en = "Data is the other half", zh = "数据是另一半" }
+q3 = { en = "where the tokens come from", zh = "词元从哪里来" }
+tag4 = { en = "Part IV", zh = "第 IV 部" }
+n4 = { en = "Inside the model", zh = "模型内部" }
+q4 = { en = "what the layers compute, term by term", zh = "一层一层算什么" }
+tag5 = { en = "Part V", zh = "第 V 部" }
+n5 = { en = "Same model, different sizes and devices", zh = "同一个模型，不同的规模与设备" }
+q5 = { en = "what changes with scale and other devices", zh = "规模与设备变了，什么跟着变" }
+tag6 = { en = "Part VI", zh = "第 VI 部" }
+n6 = { en = "Post-training I: SFT", zh = "后训练 I：SFT" }
+q6 = { en = "what a fine-tune changes about the same loss", zh = "微调对同一个损失改变了什么" }
+tag7 = { en = "Part VII", zh = "第 VII 部" }
+n7 = { en = "Post-training II: preference and RL", zh = "后训练 II：偏好与强化学习" }
+q7 = { en = "what the objective becomes with preferences", zh = "偏好数据把目标换成了什么" }
+foot1 = { en = "appendices: glossary · formula sheet · command index · number provenance · misreadings · data and licence · route ledger · figure index", zh = "附录：术语表 · 公式表 · 命令索引 · 数字出处 · 常见误解 · 数据与许可 · 路线台账 · 图示索引" }
+foot2 = { en = "measured: a number from a run here · demo: a command you can run now · route: not run here", zh = "measured：数字来自一次真实运行 · demo：现在就能跑一条命令 · route：没在这里跑" }

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 292" role="img" aria-label="one model, three rulers: A-260K's 1.574107 nats per token becomes perplexity 4.826432 through exp(loss), and 0.808979 bits per byte by dividing by ln 2 and multiplying by 0.356228 tokens per byte; perplexity reaches the same bpb through ln(p) over ln 2 times tokens per byte">
+<defs><marker id="m062" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">one model, three rulers</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">A-260K on gpt4-clean, the same pass converted three ways</text>
+<rect x="25" y="112" width="170" height="68" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.55"/>
+<text x="110" y="138" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.85">loss (nats per token)</text>
+<text x="110" y="164" fill="currentColor" font-size="14" text-anchor="middle">1.574107</text>
+<rect x="295" y="112" width="170" height="68" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.55"/>
+<text x="380" y="138" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.85">perplexity</text>
+<text x="380" y="164" fill="currentColor" font-size="14" text-anchor="middle">4.826432</text>
+<rect x="565" y="112" width="170" height="68" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.55"/>
+<text x="650" y="138" fill="currentColor" font-size="12" text-anchor="middle" opacity="0.85">bits per byte</text>
+<text x="650" y="164" fill="currentColor" font-size="14" text-anchor="middle">0.808979</text>
+<path d="M195 146 L293 146" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m062)"/>
+<text x="245" y="137" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">exp(loss)</text>
+<path d="M465 146 L563 146" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m062)"/>
+<text x="515" y="134" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">ln(p) ÷ ln 2</text>
+<text x="515" y="166" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">× tokens/byte</text>
+<path d="M110 180 V224 H650 V182" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m062)"/>
+<text x="380" y="214" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">÷ ln 2, then × 0.356228 tokens per byte</text>
+<text x="24" y="268" fill="currentColor" font-size="11" opacity="0.7">one pass, one loss: perplexity is a re-expression of it, and bpb is the same loss with the tokenizer factor</text>
+</svg>

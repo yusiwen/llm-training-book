@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-label="dropout in training and at eval: a row of eight attention units with two crossed out during training, a note that each step draws a fresh mask and the kept units are scaled by 1/(1-p) with p = 0.05, and below it the same eight units all active at eval with no mask and no scaling">
+<text x="24" y="28" fill="currentColor" font-size="13">dropout: on in training, off at eval</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.75">the attention output of one block, eight units</text>
+<text x="24" y="86" fill="currentColor" font-size="13">during training</text>
+<text x="736" y="86" fill="currentColor" font-size="12" text-anchor="end" opacity="0.85">p = 0.05</text>
+<rect x="80" y="98" width="54" height="54" rx="4" fill="currentColor" opacity="0.20" stroke="currentColor" stroke-width="1.2"/>
+<rect x="158" y="98" width="54" height="54" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
+<path d="M166 106 L204 144 M204 106 L166 144" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.55"/>
+<rect x="236" y="98" width="54" height="54" rx="4" fill="currentColor" opacity="0.20" stroke="currentColor" stroke-width="1.2"/>
+<rect x="314" y="98" width="54" height="54" rx="4" fill="currentColor" opacity="0.20" stroke="currentColor" stroke-width="1.2"/>
+<rect x="392" y="98" width="54" height="54" rx="4" fill="currentColor" opacity="0.20" stroke="currentColor" stroke-width="1.2"/>
+<rect x="470" y="98" width="54" height="54" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
+<path d="M478 106 L516 144 M516 106 L478 144" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.55"/>
+<rect x="548" y="98" width="54" height="54" rx="4" fill="currentColor" opacity="0.20" stroke="currentColor" stroke-width="1.2"/>
+<rect x="626" y="98" width="54" height="54" rx="4" fill="currentColor" opacity="0.20" stroke="currentColor" stroke-width="1.2"/>
+<rect x="80" y="234" width="54" height="54" rx="4" fill="currentColor" opacity="0.20" stroke="currentColor" stroke-width="1.2"/>
+<rect x="158" y="234" width="54" height="54" rx="4" fill="currentColor" opacity="0.20" stroke="currentColor" stroke-width="1.2"/>
+<rect x="236" y="234" width="54" height="54" rx="4" fill="currentColor" opacity="0.20" stroke="currentColor" stroke-width="1.2"/>
+<rect x="314" y="234" width="54" height="54" rx="4" fill="currentColor" opacity="0.20" stroke="currentColor" stroke-width="1.2"/>
+<rect x="392" y="234" width="54" height="54" rx="4" fill="currentColor" opacity="0.20" stroke="currentColor" stroke-width="1.2"/>
+<rect x="470" y="234" width="54" height="54" rx="4" fill="currentColor" opacity="0.20" stroke="currentColor" stroke-width="1.2"/>
+<rect x="548" y="234" width="54" height="54" rx="4" fill="currentColor" opacity="0.20" stroke="currentColor" stroke-width="1.2"/>
+<rect x="626" y="234" width="54" height="54" rx="4" fill="currentColor" opacity="0.20" stroke="currentColor" stroke-width="1.2"/>
+<text x="24" y="176" fill="currentColor" font-size="11" opacity="0.8">each step draws a fresh mask; the kept units are scaled by 1/(1-p)</text>
+<text x="24" y="222" fill="currentColor" font-size="13">at eval (model.eval())</text>
+<text x="24" y="310" fill="currentColor" font-size="11" opacity="0.8">no mask and no scaling: every unit is on</text>
+<path d="M20 324 H740" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
+<text x="24" y="344" fill="currentColor" font-size="11" opacity="0.7">in TinyLLM only the attention output carries dropout</text>
+</svg>

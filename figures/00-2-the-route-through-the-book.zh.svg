@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 472" role="img" aria-label="这本书的路线图：八个部分，从开始之前到偏好与强化学习，每部分写着它回答的那一个问题；页脚标出附录和三类章节：measured、demo、route">
+<text x="24" y="30" fill="currentColor" font-size="13">这本书的路线图</text>
+<text x="24" y="50" fill="currentColor" font-size="11" opacity="0.75">八个部分，每部分只回答一个问题</text>
+<rect x="20" y="64" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="88" fill="currentColor" font-size="11" opacity="0.75">Part 0</text>
+<text x="104" y="88" fill="currentColor" font-size="13">开始之前</text>
+<text x="424" y="88" fill="currentColor" font-size="12" opacity="0.85">什么在动，又在数什么</text>
+<rect x="20" y="108" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="132" fill="currentColor" font-size="11" opacity="0.75">第 I 部</text>
+<text x="104" y="132" fill="currentColor" font-size="13">从一次猜测到一个数（词）</text>
+<text x="424" y="132" fill="currentColor" font-size="12" opacity="0.85">一句话怎么变成一张概率表</text>
+<rect x="20" y="152" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="176" fill="currentColor" font-size="11" opacity="0.75">第 II 部</text>
+<text x="104" y="176" fill="currentColor" font-size="13">训练就是拧旋钮</text>
+<text x="424" y="176" fill="currentColor" font-size="12" opacity="0.85">哪些旋钮把损失往山下走</text>
+<rect x="20" y="196" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="220" fill="currentColor" font-size="11" opacity="0.75">第 III 部</text>
+<text x="104" y="220" fill="currentColor" font-size="13">数据是另一半</text>
+<text x="424" y="220" fill="currentColor" font-size="12" opacity="0.85">词元从哪里来</text>
+<rect x="20" y="240" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="264" fill="currentColor" font-size="11" opacity="0.75">第 IV 部</text>
+<text x="104" y="264" fill="currentColor" font-size="13">模型内部</text>
+<text x="424" y="264" fill="currentColor" font-size="12" opacity="0.85">一层一层算什么</text>
+<rect x="20" y="284" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="308" fill="currentColor" font-size="11" opacity="0.75">第 V 部</text>
+<text x="104" y="308" fill="currentColor" font-size="13">同一个模型，不同的规模与设备</text>
+<text x="424" y="308" fill="currentColor" font-size="12" opacity="0.85">规模与设备变了，什么跟着变</text>
+<rect x="20" y="328" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="352" fill="currentColor" font-size="11" opacity="0.75">第 VI 部</text>
+<text x="104" y="352" fill="currentColor" font-size="13">后训练 I：SFT</text>
+<text x="424" y="352" fill="currentColor" font-size="12" opacity="0.85">微调对同一个损失改变了什么</text>
+<rect x="20" y="372" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="396" fill="currentColor" font-size="11" opacity="0.75">第 VII 部</text>
+<text x="104" y="396" fill="currentColor" font-size="13">后训练 II：偏好与强化学习</text>
+<text x="424" y="396" fill="currentColor" font-size="12" opacity="0.85">偏好数据把目标换成了什么</text>
+<path d="M20 424 H740" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
+<text x="24" y="444" fill="currentColor" font-size="11" opacity="0.8">附录：术语表 · 公式表 · 命令索引 · 数字出处 · 常见误解 · 数据与许可 · 路线台账 · 图示索引</text>
+<text x="24" y="462" fill="currentColor" font-size="11" opacity="0.75">measured：数字来自一次真实运行 · demo：现在就能跑一条命令 · route：没在这里跑</text>
+</svg>

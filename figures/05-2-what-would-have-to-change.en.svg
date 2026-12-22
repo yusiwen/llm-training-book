@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" role="img" aria-label="the same five target cards with the two prompt positions crossed out and labelled -1 (excluded from the sum and the count); the dashed line is the mean over the three response targets only, 2.079442, and the ratio to the all-token mean is 1.363636">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">what would have to change</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">same targets, same -log p per target; labels = -1 on the two prompt positions</text>
+<rect x="30" y="58" width="248" height="36" fill="currentColor" opacity="0.10"/>
+<text x="154" y="74" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">prompt: label -1</text>
+<text x="154" y="88" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">(excluded from sum and count)</text>
+<rect x="290" y="58" width="378" height="36" fill="currentColor" opacity="0.10"/>
+<text x="479" y="74" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">response: scored</text>
+<text x="479" y="88" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.7">(the mean over these three)</text>
+<rect x="30" y="104" width="118" height="252" rx="5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.3"/>
+<text x="89" y="128" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.4">target 1</text>
+<rect x="62" y="284.0" width="54" height="36.0" rx="2" fill="currentColor" opacity="0.14"/>
+<text x="89" y="342" fill="currentColor" font-size="13" text-anchor="middle" opacity="0.4">0.693147</text>
+<path d="M36 110 L142 350 M142 110 L36 350" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+<rect x="160" y="104" width="118" height="252" rx="5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.3"/>
+<text x="219" y="128" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.4">target 2</text>
+<rect x="192" y="284.0" width="54" height="36.0" rx="2" fill="currentColor" opacity="0.14"/>
+<text x="219" y="342" fill="currentColor" font-size="13" text-anchor="middle" opacity="0.4">0.693147</text>
+<path d="M166 110 L272 350 M272 110 L166 350" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+<rect x="290" y="104" width="118" height="252" rx="5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+<text x="349" y="128" fill="currentColor" font-size="11" text-anchor="middle" opacity="1">target 3</text>
+<rect x="322" y="247.9" width="54" height="72.1" rx="2" fill="currentColor" opacity="0.40"/>
+<text x="349" y="342" fill="currentColor" font-size="13" text-anchor="middle" opacity="1">1.386294</text>
+<rect x="420" y="104" width="118" height="252" rx="5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+<text x="479" y="128" fill="currentColor" font-size="11" text-anchor="middle" opacity="1">target 4</text>
+<rect x="452" y="211.9" width="54" height="108.1" rx="2" fill="currentColor" opacity="0.40"/>
+<text x="479" y="342" fill="currentColor" font-size="13" text-anchor="middle" opacity="1">2.079442</text>
+<rect x="550" y="104" width="118" height="252" rx="5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+<text x="609" y="128" fill="currentColor" font-size="11" text-anchor="middle" opacity="1">target 5</text>
+<rect x="582" y="175.8" width="54" height="144.2" rx="2" fill="currentColor" opacity="0.40"/>
+<text x="609" y="342" fill="currentColor" font-size="13" text-anchor="middle" opacity="1">2.772589</text>
+<path d="M30 320 H668" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M290 211.9 H668" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity="0.75"/>
+<text x="676" y="207.9" fill="currentColor" font-size="11" opacity="0.85">mean</text>
+<text x="676" y="223.9" fill="currentColor" font-size="12">2.079442</text>
+<text x="24" y="382" fill="currentColor" font-size="11" opacity="0.85">bar height = -log p of the true token (nats)</text>
+<text x="24" y="406" fill="currentColor" font-size="12">ratio to the all-token mean (5 targets): 1.363636</text>
+<text x="24" y="430" fill="currentColor" font-size="11" opacity="0.7">nothing in the loss changed: same -log p per target, only the denominator moved (5 → 3)</text>
+</svg>

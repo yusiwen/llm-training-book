@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" role="img" aria-label="fp32 内存里 C-11M 的一份、两份、三份、四份拷贝：监督微调一份 43.519 MiB，DPO 两份 87.038，配学出来的奖励模型的 GRPO 三份 130.557，PPO 四份 174.076；换成检查器的 GRPO 回到两份">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">一份、两份、三份、四份拷贝</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">fp32 下的 C-11M，只算权重——一份拷贝 = 11,408,256 × 4 字节 = 43.519 MiB</text>
+<text x="24" y="108" fill="currentColor" font-size="12" opacity="0.9">监督微调——一份拷贝</text>
+<rect x="250" y="90" width="82.5" height="26" rx="3" fill="currentColor" opacity="0.42"/>
+<text x="596" y="108" fill="currentColor" font-size="12">43.519 MiB</text>
+<text x="24" y="152" fill="currentColor" font-size="12" opacity="0.9">DPO——两份拷贝</text>
+<rect x="250" y="134" width="165.0" height="26" rx="3" fill="currentColor" opacity="0.30"/>
+<text x="596" y="152" fill="currentColor" font-size="12">87.038 MiB</text>
+<text x="24" y="196" fill="currentColor" font-size="12" opacity="0.9">GRPO——三份拷贝</text>
+<rect x="250" y="178" width="247.5" height="26" rx="3" fill="currentColor" opacity="0.30"/>
+<text x="262" y="196" fill="currentColor" font-size="11" opacity="0.95">学出来的奖励模型</text>
+<text x="596" y="196" fill="currentColor" font-size="12">130.557 MiB</text>
+<text x="24" y="240" fill="currentColor" font-size="12" opacity="0.9">PPO——四份拷贝</text>
+<rect x="250" y="222" width="330.0" height="26" rx="3" fill="currentColor" opacity="0.42"/>
+<text x="262" y="240" fill="currentColor" font-size="11" opacity="0.95">策略、参考模型、奖励模型、评论家</text>
+<text x="596" y="240" fill="currentColor" font-size="12">174.076 MiB</text>
+<text x="24" y="284" fill="currentColor" font-size="12" opacity="0.9">GRPO 加检查器——两份拷贝</text>
+<rect x="250" y="266" width="165.0" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.8"/>
+<text x="262" y="284" fill="currentColor" font-size="11" opacity="0.8">没有奖励模型</text>
+<text x="596" y="284" fill="currentColor" font-size="12" opacity="0.85">87.038 MiB</text>
+<text x="24" y="330" fill="currentColor" font-size="11" opacity="0.7">柱形只算权重：不含梯度、优化器状态和激活值</text>
+<text x="24" y="352" fill="currentColor" font-size="11" opacity="0.7">三份 = 策略 + 参考 + 学出来的奖励模型；换成检查器就去掉这个模型，份数回到两份</text>
+</svg>

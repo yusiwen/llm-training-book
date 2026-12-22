@@ -1,0 +1,10 @@
+aria = { en = "the group in numbers: four answers with rewards 1, 0, 0, 0; a dashed group-mean line at 0.25; deviations 0.75, -0.25, -0.25, -0.25; divided by the sample std 0.5 the advantages are 1.5, -0.5, -0.5, -0.5, summing to 0.0", zh = "把一组答案算成数字：四个回答的奖励是 1、0、0、0；虚线是 0.25 的组均值；偏差是 0.75、-0.25、-0.25、-0.25；除以样本标准差 0.5 后，优势是 1.5、-0.5、-0.5、-0.5，加起来是 0.0" }
+head = { en = "the group is the baseline, in numbers", zh = "把一组答案算成数字" }
+sub = { en = "four rewards, their group mean, the deviations, and the advantages", zh = "四个奖励、它们的组均值、偏差与优势" }
+row_reward = { en = "reward r", zh = "奖励 r" }
+row_dev = { en = "deviation r − mean", zh = "偏差 r − 均值" }
+row_adv = { en = "advantage A", zh = "优势 A" }
+mean = { en = "mean", zh = "均值" }
+div_std = { en = "÷ sample std", zh = "÷ 样本标准差" }
+sum_lab = { en = "sum", zh = "和为" }
+foot_note = { en = "the three failing answers share one deviation and one advantage; the four advantages sum to zero", zh = "三个没通过的答案共用一个偏差和一个优势；四个优势之和为零" }

@@ -44,7 +44,13 @@ $$ L_{\text{post}}(\theta) = \underset{\text{第 4、28 章：同一个损失，
 
 拿 E6 的五目标玩具把掩码算一遍。一共有 {{num:e6.targets.all}} 个目标；{{num:e6.targets.prompt}} 个在提示里，标成 $-1$；{{num:e6.targets.resp}} 个被计分。对全部目标求平均是 {{num:e6.all.nats}} 纳特（困惑度 {{num:e6.all.ppl}}）；只对回答求平均是 {{num:e6.resp.nats}} 纳特（困惑度 {{num:e6.resp.ppl}}）；两者之比是 {{num:e6.ratio}}。没有新项出现——变的只是分母——这就是监督微调的损失不能和第 6 章的预训练损失直接比较的原因。
 
-代价这一侧是同样的算术，数的是 C-11M 在 fp32 下的拷贝份数。一份拷贝是 {{num:ppo.copy.bytes}} 字节，也就是 {{num:ppo.copy.mib}} MiB（第 33 章）。监督微调保留一份。PPO 保留四份——策略、冻结参考、奖励模型、评论家——{{num:ppo.four.mib}} MiB；它的裁剪范围是 $\varepsilon = {{num:ppo.eps}}$，缰绳强度是 $\beta = {{num:ppo.beta}}$。DPO 保留两份，策略与冻结参考，{{num:dpo.two.mib}} MiB；在初始时刻它的成对损失是 $\ln 2 = {{num:dpo.init.loss}}$，正是第 32 章算过的平局值（{{num:rm.tie.loss}}）。GRPO 配学出来的奖励模型保留三份，{{num:grpo.three.mib}} MiB；换成检查器，奖励模型去掉，又回到两份。奖励模型的头在参数上很便宜——{{num:rm.head.params}} 个参数，占 C-11M 的 {{num:rm.head.share}}%——所以第二层真正的开销是比较对和裁判犯的错，不是那个头。
+代价这一侧是同样的算术，数的是 C-11M 在 fp32 下的拷贝份数。一份拷贝是 {{num:ppo.copy.bytes}} 字节，也就是 {{num:ppo.copy.mib}} MiB（第 33 章）。监督微调保留一份。PPO 保留四份——策略、冻结参考、奖励模型、评论家——{{num:ppo.four.mib}} MiB；它的裁剪范围是 $\varepsilon = {{num:ppo.eps}}$，缰绳强度是 $\beta = {{num:ppo.beta}}$。DPO 保留两份，策略与冻结参考，{{num:dpo.two.mib}} MiB；在初始时刻它的成对损失是 $\ln 2 = {{num:dpo.init.loss}}$，正是第 32 章算过的平局值（{{num:rm.tie.loss}}）。GRPO 配学出来的奖励模型保留三份，{{num:grpo.three.mib}} MiB；换成检查器，奖励模型去掉，又回到两份。奖励模型的头在参数上很便宜——{{num:rm.head.params}} 个参数，占 C-11M 的 {{num:rm.head.share}}%——所以第二层真正的开销是比较对和裁判犯的错，不是那个头。图 36-2 把这些份数排成一排。
+
+<figure>
+{{#include ../../../figures/36-2-one-two-three-four-copies.zh.svg}}
+</figure>
+
+图 36-2 · 每加一层就是内存里再多一份 C-11M——一份 fp32 拷贝是 {{num:ppo.copy.mib}} MiB：监督微调一份，DPO 两份 {{num:dpo.two.mib}}，GRPO 三份 {{num:grpo.three.mib}}，PPO 四份 {{num:ppo.four.mib}}
 
 ## 在 TinyLLM 里看哪里
 

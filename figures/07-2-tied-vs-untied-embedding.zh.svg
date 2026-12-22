@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 348" role="img" aria-label="同一把尺子上的两根横条：共享时输入和输出头共用一张含 32,768 个数的表，加上其余部分共 260,032 个参数；不共享时再加一张 32,768 个数的输出表，加上同样的其余部分共 292,800 个参数；多出来的拷贝是 32,768，共享的这张表占模型的 12.6%">
+<text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">共享与不共享嵌入</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">tie_embedding 为 true 与 false：输出头复用输入表，或者再读一份拷贝</text>
+<text x="56" y="92" fill="currentColor" font-size="12">共享：一张表，读两遍</text>
+<rect x="56" y="98" width="65.6" height="46" fill="currentColor" opacity="0.45"/>
+<rect x="123.6" y="98" width="468.8" height="46" fill="currentColor" opacity="0.16"/>
+<text x="89" y="120" fill="currentColor" font-size="11" text-anchor="middle">32,768</text>
+<text x="89" y="134" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">一张表</text>
+<text x="358" y="127" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">模型的其余部分：块 + 收尾范数</text>
+<text x="602" y="127" fill="currentColor" font-size="13">260,032</text>
+<text x="56" y="172" fill="currentColor" font-size="12">不共享：多一张输出表</text>
+<rect x="56" y="178" width="65.6" height="46" fill="currentColor" opacity="0.45"/>
+<rect x="123.6" y="178" width="65.6" height="46" fill="currentColor" opacity="0.30"/>
+<rect x="191.2" y="178" width="468.8" height="46" fill="currentColor" opacity="0.16"/>
+<text x="89" y="200" fill="currentColor" font-size="11" text-anchor="middle">32,768</text>
+<text x="89" y="214" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">输入</text>
+<text x="156" y="200" fill="currentColor" font-size="11" text-anchor="middle">32,768</text>
+<text x="156" y="214" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">输出头</text>
+<text x="426" y="207" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">模型的其余部分：块 + 收尾范数</text>
+<text x="670" y="207" fill="currentColor" font-size="13">292,800</text>
+<path d="M123.6 232 H189.2 M123.6 232 V238 M189.2 232 V238" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+<text x="156" y="258" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.85">多出来的拷贝 32,768</text>
+<text x="24" y="296" fill="currentColor" font-size="12">这一张共享表占模型的 12.6%</text>
+<text x="24" y="322" fill="currentColor" font-size="11" opacity="0.7">不共享就是为同一张表再付一份拷贝：输入与输出头不再共用一组数</text>
+</svg>

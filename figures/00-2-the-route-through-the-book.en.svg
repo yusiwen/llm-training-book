@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 472" role="img" aria-label="the route through the book as a map of eight parts, from before we start to preference and reinforcement learning, each named with the one question it answers; a footer names the appendices and the three kinds of chapter: measured, demo and route">
+<text x="24" y="30" fill="currentColor" font-size="13">the route through the book</text>
+<text x="24" y="50" fill="currentColor" font-size="11" opacity="0.75">eight parts, one question each</text>
+<rect x="20" y="64" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="88" fill="currentColor" font-size="11" opacity="0.75">Part 0</text>
+<text x="104" y="88" fill="currentColor" font-size="13">Before we start</text>
+<text x="424" y="88" fill="currentColor" font-size="12" opacity="0.85">what is moving, and what is being counted</text>
+<rect x="20" y="108" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="132" fill="currentColor" font-size="11" opacity="0.75">Part I</text>
+<text x="104" y="132" fill="currentColor" font-size="13">From one guess to one number (the words)</text>
+<text x="424" y="132" fill="currentColor" font-size="12" opacity="0.85">how a sentence becomes a probability table</text>
+<rect x="20" y="152" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="176" fill="currentColor" font-size="11" opacity="0.75">Part II</text>
+<text x="104" y="176" fill="currentColor" font-size="13">Training is turning knobs</text>
+<text x="424" y="176" fill="currentColor" font-size="12" opacity="0.85">which knobs walk the loss downhill</text>
+<rect x="20" y="196" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="220" fill="currentColor" font-size="11" opacity="0.75">Part III</text>
+<text x="104" y="220" fill="currentColor" font-size="13">Data is the other half</text>
+<text x="424" y="220" fill="currentColor" font-size="12" opacity="0.85">where the tokens come from</text>
+<rect x="20" y="240" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="264" fill="currentColor" font-size="11" opacity="0.75">Part IV</text>
+<text x="104" y="264" fill="currentColor" font-size="13">Inside the model</text>
+<text x="424" y="264" fill="currentColor" font-size="12" opacity="0.85">what the layers compute, term by term</text>
+<rect x="20" y="284" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="308" fill="currentColor" font-size="11" opacity="0.75">Part V</text>
+<text x="104" y="308" fill="currentColor" font-size="13">Same model, different sizes and devices</text>
+<text x="424" y="308" fill="currentColor" font-size="12" opacity="0.85">what changes with scale and other devices</text>
+<rect x="20" y="328" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="352" fill="currentColor" font-size="11" opacity="0.75">Part VI</text>
+<text x="104" y="352" fill="currentColor" font-size="13">Post-training I: SFT</text>
+<text x="424" y="352" fill="currentColor" font-size="12" opacity="0.85">what a fine-tune changes about the same loss</text>
+<rect x="20" y="372" width="720" height="38" fill="currentColor" opacity="0.055"/>
+<text x="32" y="396" fill="currentColor" font-size="11" opacity="0.75">Part VII</text>
+<text x="104" y="396" fill="currentColor" font-size="13">Post-training II: preference and RL</text>
+<text x="424" y="396" fill="currentColor" font-size="12" opacity="0.85">what the objective becomes with preferences</text>
+<path d="M20 424 H740" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
+<text x="24" y="444" fill="currentColor" font-size="11" opacity="0.8">appendices: glossary · formula sheet · command index · number provenance · misreadings · data and licence · route ledger · figure index</text>
+<text x="24" y="462" fill="currentColor" font-size="11" opacity="0.75">measured: a number from a run here · demo: a command you can run now · route: not run here</text>
+</svg>

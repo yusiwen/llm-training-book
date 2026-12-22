@@ -108,6 +108,18 @@ $$ 5 \times ({{num:a260k.params.qo}} + {{num:a260k.params.kv}} + {{num:a260k.par
 With `tie_embedding` false the last term doubles, which is where the untied figure
 {{num:a260k.params.untied}} in the table below comes from.
 
+The figure puts the two counts on one horizontal scale: the same 260K model with the table
+counted once on top, and twice underneath, and the difference is exactly one more table —
+{{num:a260k.params.emb}} numbers, which is {{num:a260k.params.share_emb}}% of the tied model.
+
+<figure>
+{{#include ../../../figures/07-2-tied-vs-untied-embedding.en.svg}}
+</figure>
+
+Figure 7-2 · tied vs untied embedding — the same 260K model: one table of {{num:a260k.params.emb}}
+numbers read twice makes {{num:a260k.params.total}} parameters; a second table makes
+{{num:a260k.params.untied}}
+
 The formula is not a summary written after the fact: it is a function in the code, and a test asserts
 that it agrees with the instantiated model for every shipped configuration. That assertion is what
 makes the chapter possible — the arithmetic in Figure 7-1 and the code's own count are two independent

@@ -102,7 +102,17 @@ worth {{num:grpo.dev2}}. Their sample standard deviation, the $n-1$ convention, 
 population standard deviation {{num:grpo.std.pop}} and the same answer gets
 ${{num:grpo.adv.pop1}}$ and each failure ${{num:grpo.adv.pop2}}$ — a step
 {{num:grpo.adv.ratio}} times larger for the same group. The convention is a choice, it is not
-cosmetic, and code that does not say which one it uses is not reproducible.
+cosmetic, and code that does not say which one it uses is not reproducible. Figure 35-2 sets
+that group out in numbers.
+
+<figure>
+{{#include ../../../figures/35-2-the-group-in-numbers.en.svg}}
+</figure>
+
+Figure 35-2 · the group is the baseline, in numbers — four rewards
+({{num:grpo.r1}}, {{num:grpo.r2}}, {{num:grpo.r3}}, {{num:grpo.r4}}) against their mean
+{{num:grpo.mean}} give deviations {{num:grpo.dev1}} and {{num:grpo.dev2}}; divided by the sample
+std {{num:grpo.std.sample}} they become advantages {{num:grpo.adv1}} and {{num:grpo.adv2}}
 
 Now the flat group. Give all four answers the reward the checker gives a correct one: the mean is
 {{num:grpo.flat.mean}}, every deviation is zero, the standard deviation is {{num:grpo.flat.std}},
