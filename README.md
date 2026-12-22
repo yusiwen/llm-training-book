@@ -50,8 +50,9 @@ without it the number-source step is skipped rather than failed.
 
 There are five ways in. Pick the one that matches the hour you have.
 
-1. **Linear, cover to cover** — chapters 0 → 38 in order. That is the intended path: every
-   chapter assumes only the ones before it, and each closes with a self-check.
+1. **Linear, cover to cover** — the preface, then chapters 0 → 38 in order. That is the
+   intended path: every chapter assumes only the ones before it, and each closes with a
+   self-check.
 2. **"I want to watch a loss go down in ten minutes"** — chapters 0, 1, 2, 3, 4, 8, 9.
    That chain ends with a real optimiser step on a real parameter; nothing the step needs
    is skipped.
@@ -72,7 +73,7 @@ pointers; every R chapter is ledgered in Appendix G with the evidence it would n
 
 | Path | What it is |
 |---|---|
-| `src/en/`, `src/zh/` | the two editions; one directory per chapter, `NN-slug/index.md` |
+| `src/en/`, `src/zh/` | the two editions; `preface/`, one directory per chapter (`NN-slug/index.md`) and per appendix (`appendix/x-slug/index.md`) |
 | `figures/` | the SVG set — masters, bilingual labels, and the rendered `.en.svg` / `.zh.svg` pairs |
 | `facts/` | `numbers.toml` (every printed number and its report), `handcalc.toml`, `pending.toml`, `experiments/` |
 | `experiments/` | the six book experiments (E1–E6), which import the sibling TinyLLM package |
@@ -98,11 +99,11 @@ front block, and `scripts/gate.py` checks it against the numbers the chapter pri
 | VI Post-training I: SFT | 25–31 | D · D · D · D · D · D · D |
 | VII Post-training II: preference and RL | 32–38 | D · D · D · D · D · D · R |
 
-39 chapters, 7 appendices (A glossary · B formula sheet · C command index · D provenance
-· E misreadings · F data and licence · G route ledger). Chapter 38 is the only chapter that
-declares `kind: route`, and its figure is stamped **NOT RUN**: TinyLLM's Phase 2 contract
-exists in its plan, the run does not exist yet. Appendix G records, chapter by chapter,
-what that run would have to produce.
+A preface, 39 chapters in the eight parts listed above, 7 appendices (A glossary · B
+formula sheet · C command index · D provenance · E misreadings · F data and licence · G
+route ledger). Chapter 38 is the only chapter that declares `kind: route`, and its figure is
+stamped **NOT RUN**: TinyLLM's Phase 2 contract exists in its plan, the run does not exist
+yet. Appendix G records, chapter by chapter, what that run would have to produce.
 
 ## Licence
 

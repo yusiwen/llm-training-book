@@ -2,6 +2,22 @@
 
 All notable changes to this book. Dates are the edition's own commit dates.
 
+## Unreleased
+
+- **Preface** (`src/{en,zh}/preface/`) — why the book exists, what is measured and what
+  is not, the book's own contract (a printed number = record ∧ dated report ∧ gate), the
+  companion TinyLLM project, and the reading lab.
+- **Parts in the sidebar** — `SUMMARY.md` now carries the eight parts the README always
+  named (Part 0 · Before we start … Part VII · Post-training II: preference and RL) plus the
+  appendices, and lists the chapters in numeric order.
+- **Mathematics** — 24 display formulas that markdown had read as emphasis (two subscript
+  underscores in one formula produce `<em>` and MathJax renders nothing), a form feed that
+  had eaten `\frac` in the Chinese chapter 10, and a doubled `\_` in chapter 9; guarded by
+  `scripts/check-math.py`, now a step of `verify.sh`.
+- **CI and GitHub Pages** — `.github/workflows/pages.yml` runs `scripts/verify.sh` on
+  pushes and pull requests (with the TinyLLM sibling checked out so the number sources are
+  re-verified) and publishes the built site.
+
 ## v1.0.0 — 2026-12-20
 
 First complete edition: 39 chapters and 7 appendices in English and Chinese, plus the
