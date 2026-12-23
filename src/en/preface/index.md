@@ -66,9 +66,7 @@ If you only want the small version of this: the project's own gate is `bash scri
 
 **Misreading 1 — "a small model is a toy, so its numbers teach nothing".** A 260K model makes the same decisions as a large one with arithmetic you can check in a sentence; that is why it is here. Where scale changes the answer — when a bigger model stops winning (chapter 20), when a model memorises its corpus (chapter 24), when a reward proxy gets gamed (chapters 32–37) — the book says which end of the scale it is talking about.
 
-**Misreading 2 — "the dates in the history are when this was written".** The book was written in one stretch; its history is a replayed timeline. Each chapter lands on the date of the evidence it interprets, from 2024-06-23, the day the project's gate first existed, to 2026-12-20. The dates order the argument by evidence, not by typing speed.
-
-**Misreading 3 — "route chapters are unfinished".** They are finished chapters about things that have not been run; they print no report number, say so on their face, and each is ledgered in Appendix G with the evidence that would settle it. The honest alternative to a chapter nobody measured is a chapter that says it did not measure anything — not a paragraph of plausible numbers.
+**Misreading 2 — "route chapters are unfinished".** They are finished chapters about things that have not been run; they print no report number, say so on their face, and each is ledgered in Appendix G with the evidence that would settle it. The honest alternative to a chapter nobody measured is a chapter that says it did not measure anything — not a paragraph of plausible numbers.
 
 ### Self-check
 
