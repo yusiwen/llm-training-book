@@ -199,7 +199,7 @@ python -m pytest -q tests/test_dataset_shapes.py
 With no path argument the check defaults to `data/manifest.json`, so the short form works on any
 checkout.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "padding id 0 means position 0 is a real token".** The pad id is a fill value for
 positions past the end of a short story; those positions are masked out of the labels, so they

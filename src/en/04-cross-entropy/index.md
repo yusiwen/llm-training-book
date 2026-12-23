@@ -174,7 +174,7 @@ total cost and the count of scored targets that experiment E1 recorded. If you g
 number, one of the three inputs is from another run: check the count against
 {{num:cmp.a260k.targets}}.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "cross-entropy is a distance between two probability tables".** It is, in the
 general definition; but the language-modelling case has the true distribution one-hot, so the

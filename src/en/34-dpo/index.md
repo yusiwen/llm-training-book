@@ -224,7 +224,7 @@ TinyLLM does not have: a file of pairs, a frozen reference, a sum of log-probabi
 response, and a loss that reads two answers. If you can name those four and write the loss from
 memory, you have the whole of what this chapter could not run.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "DPO is a different objective from RLHF; it is supervised learning."** The loss
 looks supervised — a fixed pair, a binary label — but it is the same KL-regularised objective as

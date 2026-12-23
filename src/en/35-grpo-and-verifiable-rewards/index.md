@@ -229,7 +229,7 @@ checker, stored old log-probabilities, a zero-spread guard, and a frozen referen
 If you can name those five and write the objective from memory, you have the whole of what this
 chapter could not run.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "GRPO is PPO minus the critic, so it is cheaper and needs no reference."** The
 critic goes; the reference stays, because the KL term is still measured against a frozen SFT copy,

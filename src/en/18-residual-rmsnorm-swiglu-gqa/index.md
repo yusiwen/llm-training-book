@@ -191,7 +191,7 @@ The first runs the checks above; the second prints `320 1280 655360`, which are 
 the full window. Change the layer count or the number of key/value heads and the printout follows;
 that is the point of doing the count by hand rather than trusting a table in a paper.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "RMSNorm is just LayerNorm with a shorter name".** LayerNorm subtracts the mean of
 each row and adds a bias vector; RMSNorm does neither, dividing only by the root-mean-square and

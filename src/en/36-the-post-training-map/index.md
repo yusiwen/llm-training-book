@@ -191,7 +191,7 @@ enters (layer 1, never as a new layer); ask which layer a checker belongs to and
 "program, not a model" clause is the whole difference between chapters 33 and 35. If you can
 explain why each layer is a prerequisite for the next, you have Part VII on one page.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "post-training teaches the model new facts."** It does not, except by imitation:
 layer 1 only copies the answers in its pairs, layer 2 only ranks two answers, layer 3 only checks

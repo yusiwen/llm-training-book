@@ -197,7 +197,7 @@ where the table prints the comma-grouped value. Running the same two commands in
 clone with the manifest present gives the same two lines; the hashes are what turn the manifest
 from a note into a check.
 
-## Three common misreadings
+## Common misreadings
 
 **"The book's licence covers everything the book talks about."** No. There are separate labels:
 the book's prose is CC BY-NC-SA 4.0 in `LICENSE-BOOK.md`, the book's code, scripts and

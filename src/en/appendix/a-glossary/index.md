@@ -274,7 +274,7 @@ may shorten its caption, but it may not rename a term. The number is also the ho
 the check's reach — it compares `en` to `zh` only where the English slot is a term, so the 45
 tables contain labels the glossary does not govern, and those slots are free to be anything.
 
-## Three common misreadings
+## Common misreadings
 
 **"It is a dictionary: English on the left, its translation on the right."** The left column is
 the English edition's term and the right column is the Chinese edition's term; neither is a

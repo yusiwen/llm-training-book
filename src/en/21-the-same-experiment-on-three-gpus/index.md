@@ -164,7 +164,7 @@ dtype/device/torch rows and the validation rows — and check that the hashes th
 (config, manifest, tokenizer) do match across them. If your printout disagrees with a report, first
 check which timer you divided by.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "different GPUs give different models".** In this experiment the model is the
 same tensors, the same data order and the same seed; only the arithmetic order and the software stack

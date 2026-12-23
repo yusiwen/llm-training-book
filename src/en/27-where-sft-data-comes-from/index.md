@@ -157,7 +157,7 @@ by 512, roughly six optimizer steps per epoch (chapter 9's tokens-per-step). The
 {{num:splits.reserved.stories}}-pair set derived from the reserved rows sits in between: small enough to epoch several
 times, big enough that a few hundred steps is not the whole story.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "more SFT data is always better".** The two poles in this figure are both
 defensible: {{num:lit.lima.examples}} curated pairs unlocked instruction following in LIMA, and

@@ -177,7 +177,7 @@ what this chapter assumes; if it contains story text in all five, the claim stan
 a CPU run of the archived v0.1 checkpoint; the script prints `PASS` against the recorded strings
 for all five prompts, so a rerun of it is as much a check of the environment and the archived checkpoint as of the claim.)
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "the model ignored me".** Nothing in the model has a notion of you, an
 instruction, or ignoring: the forward pass returns logits for the next token, and the corpus

@@ -120,7 +120,7 @@ grep -n "Val-to-test deltas are small" reports/2026-11-07-test-once.md
 
 信任任何切分表之前，可以手算一件检查：四段故事数加起来必须等于总数。{{num:splits.test.stories}} 篇测试故事、{{num:splits.reserved.stories}} 行保留行、{{num:splits.val.stories}} 篇验证故事与 {{num:splits.train.stories}} 篇训练故事相加，正好是清单首行的 {{num:splits.total.rows}}。如果以后流水线的某次修改弄坏了一段范围，第一个不平衡的就是这道加法，而最先失败的会是 `tests/test_dataset.py`。
 
-## 三条常见误解
+## 常见误解
 
 **误解一：“测试集就是第二个验证集，每个 epoch 都在上面打分好了”。** 如果你每个 epoch 都测一次、只留下测试 bpb 最好的检查点，测试集就变成了验证集。它的分数成了许多次噪声读数里的最大值，天然偏乐观，而且再也没有一份没被碰过的数据来检验这种乐观。验证集存在的意义就是让这种昂贵的搜索有地方发生；只考一次的规则存在的意义，则是让一个数字留在搜索之外。这里两个验证到测试的差（{{num:test.a260k.bpb_delta}} 与 {{num:test.c11m.bpb_delta}}）之所以小，正因为验证集没有被这样透支。
 

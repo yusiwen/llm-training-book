@@ -1217,7 +1217,7 @@ of a worked page in Appendix B. Within a section, chapters run in numeric order 
 chapter are sorted by key, so two generations from the same facts files are identical byte for
 byte.
 
-## Three common misreadings
+## Common misreadings
 
 **"The table is a copy of the numbers, so editing a cell is just editing the page."** The table is
 build output, not prose. It sits between explicit markers and `scripts/verify.sh` regenerates it

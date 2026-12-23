@@ -201,7 +201,7 @@ do the ledger by pencil: write the four terms of one block, add them to get
 your sum misses by {{num:a260k.params.norm_layer}} or by {{num:a260k.params.head}}, you forgot the norm
 gains — the most common slip, because they are the smallest rows of the figure. Round your sum to three figures at the end and you have the model's name, 260K.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "the model is mostly its vocabulary".** The embedding is {{num:a260k.params.share_emb}}%
 of this model; the five blocks are the rest. The vocabulary term is the one that scales with $V$, so at

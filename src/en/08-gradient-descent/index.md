@@ -168,7 +168,7 @@ not a brittle one. Negate the sign in `z2 = [z + LR * g ...]`: the loss rises. T
 way to really feel what the update rule does, and the reason the script is written with the arithmetic
 exposed instead of calling a framework: copy the four lines into any notebook and they still run.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "the gradient is the direction to move".** The gradient points uphill: it is the
 direction in which the loss rises fastest. Descent moves *against* it, hence the minus sign. Flipping

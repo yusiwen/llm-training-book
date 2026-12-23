@@ -123,7 +123,7 @@ exact: all = (11/5) ln 2, response = 3 ln 2 (ppl 8); matches facts/handcalc.toml
 
 系数 $\beta$ 决定一段对数比差能换多少间隔。把差固定为 {{num:dpo.moved.delta}} 来扫：$\beta = {{num:dpo.beta.low}}$ 时间隔是 {{num:dpo.sweep.b01.margin}}，$\sigma = {{num:dpo.sweep.b01.sigma}}$，损失 {{num:dpo.sweep.b01.loss}}；$\beta = {{num:dpo.beta.mid}}$ 时间隔 {{num:dpo.sweep.b025.margin}}，$\sigma = {{num:dpo.sweep.b025.sigma}}$，损失 {{num:dpo.sweep.b025.loss}}；$\beta = {{num:dpo.beta.high}}$ 时间隔 {{num:dpo.sweep.b10.margin}}，$\sigma = {{num:dpo.sweep.b10.sigma}}$，损失 {{num:dpo.sweep.b10.loss}}。做这类页面时带上三个习惯：检查单位，检查分母数的是什么，检查梯度往哪个方向推。
 
-## 三条常见误解
+## 常见误解
 
 **"公式表是第二遍推导。"** 它是索引。一行把公式剥到只剩符号，再写出解释这些符号的那一章；那一章的论证、例子和提醒塞不进一个格子。如果哪一行和它推导章真的冲突了，对的是章节，表是那个有错的。
 

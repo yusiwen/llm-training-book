@@ -267,7 +267,7 @@ zero gradient. Finally count the four models' weight memory for C-11M at fp32 an
 two need gradients. If you can do these three things without looking back, you have the whole
 mechanism that this chapter could not run.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "the KL term is just a regulariser; set β tiny and climb the reward".** The
 reward model is a proxy trained on pairs from one distribution. Without a leash the policy is

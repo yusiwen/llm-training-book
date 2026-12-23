@@ -159,7 +159,7 @@ python -m pytest -q tests/test_lr.py
 
 runs the three tests quoted above.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "the learning rate is a number in the config".** The number in the config is the
 *peak*: the schedule turns it into a curve with a start, a ramp, a decay and a floor. Two runs with

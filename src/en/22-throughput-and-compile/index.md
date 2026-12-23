@@ -194,7 +194,7 @@ python3 -c "print((25.67-200*0.05278)/(0.09294-0.05278))"
 
 {{num:compile.a260k.crossover_steps}} — the same number the chapter computed by hand.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "the small model is faster, so it trains faster".** Per *step* yes, per FLOP
 no: the small model's step is dominated by fixed per-launch cost, so it neither runs 44 times

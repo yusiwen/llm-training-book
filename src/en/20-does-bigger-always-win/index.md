@@ -171,7 +171,7 @@ python3 -c "for n,d in ((11408256,999424000),(25960960,499712000)): print(f'{6*n
 `68.4 PFLOPs 87.6 tok/param` for C-11M and `77.8 PFLOPs 19.2 tok/param` for D-26M — the two
 lines a table would need to explain why the bigger model is behind.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "bigger always wins".** Not when the bigger model is starved of tokens. D-26M
 has {{num:compute.params.d26m_over_c11m}}× the parameters, saw half the tokens, and ends

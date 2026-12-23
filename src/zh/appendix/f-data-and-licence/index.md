@@ -105,7 +105,7 @@ python3 -c "import json; m=json.load(open('data/manifest.json')); s=m['row_split
 
 拿这六个数对着表读：测试集从 0 开始，保留行从 5000 开始，验证集从 10000 开始，训练集从 20000 开始，总数 {{num:splits.total.rows}}，跳过 {{num:splits.reserved.stories}}。清单里的整数不带千位分隔符，所以这一行印的是 `2732634`，而正文里的标记展开成带逗号的形式。把这两条命令在带清单的克隆里再跑一遍，会得到同样两行；真正把清单从一纸说明变成一项检查的，是那些哈希。
 
-## 三条常见误解
+## 常见误解
 
 **「本书的许可覆盖了它讲到的一切。」** 不对。标签是分开的：本书正文的 CC BY-NC-SA 4.0 在 `LICENSE-BOOK.md`，代码、脚本和实验的 Apache-2.0 在 `LICENSE`，TinyLLM 的 MIT 在它自己的检出目录里，语料的 CDLA-Sharing-1.0（要求署名）在来源仓库的 `README.md`。本仓库没有引入 TinyLLM 的任何文件，这些许可不会合并。一张讲语料的图属于本书正文；图底下引用的语料文本不属于本书正文。
 

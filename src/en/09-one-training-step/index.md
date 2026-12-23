@@ -195,7 +195,7 @@ Then make one change: copy the smoke config, raise `iters` and watch `FINAL_LOSS
 runs still agree. That is the contract the whole book's numbers rest on: a step is deterministic, a
 log is a list of steps, and a report is a summary of the log.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "the learning rate is applied per token (or per example)".** One optimizer update
 happens per step, after the loss has been averaged over all {{num:a260k.tokens_per_step}} tokens of

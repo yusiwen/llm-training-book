@@ -62,7 +62,7 @@ You should see nine steps: the gate's own self-test, the figures re-rendered, th
 
 If you only want the small version of this: the project's own gate is `bash scripts/verify.sh` inside the TinyLLM checkout, a CPU-only run that needs no graphics card and no downloaded data.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "a small model is a toy, so its numbers teach nothing".** A 260K model makes the same decisions as a large one with arithmetic you can check in a sentence; that is why it is here. Where scale changes the answer — when a bigger model stops winning (chapter 20), when a model memorises its corpus (chapter 24), when a reward proxy gets gamed (chapters 32–37) — the book says which end of the scale it is talking about.
 

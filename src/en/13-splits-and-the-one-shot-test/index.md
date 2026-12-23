@@ -229,7 +229,7 @@ stories sum to {{num:splits.total.rows}} — the row count on the manifest's top
 edit to the pipeline breaks a range, this addition is the first thing that stops balancing, and
 `tests/test_dataset.py` is the thing that would have failed first.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "test is just the second validation set; score on it every epoch."** If you
 evaluate on test after every epoch and keep the checkpoint with the best test bpb, test has

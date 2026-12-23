@@ -284,7 +284,7 @@ The coefficient $\beta$ sets how much a log-ratio gap is worth. Hold the gap at
 {{num:dpo.sweep.b10.loss}}. Three habits carry you through any page of this kind: check the
 units, check what the denominator counts, and check which direction the gradient pushes.
 
-## Three common misreadings
+## Common misreadings
 
 **"The formula sheet is a second derivation."** It is an index. A row strips a formula down to
 its symbols and names the chapter that explains why the symbols are there; the chapter's

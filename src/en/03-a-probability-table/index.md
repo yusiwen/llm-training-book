@@ -179,7 +179,7 @@ model. In chapter 8 the same table takes a step: change one logit by the gradien
 and the true entry moves from {{num:toy4.p_true}} to {{num:toy4.p_true_after}}, its price from
 {{num:toy4.loss_before}} to {{num:toy4.loss_after}}.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "the probability is the model's confidence that it is right".** The row is a
 distribution over the vocabulary, not a confidence statement. A table can put {{num:toy4.p_true}} on

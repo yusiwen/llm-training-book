@@ -150,7 +150,7 @@ memorisation (a 123,712-parameter model can store 128 tokens whatever the regula
 regularisation does is show up on real data, as a smaller gap over ten thousand steps, not over a
 hundred.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "the training loss is below the validation loss, so something is wrong".** This
 is the normal state of a model that has learned anything, and it is not a bug; the training loss is

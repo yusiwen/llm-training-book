@@ -200,7 +200,7 @@ nothing? The reading exercise has a fixed answer: the contract currently
 names a full fine-tune from `--init-from`, and whether a rank-$r$ adapter would be enough for
 templated story pairs is exactly what a held-out evaluation (chapter 31) would have to decide.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "LoRA makes the model smaller in memory."** It makes the *trainable state*
 smaller: {{num:lora.c11m.total_mb}} MB against {{num:lora.full.total_mb}} MB here. The frozen

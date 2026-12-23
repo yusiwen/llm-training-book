@@ -153,7 +153,7 @@ minus the {{num:chat.role.pieces}} role pieces leaves the response; the boundari
 markers are prompt, so they are masked. That count is what the "epochs" arithmetic of chapter 27
 divides by.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "masking the prompt lowers the loss".** On E6 it raised the mean, because the
 masked targets were the easy ones. Which direction the mean moves depends on which tokens were

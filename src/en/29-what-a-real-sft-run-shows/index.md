@@ -160,7 +160,7 @@ that produced it. If you cannot say which mask produced a number, the number is 
 (chapter 28). The exercise has a second half: propose $\lambda$ and the epoch count, and say which
 of the two evaluations would move first if $\lambda$ were too large.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "the SFT loss is almost zero, so the model is excellent at following
 instructions".** The loss is measured on the pairs the model trained on. E4 showed how fast a

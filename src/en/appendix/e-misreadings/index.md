@@ -224,7 +224,7 @@ a list that claims twenty items should be countable, and every correction should
 chapter where the work was done. If you want the full gate instead, `bash scripts/verify.sh`
 runs the template check that requires the six headings and the self-check on this appendix too.
 
-## Three common misreadings
+## Common misreadings
 
 **"These twenty are the only mistakes a beginner can make."** The list is a greatest-hits of the
 book's recurring confusions, not an exhaustive taxonomy. A reader can hold a wrong model that

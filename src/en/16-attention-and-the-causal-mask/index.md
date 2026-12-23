@@ -163,7 +163,7 @@ print `(out1 - out2).abs().max()` on the first positions and on the tail. On the
 zero up to floating-point noise; on the tail it should be large. That difference — zero where the
 mask allows nothing through, nonzero where it should — is the whole of what "causal" means in code.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "the mask is applied after the softmax".** It is applied to the scores, before: the
 future cells are $-\infty$, the softmax turns them into $0$ and renormalises the rest. Applying it

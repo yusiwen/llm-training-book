@@ -275,7 +275,7 @@ committed `figures/<NN-k-slug>.{en,zh}.svg` files; it prints a line per rendered
 glossary terms and the number-on-figure rule. Figure numbers are defined inside their chapters,
 so the chapter that discusses a picture is the place to read its caption and argument.
 
-## Three common misreadings
+## Common misreadings
 
 **"Every lab is a tinyllm command."** The slogan on the chapter rows is a shorthand, not a literal
 statement about the filesystem. Some labs are `python3 -c "…"` arithmetic over a report, some are

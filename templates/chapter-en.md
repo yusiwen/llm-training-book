@@ -36,7 +36,7 @@ One command or one hand calculation, the number it should print, the report it c
 Every printed number is a `{{num:...}}` marker, and the output block is copied verbatim
 from a real run.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — ...** The wrong mental model. The fix.
 

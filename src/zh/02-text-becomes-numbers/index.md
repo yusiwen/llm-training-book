@@ -171,7 +171,7 @@ python -c "from tinyllm.tokenizer import Tokenizer; t=Tokenizer.load('data/tok51
 故事的每字节词元数。比值是你从一次实测里读出来的，不是信来的。上面这些数字记在
 `facts/experiments/02-1-tokenize.md` 里。
 
-## 三条常见误解
+## 常见误解
 
 **误解一：“一个词元就是一个词”。** 词元可以是一个词、半个词、一个字母、一个标点、一个空格
 标记，或者一个字节。在小词表里 `shiny` 是三个词元，`the` 是一个。所以“一千个词元”不等于“一

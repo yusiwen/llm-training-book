@@ -31,9 +31,9 @@ SIBLING = ROOT.parent / "TinyLLM"
 
 HEADINGS = {
     "en": ["## The question", "## Intuition first", "## The formula",
-           "## Where to look in TinyLLM", "## The lab", "## Three common misreadings"],
+           "## Where to look in TinyLLM", "## The lab", "## Common misreadings"],
     "zh": ["## 问题", "## 先建立直觉", "## 公式",
-           "## 在 TinyLLM 里看哪里", "## 动手环节", "## 三条常见误解"],
+           "## 在 TinyLLM 里看哪里", "## 动手环节", "## 常见误解"],
 }
 SELF_CHECK = {"en": "### Self-check", "zh": "### 自测"}
 STATUSES = ("outline", "draft", "review", "done")
@@ -547,7 +547,7 @@ typed by hand in either edition.
 Run it and read the output. More words here so the paragraph stands on its own and the band
 of words has something to count in both editions of the book.
 
-## Three common misreadings
+## Common misreadings
 
 Some wrong mental model and its fix, written in plain words with no jargon before its time.
 
@@ -592,7 +592,7 @@ evidence: —
 
 跑一次，读输出。这里再多写几句，让字数落在区间里，也让段落自己站得住。
 
-## 三条常见误解
+## 常见误解
 
 一条错误的心理模型和它的纠正，用大白话写，不提前抛出术语。
 
@@ -632,7 +632,7 @@ It explains the book.
 
 Run it.
 
-## Three common misreadings
+## Common misreadings
 
 Wrong, then right.
 
@@ -671,7 +671,7 @@ evidence: —
 
 跑一次。
 
-## 三条常见误解
+## 常见误解
 
 错，然后对。
 
@@ -710,7 +710,7 @@ One file.
 
 One command.
 
-## Three common misreadings
+## Common misreadings
 
 One misreading.
 
@@ -749,7 +749,7 @@ evidence: standards/glossary.toml
 
 一条命令。
 
-## 三条常见误解
+## 常见误解
 
 一条误解。
 
@@ -838,7 +838,7 @@ Figure 00-1 · a demo caption
 
 Run it.
 
-## Three common misreadings
+## Common misreadings
 
 Wrong, then right.
 

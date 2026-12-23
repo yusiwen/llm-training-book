@@ -177,7 +177,7 @@ python -c "import torch; from tinyllm.model import precompute_rope, apply_rope; 
 平方范数 {{num:rope.dot_d0}}。哪天有人改代码改到“同一位置”这个值不再是它，那么还没开始训练，表
 就已经是错的。
 
-## 三条常见误解
+## 常见误解
 
 **误解一：“RoPE 是往嵌入上加一个位置向量”。** 那是更早的做法（学出来的或正弦的绝对位置嵌入，
 加在输入上）；RoPE 什么都不加、什么都不学。它用由位置算出来的角度，把查询和键的通道成对地旋转。

@@ -182,7 +182,7 @@ must be the plain one — for the pattern above, the squared norm {{num:rope.dot
 the code ever makes the same-position value anything other than that, the table is wrong before any
 training happens.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "RoPE adds a position vector to the embedding".** That is the older recipe
 (absolute learned or sinusoidal embeddings added to the input); RoPE adds nothing and learns

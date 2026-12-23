@@ -194,7 +194,7 @@ python -c "from tinyllm.config import load_config, count_parameters_formula as f
 到模型的名字 260K。要是你并没有真把这四步算一遍、只是照着上面的答案抄，那就等于什
 么也没做：账本的价值恰恰在于它要求你自己把每一项乘出来。
 
-## 三条常见误解
+## 常见误解
 
 **误解一：“模型主要是它的词表”。** 这个模型里嵌入占 {{num:a260k.params.share_emb}}%，五个块是剩下的
 （准确地说，注意力、MLP 和范数合计 {{num:a260k.params.share_attn}}%、{{num:a260k.params.share_mlp}}%

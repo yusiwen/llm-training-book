@@ -203,7 +203,7 @@ pair 1's mirror — the model that gets both pairs right has mean loss of about 
 while the model that gets one wrong pays more. And add 5 to both scores in the same call and watch
 the loss not move at all. Those two checks are the whole content of the misreadings below.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "a reward of 0.8 means the answer is 80% good".** The score has no unit and no
 zero. The loss never touches $r$ itself, only the margin, so adding a constant to every score

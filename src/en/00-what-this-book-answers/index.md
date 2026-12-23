@@ -175,7 +175,7 @@ Compare what your gate prints with the numbers quoted here, line by line. If a l
 the two environments is not what its header claims, and finding out which is a cheaper lesson than
 any paragraph in this book.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "training is prompting".** Prompting steers a finished model; training moves
 weights. Here the only thing moving is $\theta$, by gradient descent on the loss above, and there is

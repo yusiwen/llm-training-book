@@ -150,7 +150,7 @@ and compute the overhead share — the format's price is a design variable, not 
 add a third turn (two turns of the same size) and see the overhead share climb while the content
 stays nearly fixed — the arithmetic of the formula above, by hand.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "the template is cosmetic; the model reads the words".** There is no other
 channel: the model receives token ids and their positions (chapter 17's RoPE has no "role"

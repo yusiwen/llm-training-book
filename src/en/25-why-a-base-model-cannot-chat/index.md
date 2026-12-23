@@ -154,7 +154,7 @@ turn: `p(EOS)` climbs toward the top of the distribution at the last token, whic
 broken probability table; it is one whose table has no column for the role and no row for the
 turn.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "it refuses to answer".** There is no refusing: the probability assigned to the
 start of an answer is simply not large. Refusal is a behaviour a fine-tuned model can also have,

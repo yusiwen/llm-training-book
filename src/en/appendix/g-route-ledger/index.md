@@ -271,7 +271,7 @@ checklist chapter — and write on paper the header of the report that would emp
 hash, manifest sha256, tokenizer sha256, checkpoint sha256, the split it was scored on, and the
 mask. Anything you cannot fill is a fact the ledger is still missing.
 
-## Three common misreadings
+## Common misreadings
 
 **"A route chapter admits it ran nothing, so its numbers need no audit."** The admission is what
 makes the numbers worth auditing. A route chapter may print literature values and hand

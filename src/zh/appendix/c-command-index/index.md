@@ -150,7 +150,7 @@ python3 scripts/figures/build.py --check --quiet
 
 在书仓库根目录运行。`build.py` 读 `figures/masters/*.svg` 或 `scripts/figures/fig_NN_k.py`，配上 `figures/labels/NN-k-slug.toml`，写出已提交的 `figures/<NN-k-slug>.{en,zh}.svg`；默认每渲染一对印一行，带 `--quiet` 就不印。加 `--check` 时它在内存里渲染并比较字节，这正是 `verify.sh` 采用的调用方式。标签表同时带两个语种，门禁 G8 负责检查术语表和「图上的数字必须来自事实表」这条规则。图的编号定义在各自章节里，所以读图注和论证要去对应的那一章。
 
-## 三条常见误解
+## 常见误解
 
 **「每一章的动手环节都是一条 tinyllm 命令。」** 时间线上那句口号是简写，不是对文件系统的字面描述。有些动手环节是 `python3 -c "…"` 对报告做的算术，有些是 `python3 experiments/E*.py` 脚本，有些是 `bash scripts/verify.sh` 这样的书检查，而数据流水线走的是 `scripts/prep_corpus.py`。TinyLLM 没有 `tinyllm` 控制台脚本，它的命令是 `python -m tinyllm.train`、`.evaluate`、`.sample` 和 `.data`。另一个意外是 benchmark 脚本：两个仓库里都没有 `scripts/bench.py`，表里说「bench」的地方指的是 `tinyllm.train --synthetic --steps …` 的一次运行。
 

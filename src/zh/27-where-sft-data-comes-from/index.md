@@ -135,7 +135,7 @@ python3 -c "import json; d=json.load(open('data/manifest.json')); print(d['row_s
 {{num:lit.smoltalk.rows}} 对上，就是几亿个被计分词元的语料。从保留行派生的
 {{num:splits.reserved.stories}} 对集落在中间：小到能过好几个 epoch，大到几百步也不是故事的全部。
 
-## 三条常见误解
+## 常见误解
 
 **误解一：“SFT 数据越多越好”。** 这张图的两极都站得住：LIMA 里 {{num:lit.lima.examples}} 条精选对解
 锁了指令跟随，而 {{num:lit.smoltalk.rows}} 行合成数据才是 1B 以下模型的 SFT 配方实际用的量。错的是把规模

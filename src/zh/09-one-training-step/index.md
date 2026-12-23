@@ -170,7 +170,7 @@ python -m tinyllm.train --config runs/_smoke/smoke.yaml --synthetic --device cpu
 然后改一处：复制那份冒烟配置，把 `iters` 调大，看 `FINAL_LOSS` 怎么动，同时两次运行仍然吻合。
 这就是全书数字所依赖的契约：一步是确定性的，日志是一串步，报告是一份日志的摘要。
 
-## 三条常见误解
+## 常见误解
 
 **误解一：“学习率是按词元（或按样本）施加的”。** 每次优化器更新发生在步上，而损失已经在整个
 批的 {{num:a260k.tokens_per_step}} 个词元上取过平均。用的是平均后的梯度，所以批大小并不改变

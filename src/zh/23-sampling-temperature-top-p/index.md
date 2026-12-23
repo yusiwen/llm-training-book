@@ -159,7 +159,7 @@ python -c "import torch; from tinyllm.model import sample_token; z=torch.log(tor
 行的 `torch.log` 当 logits，这样 softmax 能原样恢复玩具表；想在没有模型的情况下测解码器，这是个顺手的
 技巧，也不需要任何检查点。
 
-## 三条常见误解
+## 常见误解
 
 **误解一：“温度 0 就是确定性采样”。** 温度为零的采样并非代码会做的事：它提前返回 `argmax`。$T \to 0$
 的 softmax 极限确实是 argmax，但写成“确定性采样”把这个分支藏起来了——而且它要紧：温度 0 和 top-p 放在

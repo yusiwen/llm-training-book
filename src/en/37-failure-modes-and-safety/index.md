@@ -233,7 +233,7 @@ bpb {{num:era_b.c11m.val_bpb}}, its test bpb {{num:test.c11m.bpb}}, and the gap 
 {{num:test.c11m.bpb_delta}}. If your table marks more than four rows measurable today, one of
 your checks is asking the repository to do something it cannot do.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "a safety filter or a refusal is a property of the model; the book can tell
 me whether TinyLLM is safe."** Refusal is a learned behaviour, installed by the answers in the

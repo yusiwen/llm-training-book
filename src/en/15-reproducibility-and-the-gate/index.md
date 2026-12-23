@@ -222,7 +222,7 @@ checkpoint trained with the old one would disagree. Neither check trains anythin
 a GPU — they are the "same inputs" half of reproducibility, while `verify.sh` is the "same output"
 half.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "reproducible means the same digits on any machine."** The smoke's equality is an
 equality *within one stack*: same machine, same PyTorch build, same kernels. Move the same tiny run

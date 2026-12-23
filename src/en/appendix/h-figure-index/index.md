@@ -141,7 +141,7 @@ master or generator and fails on any difference from the committed SVG. `bash sc
 runs all three, plus the gate that checks every rendered figure is cited by a chapter and every
 number in a figure is a recorded value.
 
-## Three common misreadings
+## Common misreadings
 
 1. **"A schematic is a picture of data."** An `S` row is drawn by hand: not measured and not plotted
    from a run. The claim a chapter makes is governed by its `kind` badge (Appendix G), not by the

@@ -172,7 +172,7 @@ and the whole sequence changes; take the `top_p=0.9` argument out and index 3 sh
 that `torch.log` of the row is used as the logits so that the softmax recovers exactly the toy row —
 a handy trick for testing a decoder without a model, and without a checkpoint of any kind.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "temperature 0 is deterministic sampling".** Sampling at temperature zero is not a
 thing the code does: it returns early with `argmax`. The limit $T \to 0$ of the softmax is the

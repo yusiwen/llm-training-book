@@ -186,7 +186,7 @@ the lab: it lists the unknown count, the round-trip result and the tokens-per-by
 thousand validation stories, so the ratio is something you read out of a measurement rather than
 something you take on faith. The numbers above are recorded in `facts/experiments/02-1-tokenize.md`.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "a token is a word".** A token can be a word, a piece of a word, a letter, a
 punctuation mark, a space marker, or one byte. `shiny` in the smaller vocabulary is three tokens;

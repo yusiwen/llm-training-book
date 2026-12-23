@@ -192,7 +192,7 @@ its own `tok2048` tokenizer ({{num:era_b.c11m.tokens_per_byte}} tokens per byte 
 perplexity; and the checkpoint is {{num:era_b.c11m.ckpt_mb}} MB, about three copies of the weights,
 because the optimizer state travels with them.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "the parameter count is a scorecard".** A parameter count is a size, not a
 quality. Two models of the same size can differ in loss by far more than two models that differ by a

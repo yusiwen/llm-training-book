@@ -213,7 +213,7 @@ SFT run — the plan's own words are that Phase 2 is "a later separate phase", w
 dated after 2026-12-05" and a bump to v0.2.0. What can be said about cost is what the plan does
 say: three files, tests and reports, and zero edits to Phase 1 code.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "a route chapter is a chapter that was skipped."** It is the opposite: a route
 chapter is the one whose claim is stated precisely enough to be checked by a command. It names the

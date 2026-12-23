@@ -166,7 +166,7 @@ fluent while the sampled line is not, the model is fine and the temperature is s
 this checkpoint; that is information about the decoder, and it is cheap to obtain: one command, one
 file, twelve blocks of text, all from the same table.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "the model understands the sentence".** Nothing inside the forward pass stores a
 meaning, a summary, or a plan: it returns logits, one row per position, and only the last row is

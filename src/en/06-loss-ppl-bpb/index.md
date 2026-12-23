@@ -180,7 +180,7 @@ loss from another. If your recomputation and the report disagree by more than a 
 is not what you think it is: check that the loss you used is the mean over scored targets and
 that `tokens/byte` came from the manifest, not from counting characters.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "lower loss means the better model, whoever's log it is".** Loss is nats per
 token, and a tokenizer decides what a token is. `tok2048` covers {{num:era_b.c11m.tokens_per_byte}}

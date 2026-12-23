@@ -176,7 +176,7 @@ $\Delta_{\text{forget}}$ by re-running the story ruler on the same validation sp
 checklist?" is: nothing directly — it fills the second axis only, and the two axes must be read
 together.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "val bpb moved, so the fine-tune worked (or failed)".** Val bpb is the reading
 exam. A small rise is $\Delta_{\text{forget}}$: the base distribution paid a price. It says

@@ -164,7 +164,7 @@ you have a checkout with the raw parquet, the two counts to spot-check by hand a
 so a manifest that disagrees with the table cannot pass the suite. Both checks take a second to
 run; do them before trusting any number in this chapter.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "more corpus is always better".** The template is the teacher: a 260K model's
 capacity limits how many distinct patterns it can absorb, and millions more stories drawn from the

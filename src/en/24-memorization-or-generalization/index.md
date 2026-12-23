@@ -164,7 +164,7 @@ It carries the same numbers, plus the per-sample list ({{num:probe.c11m.p1}}, {{
 your recomputation just used. If you want to see a match with your own eyes, open
 `runs/2026-06-13-probe/samples.md` and compare sample 1's opening with the training file.
 
-## Three common misreadings
+## Common misreadings
 
 **Misreading 1 — "the probe matched 28 tokens, so the model has memorised the story".** The
 match is the *longest* run, 22% of a 128-token sample; the remaining 100 tokens are generated,
