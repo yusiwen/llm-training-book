@@ -67,7 +67,7 @@ python3 -c "import json; d=json.load(open('data/manifest.json')); print(d['row_s
 
 它印出保留区间的范围与跳过了多少行；然后读 `README.md` 的路线图与 `tests/test_model.py` 里的掩码测试。练习是在纸上决定：图 27-1 的三个来源里，你会用哪一个做 TinyLLM 第二阶段，以及第一步之前要查什么？站得住的答案会点出模板（第 26 章）、对的来源（从语料派生的模板对，而不是保留行：那是第二阶段的评估集）、掩码（提示上 `labels = -1`）、初始检查点（`--init-from runs/archive/c11m-v0.1.pt`）以及派生对的语料的许可，再加上污染检查。
 
-一点算术让这个选择更具体。{{num:lit.lima.examples}} 对、每对约两百个回答词元，是二十万个被计分词元，在本书 64×512 的批下，每个 epoch 大约六步优化（第 9 章的每步词元数）。同样的预算放到 {{num:lit.smoltalk.rows}} 对上，就是几亿个被计分词元的语料。从保留行派生的 {{num:splits.reserved.stories}} 对集落在中间：小到能过好几个 epoch，大到几百步也不是故事的全部。
+一点算术让这个选择更具体。{{num:lit.lima.examples}} 对、每对约两百个回答词元，是二十万个被计分词元，在本书 64×512 的批下，每个 epoch 大约六步优化（第 9 章的每步词元数）。同样的预算放到 {{num:lit.smoltalk.rows}} 对上，就是几亿个被计分词元的语料。从训练区故事派生的对集落在中间：挑几千对，每对一个提问加一篇故事、约两百个回答词元，就是几十万到几百万个被计分词元——小到能过好几个 epoch，也大到几百步走不完一遍。保留那 {{num:splits.reserved.stories}} 行不在这笔求和里，它们是评估集（第 13 章定了的）。
 
 ## 常见误解
 
@@ -75,7 +75,7 @@ python3 -c "import json; d=json.load(open('data/manifest.json')); print(d['row_s
 
 **误解二：“合成数据是免费的”。** 它生成起来便宜，但并不免除约束：教师模型的条款适用，教师模型的错误会变成学生的习惯，而这些对可能漏进你本想留着的基准（污染是过滤阶段，不是脚注）。smol-smoltalk 的 apache-2.0 许可也是它价值的一部分；一份没有写许可的合成集，就没有你能填的许可列。
 
-**误解三：“我们自己的语料随便用”。** TinyLLM 的语料是 `karpathy/tinystories-gpt4-clean`，仓库的许可行写着 “Dataset: TinyStories family, CDLA-Sharing-1.0 (attribution required)”，拿它做对仍然带着署名要求；而保留行之所以存在，正是为了让从它们里抽出的对不是模型已背过的预训练行（第 24 章的探针就是查这件事的）。
+**误解三：“我们自己的语料随便用”。** TinyLLM 的语料是 `karpathy/tinystories-gpt4-clean`，仓库的许可行写着 “Dataset: TinyStories family, CDLA-Sharing-1.0 (attribution required)”，拿它做对仍然带着署名要求。保留行之所以存在，是为了给第二阶段的评估留一块预训练没看过的干净尺子，不是拿来抽训练对的：训练对出自训练区的故事，而保留行从没进过预训练，留出指令那一路评估才不被记忆污染（第 24 章的探针查的正是训练区那份记忆）。
 
 ### 自测
 

@@ -153,9 +153,12 @@ runs/archive/c11m-v0.1.pt`) and the licence of the corpus the pairs were derived
 A little arithmetic to make the choice concrete. {{num:lit.lima.examples}} pairs of about two
 hundred response tokens each is two hundred thousand scored tokens — at this book's batch of 64
 by 512, roughly six optimizer steps per epoch (chapter 9's tokens-per-step). The same budget over
-{{num:lit.smoltalk.rows}} pairs is a corpus of hundreds of millions of scored tokens. A
-{{num:splits.reserved.stories}}-pair set derived from the reserved rows sits in between: small enough to epoch several
-times, big enough that a few hundred steps is not the whole story.
+{{num:lit.smoltalk.rows}} pairs is a corpus of hundreds of millions of scored tokens. A pair set
+derived from the training-area stories sits in between: a few thousand pairs, each an instruction plus
+a story of about two hundred response tokens, is a few hundred thousand to a few million scored
+tokens — small enough to epoch several times, big enough that a few hundred steps does not cover it.
+The {{num:splits.reserved.stories}} reserved rows are not in that sum: they are the evaluation set
+(chapter 13 fixed that).
 
 ## Common misreadings
 
@@ -175,8 +178,10 @@ stated licence has no licence column you can fill in.
 **Misreading 3 — "our own corpus is ours to reuse".** TinyLLM's corpus is
 `karpathy/tinystories-gpt4-clean`, and the repository's licence line is "Dataset: TinyStories
 family, CDLA-Sharing-1.0 (attribution required)" — reusing it for pairs still carries the
-attribution, and the reserved rows exist precisely so that the pairs drawn from them are not
-pretraining rows the model already memorised (chapter 24's probe is the check that they aren't).
+attribution. The reserved rows exist so that Phase 2 evaluation has a clean ruler pretraining never
+touched — they are not the source of the training pairs: pairs come from training-area stories,
+while the reserved rows never entered pretraining, which is what keeps the held-out-instruction
+evaluation free of memorisation (chapter 24's probe measures that memorisation on the training side).
 
 ### Self-check
 
