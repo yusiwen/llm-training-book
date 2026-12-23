@@ -22,6 +22,7 @@ run() {
 # The selftest runs first: a checker that has quietly stopped being able to fail reports
 # success for every step after it.
 run "gate selftest"   $PY scripts/gate.py --selftest
+run "wrap"           $PY scripts/check-wrap.py --check --quiet
 run "figures"         $PY scripts/figures/build.py --check --quiet
 run "number markers"  $PY scripts/expand-numbers.py --check --quiet
 # Two steps arrive in their own commits (scripts/check-numbers.py at S8, src/*/SUMMARY.md at S7):

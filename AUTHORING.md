@@ -149,7 +149,16 @@ Short sentences. Second person for the reader, first person plural only for "we 
 No "clearly", no "simply", no "just". A failure gets its own paragraph and its number.
 Never hide a step: if the arithmetic takes three lines, write the three lines.
 
-## 11. Mathematics and the markdown escaper
+## 11. Line breaks: English wraps, Chinese does not
+
+CommonMark turns a single newline inside a paragraph into a space. In the English edition that is
+harmless — the source wraps at ~88 columns, and a wrap sits where a space already was. In Chinese it
+injects a visible space in the middle of a sentence: `数据、后` + newline + `训练` renders as
+`数据、后 训练`. So in `src/zh` every paragraph, list item and figure caption is written on one
+line; only `src/zh` (English keeps its wrap). `scripts/check-wrap.py --check` fails on a wrapped
+Chinese paragraph, and `scripts/verify.sh` runs it.
+
+## 12. Mathematics and the markdown escaper
 
 mdBook renders markdown with a backslash escaper before MathJax sees the text, and the escaper eats
 one backslash in front of punctuation while leaving `\x` before a letter alone. Inside `$...$` and
