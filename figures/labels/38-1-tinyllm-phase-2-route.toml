@@ -1,27 +1,27 @@
-aria = { en = "schematic, not measured: TinyLLM Phase 2, the route — the C-11M checkpoint, the reserved rows, templated instruction pairs, supervised fine-tuning with a label mask, and evaluation, in one column under a NOT RUN stamp", zh = "示意图，未实测：TinyLLM 第二阶段路线——C-11M 检查点、保留行、模板化的指令对、带标签掩码的监督微调、评估，一列排开，上面盖着「未运行」的章" }
-head = { en = "Phase 2: the route", zh = "第二阶段：路线" }
-sub = { en = "the contract, not a result — five waypoints, none of them run", zh = "这是合同，不是结果——五个路标，一个都没有跑过" }
+aria = { en = "TinyLLM Phase 2 built and measured — the C-11M or D-26M checkpoint, the reserved rows now held-out pairs, 20,000 or 100,000 templated pairs, supervised fine-tuning with a label mask, and evaluation, all under a MEASURED stamp", zh = "TinyLLM 第二阶段造出来并量过了——C-11M 或 D-26M 检查点、已落成 held-out 对的保留行、20,000 或 100,000 对模板化的对、带标签掩码的监督微调、评估，全部盖着「已实测」的章" }
+head = { en = "Phase 2: built and measured", zh = "第二阶段：造了什么，量到了什么" }
+sub = { en = "five waypoints, each stamped with what the runs measured", zh = "五个路标，各自盖着运行量到的数" }
 c1t = { en = "C-11M checkpoint", zh = "C-11M 检查点" }
 c1a = { en = "--init-from loads the weights only", zh = "--init-from 只载入权重" }
 c1b = { en = "a fresh optimizer, starting at step zero", zh = "新的优化器，从第零步开始" }
-c1c = { en = "the v0.1 archive copy, kept for this", zh = "v0.1 归档的那份权重，就是留在这里用的" }
+c1c = { en = "later D-26M 1B and 2B, trained from scratch", zh = "后来还有从零训练的 D-26M 1B 与 2B" }
 c2t = { en = "reserved rows", zh = "保留行" }
-c2a = { en = "the block Phase 1 never read", zh = "第一阶段从未读过的那一段" }
+c2a = { en = "5,000 rows Phase 1 never read", zh = "第一阶段从未读过的 5,000 行" }
 c2b = { en = "held for this phase by the contract", zh = "合同把它留给这一阶段" }
-c2c = { en = "evaluation only: no Phase 1 script touched it", zh = "只用于评估：第一阶段没有任何脚本碰过它" }
+c2c = { en = "now 4,812 held-out pairs, 188 dropped", zh = "现在落成 4,812 对 held-out，丢掉 188 行" }
 c3t = { en = "templated pairs", zh = "模板化的数据对" }
 c3a = { en = "story text through a chat template", zh = "故事原文走一遍对话模板" }
 c3b = { en = "a prompt, a response, and a mask", zh = "一段提示、一段回答，再加一个掩码" }
-c3c = { en = "the builder that writes them does not exist yet", zh = "写它们的那个脚本还不存在" }
+c3c = { en = "builder done: 20,000 / 100,000 pairs, template v1", zh = "builder 建成：20,000 / 100,000 对，模板 v1" }
 c4t = { en = "SFT with the labels mask", zh = "带标签掩码的监督微调" }
 c4a = { en = "labels on the prompt positions are masked out", zh = "提示位置上的标签被盖掉" }
 c4b = { en = "the loss averages over response positions only", zh = "损失只在回答位置上取平均" }
-c4c = { en = "the same cross-entropy, a different window", zh = "同一个交叉熵，换一个窗口" }
+c4c = { en = "R0 missed the bar; D-26M 2B met it at S2", zh = "R0 没过线；D-26M 2B 在 S2 过线" }
 c5t = { en = "eval", zh = "评估" }
 c5a = { en = "the story ruler first, re-measured on val", zh = "先在验证集上重测故事标尺" }
-c5b = { en = "then a checklist on the reserved rows", zh = "再拿保留行上的检查表打分" }
-c5c = { en = "prompts the run never trained on", zh = "这一轮训练从没见过的提示" }
-rh1 = { en = "the contract adds", zh = "合同要加的三个文件" }
+c5b = { en = "held-out pair loss, then the 12-item checklist", zh = "先看 held-out 对损失，再打 12 条清单" }
+c5c = { en = "all 12 checklist items pass on every run; held-out loss drops across the ladder", zh = "每次运行 12 条清单全过；held-out 损失沿梯子下降" }
+rh1 = { en = "the contract adds — all present", zh = "合同要加的三个文件——现在都在" }
 rf1 = { en = "tinyllm/sft.py", zh = "tinyllm/sft.py" }
 rf2 = { en = "scripts/build_sft_data.py", zh = "scripts/build_sft_data.py" }
 rf3 = { en = "configs/sft-c11m.yaml", zh = "configs/sft-c11m.yaml" }
@@ -29,9 +29,9 @@ rh2 = { en = "already in TinyLLM", zh = "TinyLLM 里已有的" }
 ri1 = { en = "train.py --init-from", zh = "train.py --init-from" }
 ri2 = { en = "a labels mask on the loss", zh = "损失上接受标签掩码" }
 ri3 = { en = "per-story text in data/processed", zh = "data/processed 里逐故事原文" }
-stamp = { en = "NOT RUN", zh = "未运行" }
-snote = { en = "schematic — not measured", zh = "示意图——未实测" }
-snote2 = { en = "no run, no report, no number", zh = "没有跑、没有报告、没有数字" }
-snote3 = { en = "measured in this edition", zh = "本版里一处都没量过" }
+stamp = { en = "MEASURED", zh = "已实测" }
+snote = { en = "built, run, reported", zh = "建成、跑过、有报告" }
+snote2 = { en = "eight SFT reports; the bar met at S2", zh = "八份 SFT 报告；验收线在 S2 跨过" }
+snote3 = { en = "every waypoint has its artifact", zh = "每个路标都有了它的产物" }
 foot1 = { en = "the Phase 1 to Phase 2 contract: additive, zero edits to Phase 1 code", zh = "第一到第二阶段的合同：只做加法，不改第一阶段任何一行" }
-foot2 = { en = "every waypoint above waits for its file to exist", zh = "上面每个路标，都在等它那个文件先存在" }
+foot2 = { en = "numbers from the SFT reports and E7; the next chart plots the campaign against the bar", zh = "数字来自 SFT 报告与 E7；下一张图把这场战役对着验收线画出来" }

@@ -63,7 +63,7 @@
 - [35 · GRPO and verifiable rewards](35-grpo-and-verifiable-rewards/index.md)
 - [36 · The post-training map](36-the-post-training-map/index.md)
 - [37 · Failure modes and safety](37-failure-modes-and-safety/index.md)
-- [38 · TinyLLM Phase 2: the route](38-tinyllm-phase-2-route/index.md)
+- [38 · TinyLLM Phase 2: what was built and measured](38-tinyllm-phase-2-route/index.md)
 
 # Appendices
 

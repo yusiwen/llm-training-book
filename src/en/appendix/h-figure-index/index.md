@@ -92,12 +92,12 @@ bare ids and leaves the word "Figure" to the header.
 | 24-1 | 24 | memorisation, measured: the longest verbatim match against the training stream for the six samples of each probe, with the 8-token threshold and each probe's mean | G |
 | 25-1 | 25 | A base model has nowhere to stop: E3 prompt 1 continued greedily for | G |
 | 26-1 | 26 | A dialogue is a format: the E5 template rendered with tok2048 — two turns, | G |
-| 27-1 | 27 | Where SFT data comes from: raw source → filter & format → instruction pairs, with three sources side by side — LIMA's {{num:lit.lima.examples}} human-curated examples, HuggingFaceTB/smol-smoltalk's {{num:lit.smoltalk.rows}} synthetic rows (apache-2.0), and TinyLLM's | G |
+| 27-1 | 27 | Where SFT data comes from: raw source → filter & format → instruction pairs, with three sources side by side — LIMA's {{num:lit.lima.examples}} human-curated examples, HuggingFaceTB/smol-smoltalk's {{num:lit.smoltalk.rows}} synthetic rows (apache-2.0), and TinyLLM's corpus-derived pairs (CDLA-Sharing-1.0), whose held-out set comes from the | G |
 | 28-1 | 28 | Same loss, other window: E6's five targets — two prompt targets labelled -1 ({{num:e6.neglog.1}} nats each), three response targets scored ({{num:e6.neglog.3}}, | G |
-| 29-1 | 29 | What a real SFT run looks like — **schematic, not measured**: the SFT loss on the pairs falls fast and flattens (overfitting the pairs is normal), while the pretraining validation loss, re-measured on the same story split after the fine-tune, rises (forgetting) | G |
+| 29-1 | 29 | What a real SFT run looks like — **schematic of the columns**: the SFT loss on the pairs falls fast and flattens (overfitting the pairs is normal), while the pretraining validation loss, re-measured on the same story split after the fine-tune, rises (forgetting) | G |
 | 30-1 | 30 | Full fine-tune vs LoRA on C-11M, in MB: trainable weights plus AdamW state are | G |
 | 30-2 | 30 | A LoRA adapter is two thin matrices — W stays frozen; B and A of rank {{num:lora.c11m.rank}} touch each attention projection ({{num:lora.c11m.per_matrix}} parameters per matrix, {{num:lora.c11m.params}} in all) | S |
-| 31-1 | 31 | A checklist, not a loss — the {{num:eval.checklist.prompts}}-prompt checklist read as three buckets (format compliance, instruction following, refusal rate), beside the one thing val bpb on stories can see: whether the base distribution survived; **schematic, not measured** | G |
+| 31-1 | 31 | A checklist, not a loss — the {{num:eval.checklist.prompts}}-item checklist read as three buckets (format compliance, instruction following, off-distribution), beside the one thing val bpb on stories can see: whether the base distribution survived; **schematic** | G |
 | 32-1 | 32 | Bradley–Terry, one pair — the pair loss $-\ln\sigma(r_+ - r_-)$ against the margin, with the hand-calculated pairs marked; **hand calculation, not a measurement** | G |
 | 33-1 | 33 | The KL leash — policy, reference, reward model and critic around one PPO update, with the KL term drawn as the spring between the policy and the frozen SFT reference; | G |
 | 33-2 | 33 | reward up, KL up — three leash strengths and where reward hacking starts; | G |
@@ -108,7 +108,8 @@ bare ids and leaves the word "Figure" to the header.
 | 36-1 | 36 | The post-training map — three layers stacked on one base model: SFT imitates, preference scores, RLVR verifies; each card lists needs, what it can fix, what it cannot fix and its cost, and distillation feeds a stronger teacher's outputs back into the SFT layer; | G |
 | 36-2 | 36 | every layer is another copy of C-11M in memory — one fp32 copy is | G |
 | 37-1 | 37 | Failure modes and safety — nine failure modes in the book's scope, each with a symptom, a cause mapped to the chapter that teaches the mechanism, and the fix's own failure; a strip under the grid says evaluation is blind to all nine; **schematic — not measured** | G |
-| 38-1 | 38 | Phase 2: the route — the C-11M checkpoint, the reserved rows 5,000–9,999, templated instruction pairs, SFT with the labels mask and evaluation; a NOT RUN stamp sits beside the list of the three files the contract adds; **schematic — not measured** | G |
+| 38-1 | 38 | Phase 2: the five waypoints — C-11M (or D-26M) checkpoint, reserved rows, templated pairs, SFT with the labels mask, evaluation — each stamped with what the run measured; the three files the contract named exist, and their report hashes are in Appendix D | G |
+| 38-2 | 38 | The bar campaign: held-out pair loss reduction (1 − L_after / L_base, each against its own base) for the five runs that carried the line, with the pre-registered 20% bar dashed; S2 is the only run above it | G |
 <!-- END GENERATED: figure-index -->
 
 ## Where to look in TinyLLM

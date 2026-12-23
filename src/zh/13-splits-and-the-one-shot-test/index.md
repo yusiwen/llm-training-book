@@ -31,7 +31,7 @@ TinyLLM 的第二代语料是 karpathy 的 gpt4-clean 小故事，按**行号**�
 
 图 13-1 把同样四块画成一根长条，再把文件开头那段放大。长条让人没法忽略一个事实：整套评估装置（测试集、保留行、验证集合起来）只占文件最前面的 {{num:splits.head.rows}} 行，大约 {{num:splits.head.share}}%；剩下 {{num:splits.train.share}}% 全是训练集（{{num:splits.train.stories}} 篇故事，{{num:splits.train.bytes}} 字节）。开头这 20,000 行里有两把尺子。**验证集**是常用的那把：{{num:splits.val.stories}} 篇故事、{{num:splits.val.bytes}} 字节，每存一个检查点、每改一个设置、每跑一轮扫描都要读它，并靠它决定哪次运行胜出。这本来就是验证集的用途，但每读一次就消耗它一点：一个被它的数字影响过的决定，会让这个数字对模型的描述略微偏乐观（第 11 章说的过拟合压力）。**测试集**则是那把从不参与决定的尺子：{{num:splits.test.stories}} 篇故事、{{num:splits.test.bytes}} 字节，只在 2026-11-07 的那份报告里被打过一次分。
 
-表里还有第四块，要单独说明。第 5,000–9,999 行是**保留行**：数过、跳过，从不写进任何处理后的文件。`scripts/prep_corpus.py` 按顺序读 parquet，走到这几行时只把计数器加一然后 `continue`，注释写着 `# Phase 2 reserve: never materialised in Phase 1`。第二阶段（第 31 章设想的 SFT 评估）之所以能有自己完全没被碰过的故事，就是因为第一阶段一行都没花。报告的原话是：第 5,000–9,999 行“remain reserved and were never read by any Phase 1 script”。
+表里还有第四块，要单独说明。第 5,000–9,999 行是**保留行**：数过、跳过，从不写进任何处理后的文件。`scripts/prep_corpus.py` 按顺序读 parquet，走到这几行时只把计数器加一然后 `continue`，注释写着 `# Phase 2 reserve: never materialised in Phase 1`。第二阶段（第 31 章的 SFT 评估）之所以能有自己完全没被碰过的故事，就是因为第一阶段一行都没花。报告的原话是：第 5,000–9,999 行“remain reserved and were never read by any Phase 1 script”。阶段二后来读了它们，走的是另一个脚本（`scripts/build_sft_data.py`），只写进 held-out 文件、从不写进训练文件：{{num:splits.reserved.stories}} 行变成 {{num:sft.data.heldout_pairs}} 对 held-out（{{num:sft.data.heldout_dropped}} 行因 512 词元窗口被丢；第 27 章）。
 
 第二张图把这条规则画成时间线。训练可以随意读训练行；每一次取舍都读验证集；测试块只在 2026-11-07 打开一次，同一份报告里给两个模型都记了分。图 13-2 的下半部分还给出那次打开的结果：两个模型各自的验证 bpb 与测试 bpb，以及两者之差。
 
@@ -51,7 +51,7 @@ TinyLLM 的第二代语料是 karpathy 的 gpt4-clean 小故事，按**行号**�
 
 还要说清“一次”指的是什么：它并不限制每份模型只能出一个数，它说的是测试集在一个阶段里只为一个最终声明服务。训练过程中当然可以随时在验证集上评估、比较不同配置；报告要对外给一个数时，才从密封的测试集里取，而那时模型、检查点和超参数都已经定死。测试集打分会把答案带出来，因此那次评估必须发生在所有会改变模型的决定之后。
 
-按行号而不是随机打乱，还有一层工程上的好处：范围可以写成四个整数并在测试里逐条断言，谁改了切分都会立刻失败；而随机打乱后再切成文件，边界只藏在随机种子和执行顺序里，换一台机器、换一次重跑就可能悄悄改变。保留行从未被生成出来，也意味着任何 Phase 1 代码即使想读也没有文件可读：这是一种用文件系统而不是用纪律来守住的边界。报告里那份任务清单把“第 5,000–9,999 行没被碰过”写成一行 PASS，也正是因为这件事可以被核对，而不是只能被相信。
+按行号而不是随机打乱，还有一层工程上的好处：范围可以写成四个整数并在测试里逐条断言，谁改了切分都会立刻失败；而随机打乱后再切成文件，边界只藏在随机种子和执行顺序里，换一台机器、换一次重跑就可能悄悄改变。保留行从未被第一阶段生成出来；阶段二用独立脚本把它们只写成 held-out 对文件，这一步之后它们仍不写进任何训练文件。报告里那份任务清单把“第 5,000–9,999 行没被碰过”写成一行 PASS，也正是因为这件事可以被核对，而不是只能被相信。
 
 另一半纪律是数据污染，它和“过度使用测试集”不是一回事。一份测试集即使只读一次，也可能早就被污染：只要它的文本也出现在训练数据里。Era A 的语料把这个教训摆得很具体：`docs/data-notes.md` 记着有 {{num:notes.leak.dropped}} 篇验证故事逐字出现在训练文件里，预处理把它们从训练侧删掉了。Era B 的切分在构造上更干净（按行号分段、不打乱），`tests/test_dataset.py` 也把它钉住：清单里的四段范围被断言，跳过数被断言为 {{num:splits.reserved.stories}}，还有一个测试检查验证集与测试集的故事文本集合互不相交。按行号切分能防止同一篇故事落进两块，但防不住近似重复出现在两处；所以换新语料时，第 24 章那种探测仍然值得跑一遍。卫生检查与只考一次的规则各管一段：一个管数据，一个管决策过程。
 
@@ -126,7 +126,7 @@ grep -n "Val-to-test deltas are small" reports/2026-11-07-test-once.md
 
 **误解二：“验证到测试差得少就说明数据干净”。** 这个差只量一件事：在验证集上做选择有没有搬到测试集上。它完全没回答某篇测试故事是否同时躺在训练集里。Era A 就是证据：它的验证覆盖率看着正常，却有 {{num:notes.leak.dropped}} 篇验证故事逐字出现在训练文件中，直到预处理把它们删掉。Era B 的互不相交测试与行号范围保护的是切分；模型层面的探测（第 24 章）防的是即使切分干净也依然存在的记忆化。污染是数据的属性，只考一次的规则是决策过程的属性，两样都需要。
 
-**误解三：“第 5,000–9,999 行是备用的测试故事，测试不够就用它们”。** 它们不是备用测试数据，而是留给下一阶段评估、一直没动过的储备。它们在 `prep_corpus.py` 里被数过、跳过，没有任何处理后的文件；它们是整份语料里唯一一块可以让第二阶段用来公平考核“在第一阶段数据上微调过的模型”的数据。现在用了它们，就等于把它们变成训练或选择数据，让下一阶段失去唯一的干净标尺。清单把它们记成 {{num:splits.reserved.stories}} 行被跳过的行，正是这个原因。
+**误解三：“第 5,000–9,999 行是备用的测试故事，测试不够就用它们”。** 它们不是备用测试数据，而是留给下一阶段评估、一直没动过的储备。它们在 `prep_corpus.py` 里被数过、跳过，没有任何处理后的文件；阶段二确实用了它们，但只用在 held-out 对文件里；它们是整份语料里唯一一块可以让第二阶段用来公平考核“在第一阶段数据上微调过的模型”的数据。现在用了它们，就等于把它们变成训练或选择数据，让下一阶段失去唯一的干净标尺。清单把它们记成 {{num:splits.reserved.stories}} 行被跳过的行，正是这个原因。
 
 ### 自测
 
@@ -134,7 +134,7 @@ grep -n "Val-to-test deltas are small" reports/2026-11-07-test-once.md
 2. 用 {{num:era_b.a260k_clean.val_bpb}} 与 {{num:test.a260k.bpb}} 重算 A-260K 的差，是不是 {{num:test.a260k.bpb_delta}}？
 3. 为什么两个模型的测试损失（{{num:test.a260k.loss}} 与 {{num:test.c11m.loss}}）不能直接比，而测试 bpb（{{num:test.a260k.bpb}} 与 {{num:test.c11m.bpb}}）可以？
 4. 同事每个 epoch 都在测试集上评估，只报最好的测试 bpb。这个数有什么问题？那次搜索本来该用哪个切分？
-5. 第 5,000–9,999 行从未被生成出来。要读它们得改 `scripts/prep_corpus.py` 里的哪个函数？真改了，下一阶段的哪把尺子会消失？
+5. 第 5,000–9,999 行在第一阶段从未被生成出来。现在是哪个脚本读它们，为什么不是 `scripts/prep_corpus.py`？要是把它们写进训练文件，哪一阶段的哪把尺子会消失？
 
 ## 本章用到的证据
 
@@ -152,3 +152,4 @@ grep -n "Val-to-test deltas are small" reports/2026-11-07-test-once.md
 | 门槛 | {{num:era_a.gate.bpb_target}} bpb | `reports/2025-11-08-a260k-gb10.md`；`reports/gate-v0.1.md` |
 | 删除的 Era A 泄漏验证故事 | {{num:notes.leak.dropped}} | `docs/data-notes.md` |
 | 一次性规则与保留行 | `TEST_ROWS`、`RESERVED_ROWS`、`VAL_ROWS`、`TRAIN_START`；`--split` 可选 `val`/`test` | `scripts/prep_corpus.py`；`tinyllm/evaluate.py` |
+| 从保留行得到的阶段二 held-out 对 | {{num:sft.data.heldout_pairs}} 对（{{num:sft.data.heldout_scored}} 个计分词元；丢掉 {{num:sft.data.heldout_dropped}} 行） | `experiments/E7_sft_contract.py`；`data/manifest.json` `sft.heldout` |

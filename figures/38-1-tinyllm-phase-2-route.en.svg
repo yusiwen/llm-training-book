@@ -1,41 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 612" role="img" aria-label="schematic, not measured: TinyLLM Phase 2, the route — the C-11M checkpoint, the reserved rows, templated instruction pairs, supervised fine-tuning with a label mask, and evaluation, in one column under a NOT RUN stamp">
-<text x="24" y="28" fill="currentColor" font-size="14" opacity="0.9">Phase 2: the route</text>
-<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">the contract, not a result — five waypoints, none of them run</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 612" role="img" aria-label="TinyLLM Phase 2 built and measured — the C-11M or D-26M checkpoint, the reserved rows now held-out pairs, 20,000 or 100,000 templated pairs, supervised fine-tuning with a label mask, and evaluation, all under a MEASURED stamp">
+<text x="24" y="28" fill="currentColor" font-size="14" opacity="0.9">Phase 2: built and measured</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">five waypoints, each stamped with what the runs measured</text>
 <circle cx="12" cy="114" r="5" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.85"/>
 <rect x="24" y="72" width="500" height="84" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
 <text x="40" y="96" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">C-11M checkpoint</text>
 <text x="40" y="116" fill="currentColor" font-size="11" opacity="0.8">--init-from loads the weights only</text>
 <text x="40" y="131" fill="currentColor" font-size="11" opacity="0.8">a fresh optimizer, starting at step zero</text>
-<text x="40" y="146" fill="currentColor" font-size="11" opacity="0.8">the v0.1 archive copy, kept for this</text>
+<text x="40" y="146" fill="currentColor" font-size="11" opacity="0.8">later D-26M 1B and 2B, trained from scratch</text>
 <path d="M12 119 V209" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
 <circle cx="12" cy="214" r="5" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.85"/>
 <rect x="24" y="172" width="500" height="84" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
 <text x="40" y="196" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">reserved rows</text>
-<text x="40" y="216" fill="currentColor" font-size="11" opacity="0.8">the block Phase 1 never read</text>
+<text x="40" y="216" fill="currentColor" font-size="11" opacity="0.8">5,000 rows Phase 1 never read</text>
 <text x="40" y="231" fill="currentColor" font-size="11" opacity="0.8">held for this phase by the contract</text>
-<text x="40" y="246" fill="currentColor" font-size="11" opacity="0.8">evaluation only: no Phase 1 script touched it</text>
+<text x="40" y="246" fill="currentColor" font-size="11" opacity="0.8">now 4,812 held-out pairs, 188 dropped</text>
 <path d="M12 219 V309" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
 <circle cx="12" cy="314" r="5" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.85"/>
 <rect x="24" y="272" width="500" height="84" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
 <text x="40" y="296" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">templated pairs</text>
 <text x="40" y="316" fill="currentColor" font-size="11" opacity="0.8">story text through a chat template</text>
 <text x="40" y="331" fill="currentColor" font-size="11" opacity="0.8">a prompt, a response, and a mask</text>
-<text x="40" y="346" fill="currentColor" font-size="11" opacity="0.8">the builder that writes them does not exist yet</text>
+<text x="40" y="346" fill="currentColor" font-size="11" opacity="0.8">builder done: 20,000 / 100,000 pairs, template v1</text>
 <path d="M12 319 V409" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
 <circle cx="12" cy="414" r="5" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.85"/>
 <rect x="24" y="372" width="500" height="84" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
 <text x="40" y="396" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">SFT with the labels mask</text>
 <text x="40" y="416" fill="currentColor" font-size="11" opacity="0.8">labels on the prompt positions are masked out</text>
 <text x="40" y="431" fill="currentColor" font-size="11" opacity="0.8">the loss averages over response positions only</text>
-<text x="40" y="446" fill="currentColor" font-size="11" opacity="0.8">the same cross-entropy, a different window</text>
+<text x="40" y="446" fill="currentColor" font-size="11" opacity="0.8">R0 missed the bar; D-26M 2B met it at S2</text>
 <path d="M12 419 V509" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
 <circle cx="12" cy="514" r="5" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.85"/>
 <rect x="24" y="472" width="500" height="84" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
 <text x="40" y="496" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">eval</text>
 <text x="40" y="516" fill="currentColor" font-size="11" opacity="0.8">the story ruler first, re-measured on val</text>
-<text x="40" y="531" fill="currentColor" font-size="11" opacity="0.8">then a checklist on the reserved rows</text>
-<text x="40" y="546" fill="currentColor" font-size="11" opacity="0.8">prompts the run never trained on</text>
-<text x="548" y="96" fill="currentColor" font-size="12" opacity="0.9">the contract adds</text>
+<text x="40" y="531" fill="currentColor" font-size="11" opacity="0.8">held-out pair loss, then the 12-item checklist</text>
+<text x="40" y="546" fill="currentColor" font-size="11" opacity="0.8">all 12 checklist items pass on every run; held-out loss drops across the ladder</text>
+<text x="548" y="96" fill="currentColor" font-size="12" opacity="0.9">the contract adds — all present</text>
 <text x="552" y="118" fill="currentColor" font-size="11" opacity="0.85">tinyllm/sft.py</text>
 <text x="552" y="134" fill="currentColor" font-size="11" opacity="0.85">scripts/build_sft_data.py</text>
 <text x="552" y="150" fill="currentColor" font-size="11" opacity="0.85">configs/sft-c11m.yaml</text>
@@ -44,10 +44,10 @@
 <text x="552" y="226" fill="currentColor" font-size="11" opacity="0.85">a labels mask on the loss</text>
 <text x="552" y="242" fill="currentColor" font-size="11" opacity="0.85">per-story text in data/processed</text>
 <rect x="548" y="270" width="188" height="66" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.8"/>
-<text x="642" y="298" fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle" opacity="0.95">NOT RUN</text>
-<text x="642" y="318" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.8">schematic — not measured</text>
-<text x="548" y="362" fill="currentColor" font-size="11" opacity="0.7">no run, no report, no number</text>
-<text x="548" y="378" fill="currentColor" font-size="11" opacity="0.7">measured in this edition</text>
+<text x="642" y="298" fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle" opacity="0.95">MEASURED</text>
+<text x="642" y="318" fill="currentColor" font-size="11" text-anchor="middle" opacity="0.8">built, run, reported</text>
+<text x="548" y="362" fill="currentColor" font-size="11" opacity="0.7">eight SFT reports; the bar met at S2</text>
+<text x="548" y="378" fill="currentColor" font-size="11" opacity="0.7">every waypoint has its artifact</text>
 <text x="24" y="580" fill="currentColor" font-size="11" opacity="0.7">the Phase 1 to Phase 2 contract: additive, zero edits to Phase 1 code</text>
-<text x="24" y="598" fill="currentColor" font-size="11" opacity="0.6">every waypoint above waits for its file to exist</text>
+<text x="24" y="598" fill="currentColor" font-size="11" opacity="0.6">numbers from the SFT reports and E7; the next chart plots the campaign against the bar</text>
 </svg>

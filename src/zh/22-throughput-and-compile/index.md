@@ -1,7 +1,7 @@
 <!--
 status: draft
 kind: measured
-evidence: reports/2026-05-24-compile.md; reports/2025-07-15-throughput-2080ti.md; tinyllm/train.py
+evidence: reports/2026-05-24-compile.md; reports/2025-07-15-throughput-2080ti.md; reports/2026-12-24-d26m-1b.md; reports/2026-12-24-d26m-2b.md; tinyllm/train.py
 -->
 
 # 22 · 吞吐与编译
@@ -56,7 +56,7 @@ $$ \text{TFLOPs} = \frac{6 \\, N \cdot \text{tok/s}}{10^{12}} $$
 
 $$ n^{*} = \frac{T_{\text{compiled}} - N \\, t_{\text{compiled}}}{t_{\text{eager}} - t_{\text{compiled}}} $$
 
-时间以秒计，$N$ = 200 是这次运行的步数。代入 A-260K：（{{num:compile.a260k.total_compiled_s}} 秒 − 200 × {{num:compile.a260k.compiled_ms}} 毫秒）除以两种步时之差（{{num:compile.a260k.eager_ms}} − {{num:compile.a260k.compiled_ms}} 毫秒）≈ {{num:compile.a260k.crossover_steps}} 步；C-11M： {{num:compile.c11m.crossover_steps}} 步；D-26M：{{num:compile.d26m.crossover_steps}} 步。模型越大，compile 越早回本，所以报告的建议是“长跑和大配置再用 compile”，而不是一句“用 compile”。
+时间以秒计，$N$ = 200 是这次运行的步数。代入 A-260K：（{{num:compile.a260k.total_compiled_s}} 秒 − 200 × {{num:compile.a260k.compiled_ms}} 毫秒）除以两种步时之差（{{num:compile.a260k.eager_ms}} − {{num:compile.a260k.compiled_ms}} 毫秒）≈ {{num:compile.a260k.crossover_steps}} 步；C-11M： {{num:compile.c11m.crossover_steps}} 步；D-26M：{{num:compile.d26m.crossover_steps}} 步。模型越大，compile 越早回本，所以报告的建议是“长跑和大配置再用 compile”，而不是一句“用 compile”。两次完整长度的 D-26M 运行后来在整段日程上证实了稳态速率，不只是一次 200 步的基准：1B 词元（{{num:d26m_1b.steps}} 步）在 {{num:d26m_1b.wall_s}} 秒里平均 {{num:d26m_1b.tok_s}} tok/s，2B 词元（{{num:d26m_2b.steps}} 步）在 {{num:d26m_2b.wall_s}} 秒里平均 {{num:d26m_2b.tok_s}} tok/s——都开着 `--compile`，预热与验证都算在同一段墙钟里（`reports/2026-12-24-d26m-1b.md`、`reports/2026-12-24-d26m-2b.md`）。
 
 ## 在 TinyLLM 里看哪里
 
@@ -136,3 +136,4 @@ compile 对更大的模型增益更高，可以这样想：融合减少的是每
 | 每词元时间 | {{num:launch.a260k.us_per_token}} / {{num:launch.c11m.us_per_token}} 微秒 | 手算（`facts/handcalc.toml`） |
 | 回本步数（A / C / D） | {{num:compile.a260k.crossover_steps}} / {{num:compile.c11m.crossover_steps}} / {{num:compile.d26m.crossover_steps}} | 手算；同一报告 |
 | 开关 | `wrap_model_for_compile`、`--compile` | `tinyllm/train.py`；`tests/test_compile.py` |
+| D-26M 完整长度的编译运行 | 1B：{{num:d26m_1b.tok_s}} tok/s、{{num:d26m_1b.wall_s}} 秒；2B：{{num:d26m_2b.tok_s}} tok/s、{{num:d26m_2b.wall_s}} 秒 | `reports/2026-12-24-d26m-1b.md`；`reports/2026-12-24-d26m-2b.md` |

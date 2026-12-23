@@ -1799,30 +1799,30 @@ value = "3.07"
 chapter = "30"
 note = "percent of 11,408,256"
 
-# --- chapter 31: the proposed 50-prompt checklist (a design, not a run) ---
+# --- chapter 31: the implemented 12-prompt checklist (4 + 4 + 4) ---
 [[calc]]
 key = "eval.checklist.prompts"
-value = "50"
+value = "12"
 chapter = "31"
-note = "proposed checklist size (20 format + 20 instruction + 10 refusal); design in chapter 31, not a run"
+note = "implemented checklist size: 4 format + 4 instruction + 4 off-distribution (configs/sft-checklist.yaml); v1.0's proposed 50-prompt design was not built"
 
 [[calc]]
 key = "eval.checklist.format"
-value = "20"
+value = "4"
 chapter = "31"
-note = "format-compliance prompts in the proposed checklist"
+note = "format-compliance prompts in the implemented checklist"
 
 [[calc]]
 key = "eval.checklist.instruction"
-value = "20"
+value = "4"
 chapter = "31"
-note = "instruction-following prompts in the proposed checklist"
+note = "instruction-following prompts in the implemented checklist"
 
 [[calc]]
-key = "eval.checklist.refusal"
-value = "10"
+key = "eval.checklist.off_distribution"
+value = "4"
 chapter = "31"
-note = "refusal-rate prompts in the proposed checklist"
+note = "off-distribution prompts in the implemented checklist (no refusal pairs exist to imitate)"
 
 # --- chapter 32: the Bradley-Terry toy on two pairs (a hand calculation, not a run) ----------
 # Pair 1 scores (arbitrary reward units): chosen 1.20, rejected 0.40; pair 2: chosen 0.50,
@@ -2922,3 +2922,95 @@ key = "fm.e4.rise"
 value = "1.7293"
 chapter = "37"
 note = "E4 untouched-story loss rise: 7.9667 - 6.2374 = 1.7293 nats per token"
+
+# --- chapter 20: the D-26M extension (1B and 2B tokens) ---
+[[calc]]
+key = "tpp.d26m_1b"
+value = "38.50"
+chapter = "20"
+note = "999,424,000 / 25,960,960"
+
+[[calc]]
+key = "tpp.d26m_2b"
+value = "76.99"
+chapter = "20"
+note = "1,998,848,000 / 25,960,960"
+
+[[calc]]
+key = "compute.f.d26m_1b_pflops"
+value = "155.7"
+chapter = "20"
+note = "6 x 25,960,960 x 999,424,000"
+
+[[calc]]
+key = "compute.f.d26m_2b_pflops"
+value = "311.4"
+chapter = "20"
+note = "6 x 25,960,960 x 1,998,848,000"
+
+[[calc]]
+key = "compute.d26m_1b_over_c11m"
+value = "2.28"
+chapter = "20"
+note = "1B tokens, 2.28x the parameters of C-11M"
+
+[[calc]]
+key = "compute.d26m_2b_over_c11m"
+value = "4.55"
+chapter = "20"
+note = "2B tokens: 2.00x the tokens and 2.28x the parameters of C-11M's 1B run"
+
+[[calc]]
+key = "bpb.gap_c_d26m_1b"
+value = "0.027292"
+chapter = "20"
+note = "C-11M 0.436430 minus D-26M 1B 0.409138: how far D is below C"
+
+[[calc]]
+key = "bpb.gap_c_d26m_2b"
+value = "0.050440"
+chapter = "20"
+note = "C-11M 0.436430 minus D-26M 2B 0.385990: how far D is below C"
+
+# --- chapter 38: the bar and the decomposition ---
+[[calc]]
+key = "sft.bar.target"
+value = "0.997513"
+chapter = "38"
+note = "0.8 x 1.246891: the pre-registered 20 % line"
+
+[[calc]]
+key = "sft.decomp.format_gain"
+value = "0.1057"
+chapter = "38"
+note = "0.1334 - 0.0277 (format contribution, base -> R0)"
+
+[[calc]]
+key = "sft.decomp.story_gain"
+value = "0.0774"
+chapter = "38"
+note = "1.1135 - 1.0361 (story contribution, base -> R0)"
+
+[[calc]]
+key = "sft.decomp.format_share_pct"
+value = "8.5"
+chapter = "38"
+note = "100 x 0.1057 / 1.246891: points of the 14.7 % bought by the format bins"
+
+[[calc]]
+key = "sft.decomp.r0_gap"
+value = "0.0662"
+chapter = "38"
+note = "1.063760 - 0.997513: what R0 still lacked"
+
+[[calc]]
+key = "sft.s2.own_reduction"
+value = "15.3"
+chapter = "38"
+note = "1 - 0.947252 / 1.118457: S2 against its own base"
+
+[[calc]]
+key = "sft.decomp.d1_gain"
+value = "0.0115"
+chapter = "38"
+note = "R0 held-out 1.063760 minus D1 1.052300: what five times the pairs bought"

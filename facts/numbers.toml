@@ -2311,6 +2311,856 @@ key = "data.corpus.bytes"
 value = "672825299"
 kind = "report"
 source = "data/manifest.json"
-sha256 = "028d9a2e1bef16580845d99955b0f8d037cf4f3fba476663e5ee5aaca56dde76"
+sha256 = "e2c69e87fb1fa5a84f15d87e971030a44cc0ed621a33a6ea214111c9d422e1c5"
 chapter = "12"
 note = "raw gpt4-clean parquet bytes; the manifest prints it without thousands separators (Appendix F)"
+
+[[number]]
+key = "sft.base.heldout"
+value = "1.246891"
+kind = "report"
+source = "reports/2026-12-24-sft-bins.md"
+sha256 = "30afa27065544182e7ab5902513bf7d28040ef8fccedcc2e273d8a7eb9809f13"
+chapter = "29"
+
+[[number]]
+key = "sft.r0.heldout"
+value = "1.063760"
+kind = "report"
+source = "reports/2026-12-24-sft-bins.md"
+sha256 = "30afa27065544182e7ab5902513bf7d28040ef8fccedcc2e273d8a7eb9809f13"
+chapter = "29"
+
+[[number]]
+key = "sft.d1.heldout"
+value = "1.052300"
+kind = "report"
+source = "reports/2026-12-24-sft-bins.md"
+sha256 = "30afa27065544182e7ab5902513bf7d28040ef8fccedcc2e273d8a7eb9809f13"
+chapter = "29"
+
+[[number]]
+key = "sft.s1.heldout"
+value = "0.998195"
+kind = "report"
+source = "reports/2026-12-24-sft-bins.md"
+sha256 = "30afa27065544182e7ab5902513bf7d28040ef8fccedcc2e273d8a7eb9809f13"
+chapter = "29"
+
+[[number]]
+key = "sft.s2.heldout"
+value = "0.947252"
+kind = "report"
+source = "reports/2026-12-24-sft-bins.md"
+sha256 = "30afa27065544182e7ab5902513bf7d28040ef8fccedcc2e273d8a7eb9809f13"
+chapter = "29"
+
+[[number]]
+key = "sft.decomp.base_format"
+value = "0.1334"
+kind = "report"
+source = "reports/2026-12-24-sft-bins.md"
+sha256 = "30afa27065544182e7ab5902513bf7d28040ef8fccedcc2e273d8a7eb9809f13"
+chapter = "29"
+
+[[number]]
+key = "sft.decomp.base_story"
+value = "1.1135"
+kind = "report"
+source = "reports/2026-12-24-sft-bins.md"
+sha256 = "30afa27065544182e7ab5902513bf7d28040ef8fccedcc2e273d8a7eb9809f13"
+chapter = "29"
+
+[[number]]
+key = "sft.decomp.r0_format"
+value = "0.0277"
+kind = "report"
+source = "reports/2026-12-24-sft-bins.md"
+sha256 = "30afa27065544182e7ab5902513bf7d28040ef8fccedcc2e273d8a7eb9809f13"
+chapter = "29"
+
+[[number]]
+key = "sft.decomp.r0_story"
+value = "1.0361"
+kind = "report"
+source = "reports/2026-12-24-sft-bins.md"
+sha256 = "30afa27065544182e7ab5902513bf7d28040ef8fccedcc2e273d8a7eb9809f13"
+chapter = "29"
+
+[[number]]
+key = "sft.decomp.s2_format"
+value = "0.0253"
+kind = "report"
+source = "reports/2026-12-24-sft-bins.md"
+sha256 = "30afa27065544182e7ab5902513bf7d28040ef8fccedcc2e273d8a7eb9809f13"
+chapter = "29"
+
+[[number]]
+key = "sft.decomp.s2_story"
+value = "0.9220"
+kind = "report"
+source = "reports/2026-12-24-sft-bins.md"
+sha256 = "30afa27065544182e7ab5902513bf7d28040ef8fccedcc2e273d8a7eb9809f13"
+chapter = "29"
+
+[[number]]
+key = "sft.decomp.base_tok1"
+value = "7.8044"
+kind = "report"
+source = "reports/2026-12-24-sft-bins.md"
+sha256 = "30afa27065544182e7ab5902513bf7d28040ef8fccedcc2e273d8a7eb9809f13"
+chapter = "29"
+
+[[number]]
+key = "sft.decomp.r0_tok1"
+value = "0.2782"
+kind = "report"
+source = "reports/2026-12-24-sft-bins.md"
+sha256 = "30afa27065544182e7ab5902513bf7d28040ef8fccedcc2e273d8a7eb9809f13"
+chapter = "29"
+
+[[number]]
+key = "sft.decomp.d1_story"
+value = "1.0260"
+kind = "report"
+source = "reports/2026-12-24-sft-bins.md"
+sha256 = "30afa27065544182e7ab5902513bf7d28040ef8fccedcc2e273d8a7eb9809f13"
+chapter = "29"
+
+[[number]]
+key = "sft.r0.reduction"
+value = "14.7"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m.md"
+sha256 = "f2e5bb3b91fb102c83cffa0675691945506305a821048a4aefaab26f579a042b"
+chapter = "29"
+
+[[number]]
+key = "sft.r0.ppl"
+value = "2.90"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m.md"
+sha256 = "f2e5bb3b91fb102c83cffa0675691945506305a821048a4aefaab26f579a042b"
+chapter = "29"
+
+[[number]]
+key = "sft.r0.val_bpb"
+value = "0.442175"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m.md"
+sha256 = "f2e5bb3b91fb102c83cffa0675691945506305a821048a4aefaab26f579a042b"
+chapter = "29"
+
+[[number]]
+key = "sft.r0.delta_forget"
+value = "+0.005745"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m.md"
+sha256 = "f2e5bb3b91fb102c83cffa0675691945506305a821048a4aefaab26f579a042b"
+chapter = "29"
+
+[[number]]
+key = "sft.r0.wall_s"
+value = "307.0"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m.md"
+sha256 = "f2e5bb3b91fb102c83cffa0675691945506305a821048a4aefaab26f579a042b"
+chapter = "29"
+
+[[number]]
+key = "sft.r0.first_loss"
+value = "1.2451"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m.md"
+sha256 = "f2e5bb3b91fb102c83cffa0675691945506305a821048a4aefaab26f579a042b"
+chapter = "29"
+
+[[number]]
+key = "sft.r0.final_loss"
+value = "0.9954"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m.md"
+sha256 = "f2e5bb3b91fb102c83cffa0675691945506305a821048a4aefaab26f579a042b"
+chapter = "29"
+
+[[number]]
+key = "sft.r0.mean_loss"
+value = "1.0253"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m.md"
+sha256 = "f2e5bb3b91fb102c83cffa0675691945506305a821048a4aefaab26f579a042b"
+chapter = "29"
+
+[[number]]
+key = "sft.r0.steps"
+value = "624"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m.md"
+sha256 = "f2e5bb3b91fb102c83cffa0675691945506305a821048a4aefaab26f579a042b"
+chapter = "29"
+
+[[number]]
+key = "sft.r0.val_loss"
+value = "1.1273"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m.md"
+sha256 = "f2e5bb3b91fb102c83cffa0675691945506305a821048a4aefaab26f579a042b"
+chapter = "29"
+
+[[number]]
+key = "sft.lambda1.heldout"
+value = "1.0635"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-lambda01.md"
+sha256 = "99e2bccf4076b396dd536ef268adacba73df4036b9847efc9acc146a8250d4a1"
+chapter = "29"
+
+[[number]]
+key = "sft.lambda1.reduction"
+value = "14.7"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-lambda01.md"
+sha256 = "99e2bccf4076b396dd536ef268adacba73df4036b9847efc9acc146a8250d4a1"
+chapter = "29"
+
+[[number]]
+key = "sft.lambda1.val_bpb"
+value = "0.441115"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-lambda01.md"
+sha256 = "99e2bccf4076b396dd536ef268adacba73df4036b9847efc9acc146a8250d4a1"
+chapter = "29"
+
+[[number]]
+key = "sft.lambda1.delta_forget"
+value = "+0.004685"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-lambda01.md"
+sha256 = "99e2bccf4076b396dd536ef268adacba73df4036b9847efc9acc146a8250d4a1"
+chapter = "29"
+
+[[number]]
+key = "sft.lambda1.wall_s"
+value = "334.9"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-lambda01.md"
+sha256 = "99e2bccf4076b396dd536ef268adacba73df4036b9847efc9acc146a8250d4a1"
+chapter = "29"
+
+[[number]]
+key = "sft.d1.reduction"
+value = "15.6"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k.md"
+sha256 = "08510eb048d6a777916e7cb12753125c22b7bb479ba6063c7d5ddc79f87acde9"
+chapter = "29"
+
+[[number]]
+key = "sft.d1.ppl"
+value = "2.86"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k.md"
+sha256 = "08510eb048d6a777916e7cb12753125c22b7bb479ba6063c7d5ddc79f87acde9"
+chapter = "29"
+
+[[number]]
+key = "sft.d1.dev"
+value = "1.0286"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k.md"
+sha256 = "08510eb048d6a777916e7cb12753125c22b7bb479ba6063c7d5ddc79f87acde9"
+chapter = "29"
+
+[[number]]
+key = "sft.d1.val_bpb"
+value = "0.440544"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k.md"
+sha256 = "08510eb048d6a777916e7cb12753125c22b7bb479ba6063c7d5ddc79f87acde9"
+chapter = "29"
+
+[[number]]
+key = "sft.d1.delta_forget"
+value = "+0.004114"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k.md"
+sha256 = "08510eb048d6a777916e7cb12753125c22b7bb479ba6063c7d5ddc79f87acde9"
+chapter = "29"
+
+[[number]]
+key = "sft.d1.wall_s"
+value = "1431.3"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k.md"
+sha256 = "08510eb048d6a777916e7cb12753125c22b7bb479ba6063c7d5ddc79f87acde9"
+chapter = "29"
+
+[[number]]
+key = "sft.d1.first_loss"
+value = "1.2374"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k.md"
+sha256 = "08510eb048d6a777916e7cb12753125c22b7bb479ba6063c7d5ddc79f87acde9"
+chapter = "29"
+
+[[number]]
+key = "sft.d1.final_loss"
+value = "1.0509"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k.md"
+sha256 = "08510eb048d6a777916e7cb12753125c22b7bb479ba6063c7d5ddc79f87acde9"
+chapter = "29"
+
+[[number]]
+key = "sft.d1.mean_loss"
+value = "1.0294"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k.md"
+sha256 = "08510eb048d6a777916e7cb12753125c22b7bb479ba6063c7d5ddc79f87acde9"
+chapter = "29"
+
+[[number]]
+key = "sft.d1.steps"
+value = "3124"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k.md"
+sha256 = "08510eb048d6a777916e7cb12753125c22b7bb479ba6063c7d5ddc79f87acde9"
+chapter = "29"
+
+[[number]]
+key = "sft.d1.val_loss"
+value = "1.1231"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k.md"
+sha256 = "08510eb048d6a777916e7cb12753125c22b7bb479ba6063c7d5ddc79f87acde9"
+chapter = "29"
+
+[[number]]
+key = "sft.d2a.dev"
+value = "1.0379"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k-lr2e.md"
+sha256 = "ca4bd3dc563b41906343209d47d73ef3e6f9eb791f9916e2df948e203787eef8"
+chapter = "29"
+
+[[number]]
+key = "sft.d2a.wall_s"
+value = "1434.9"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k-lr2e.md"
+sha256 = "ca4bd3dc563b41906343209d47d73ef3e6f9eb791f9916e2df948e203787eef8"
+chapter = "29"
+
+[[number]]
+key = "sft.d2a.final_loss"
+value = "1.0424"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k-lr2e.md"
+sha256 = "ca4bd3dc563b41906343209d47d73ef3e6f9eb791f9916e2df948e203787eef8"
+chapter = "29"
+
+[[number]]
+key = "sft.d2a.mean_loss"
+value = "1.0391"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k-lr2e.md"
+sha256 = "ca4bd3dc563b41906343209d47d73ef3e6f9eb791f9916e2df948e203787eef8"
+chapter = "29"
+
+[[number]]
+key = "sft.d2b.dev"
+value = "1.0382"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k-e4.md"
+sha256 = "15d38869c7ccc078bd0907ed1fab7f0459bcd9e7b1f8cb7c7b86b0a37c483e31"
+chapter = "29"
+
+[[number]]
+key = "sft.d2b.final_loss"
+value = "0.9188"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k-e4.md"
+sha256 = "15d38869c7ccc078bd0907ed1fab7f0459bcd9e7b1f8cb7c7b86b0a37c483e31"
+chapter = "29"
+
+[[number]]
+key = "sft.d2b.wall_s"
+value = "2869.0"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k-e4.md"
+sha256 = "15d38869c7ccc078bd0907ed1fab7f0459bcd9e7b1f8cb7c7b86b0a37c483e31"
+chapter = "29"
+
+[[number]]
+key = "sft.d2b.steps"
+value = "6248"
+kind = "report"
+source = "reports/2026-12-23-sft-c11m-100k-e4.md"
+sha256 = "15d38869c7ccc078bd0907ed1fab7f0459bcd9e7b1f8cb7c7b86b0a37c483e31"
+chapter = "29"
+
+[[number]]
+key = "sft.probe.heldout"
+value = "1.0641"
+kind = "report"
+source = "reports/2026-12-23-sft-d26m-100k-probe.md"
+sha256 = "73c5850fe4799f5bc04d537a31885442d1f506c9eac153e8cf0cd823cca1bbcf"
+chapter = "29"
+
+[[number]]
+key = "sft.probe.dev"
+value = "1.0376"
+kind = "report"
+source = "reports/2026-12-23-sft-d26m-100k-probe.md"
+sha256 = "73c5850fe4799f5bc04d537a31885442d1f506c9eac153e8cf0cd823cca1bbcf"
+chapter = "29"
+
+[[number]]
+key = "sft.probe.reduction"
+value = "13.3"
+kind = "report"
+source = "reports/2026-12-23-sft-d26m-100k-probe.md"
+sha256 = "73c5850fe4799f5bc04d537a31885442d1f506c9eac153e8cf0cd823cca1bbcf"
+chapter = "29"
+
+[[number]]
+key = "sft.probe.val_bpb"
+value = "0.446764"
+kind = "report"
+source = "reports/2026-12-23-sft-d26m-100k-probe.md"
+sha256 = "73c5850fe4799f5bc04d537a31885442d1f506c9eac153e8cf0cd823cca1bbcf"
+chapter = "29"
+
+[[number]]
+key = "sft.probe.delta_forget"
+value = "+0.006773"
+kind = "report"
+source = "reports/2026-12-23-sft-d26m-100k-probe.md"
+sha256 = "73c5850fe4799f5bc04d537a31885442d1f506c9eac153e8cf0cd823cca1bbcf"
+chapter = "29"
+
+[[number]]
+key = "sft.probe.wall_s"
+value = "1700.4"
+kind = "report"
+source = "reports/2026-12-23-sft-d26m-100k-probe.md"
+sha256 = "73c5850fe4799f5bc04d537a31885442d1f506c9eac153e8cf0cd823cca1bbcf"
+chapter = "29"
+
+[[number]]
+key = "sft.probe.final_loss"
+value = "1.0343"
+kind = "report"
+source = "reports/2026-12-23-sft-d26m-100k-probe.md"
+sha256 = "73c5850fe4799f5bc04d537a31885442d1f506c9eac153e8cf0cd823cca1bbcf"
+chapter = "29"
+
+[[number]]
+key = "d26m_0p5b.base_heldout"
+value = "1.227991"
+kind = "report"
+source = "reports/2026-12-23-sft-d26m-100k-probe.md"
+sha256 = "73c5850fe4799f5bc04d537a31885442d1f506c9eac153e8cf0cd823cca1bbcf"
+chapter = "20"
+
+[[number]]
+key = "sft.s1.reduction"
+value = "19.9"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-1b-100k.md"
+sha256 = "2690f75b7e7bac322d867244dd1ff08d67fd454ca661d2dffe182a5c8ab9a03c"
+chapter = "38"
+
+[[number]]
+key = "sft.s1.ppl"
+value = "2.71"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-1b-100k.md"
+sha256 = "2690f75b7e7bac322d867244dd1ff08d67fd454ca661d2dffe182a5c8ab9a03c"
+chapter = "38"
+
+[[number]]
+key = "sft.s1.dev"
+value = "0.9680"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-1b-100k.md"
+sha256 = "2690f75b7e7bac322d867244dd1ff08d67fd454ca661d2dffe182a5c8ab9a03c"
+chapter = "38"
+
+[[number]]
+key = "sft.s1.val_bpb"
+value = "0.418362"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-1b-100k.md"
+sha256 = "2690f75b7e7bac322d867244dd1ff08d67fd454ca661d2dffe182a5c8ab9a03c"
+chapter = "38"
+
+[[number]]
+key = "sft.s1.delta_forget"
+value = "+0.009224"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-1b-100k.md"
+sha256 = "2690f75b7e7bac322d867244dd1ff08d67fd454ca661d2dffe182a5c8ab9a03c"
+chapter = "38"
+
+[[number]]
+key = "sft.s1.wall_s"
+value = "1700.7"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-1b-100k.md"
+sha256 = "2690f75b7e7bac322d867244dd1ff08d67fd454ca661d2dffe182a5c8ab9a03c"
+chapter = "38"
+
+[[number]]
+key = "sft.s1.first_loss"
+value = "1.1354"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-1b-100k.md"
+sha256 = "2690f75b7e7bac322d867244dd1ff08d67fd454ca661d2dffe182a5c8ab9a03c"
+chapter = "38"
+
+[[number]]
+key = "sft.s1.final_loss"
+value = "0.9667"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-1b-100k.md"
+sha256 = "2690f75b7e7bac322d867244dd1ff08d67fd454ca661d2dffe182a5c8ab9a03c"
+chapter = "38"
+
+[[number]]
+key = "sft.s1.mean_loss"
+value = "0.9579"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-1b-100k.md"
+sha256 = "2690f75b7e7bac322d867244dd1ff08d67fd454ca661d2dffe182a5c8ab9a03c"
+chapter = "38"
+
+[[number]]
+key = "sft.s2.reduction"
+value = "24.0"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-2b-100k.md"
+sha256 = "e0f762de1dba7b9d839074b09d396ae0a76f52e639dbfc2411588716acac009b"
+chapter = "38"
+
+[[number]]
+key = "sft.s2.ppl"
+value = "2.58"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-2b-100k.md"
+sha256 = "e0f762de1dba7b9d839074b09d396ae0a76f52e639dbfc2411588716acac009b"
+chapter = "38"
+
+[[number]]
+key = "sft.s2.dev"
+value = "0.9120"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-2b-100k.md"
+sha256 = "e0f762de1dba7b9d839074b09d396ae0a76f52e639dbfc2411588716acac009b"
+chapter = "38"
+
+[[number]]
+key = "sft.s2.val_bpb"
+value = "0.397011"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-2b-100k.md"
+sha256 = "e0f762de1dba7b9d839074b09d396ae0a76f52e639dbfc2411588716acac009b"
+chapter = "38"
+
+[[number]]
+key = "sft.s2.delta_forget"
+value = "+0.011021"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-2b-100k.md"
+sha256 = "e0f762de1dba7b9d839074b09d396ae0a76f52e639dbfc2411588716acac009b"
+chapter = "38"
+
+[[number]]
+key = "sft.s2.wall_s"
+value = "1700.0"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-2b-100k.md"
+sha256 = "e0f762de1dba7b9d839074b09d396ae0a76f52e639dbfc2411588716acac009b"
+chapter = "38"
+
+[[number]]
+key = "sft.s2.first_loss"
+value = "1.0869"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-2b-100k.md"
+sha256 = "e0f762de1dba7b9d839074b09d396ae0a76f52e639dbfc2411588716acac009b"
+chapter = "38"
+
+[[number]]
+key = "sft.s2.final_loss"
+value = "0.8968"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-2b-100k.md"
+sha256 = "e0f762de1dba7b9d839074b09d396ae0a76f52e639dbfc2411588716acac009b"
+chapter = "38"
+
+[[number]]
+key = "sft.s2.mean_loss"
+value = "0.8966"
+kind = "report"
+source = "reports/2026-12-24-sft-d26m-2b-100k.md"
+sha256 = "e0f762de1dba7b9d839074b09d396ae0a76f52e639dbfc2411588716acac009b"
+chapter = "38"
+
+[[number]]
+key = "d26m_1b.val_loss"
+value = "1.043035"
+kind = "report"
+source = "reports/2026-12-24-d26m-1b.md"
+sha256 = "c92264e373e7460abe7357b4616395262bf7fa8434817789a2d2e876e78f2984"
+chapter = "20"
+
+[[number]]
+key = "d26m_1b.val_bpb"
+value = "0.409138"
+kind = "report"
+source = "reports/2026-12-24-d26m-1b.md"
+sha256 = "c92264e373e7460abe7357b4616395262bf7fa8434817789a2d2e876e78f2984"
+chapter = "20"
+
+[[number]]
+key = "d26m_1b.val_ppl"
+value = "2.837817"
+kind = "report"
+source = "reports/2026-12-24-d26m-1b.md"
+sha256 = "c92264e373e7460abe7357b4616395262bf7fa8434817789a2d2e876e78f2984"
+chapter = "20"
+
+[[number]]
+key = "d26m_1b.final_loss"
+value = "0.961533"
+kind = "report"
+source = "reports/2026-12-24-d26m-1b.md"
+sha256 = "c92264e373e7460abe7357b4616395262bf7fa8434817789a2d2e876e78f2984"
+chapter = "20"
+
+[[number]]
+key = "d26m_1b.tokens"
+value = "999,424,000"
+kind = "report"
+source = "reports/2026-12-24-d26m-1b.md"
+sha256 = "c92264e373e7460abe7357b4616395262bf7fa8434817789a2d2e876e78f2984"
+chapter = "20"
+
+[[number]]
+key = "d26m_1b.steps"
+value = "30,500"
+kind = "report"
+source = "reports/2026-12-24-d26m-1b.md"
+sha256 = "c92264e373e7460abe7357b4616395262bf7fa8434817789a2d2e876e78f2984"
+chapter = "20"
+
+[[number]]
+key = "d26m_1b.wall_s"
+value = "6586.5"
+kind = "report"
+source = "reports/2026-12-24-d26m-1b.md"
+sha256 = "c92264e373e7460abe7357b4616395262bf7fa8434817789a2d2e876e78f2984"
+chapter = "20"
+
+[[number]]
+key = "d26m_1b.wall_h"
+value = "1.83"
+kind = "report"
+source = "reports/2026-12-24-d26m-1b.md"
+sha256 = "c92264e373e7460abe7357b4616395262bf7fa8434817789a2d2e876e78f2984"
+chapter = "20"
+
+[[number]]
+key = "d26m_1b.tok_s"
+value = "151,737"
+kind = "report"
+source = "reports/2026-12-24-d26m-1b.md"
+sha256 = "c92264e373e7460abe7357b4616395262bf7fa8434817789a2d2e876e78f2984"
+chapter = "20"
+
+[[number]]
+key = "d26m_1b.base_heldout"
+value = "1.160908"
+kind = "report"
+source = "reports/2026-12-24-d26m-1b.md"
+sha256 = "c92264e373e7460abe7357b4616395262bf7fa8434817789a2d2e876e78f2984"
+chapter = "20"
+
+[[number]]
+key = "d26m_2b.val_loss"
+value = "0.984023"
+kind = "report"
+source = "reports/2026-12-24-d26m-2b.md"
+sha256 = "5a5bd4c16d6820479264e2038f0eff407c41b163cc127f2034294a1b8b74388d"
+chapter = "20"
+
+[[number]]
+key = "d26m_2b.val_bpb"
+value = "0.385990"
+kind = "report"
+source = "reports/2026-12-24-d26m-2b.md"
+sha256 = "5a5bd4c16d6820479264e2038f0eff407c41b163cc127f2034294a1b8b74388d"
+chapter = "20"
+
+[[number]]
+key = "d26m_2b.val_ppl"
+value = "2.675197"
+kind = "report"
+source = "reports/2026-12-24-d26m-2b.md"
+sha256 = "5a5bd4c16d6820479264e2038f0eff407c41b163cc127f2034294a1b8b74388d"
+chapter = "20"
+
+[[number]]
+key = "d26m_2b.final_loss"
+value = "0.950300"
+kind = "report"
+source = "reports/2026-12-24-d26m-2b.md"
+sha256 = "5a5bd4c16d6820479264e2038f0eff407c41b163cc127f2034294a1b8b74388d"
+chapter = "20"
+
+[[number]]
+key = "d26m_2b.tokens"
+value = "1,998,848,000"
+kind = "report"
+source = "reports/2026-12-24-d26m-2b.md"
+sha256 = "5a5bd4c16d6820479264e2038f0eff407c41b163cc127f2034294a1b8b74388d"
+chapter = "20"
+
+[[number]]
+key = "d26m_2b.steps"
+value = "61,000"
+kind = "report"
+source = "reports/2026-12-24-d26m-2b.md"
+sha256 = "5a5bd4c16d6820479264e2038f0eff407c41b163cc127f2034294a1b8b74388d"
+chapter = "20"
+
+[[number]]
+key = "d26m_2b.wall_s"
+value = "13093.2"
+kind = "report"
+source = "reports/2026-12-24-d26m-2b.md"
+sha256 = "5a5bd4c16d6820479264e2038f0eff407c41b163cc127f2034294a1b8b74388d"
+chapter = "20"
+
+[[number]]
+key = "d26m_2b.wall_h"
+value = "3.64"
+kind = "report"
+source = "reports/2026-12-24-d26m-2b.md"
+sha256 = "5a5bd4c16d6820479264e2038f0eff407c41b163cc127f2034294a1b8b74388d"
+chapter = "20"
+
+[[number]]
+key = "d26m_2b.tok_s"
+value = "152,663"
+kind = "report"
+source = "reports/2026-12-24-d26m-2b.md"
+sha256 = "5a5bd4c16d6820479264e2038f0eff407c41b163cc127f2034294a1b8b74388d"
+chapter = "20"
+
+[[number]]
+key = "d26m_2b.base_heldout"
+value = "1.118457"
+kind = "report"
+source = "reports/2026-12-24-d26m-2b.md"
+sha256 = "5a5bd4c16d6820479264e2038f0eff407c41b163cc127f2034294a1b8b74388d"
+chapter = "20"
+
+[[number]]
+key = "sft.template.version"
+value = "1"
+kind = "experiment"
+source = "E7.md"
+chapter = "27"
+
+[[number]]
+key = "sft.template.sha256"
+value = "82d82d55ca28651409a480ce5275ea16ec596fb1dc01a9a7fd06585a2b159ae9"
+kind = "experiment"
+source = "E7.md"
+chapter = "27"
+
+[[number]]
+key = "sft.mask.prompt"
+value = "16"
+kind = "experiment"
+source = "E7.md"
+chapter = "28"
+
+[[number]]
+key = "sft.mask.response"
+value = "5"
+kind = "experiment"
+source = "E7.md"
+chapter = "28"
+
+[[number]]
+key = "sft.mask.total"
+value = "21"
+kind = "experiment"
+source = "E7.md"
+chapter = "28"
+
+[[number]]
+key = "sft.data.pairs20k"
+value = "20,000"
+kind = "experiment"
+source = "E7.md"
+chapter = "27"
+
+[[number]]
+key = "sft.data.scored20k"
+value = "4,078,192"
+kind = "experiment"
+source = "E7.md"
+chapter = "27"
+
+[[number]]
+key = "sft.data.pairs100k"
+value = "100,000"
+kind = "experiment"
+source = "E7.md"
+chapter = "27"
+
+[[number]]
+key = "sft.data.scored100k"
+value = "20,447,738"
+kind = "experiment"
+source = "E7.md"
+chapter = "27"
+
+[[number]]
+key = "sft.data.dev_pairs"
+value = "1,000"
+kind = "experiment"
+source = "E7.md"
+chapter = "27"
+
+[[number]]
+key = "sft.data.heldout_pairs"
+value = "4,812"
+kind = "experiment"
+source = "E7.md"
+chapter = "27"
+
+[[number]]
+key = "sft.data.heldout_scored"
+value = "981,825"
+kind = "experiment"
+source = "E7.md"
+chapter = "27"
+
+[[number]]
+key = "sft.data.heldout_dropped"
+value = "188"
+kind = "experiment"
+source = "E7.md"
+chapter = "27"
+
+[[number]]
+key = "sft.checklist.pass_rows"
+value = "12/12"
+kind = "experiment"
+source = "E7.md"
+chapter = "31"

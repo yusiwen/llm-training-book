@@ -53,12 +53,14 @@ one ruler that is never used to decide anything: {{num:splits.test.stories}} sto
 {{num:splits.test.bytes}} bytes, scored once in the report of 2026-11-07.
 
 There is a fourth block in the table, and it is unusual enough to say plainly. Rows 5,000–9,999
-are **reserved**: counted, skipped, and never written to a processed file. `scripts/prep_corpus.py`
-reads the parquet in order and, at those rows, increments a counter and continues, with the
-comment `# Phase 2 reserve: never materialised in Phase 1`. The Phase 2 plan (Chapter 31's
-SFT evaluation) gets its own untouched stories because Phase 1 spent none of them. The report
-puts it as one sentence: rows 5,000–9,999 "remain reserved and were never read by any Phase 1
-script."
+are **reserved**: counted, skipped, and never written to a Phase 1 processed file.
+`scripts/prep_corpus.py` reads the parquet in order and, at those rows, increments a counter and
+continues, with the comment `# Phase 2 reserve: never materialised in Phase 1`. Phase 2's SFT
+evaluation gets its own untouched stories because Phase 1 spent none of them. The report puts it
+as one sentence: rows 5,000–9,999 "remain reserved and were never read by any Phase 1 script."
+Phase 2 has since read them, through a separate script (`scripts/build_sft_data.py`) and never
+into a training file: the {{num:splits.reserved.stories}} rows become {{num:sft.data.heldout_pairs}}
+held-out pairs ({{num:sft.data.heldout_dropped}} dropped for the 512-token window; chapter 27).
 
 The second figure is the rule as a timeline. Training reads train rows freely; every selection
 decision reads val; the test block is opened exactly once, on 2026-11-07, and its number was
@@ -269,8 +271,8 @@ clean ruler. The manifest records them as
    {{num:test.c11m.bpb}}) can?
 4. A colleague evaluates on test after every epoch and reports the best test bpb. What is wrong
    with the number, and which split should they have used for that search?
-5. Rows 5,000–9,999 were never materialised. Which function in `scripts/prep_corpus.py` would
-   have to change to read them, and which future phase would lose its ruler if it did?
+5. Rows 5,000–9,999 were never materialised by Phase 1. Which script reads them now, why is it
+   not `scripts/prep_corpus.py`, and which phase would lose its ruler if it wrote them into train?
 
 ## Evidence used in this chapter
 
@@ -288,3 +290,4 @@ clean ruler. The manifest records them as
 | gate target | {{num:era_a.gate.bpb_target}} bpb | `reports/2025-11-08-a260k-gb10.md`; `reports/gate-v0.1.md` |
 | Era A leaked validation stories dropped | {{num:notes.leak.dropped}} | `docs/data-notes.md` |
 | one-shot rule and reserved rows | `TEST_ROWS`, `RESERVED_ROWS`, `VAL_ROWS`, `TRAIN_START`; `--split` choices `val`/`test` | `scripts/prep_corpus.py`; `tinyllm/evaluate.py` |
+| Phase 2 held-out pairs from the reserved rows | {{num:sft.data.heldout_pairs}} pairs ({{num:sft.data.heldout_scored}} scored tokens; {{num:sft.data.heldout_dropped}} rows dropped) | `experiments/E7_sft_contract.py`; `data/manifest.json` `sft.heldout` |

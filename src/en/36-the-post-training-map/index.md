@@ -14,11 +14,12 @@ pairs, preference pairs, a reward model, PPO, DPO, GRPO. What is the one map tha
 tools in order — what does each layer need, what does its objective add, what can it fix, what
 can it never fix, and what does it cost?
 
-This is the synthesis chapter of Part VII — **not run here**. TinyLLM has no post-training code:
-its Phase 1 → Phase 2 contract adds only an SFT module. Every number below is one earlier
-chapters already earned: experiment E6's masked-loss toy (chapter 28) and the hand calculations
-of chapters 32 to 35, quoted again so the map carries a price tag. Nothing in this chapter is a
-new measurement. The sources for the three layers are Ouyang et al. (2022) for the SFT → reward
+This is the synthesis chapter of Part VII — **layer 1 built, the rest not run here**. TinyLLM's
+post-training code is SFT only: the module the contract promised exists and has run (chapter 29);
+there is no preference pair, reward model, PPO, DPO or GRPO code. Every non-SFT number below is
+one earlier chapters already earned: experiment E6's masked-loss toy (chapter 28) and the hand
+calculations of chapters 32 to 35, quoted again so the map carries a price tag. Nothing in this
+chapter is a new measurement. The sources for the three layers are Ouyang et al. (2022) for the SFT → reward
 model → PPO pipeline, Zhou et al. (2023) for supervised fine-tuning with a small curated set,
 Christiano et al. (2017) and Stiennon et al. (2020) for preference optimisation, Rafailov et al.
 (2023) for DPO, and Shao et al. (2024) with DeepSeek-R1 (2025) for GRPO and verifiable rewards;
@@ -136,26 +137,29 @@ Figure 36-2 · every layer is another copy of C-11M in memory — one fp32 copy 
 
 ## Where to look in TinyLLM
 
-Read the map against the repository. `tinyllm/` holds eight modules plus `__init__.py`: `config`,
-`data`, `evaluate`, `lr`, `model`, `sample`, `tokenizer`, `train`. `cross_entropy` in
-`tinyllm/model.py` is the only loss, and it compares vocabulary logits with token labels; there is
-no place in it for a scalar score or a ratio to an old policy. A search across `tinyllm/`,
-`configs/` and `tests/` for `reward`, `preference`, `checker`, `verifier`, `sft`, `ppo`, `dpo` or
-`grpo` returns nothing. Two pieces of a later layer exist as neighbours, not as post-training:
-`Llama.generate` in `tinyllm/model.py` can sample a continuation, so a group sampler could call
-it several times with different seeds, and `verify_manifest` in `tinyllm/data.py` checks sha256
-digests of data files — not answers. Chapter 26's template experiment E5 and chapter 28's mask
-arithmetic E6 are the only two blocks of the map with a local artifact, and both are data-side.
+Read the map against the repository. `tinyllm/` holds nine modules plus `__init__.py`: `config`,
+`data`, `evaluate`, `lr`, `model`, `sample`, `sft`, `tokenizer`, `train`. `cross_entropy` in
+`tinyllm/model.py` is the only loss — the SFT trainer uses it with masked labels — and it compares
+vocabulary logits with token labels; there is no place in it for a scalar score or a ratio to an
+old policy. A search across `tinyllm/`, `configs/` and `tests/` for `reward`, `preference`,
+`checker`, `verifier`, `ppo`, `dpo` or `grpo` returns nothing; `sft` returns `tinyllm/sft.py`,
+`scripts/build_sft_data.py`, four SFT configs, the checklist config and two test files. Two
+pieces of a later layer exist as neighbours: `Llama.generate` in `tinyllm/model.py` can sample a
+continuation, so a group sampler could call it several times with different seeds, and
+`verify_manifest` in `tinyllm/data.py` checks sha256 digests of data files — not answers. Chapter
+26's template experiment E5, chapter 28's mask arithmetic E6 and chapter 29's SFT runs are the
+blocks of the map with local artifacts; the last of the three carries layer 1's numbers.
 
 The contract agrees about the order. `TinyLLM-plan` PLAN §6, the Phase 1 → Phase 2 contract,
-adds `tinyllm/sft.py`, `scripts/build_sft_data.py`, `configs/sft-c11m.yaml`, tests and reports,
-needs zero edits to Phase 1 code, and reserves the last {{num:splits.reserved.stories}} stories
-of the test split for Phase 2 evaluation. No line names a preference pair, a reward model, a
-checker or a rollout. That is the map in one sentence: only layer 1 has a row. Its data source is
-already chosen in chapter 27 — {{num:lit.lima.examples}} human-curated pairs from LIMA (Zhou et
-al., 2023) as the "how little is enough" anchor, and {{num:lit.smoltalk.rows}} synthetic rows of
-HuggingFaceTB/smoltalk as the teacher-generated option. The second is distillation in its plainest
-form: outputs of a stronger model written out as SFT pairs.
+added `tinyllm/sft.py`, `scripts/build_sft_data.py`, `configs/sft-c11m.yaml`, tests and reports,
+needed zero edits to Phase 1 code, and reserved the last {{num:splits.reserved.stories}} stories
+of the test split for Phase 2 evaluation; PLAN §14 later extended the same layer to D-26M and
+still names no preference pair, reward model, checker or rollout. That is the map in one
+sentence: only layer 1 has a row. In the event its pairs are derived from the corpus itself
+(chapter 27, {{num:sft.data.pairs100k}} pairs in the large build), not from LIMA's
+{{num:lit.lima.examples}} curated pairs or smol-smoltalk's {{num:lit.smoltalk.rows}} synthetic
+rows; those two remain the anchors for what a curated or teacher-generated set would look like,
+the second being distillation in its plainest form.
 
 ## The lab
 
@@ -180,10 +184,10 @@ PPO. Now check the repository:
 
 ```
 ls tinyllm/*.py
-grep -rnEi '\b(reward|preference|checker|verifier|sft|ppo|dpo|grpo)\b' tinyllm/ configs/ tests/ --include='*.py' --include='*.yaml' | wc -l
+grep -rnEi '\b(reward|preference|checker|verifier|ppo|dpo|grpo)\b' tinyllm/ configs/ tests/ --include='*.py' --include='*.yaml' | wc -l
 ```
 
-It prints nine file names and then `0`. There is no `sft.py`, no `reward.py`, no `checker.py`.
+It prints ten file names — the nine modules including `sft.py`, plus `__init__.py` — and then `0` from the grep, which no longer looks for `sft`: that module is layer 1's one artifact.
 The exercise is to draw the map from memory on one page: three rows, four columns — needs, goal,
 limit, cost — and then check every cell against the chapters. Ask which layer adds a term to
 $\mathcal{L}_{\text{post}}$ and which only moves $x, y$ and the mask; ask where distillation
@@ -218,8 +222,8 @@ format, the added term buys only risk: SFT has the shape of the fix for free.
 4. How many fp32 copies of C-11M do PPO, DPO and GRPO-with-a-checker keep
    ({{num:ppo.four.mib}} MiB and {{num:dpo.two.mib}} MiB for the last two)? What else does a
    checker cost, and why is it "a program, not a model"?
-5. What does the search of `tinyllm/`, `configs/` and `tests/` return, and what does the
-   Phase 1 → Phase 2 contract add? Which layer of the map has a row today?
+5. What does the search of `tinyllm/`, `configs/` and `tests/` return today, and what did the
+   Phase 1 → Phase 2 contract add? Which layer of the map has a row, and which has a report?
 
 ## Evidence used in this chapter
 
@@ -236,5 +240,6 @@ format, the added term buys only risk: SFT has the shape of the fix for free.
 | reward-model head | {{num:rm.head.params}} parameters = {{num:rm.head.share}}% of C-11M | chapter 32 |
 | SFT data anchors | {{num:lit.lima.examples}} curated (LIMA); {{num:lit.smoltalk.rows}} synthetic rows | Zhou et al. (2023); HuggingFaceTB/smol-smoltalk card |
 | reserved Phase 2 stories | {{num:splits.reserved.stories}} | `reports/2026-03-21-splits.md` |
-| post-training code in TinyLLM | none — contract adds only SFT | `tinyllm/`, `configs/`, `tests/`; `TinyLLM-plan` PLAN §6 |
+| post-training code in TinyLLM | SFT only (`tinyllm/sft.py`, `scripts/build_sft_data.py`, `sft-*.yaml`); no preference/RL code | `tinyllm/`, `configs/`, `tests/`; `TinyLLM-plan` PLAN §6, §14 |
+| layer 1 measured result (held-out pair loss, base → S2) | {{num:sft.base.heldout}} → {{num:sft.s2.heldout}} | `reports/2026-12-24-sft-bins.md`; chapter 29 |
 | literature | Ouyang et al. (2022); Zhou et al. (2023); Christiano et al. (2017); Stiennon et al. (2020); Rafailov et al. (2023); Shao et al. (2024); DeepSeek-R1 (2025) | cited in the text; no numbers quoted from them |

@@ -1,0 +1,12 @@
+aria = { en = "bar chart: held-out pair loss reduction for five SFT runs — R0 14.7%, D1 15.6%, probe 13.3%, S1 19.9%, S2 24.0% — against a dashed line at the 20% bar", zh = "条形图：五次 SFT 运行的 held-out 对损失降幅——R0 14.7%、D1 15.6%、探针 13.3%、S1 19.9%、S2 24.0%——对着 20% 验收线的虚线" }
+head = { en = "the bar campaign: held-out pair loss reduction", zh = "验收线战役：held-out 对损失降幅" }
+sub = { en = "each bar is 1 - L_after / L_base against that run's own base; dashed line = pre-registered 20% bar", zh = "每根横条是对该次运行自己基座算的 1 - L_after / L_base；虚线 = 预注册的 20% 验收线" }
+bar_line = { en = "bar: 20% = 0.8 x base", zh = "验收线：20% = 0.8 × 基座" }
+r1 = { en = "R0 · C-11M + 20k pairs", zh = "R0 · C-11M + 20k 对" }
+r2 = { en = "D1 · C-11M + 100k pairs", zh = "D1 · C-11M + 100k 对" }
+r3 = { en = "probe · D-26M 0.5B + 100k", zh = "探针 · D-26M 0.5B + 100k 对" }
+r4 = { en = "S1 · D-26M 1B + 100k pairs", zh = "S1 · D-26M 1B + 100k 对" }
+r5 = { en = "S2 · D-26M 2B + 100k pairs", zh = "S2 · D-26M 2B + 100k 对" }
+met = { en = "bar met", zh = "过线" }
+foot1 = { en = "evaluated on the 4,812 held-out pairs from the reserved rows; mask and template identical across runs", zh = "在保留行落成的 4,812 对 held-out 上评估；各次运行的掩码与模板相同" }
+foot2 = { en = "sources: the SFT reports and Appendix D", zh = "来源：SFT 报告与附录 D" }

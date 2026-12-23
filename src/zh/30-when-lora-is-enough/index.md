@@ -73,7 +73,7 @@ self.wo = nn.Linear(cfg.n_head * self.head_dim, cfg.d_model, bias=False)
 
 同一个文件里的 `SwiGLU.__init__` 定义了三个 MLP 矩阵（`gate`、`up`、`down`）；`Llama.__init__` 加上词嵌入，又因为 C-11M 的 `tie_embedding` 为真，没有单独的输出头。`configs/c11m.yaml` 给出形状： `d_model` 384、六层、六个查询头与六个 KV 头、SwiGLU 隐藏大小 {{num:c11m.params.hidden_dim}}。 `tinyllm/config.py` 的 `count_parameters_formula()` 对这些设置返回 {{num:era_b.c11m.params}}，也就是本章账本的起点。
 
-`TinyLLM-plan` PLAN §6 的第一阶段→第二阶段契约是另一个要读的地方，因为它说明计划中的微调到底是什么。第二阶段新增 `tinyllm/sft.py`、`scripts/build_sft_data.py` 与 `configs/sft-c11m.yaml`，加上测试、报告和 v0.2.0 的版本号；它靠 `train.py --init-from <ckpt>` 从归档的 C-11M 权重出发（只加载权重、全新优化器、从第 0 步开始；`init_from_checkpoint()` 核对配置和分词器的 sha）。它没有点名任何适配器、LoRA 或参数高效方法：按写出来的样子，第二阶段是对 C-11M 的全参微调。 `README.md` 的路线图说的是同一句：“SFT on C-11M using template instruction pairs derived from the corpus; the `runs/archive/c11m-v0.1.pt` checkpoint is the intended starting point”，而 `CHANGELOG.md` 把指令微调列为未来工作，“out of scope for v0.1”。所以本章写的是仓库没有选的一条路线，而它的算术说明，在这个尺度上这是合理选择，不是缺口：全参的优化器状态是 {{num:lora.full.opt_mb}} MB。
+`TinyLLM-plan` PLAN §6 的第一阶段→第二阶段契约是另一个要读的地方，因为它说明微调到底是什么。第二阶段新增了 `tinyllm/sft.py`、`scripts/build_sft_data.py` 与 `configs/sft-c11m.yaml`，加上测试、报告和 v0.2.0 版本号；它靠 `train.py --init-from <ckpt>` 从归档的 C-11M 权重出发（只加载权重、全新优化器、从第 0 步开始；`init_from_checkpoint()` 核对配置和分词器的 sha）——这些现在都存在了，第 29 章报告了运行结果。它没有点名任何适配器、LoRA 或参数高效方法：第二阶段，按规格也按实际运行（先在 C-11M，后到 D-26M），都是全参微调。`README.md` 的第二阶段一节写的是同一份配方。所以本章写的是仓库至今没有实现的一条路线，而它的算术说明在这个尺度上全参微调是合理选择：全参的优化器状态是 {{num:lora.full.opt_mb}} MB。
 
 如果以后真要加一条 LoRA 路线，要读的检查点函数是 `tinyllm/train.py` 里的 `save_checkpoint()`：它存模型状态和优化器状态（“optimizer for resume”那一行）。适配器运行只要存两个矩阵，也就是那 {{num:lora.c11m.w_mb}} MB 对 {{num:era_b.c11m.ckpt_mb}} MB 的算术。
 
@@ -123,6 +123,6 @@ grep -rli "lora\|adapter" tinyllm configs tests README.md CHANGELOG.md | wc -l
 | 秩变体（4 / 16 / 32，注意力） | {{num:lora.r4.params}} / {{num:lora.r16.params}} / {{num:lora.r32.params}} | 本章手算 |
 | 秩 8、全部七个投影 | {{num:lora.all.params}}（{{num:lora.all.share}}%） | 本章手算 |
 | TinyLLM 里的 LoRA 代码 | 没有——`grep` 一个文件也找不到 | `tinyllm/`、`configs/`、`tests/`、`README.md`、`CHANGELOG.md` |
-| 第二阶段新增 | `tinyllm/sft.py`、`scripts/build_sft_data.py`、`configs/sft-c11m.yaml`、v0.2.0 | `TinyLLM-plan` PLAN §6 |
+| 第二阶段新增（已建；全参微调，无适配器） | `tinyllm/sft.py`、`scripts/build_sft_data.py`、`configs/sft-c11m.yaml`、v0.2.0 | `TinyLLM-plan` PLAN §6；`reports/2026-12-23-sft-c11m.md` |
 | 初始点 | `--init-from`、`init_from_checkpoint()` | `tinyllm/train.py` |
 | 文献 | LoRA（Hu 等 2021）；LIMA（Zhou 等 2023）；灾难性遗忘（Kirkpatrick 等 2017） | 正文引用 |

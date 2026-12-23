@@ -1,6 +1,6 @@
-aria = { en = "where SFT data comes from: raw source, filter, instruction pairs; three sources with size and licence — LIMA 1,000 curated human examples, smol-smoltalk 484,570 synthetic rows (apache-2.0), TinyLLM's 5,000 reserved rows held for phase 2 evaluation (CDLA-Sharing-1.0, not run)", zh = "SFT 数据从哪里来：原始来源、过滤、指令-回答对；三个来源及其规模与许可——LIMA 1,000 条人工精选、smol-smoltalk 484,570 行合成数据（apache-2.0）、TinyLLM 保留的 5,000 行（为第二阶段评估留出，CDLA-Sharing-1.0，未跑）" }
+aria = { en = "where SFT data comes from: raw source, filter, instruction pairs; three sources with size and licence — LIMA 1,000 curated human examples, smol-smoltalk 484,570 synthetic rows (apache-2.0), TinyLLM's 4,812 held-out pairs built from its 5,000 reserved rows (CDLA-Sharing-1.0)", zh = "SFT 数据从哪里来：原始来源、过滤、指令-回答对；三个来源及其规模与许可——LIMA 1,000 条人工精选、smol-smoltalk 484,570 行合成数据（apache-2.0）、TinyLLM 从 5,000 行保留行得到的 4,812 对 held-out（CDLA-Sharing-1.0）" }
 head = { en = "where SFT data comes from", zh = "SFT 数据从哪里来" }
-sub = { en = "three sources, three sizes, three licences — and one of them is not run here", zh = "三个来源、三个规模、三个许可——其中一个没有在这里跑过" }
+sub = { en = "three sources, three sizes, three licences — TinyLLM's held-out set is the one rendered from reserved rows", zh = "三个来源、三个规模、三个许可——TinyLLM 那份 held-out 集是从保留行渲染出来的" }
 step1 = { en = "raw source", zh = "原始来源" }
 step2 = { en = "filter & format", zh = "过滤与格式化" }
 step3 = { en = "instruction pairs", zh = "指令-回答对" }
@@ -10,11 +10,11 @@ lic_lima = { en = "check the dataset card", zh = "见其数据集卡片" }
 card_smoltalk = { en = "smol-smoltalk — synthetic", zh = "smol-smoltalk——合成" }
 card_smoltalk_unit = { en = "rows, teacher-generated", zh = "行，教师模型生成" }
 lic_smoltalk = { en = "apache", zh = "apache" }
-card_tinyllm = { en = "TinyLLM — reserved rows", zh = "TinyLLM——保留的行" }
-card_tinyllm_unit = { en = "rows held for phase 2 evaluation", zh = "行，为第二阶段评估留出" }
+card_tinyllm = { en = "TinyLLM — from its corpus", zh = "TinyLLM——从自己的语料派生" }
+card_tinyllm_unit = { en = "held-out pairs from 5,000 reserved rows", zh = "对 held-out，来自 5,000 行保留行" }
 lic_tinyllm = { en = "CDLA-Sharing-1.0 (corpus)", zh = "CDLA-Sharing-1.0（语料）" }
 licence = { en = "LICENCE", zh = "许可" }
 note1 = { en = "sizes are not comparable: 1,000 curated examples and 484,570 synthetic rows are different design points, not a ranking", zh = "规模不可直接比较：1,000 条精选与 484,570 行合成是两个设计点，不是排名" }
 note3 = { en = "sources: LIMA (Zhou et al.); smol-smoltalk card (HuggingFaceTB); TinyLLM README roadmap; licence version in the text", zh = "来源：LIMA（Zhou 等）；smol-smoltalk 数据集卡片（HuggingFaceTB）；TinyLLM README 路线图；许可版本见正文" }
-note2 = { en = "the book reports TinyLLM's phase 2 as planned, not measured — nothing in this figure was trained here", zh = "本书把 TinyLLM 第二阶段写成计划而非实测——本图里没有任何东西是在这里训练出来的" }
+note2 = { en = "TinyLLM's pairs are template-derived from its own corpus; held-out pairs come only from reserved rows and the checklist prompts are hand-written", zh = "TinyLLM 的对由语料经模板派生；held-out 对只来自保留行，清单提示是手写的" }
 foot_note = { en = "licence is a column, not a footnote: it decides whether the pairs can be shipped with the model", zh = "许可是表格里的一列，不是脚注：它决定这批对能不能随模型一起发布" }

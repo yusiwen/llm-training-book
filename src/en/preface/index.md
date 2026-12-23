@@ -22,9 +22,9 @@ Three habits hold the whole thing up.
 
 **Every number is a receipt.** A printed number is not prose about a run; it is a marker resolved at build time from a table that names the report file, the file's sha256, and the device, dtype and torch version that produced it. Chapter 6 makes the case for the ruler (bits per byte) that survives a change of tokenizer; Appendix D lists where every number printed here comes from.
 
-**What was not run says so.** Chapters come in three kinds, and each page prints its kind in the opening block. **Measured** (10 chapters): a number from a run of this project settles the claim. **Demo** (28): a command you can run now, a hand calculation, or cited literature settles it, with no training involved. **Route** (1): chapter 38 describes the next experiment as a contract; it has not been run, says so on its face, and prints no report number — Appendix G is the ledger of all nine chapters planned as routes (27, 29, 30, 31, 33, 35, 36, 37, 38) and of what each would need to become a measurement. A reader can therefore read only the measured chapters, or read the lot, and always know which is which.
+**What was not run says so.** Chapters come in three kinds, and each page prints its kind in the opening block. **Measured** (14 chapters): a number from a run of this project settles the claim. **Demo** (25): a command you can run now, a hand calculation, or cited literature settles it, with no training involved. **Route** (0 in this edition): a contract for an experiment not yet run, naming its artifacts and printing no report number. The gate still enforces that badge (G4), and Appendix G is the ledger of the nine chapters the plan calls R (27, 29, 30, 31, 33, 35, 36, 37, 38): four of them — 27, 29, 31 and 38 — flipped to `measured` when the Phase 2 artifacts and reports landed, and the other five still wait on preference or RL work. A reader can therefore read only the measured chapters, or read the lot, and always know which is which.
 
-**What this edition contains.** Thirty-nine chapters in eight parts, eight appendices, 57 bilingual figure pairs, 272 recorded numbers, 476 hand calculations, and six experiments (E1–E6) that import the companion project. Two editions: English is the source text; the Chinese edition is an independent rewrite that carries the same claims, markers and figures, and every chapter's slug is shared so one URL swap reaches the other language. The text is complete at v1.0 and the status of every page is still `draft`: the edition is finished as a book, and what remains for a next edition is empirical, not editorial — the Phase 2 training run that chapter 38 specifies, which is what would turn the route chapters of Parts VI and VII from cited literature into measurements of this project. The table in the README tracks that state.
+**What this edition contains.** Thirty-nine chapters in eight parts, eight appendices, 58 bilingual figure pairs, 380 recorded numbers, 493 hand calculations, and eight experiments (E1–E8) runnable beside the companion project. Two editions: English is the source text; the Chinese edition is an independent rewrite that carries the same claims, markers and figures, and every chapter's slug is shared so one URL swap reaches the other language. The text is complete through TinyLLM v0.3.0 and the status of every page is still `draft`: the edition is finished as a book, and what remains for a next edition is empirical, not editorial — Phase 2's SFT layer is built and measured, and the preference and RL layers of Parts VII are what would turn the remaining demo chapters into measurements of this project. The table in the README tracks that state.
 
 ## The formula
 
@@ -38,13 +38,13 @@ When a claim has no record, the book does not smuggle in a number. It either com
 
 ## Where to look in TinyLLM
 
-The companion project is [TinyLLM](https://github.com/yusiwen/TinyLLM), v0.1.0, MIT licence, 83 commits: a LLaMA-style decoder written in plain PyTorch, three training runs from 260K to 26M parameters, and a report per run. Nothing from it is vendored into this book — the book reads it as a sibling checkout, `../TinyLLM`, and the six experiments import it from there.
+The companion project is [TinyLLM](https://github.com/yusiwen/TinyLLM), v0.3.0, MIT licence: a LLaMA-style decoder written in plain PyTorch, training runs from 260K to 26M parameters, an SFT layer, and a dated report per run. Nothing from it is vendored into this book — the book reads it as a sibling checkout, `../TinyLLM`; E5 and E7 import code from there, and E8 needs only the standard library.
 
-- `tinyllm/model.py` — RMSNorm, RoPE, grouped-query attention, SwiGLU, the loss; `tinyllm/train.py` — the loop, AdamW, the learning-rate schedule, checkpointing.
+- `tinyllm/model.py` — RMSNorm, RoPE, grouped-query attention, SwiGLU, the loss; `tinyllm/train.py` — the loop, AdamW, the learning-rate schedule, checkpointing; `tinyllm/sft.py` — template split, labels mask, trainer, held-out pair evaluation, checklist runner, report writer.
 - `tinyllm/data.py`, `tinyllm/tokenizer.py` — the binary shards, the offset index, the two sentencepiece models (`tok512`, `tok2048`).
 - `tinyllm/sample.py`, `tinyllm/evaluate.py` — generation and the valuation that becomes bits per byte.
-- `configs/a260k.yaml`, `b1m.yaml`, `c11m.yaml`, `d26m.yaml` — each run is a short file; `reports/` — 22 reports, one per run, each with its hashes.
-- `scripts/prep_corpus.py`, `scripts/make_tokenizer.py`, `scripts/export_bin.py`, and the project's own `scripts/verify.sh`.
+- `configs/a260k.yaml`, `b1m.yaml`, `c11m.yaml`, `d26m.yaml`, `d26m-2b.yaml` and the `sft-*.yaml` set — each run is a short file; `reports/` — a dated report per run and per experiment, each with its hashes.
+- `scripts/prep_corpus.py`, `scripts/make_tokenizer.py`, `scripts/export_bin.py`, `scripts/build_sft_data.py`, and the project's own `scripts/verify.sh`.
 - On a clean clone beside the data manifest, the project's gate reports {{num:gate.v0_1.tests_passed}} tests passed and {{num:gate.v0_1.tests_skipped}} skipped, and a 20-step determinism smoke agreeing on a final loss of {{num:gate.v0_1.smoke_loss}} in {{num:gate.v0_1.wall_seconds}} seconds of CPU time — the numbers `reports/gate-v0.1.md` records.
 
 The C-11M run of the main sequence ends at {{num:era_b.c11m.val_bpb}} bits per byte on the validation split and {{num:test.c11m.bpb}} on the held-out test split, scored once — chapters 6 and 13 explain both numbers and why the second one was spent only once.
@@ -58,7 +58,7 @@ git clone https://github.com/yusiwen/TinyLLM ../TinyLLM
 bash scripts/verify.sh
 ```
 
-You should see nine steps: the gate's own self-test, the figures re-rendered, the number markers resolved, the number sources re-hashed, the Appendix D drift check, the gate itself, both books built, the mathematics check, and the build assertions — ending in `VERIFY OK`. That is the same script CI runs before publishing the site, so a green run here is the same evidence as a green check mark there. Appendix C lists every command in the book; each is one command or one hand calculation.
+You should see ten steps: the gate's own self-test, the wrap check, the figures re-rendered, the number markers resolved, the number sources re-hashed, the Appendix D drift check, the figure-index check, the gate itself, both books built, the mathematics check, and the build assertions — ending in `VERIFY OK`. That is the same script CI runs before publishing the site, so a green run here is the same evidence as a green check mark there. Appendix C lists every command in the book; each is one command or one hand calculation.
 
 If you only want the small version of this: the project's own gate is `bash scripts/verify.sh` inside the TinyLLM checkout, a CPU-only run that needs no graphics card and no downloaded data.
 
@@ -66,13 +66,13 @@ If you only want the small version of this: the project's own gate is `bash scri
 
 **Misreading 1 — "a small model is a toy, so its numbers teach nothing".** A 260K model makes the same decisions as a large one with arithmetic you can check in a sentence; that is why it is here. Where scale changes the answer — when a bigger model stops winning (chapter 20), when a model memorises its corpus (chapter 24), when a reward proxy gets gamed (chapters 32–37) — the book says which end of the scale it is talking about.
 
-**Misreading 2 — "route chapters are unfinished".** They are finished chapters about things that have not been run; they print no report number, say so on their face, and each is ledgered in Appendix G with the evidence that would settle it. The honest alternative to a chapter nobody measured is a chapter that says it did not measure anything — not a paragraph of plausible numbers.
+**Misreading 2 — "route chapters are unfinished".** They are finished chapters about things that have not been run; they print no report number, say so on their face, and each is ledgered in Appendix G with the evidence that would settle it. No chapter needs that badge in this edition — Phase 2 turned the four SFT chapters into measurements — but the rule is what keeps the remaining `demo` chapters honest. The honest alternative to a chapter nobody measured is a chapter that says it did not measure anything — not a paragraph of plausible numbers.
 
 ### Self-check
 
 1. A page prints a number. Which three files or checks stand between that number and its source, and which one would fail if the report were edited afterwards?
-2. Chapter 38 is marked route. What may it print, and where does a reader look to see what running it would take?
-3. This book is at v1.0 with every page still `draft`. What kind of change would move a page to `done` — an editorial edit or a run?
+2. Chapter 38 is marked measured now. Which three files and which reports did Phase 2 add, and where does a reader look to see what the remaining demo chapters still lack?
+3. This edition's pages are still `draft`. What kind of change moved chapters 27, 29, 31 and 38 to `measured` — an editorial edit or a run?
 
 ## Evidence used in this chapter
 

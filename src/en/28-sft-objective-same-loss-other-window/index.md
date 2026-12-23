@@ -103,13 +103,17 @@ per trap is cheaper than a debugging session.
 
 ## Where to look in TinyLLM
 
-The pieces the Phase 2 fine-tune would use are present: the masked loss (`cross_entropy`,
-`ignore_index=-1`), the test that pins it (`test_masked_labels_ignore_index`),
-`train.py --init-from` / `init_from_checkpoint()` for starting from `runs/archive/c11m-v0.1.pt`
-with config and tokenizer checks (chapter 27), and the template render that fixes the format
-(chapter 26). What is not present is the SFT data loader — there are no instruction pairs in the
-repository yet, so "SFT" today means these interfaces plus the arithmetic of E6, and a report
-that would say which objective produced which number.
+The masked loss the objective needs is `cross_entropy(..., ignore_index=-1)` in
+`tinyllm/model.py`, pinned by `test_masked_labels_ignore_index`; the loader that turns a pair into
+this loss is `tinyllm/sft.py`: `turn_ids` splits the rendered turn after the `Assistant:` role
+pieces — the prompt side — and `make_example` fills a 512-slot `(x, labels)` with `-1` on every
+prompt position (including the last prompt position, whose shifted target is a prompt token),
+EOS on the response end, and `-1` on the padding. On the chapter-26 dialogue the split is
+{{num:sft.mask.prompt}} prompt ids, {{num:sft.mask.response}} response ids, {{num:sft.mask.total}}
+in all (E7); `tests/test_sft_data.py` and `tests/test_sft_mask.py` pin the boundary and the loss
+against a hand-masked cross-entropy. The init entry is `--init-from` /
+`init_from_checkpoint()` (chapter 27), and the fine-tunes that produced numbers with this loader
+are chapter 29's runs.
 
 Two details in the existing code are worth knowing before writing that loader. The shift means
 the *first* scored target is the first response token predicted from the last prompt token: if
@@ -196,3 +200,5 @@ no valid target returns NaN, a property of the loss and not of the mask.
 | the mask in code | `cross_entropy(..., ignore_index=-1)` | `tinyllm/model.py` |
 | the mask pinned | `test_masked_labels_ignore_index` | `tests/test_model.py` |
 | the Phase 2 entry | `--init-from`, `init_from_checkpoint()` | `tinyllm/train.py` |
+| the SFT loader | `turn_ids`, `make_example`, `SFTDataset` | `tinyllm/sft.py`; `tests/test_sft_data.py`; `tests/test_sft_mask.py` |
+| mask boundary on a pair (prompt / response / total ids) | {{num:sft.mask.prompt}} / {{num:sft.mask.response}} / {{num:sft.mask.total}} | `experiments/E7_sft_contract.py` |

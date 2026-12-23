@@ -71,12 +71,12 @@ $ \text{id} = (\text{chapter}, k), \qquad \text{caption} = \text{图 } + \text{i
 | 24-1 | 24 | 实测的记忆：每个探测的六个样本对训练流的逐字最长连续段，含 8 词元阈值与各自的均值 | G |
 | 25-1 | 25 | 基础模型没有可以停下的地方：E3 提示 1 被贪心续写 {{num:fig_25_1.tokens}} 个词元——每一步的柱是该步模型所选词元的概率；它在 {{num:fig_25_1.p_min}} 到 {{num:fig_25_1.p_max}} 之间，回答的第一个词元只是 {{num:fig_25_1.first_p}} 的最爱，而模型给序列结束词元的概率从不高于 {{num:fig_25_1.eos_p_max}} | G |
 | 26-1 | 26 | 对话是一种格式：用 tok2048 渲染的 E5 模板——两轮共 {{num:chat.render.tokens}} 个词元，其中 4 个是 BOS/EOS 边界（id {{num:chat.bos_id}} 与 {{num:chat.eos_id}}），每个角色词各 {{num:chat.role.pieces}} 片（`▁ U s er :`、`▁A ss ist ant :`），仅两个角色标记就占了这次渲染的 {{num:chat.role.share_pct}}% | G |
-| 27-1 | 27 | SFT 数据从哪里来：原始来源 → 过滤与格式化 → 指令-回答对，三个来源并排——LIMA 的 {{num:lit.lima.examples}} 条人工精选例子、HuggingFaceTB/smol-smoltalk 的 {{num:lit.smoltalk.rows}} 行合成数据（apache-2.0），以及 TinyLLM 保留的 {{num:splits.reserved.stories}} 行（CDLA-Sharing-1.0，第二阶段，未跑） | G |
+| 27-1 | 27 | SFT 数据从哪里来：原始来源 → 过滤与格式化 → 指令-回答对，三个来源并排——LIMA 的 {{num:lit.lima.examples}} 条人工精选例子、HuggingFaceTB/smol-smoltalk 的 {{num:lit.smoltalk.rows}} 行合成数据（apache-2.0），以及 TinyLLM 从语料派生的对（CDLA-Sharing-1.0），held-out 集取自 {{num:splits.reserved.stories}} 行保留行 | G |
 | 28-1 | 28 | 同一个损失，另一个窗口：E6 的五个目标——两个提示目标标 -1（各 {{num:e6.neglog.1}} 纳特）、三个回答目标被计分（{{num:e6.neglog.3}}、{{num:e6.neglog.4}}、{{num:e6.neglog.5}}）——以及两个均值：全词元 {{num:e6.all.nats}} 纳特除 {{num:e6.targets.all}} 个目标（困惑度 {{num:e6.all.ppl}}），只算回答 {{num:e6.resp.nats}} 纳特除 {{num:e6.targets.resp}} 个目标（困惑度 {{num:e6.resp.ppl}}）；比值 {{num:e6.ratio}} | G |
-| 29-1 | 29 | 一次真实的 SFT 跑起来是什么样——**示意图，未实测**：指令对上的 SFT 损失很快下降并变平（把这些对过拟合是正常的），而在同一故事切分上重测的预训练验证损失上升（遗忘） | G |
+| 29-1 | 29 | 一次真实的 SFT 跑起来是什么样——**列的示意图**：指令对上的 SFT 损失很快下降并变平（把这些对过拟合是正常的），而在同一故事切分上重测的预训练验证损失上升（遗忘） | G |
 | 30-1 | 30 | C-11M 上的全参微调与 LoRA，单位 MB：全参微调的可训练权重加 AdamW 状态是 {{num:lora.full.total_mb}} MB，只适配四个注意力投影矩阵的秩 8 适配器是 {{num:lora.c11m.total_mb}} MB——相差 {{num:lora.ratio}} 倍；这是按 `configs/c11m.yaml` 手算的账，不是实测运行 | G |
 | 30-2 | 30 | LoRA 适配器是两个细矩阵——W 保持冻结；秩为 {{num:lora.c11m.rank}} 的 B 与 A 挂在每个注意力投影上（每个矩阵 {{num:lora.c11m.per_matrix}} 个参数，合计 {{num:lora.c11m.params}} 个） | S |
-| 31-1 | 31 | 要的是一份清单，不是一个损失——把 {{num:eval.checklist.prompts}} 条提示的清单读成三组（格式遵循、指令遵循、拒绝率），旁边是故事验证集 bpb 唯一看得见的东西：基础分布是否还在； **示意图，未实测** | G |
+| 31-1 | 31 | 要的是一份清单，不是一个损失——把 {{num:eval.checklist.prompts}} 条清单读成三组（格式遵循、指令遵循、分布外），旁边是故事验证集 bpb 唯一看得见的东西：基础分布是否还在；**示意图** | G |
 | 32-1 | 32 | Bradley–Terry，一对偏好对——成对损失 $-\ln\sigma(r_+ - r_-)$ 随间隔的变化，标出手算的两对；**手算，不是实测** | G |
 | 33-1 | 33 | KL 缰绳——一次 PPO 更新周围的策略、参考模型、奖励模型与评论家，KL 项画成策略与冻结的 SFT 参考之间的弹簧；**示意图——未实测** | G |
 | 33-2 | 33 | 奖励往上，KL 也往上——三个缰绳强度停在三个点上，以及奖励破解从哪里开始；**示意图——未实测** | G |
@@ -87,7 +87,8 @@ $ \text{id} = (\text{chapter}, k), \qquad \text{caption} = \text{图 } + \text{i
 | 36-1 | 36 | 后训练地图——一个基础模型上叠三层：监督微调模仿，偏好打分，RLVR 验证；每张卡片列出需要什么、能修什么、修不了什么以及代价；蒸馏把更强老师的输出送回 SFT 层；**示意图——未实测** | G |
 | 36-2 | 36 | 每加一层就是内存里再多一份 C-11M——一份 fp32 拷贝是 {{num:ppo.copy.mib}} MiB：监督微调一份，DPO 两份 {{num:dpo.two.mib}}，GRPO 三份 {{num:grpo.three.mib}}，PPO 四份 {{num:ppo.four.mib}} | G |
 | 37-1 | 37 | 失败模式与安全——本书范围内的九种失败模式，每种给出症状、对应到讲该机制章节的原因，以及修法自己的失败；网格下面一条写着评估对九种全都看不见；**示意图——未实测** | G |
-| 38-1 | 38 | 第二阶段：路线——C-11M 检查点、保留行 5,000–9,999、模板化的指令对、带标签掩码的监督微调、评估；三个文件那份清单旁边盖着“未运行”的章；**示意图——未实测** | G |
+| 38-1 | 38 | 第二阶段五个路标——C-11M（或 D-26M）检查点、保留行、模板化的对、带标签掩码的 SFT、评估——每个盖着这次运行量到的数；合同点的三个文件都存在，报告哈希在附录 D | G |
+| 38-2 | 38 | 验收线战役：五次运行各自对着自己基座的 held-out 对损失降幅（1 − L_after / L_base），虚线是预注册的 20% 验收线；只有 S2 在线之上 | G |
 <!-- END GENERATED: figure-index -->
 
 ## 在 TinyLLM 里看哪里

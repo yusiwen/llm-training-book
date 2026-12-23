@@ -158,18 +158,16 @@ query and six KV heads, SwiGLU hidden size {{num:c11m.params.hidden_dim}}. `tiny
 number the chapter's ledger starts from.
 
 The Phase 1 → Phase 2 contract in `TinyLLM-plan` PLAN §6 is the other place to read, because
-it says what the planned fine-tune actually is. Phase 2 adds `tinyllm/sft.py`,
+it says what the fine-tune actually is. Phase 2 added `tinyllm/sft.py`,
 `scripts/build_sft_data.py` and `configs/sft-c11m.yaml`, plus tests, reports and a v0.2.0
 bump, and relies on `train.py --init-from <ckpt>` to start from the archived C-11M weights
 (weights only, fresh optimizer, step 0; `init_from_checkpoint()` checks the config and the
-tokenizer sha). It names no adapter, no LoRA and no parameter-efficient method at all: as
-written, Phase 2 is a full fine-tune of the C-11M model. `README.md`'s roadmap says the same in one
-sentence — "SFT on C-11M using template instruction pairs derived from the corpus; the
-`runs/archive/c11m-v0.1.pt` checkpoint is the intended starting point" — and `CHANGELOG.md`
-lists instruction tuning as future work, "out of scope for v0.1". This chapter therefore
-describes an option the repository has not chosen, and its arithmetic says why that is a
-reasonable choice at this scale rather than a gap: the full-fine-tune optimizer state is
-{{num:lora.full.opt_mb}} MB.
+tokenizer sha) — all of it exists now, and chapter 29 reports the runs. It names no adapter, no
+LoRA and no parameter-efficient method at all: Phase 2, as specified and as run (on C-11M and
+later D-26M), is a full fine-tune. `README.md`'s Phase 2 section describes the same recipe. This
+chapter therefore describes an option the repository still has not implemented, and its
+arithmetic says why full fine-tuning is a reasonable choice at this scale: the full-fine-tune
+optimizer state is {{num:lora.full.opt_mb}} MB.
 
 If a LoRA route were added later, the checkpoint function to read is `save_checkpoint()` in
 `tinyllm/train.py`: it stores the model state and the optimizer state (the "optimizer for
@@ -247,6 +245,6 @@ trained hard on a narrow pair set is a small, well-aimed update that can still f
 | rank variants (4 / 16 / 32, attention) | {{num:lora.r4.params}} / {{num:lora.r16.params}} / {{num:lora.r32.params}} | this chapter's hand calculation |
 | rank 8 on all seven projections | {{num:lora.all.params}} ({{num:lora.all.share}}%) | this chapter's hand calculation |
 | LoRA code in TinyLLM | none — the `grep` returns no files | `tinyllm/`, `configs/`, `tests/`, `README.md`, `CHANGELOG.md` |
-| Phase 2 additions | `tinyllm/sft.py`, `scripts/build_sft_data.py`, `configs/sft-c11m.yaml`, v0.2.0 | `TinyLLM-plan` PLAN §6 |
+| Phase 2 additions (built; full fine-tune, no adapter) | `tinyllm/sft.py`, `scripts/build_sft_data.py`, `configs/sft-c11m.yaml`, v0.2.0 | `TinyLLM-plan` PLAN §6; `reports/2026-12-23-sft-c11m.md` |
 | the init point | `--init-from`, `init_from_checkpoint()` | `tinyllm/train.py` |
 | literature | LoRA (Hu et al. 2021); LIMA (Zhou et al. 2023); catastrophic forgetting (Kirkpatrick et al. 2017) | cited in the text |

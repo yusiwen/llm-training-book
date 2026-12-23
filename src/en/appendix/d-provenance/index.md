@@ -168,7 +168,7 @@ The generated tables follow.
 
 <!-- BEGIN GENERATED: provenance -->
 
-### Report numbers — 234 rows
+### Report numbers — 328 rows
 
 #### Chapter 0 — 12 rows
 
@@ -269,7 +269,7 @@ The generated tables follow.
 
 | Key | Value | Kind | Source | sha256 |
 |---|---|---|---|---|
-| `data.corpus.bytes` | `672825299` | report | `data/manifest.json` | `028d9a2e1bef` |
+| `data.corpus.bytes` | `672825299` | report | `data/manifest.json` | `e2c69e87fb1f` |
 | `notes.leak.dropped` | `6,601` | report | `docs/data-notes.md` | `3eb238330d3f` |
 | `notes.probe.max_run` | `35` | report | `docs/data-notes.md` | `3eb238330d3f` |
 | `notes.probe.min_run` | `12` | report | `docs/data-notes.md` | `3eb238330d3f` |
@@ -351,7 +351,7 @@ The generated tables follow.
 | `era_b.c11m.val_loss` | `1.112613` | report | `reports/2026-04-25-c11m.md` | `13dbaea99e29` |
 | `era_b.c11m.val_ppl` | `3.042297` | report | `reports/2026-04-25-c11m.md` | `13dbaea99e29` |
 
-#### Chapter 20 — 19 rows
+#### Chapter 20 — 40 rows
 
 | Key | Value | Kind | Source | sha256 |
 |---|---|---|---|---|
@@ -374,6 +374,27 @@ The generated tables follow.
 | `d26m.val_loss` | `1.121691` | report | `reports/2026-06-20-d26m.md` | `211f51d1a986` |
 | `d26m.val_ppl` | `3.070040` | report | `reports/2026-06-20-d26m.md` | `211f51d1a986` |
 | `d26m.wall_inloop_s` | `3,320.14` | report | `reports/2026-06-20-d26m.md` | `211f51d1a986` |
+| `d26m_0p5b.base_heldout` | `1.227991` | report | `reports/2026-12-23-sft-d26m-100k-probe.md` | `73c5850fe479` |
+| `d26m_1b.base_heldout` | `1.160908` | report | `reports/2026-12-24-d26m-1b.md` | `c92264e373e7` |
+| `d26m_1b.final_loss` | `0.961533` | report | `reports/2026-12-24-d26m-1b.md` | `c92264e373e7` |
+| `d26m_1b.steps` | `30,500` | report | `reports/2026-12-24-d26m-1b.md` | `c92264e373e7` |
+| `d26m_1b.tok_s` | `151,737` | report | `reports/2026-12-24-d26m-1b.md` | `c92264e373e7` |
+| `d26m_1b.tokens` | `999,424,000` | report | `reports/2026-12-24-d26m-1b.md` | `c92264e373e7` |
+| `d26m_1b.val_bpb` | `0.409138` | report | `reports/2026-12-24-d26m-1b.md` | `c92264e373e7` |
+| `d26m_1b.val_loss` | `1.043035` | report | `reports/2026-12-24-d26m-1b.md` | `c92264e373e7` |
+| `d26m_1b.val_ppl` | `2.837817` | report | `reports/2026-12-24-d26m-1b.md` | `c92264e373e7` |
+| `d26m_1b.wall_h` | `1.83` | report | `reports/2026-12-24-d26m-1b.md` | `c92264e373e7` |
+| `d26m_1b.wall_s` | `6586.5` | report | `reports/2026-12-24-d26m-1b.md` | `c92264e373e7` |
+| `d26m_2b.base_heldout` | `1.118457` | report | `reports/2026-12-24-d26m-2b.md` | `5a5bd4c16d68` |
+| `d26m_2b.final_loss` | `0.950300` | report | `reports/2026-12-24-d26m-2b.md` | `5a5bd4c16d68` |
+| `d26m_2b.steps` | `61,000` | report | `reports/2026-12-24-d26m-2b.md` | `5a5bd4c16d68` |
+| `d26m_2b.tok_s` | `152,663` | report | `reports/2026-12-24-d26m-2b.md` | `5a5bd4c16d68` |
+| `d26m_2b.tokens` | `1,998,848,000` | report | `reports/2026-12-24-d26m-2b.md` | `5a5bd4c16d68` |
+| `d26m_2b.val_bpb` | `0.385990` | report | `reports/2026-12-24-d26m-2b.md` | `5a5bd4c16d68` |
+| `d26m_2b.val_loss` | `0.984023` | report | `reports/2026-12-24-d26m-2b.md` | `5a5bd4c16d68` |
+| `d26m_2b.val_ppl` | `2.675197` | report | `reports/2026-12-24-d26m-2b.md` | `5a5bd4c16d68` |
+| `d26m_2b.wall_h` | `3.64` | report | `reports/2026-12-24-d26m-2b.md` | `5a5bd4c16d68` |
+| `d26m_2b.wall_s` | `13093.2` | report | `reports/2026-12-24-d26m-2b.md` | `5a5bd4c16d68` |
 
 #### Chapter 21 — 30 rows
 
@@ -489,6 +510,66 @@ The generated tables follow.
 | `probe.c11m.samples` | `6` | report | `reports/2026-06-13-probe.md` | `5eb9966740c5` |
 | `probe.c11m.train_tokens` | `592,119,157` | report | `reports/2026-06-13-probe.md` | `5eb9966740c5` |
 
+#### Chapter 29 — 55 rows
+
+| Key | Value | Kind | Source | sha256 |
+|---|---|---|---|---|
+| `sft.base.heldout` | `1.246891` | report | `reports/2026-12-24-sft-bins.md` | `30afa2706554` |
+| `sft.d1.delta_forget` | `+0.004114` | report | `reports/2026-12-23-sft-c11m-100k.md` | `08510eb048d6` |
+| `sft.d1.dev` | `1.0286` | report | `reports/2026-12-23-sft-c11m-100k.md` | `08510eb048d6` |
+| `sft.d1.final_loss` | `1.0509` | report | `reports/2026-12-23-sft-c11m-100k.md` | `08510eb048d6` |
+| `sft.d1.first_loss` | `1.2374` | report | `reports/2026-12-23-sft-c11m-100k.md` | `08510eb048d6` |
+| `sft.d1.heldout` | `1.052300` | report | `reports/2026-12-24-sft-bins.md` | `30afa2706554` |
+| `sft.d1.mean_loss` | `1.0294` | report | `reports/2026-12-23-sft-c11m-100k.md` | `08510eb048d6` |
+| `sft.d1.ppl` | `2.86` | report | `reports/2026-12-23-sft-c11m-100k.md` | `08510eb048d6` |
+| `sft.d1.reduction` | `15.6` | report | `reports/2026-12-23-sft-c11m-100k.md` | `08510eb048d6` |
+| `sft.d1.steps` | `3124` | report | `reports/2026-12-23-sft-c11m-100k.md` | `08510eb048d6` |
+| `sft.d1.val_bpb` | `0.440544` | report | `reports/2026-12-23-sft-c11m-100k.md` | `08510eb048d6` |
+| `sft.d1.val_loss` | `1.1231` | report | `reports/2026-12-23-sft-c11m-100k.md` | `08510eb048d6` |
+| `sft.d1.wall_s` | `1431.3` | report | `reports/2026-12-23-sft-c11m-100k.md` | `08510eb048d6` |
+| `sft.d2a.dev` | `1.0379` | report | `reports/2026-12-23-sft-c11m-100k-lr2e.md` | `ca4bd3dc563b` |
+| `sft.d2a.final_loss` | `1.0424` | report | `reports/2026-12-23-sft-c11m-100k-lr2e.md` | `ca4bd3dc563b` |
+| `sft.d2a.mean_loss` | `1.0391` | report | `reports/2026-12-23-sft-c11m-100k-lr2e.md` | `ca4bd3dc563b` |
+| `sft.d2a.wall_s` | `1434.9` | report | `reports/2026-12-23-sft-c11m-100k-lr2e.md` | `ca4bd3dc563b` |
+| `sft.d2b.dev` | `1.0382` | report | `reports/2026-12-23-sft-c11m-100k-e4.md` | `15d38869c7cc` |
+| `sft.d2b.final_loss` | `0.9188` | report | `reports/2026-12-23-sft-c11m-100k-e4.md` | `15d38869c7cc` |
+| `sft.d2b.steps` | `6248` | report | `reports/2026-12-23-sft-c11m-100k-e4.md` | `15d38869c7cc` |
+| `sft.d2b.wall_s` | `2869.0` | report | `reports/2026-12-23-sft-c11m-100k-e4.md` | `15d38869c7cc` |
+| `sft.decomp.base_format` | `0.1334` | report | `reports/2026-12-24-sft-bins.md` | `30afa2706554` |
+| `sft.decomp.base_story` | `1.1135` | report | `reports/2026-12-24-sft-bins.md` | `30afa2706554` |
+| `sft.decomp.base_tok1` | `7.8044` | report | `reports/2026-12-24-sft-bins.md` | `30afa2706554` |
+| `sft.decomp.d1_story` | `1.0260` | report | `reports/2026-12-24-sft-bins.md` | `30afa2706554` |
+| `sft.decomp.r0_format` | `0.0277` | report | `reports/2026-12-24-sft-bins.md` | `30afa2706554` |
+| `sft.decomp.r0_story` | `1.0361` | report | `reports/2026-12-24-sft-bins.md` | `30afa2706554` |
+| `sft.decomp.r0_tok1` | `0.2782` | report | `reports/2026-12-24-sft-bins.md` | `30afa2706554` |
+| `sft.decomp.s2_format` | `0.0253` | report | `reports/2026-12-24-sft-bins.md` | `30afa2706554` |
+| `sft.decomp.s2_story` | `0.9220` | report | `reports/2026-12-24-sft-bins.md` | `30afa2706554` |
+| `sft.lambda1.delta_forget` | `+0.004685` | report | `reports/2026-12-23-sft-c11m-lambda01.md` | `99e2bccf4076` |
+| `sft.lambda1.heldout` | `1.0635` | report | `reports/2026-12-23-sft-c11m-lambda01.md` | `99e2bccf4076` |
+| `sft.lambda1.reduction` | `14.7` | report | `reports/2026-12-23-sft-c11m-lambda01.md` | `99e2bccf4076` |
+| `sft.lambda1.val_bpb` | `0.441115` | report | `reports/2026-12-23-sft-c11m-lambda01.md` | `99e2bccf4076` |
+| `sft.lambda1.wall_s` | `334.9` | report | `reports/2026-12-23-sft-c11m-lambda01.md` | `99e2bccf4076` |
+| `sft.probe.delta_forget` | `+0.006773` | report | `reports/2026-12-23-sft-d26m-100k-probe.md` | `73c5850fe479` |
+| `sft.probe.dev` | `1.0376` | report | `reports/2026-12-23-sft-d26m-100k-probe.md` | `73c5850fe479` |
+| `sft.probe.final_loss` | `1.0343` | report | `reports/2026-12-23-sft-d26m-100k-probe.md` | `73c5850fe479` |
+| `sft.probe.heldout` | `1.0641` | report | `reports/2026-12-23-sft-d26m-100k-probe.md` | `73c5850fe479` |
+| `sft.probe.reduction` | `13.3` | report | `reports/2026-12-23-sft-d26m-100k-probe.md` | `73c5850fe479` |
+| `sft.probe.val_bpb` | `0.446764` | report | `reports/2026-12-23-sft-d26m-100k-probe.md` | `73c5850fe479` |
+| `sft.probe.wall_s` | `1700.4` | report | `reports/2026-12-23-sft-d26m-100k-probe.md` | `73c5850fe479` |
+| `sft.r0.delta_forget` | `+0.005745` | report | `reports/2026-12-23-sft-c11m.md` | `f2e5bb3b91fb` |
+| `sft.r0.final_loss` | `0.9954` | report | `reports/2026-12-23-sft-c11m.md` | `f2e5bb3b91fb` |
+| `sft.r0.first_loss` | `1.2451` | report | `reports/2026-12-23-sft-c11m.md` | `f2e5bb3b91fb` |
+| `sft.r0.heldout` | `1.063760` | report | `reports/2026-12-24-sft-bins.md` | `30afa2706554` |
+| `sft.r0.mean_loss` | `1.0253` | report | `reports/2026-12-23-sft-c11m.md` | `f2e5bb3b91fb` |
+| `sft.r0.ppl` | `2.90` | report | `reports/2026-12-23-sft-c11m.md` | `f2e5bb3b91fb` |
+| `sft.r0.reduction` | `14.7` | report | `reports/2026-12-23-sft-c11m.md` | `f2e5bb3b91fb` |
+| `sft.r0.steps` | `624` | report | `reports/2026-12-23-sft-c11m.md` | `f2e5bb3b91fb` |
+| `sft.r0.val_bpb` | `0.442175` | report | `reports/2026-12-23-sft-c11m.md` | `f2e5bb3b91fb` |
+| `sft.r0.val_loss` | `1.1273` | report | `reports/2026-12-23-sft-c11m.md` | `f2e5bb3b91fb` |
+| `sft.r0.wall_s` | `307.0` | report | `reports/2026-12-23-sft-c11m.md` | `f2e5bb3b91fb` |
+| `sft.s1.heldout` | `0.998195` | report | `reports/2026-12-24-sft-bins.md` | `30afa2706554` |
+| `sft.s2.heldout` | `0.947252` | report | `reports/2026-12-24-sft-bins.md` | `30afa2706554` |
+
 #### Chapter 31 — 5 rows
 
 | Key | Value | Kind | Source | sha256 |
@@ -499,7 +580,30 @@ The generated tables follow.
 | `test.c11m.bpb_delta` | `0.004122` | report | `reports/2026-11-07-test-once.md` | `18105d254e68` |
 | `test.c11m.loss` | `1.121975` | report | `reports/2026-11-07-test-once.md` | `18105d254e68` |
 
-### Experiment numbers — 32 rows
+#### Chapter 38 — 18 rows
+
+| Key | Value | Kind | Source | sha256 |
+|---|---|---|---|---|
+| `sft.s1.delta_forget` | `+0.009224` | report | `reports/2026-12-24-sft-d26m-1b-100k.md` | `2690f75b7e7b` |
+| `sft.s1.dev` | `0.9680` | report | `reports/2026-12-24-sft-d26m-1b-100k.md` | `2690f75b7e7b` |
+| `sft.s1.final_loss` | `0.9667` | report | `reports/2026-12-24-sft-d26m-1b-100k.md` | `2690f75b7e7b` |
+| `sft.s1.first_loss` | `1.1354` | report | `reports/2026-12-24-sft-d26m-1b-100k.md` | `2690f75b7e7b` |
+| `sft.s1.mean_loss` | `0.9579` | report | `reports/2026-12-24-sft-d26m-1b-100k.md` | `2690f75b7e7b` |
+| `sft.s1.ppl` | `2.71` | report | `reports/2026-12-24-sft-d26m-1b-100k.md` | `2690f75b7e7b` |
+| `sft.s1.reduction` | `19.9` | report | `reports/2026-12-24-sft-d26m-1b-100k.md` | `2690f75b7e7b` |
+| `sft.s1.val_bpb` | `0.418362` | report | `reports/2026-12-24-sft-d26m-1b-100k.md` | `2690f75b7e7b` |
+| `sft.s1.wall_s` | `1700.7` | report | `reports/2026-12-24-sft-d26m-1b-100k.md` | `2690f75b7e7b` |
+| `sft.s2.delta_forget` | `+0.011021` | report | `reports/2026-12-24-sft-d26m-2b-100k.md` | `e0f762de1dba` |
+| `sft.s2.dev` | `0.9120` | report | `reports/2026-12-24-sft-d26m-2b-100k.md` | `e0f762de1dba` |
+| `sft.s2.final_loss` | `0.8968` | report | `reports/2026-12-24-sft-d26m-2b-100k.md` | `e0f762de1dba` |
+| `sft.s2.first_loss` | `1.0869` | report | `reports/2026-12-24-sft-d26m-2b-100k.md` | `e0f762de1dba` |
+| `sft.s2.mean_loss` | `0.8966` | report | `reports/2026-12-24-sft-d26m-2b-100k.md` | `e0f762de1dba` |
+| `sft.s2.ppl` | `2.58` | report | `reports/2026-12-24-sft-d26m-2b-100k.md` | `e0f762de1dba` |
+| `sft.s2.reduction` | `24.0` | report | `reports/2026-12-24-sft-d26m-2b-100k.md` | `e0f762de1dba` |
+| `sft.s2.val_bpb` | `0.397011` | report | `reports/2026-12-24-sft-d26m-2b-100k.md` | `e0f762de1dba` |
+| `sft.s2.wall_s` | `1700.0` | report | `reports/2026-12-24-sft-d26m-2b-100k.md` | `e0f762de1dba` |
+
+### Experiment numbers — 46 rows
 
 #### Chapter 1 — 5 rows
 
@@ -553,6 +657,35 @@ The generated tables follow.
 | `fig_26_1.id.651` | `651` | experiment | `facts/experiments/E5.md` | `—` |
 | `fig_26_1.id.714` | `714` | experiment | `facts/experiments/E5.md` | `—` |
 
+#### Chapter 27 — 10 rows
+
+| Key | Value | Kind | Source | sha256 |
+|---|---|---|---|---|
+| `sft.data.dev_pairs` | `1,000` | experiment | `facts/experiments/E7.md` | `—` |
+| `sft.data.heldout_dropped` | `188` | experiment | `facts/experiments/E7.md` | `—` |
+| `sft.data.heldout_pairs` | `4,812` | experiment | `facts/experiments/E7.md` | `—` |
+| `sft.data.heldout_scored` | `981,825` | experiment | `facts/experiments/E7.md` | `—` |
+| `sft.data.pairs100k` | `100,000` | experiment | `facts/experiments/E7.md` | `—` |
+| `sft.data.pairs20k` | `20,000` | experiment | `facts/experiments/E7.md` | `—` |
+| `sft.data.scored100k` | `20,447,738` | experiment | `facts/experiments/E7.md` | `—` |
+| `sft.data.scored20k` | `4,078,192` | experiment | `facts/experiments/E7.md` | `—` |
+| `sft.template.sha256` | `82d82d55ca28651409a480ce5275ea16ec596fb1dc01a9a7fd06585a2b159ae9` | experiment | `facts/experiments/E7.md` | `—` |
+| `sft.template.version` | `1` | experiment | `facts/experiments/E7.md` | `—` |
+
+#### Chapter 28 — 3 rows
+
+| Key | Value | Kind | Source | sha256 |
+|---|---|---|---|---|
+| `sft.mask.prompt` | `16` | experiment | `facts/experiments/E7.md` | `—` |
+| `sft.mask.response` | `5` | experiment | `facts/experiments/E7.md` | `—` |
+| `sft.mask.total` | `21` | experiment | `facts/experiments/E7.md` | `—` |
+
+#### Chapter 31 — 1 rows
+
+| Key | Value | Kind | Source | sha256 |
+|---|---|---|---|---|
+| `sft.checklist.pass_rows` | `12/12` | experiment | `facts/experiments/E7.md` | `—` |
+
 ### Literature numbers — 6 rows
 
 #### Chapter 20 — 1 rows
@@ -571,7 +704,7 @@ The generated tables follow.
 | `lit.smoltalk.rows` | `484,570` | literature | `HuggingFaceTB/smol-smoltalk dataset card (arXiv:2502.02737): train 460,341 + test 24,229` | `—` |
 | `lit.smoltalk.train` | `460,341` | literature | `HuggingFaceTB/smol-smoltalk dataset card, train split` | `—` |
 
-### Hand calculations — 478 rows
+### Hand calculations — 493 rows
 
 #### Chapter 0 — 2 rows
 
@@ -847,16 +980,22 @@ The generated tables follow.
 | `share.d26m.emb` | `4.0` | handcalc | `facts/handcalc.toml` | `—` |
 | `share.d26m.mlp` | `63.6` | handcalc | `facts/handcalc.toml` | `—` |
 
-#### Chapter 20 — 14 rows
+#### Chapter 20 — 22 rows
 
 | Key | Value | Kind | Source | sha256 |
 |---|---|---|---|---|
 | `bpb.delta_d_c` | `0.003561` | handcalc | `facts/handcalc.toml` | `—` |
 | `bpb.delta_d_c_pct` | `0.8` | handcalc | `facts/handcalc.toml` | `—` |
+| `bpb.gap_c_d26m_1b` | `0.027292` | handcalc | `facts/handcalc.toml` | `—` |
+| `bpb.gap_c_d26m_2b` | `0.050440` | handcalc | `facts/handcalc.toml` | `—` |
 | `bpb.ratio_d_c` | `1.008` | handcalc | `facts/handcalc.toml` | `—` |
+| `compute.d26m_1b_over_c11m` | `2.28` | handcalc | `facts/handcalc.toml` | `—` |
+| `compute.d26m_2b_over_c11m` | `4.55` | handcalc | `facts/handcalc.toml` | `—` |
 | `compute.d26m_over_c11m` | `1.14` | handcalc | `facts/handcalc.toml` | `—` |
 | `compute.f.a260k_pflops` | `10.2` | handcalc | `facts/handcalc.toml` | `—` |
 | `compute.f.c11m_pflops` | `68.4` | handcalc | `facts/handcalc.toml` | `—` |
+| `compute.f.d26m_1b_pflops` | `155.7` | handcalc | `facts/handcalc.toml` | `—` |
+| `compute.f.d26m_2b_pflops` | `311.4` | handcalc | `facts/handcalc.toml` | `—` |
 | `compute.f.d26m_pflops` | `77.8` | handcalc | `facts/handcalc.toml` | `—` |
 | `compute.params.d26m_over_c11m` | `2.28` | handcalc | `facts/handcalc.toml` | `—` |
 | `compute.tpp.c11m_over_d26m` | `4.55` | handcalc | `facts/handcalc.toml` | `—` |
@@ -864,6 +1003,8 @@ The generated tables follow.
 | `tpp.b1m` | `716.8` | handcalc | `facts/handcalc.toml` | `—` |
 | `tpp.c11m` | `87.6` | handcalc | `facts/handcalc.toml` | `—` |
 | `tpp.d26m` | `19.25` | handcalc | `facts/handcalc.toml` | `—` |
+| `tpp.d26m_1b` | `38.50` | handcalc | `facts/handcalc.toml` | `—` |
+| `tpp.d26m_2b` | `76.99` | handcalc | `facts/handcalc.toml` | `—` |
 | `tpp.rule` | `20` | handcalc | `facts/handcalc.toml` | `—` |
 
 #### Chapter 21 — 3 rows
@@ -1001,10 +1142,10 @@ The generated tables follow.
 
 | Key | Value | Kind | Source | sha256 |
 |---|---|---|---|---|
-| `eval.checklist.format` | `20` | handcalc | `facts/handcalc.toml` | `—` |
-| `eval.checklist.instruction` | `20` | handcalc | `facts/handcalc.toml` | `—` |
-| `eval.checklist.prompts` | `50` | handcalc | `facts/handcalc.toml` | `—` |
-| `eval.checklist.refusal` | `10` | handcalc | `facts/handcalc.toml` | `—` |
+| `eval.checklist.format` | `4` | handcalc | `facts/handcalc.toml` | `—` |
+| `eval.checklist.instruction` | `4` | handcalc | `facts/handcalc.toml` | `—` |
+| `eval.checklist.off_distribution` | `4` | handcalc | `facts/handcalc.toml` | `—` |
+| `eval.checklist.prompts` | `12` | handcalc | `facts/handcalc.toml` | `—` |
 
 #### Chapter 32 — 26 rows
 
@@ -1205,6 +1346,18 @@ The generated tables follow.
 |---|---|---|---|---|
 | `fm.e4.drop` | `6.2664` | handcalc | `facts/handcalc.toml` | `—` |
 | `fm.e4.rise` | `1.7293` | handcalc | `facts/handcalc.toml` | `—` |
+
+#### Chapter 38 — 7 rows
+
+| Key | Value | Kind | Source | sha256 |
+|---|---|---|---|---|
+| `sft.bar.target` | `0.997513` | handcalc | `facts/handcalc.toml` | `—` |
+| `sft.decomp.d1_gain` | `0.0115` | handcalc | `facts/handcalc.toml` | `—` |
+| `sft.decomp.format_gain` | `0.1057` | handcalc | `facts/handcalc.toml` | `—` |
+| `sft.decomp.format_share_pct` | `8.5` | handcalc | `facts/handcalc.toml` | `—` |
+| `sft.decomp.r0_gap` | `0.0662` | handcalc | `facts/handcalc.toml` | `—` |
+| `sft.decomp.story_gain` | `0.0774` | handcalc | `facts/handcalc.toml` | `—` |
+| `sft.s2.own_reduction` | `15.3` | handcalc | `facts/handcalc.toml` | `—` |
 
 <!-- END GENERATED: provenance -->
 

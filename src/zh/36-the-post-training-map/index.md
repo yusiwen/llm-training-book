@@ -10,7 +10,7 @@ evidence: — (literature)
 
 第 5 章和第 25 章说过：基础模型之所以不会聊天，是因为它的损失里没有一项要求听话。第 26 到 35 章随后一件一件地添工具：对话模板、标签掩码、指令对、偏好对、奖励模型、PPO、DPO、GRPO。把这些工具排成一个顺序的总图长什么样：每一层需要什么输入，它的目标往损失里加了什么，它能修什么、永远修不了什么，代价又是什么？
 
-这是第七部分的总结章，**未在这里跑过**。TinyLLM 里没有后训练代码：第一到第二阶段的合同只增加一个监督微调模块。下面的每个数字都是前面某一章已经挣到的：实验 E6 的掩码损失玩具（第 28 章），以及第 32 到 35 章的手算，这里再引一次，只是为了让地图带上价签。本章没有新的测量。三层各自的文献来源是：Ouyang 等（2022）的"监督微调 → 奖励模型 → PPO"流水线，Zhou 等（2023）用小规模精选数据做监督微调，Christiano 等（2017）与 Stiennon 等（2020）的偏好优化，Rafailov 等（2023）的 DPO，以及 Shao 等（2024）与 DeepSeek-R1（2025）的 GRPO 和可验证奖励；只按作者与年份引用，不从其中引数字。
+这是第七部分的总结章——**第一层建好了，其余未在这里跑过**。TinyLLM 的后训练代码只有监督微调：合同承诺的模块存在，而且跑过（第 29 章）；没有偏好对、奖励模型、PPO、DPO 或 GRPO 的代码。下面每个非 SFT 数字都是前面某一章已经挣到的：实验 E6 的掩码损失玩具（第 28 章），以及第 32 到 35 章的手算，这里再引一次，只是为了让地图带上价签。本章没有新的测量。三层各自的文献来源是：Ouyang 等（2022）的"监督微调 → 奖励模型 → PPO"流水线，Zhou 等（2023）用小规模精选数据做监督微调，Christiano 等（2017）与 Stiennon 等（2020）的偏好优化，Rafailov 等（2023）的 DPO，以及 Shao 等（2024）与 DeepSeek-R1（2025）的 GRPO 和可验证奖励；只按作者与年份引用，不从其中引数字。
 
 ## 先建立直觉
 
@@ -54,9 +54,9 @@ $$ L_{\text{post}}(\theta) = \underset{\text{第 4、28 章：同一个损失，
 
 ## 在 TinyLLM 里看哪里
 
-把地图对着仓库读一遍。`tinyllm/` 里有八个模块加一个 `__init__.py`：`config`、`data`、`evaluate`、`lr`、`model`、`sample`、`tokenizer`、`train`。`tinyllm/model.py` 里的 `cross_entropy` 是唯一的损失，它拿词表上的对数几率对词元标签；里面没有地方放一个标量分数，也没有地方放相对旧策略的比值。在 `tinyllm/`、`configs/`、`tests/` 里搜 `reward`、`preference`、`checker`、`verifier`、`sft`、`ppo`、`dpo`、`grpo`，什么也搜不到。有两样东西只是后来各层的邻居，不是后训练：`Llama.generate` 能采样一段续写，组采样器可以换几个随机种子调它若干次；`tinyllm/data.py` 里的 `verify_manifest` 校验数据文件的 sha256 摘要，校验的不是答案。地图上只有两块在本地有实物：第 26 章的模板实验 E5 和第 28 章的掩码算术 E6，两块都在数据这一侧。
+把地图对着仓库读一遍。`tinyllm/` 里有九个模块加一个 `__init__.py`：`config`、`data`、`evaluate`、`lr`、`model`、`sample`、`sft`、`tokenizer`、`train`。`tinyllm/model.py` 里的 `cross_entropy` 是唯一的损失——SFT 训练器也是带掩码地用它——它拿词表上的对数几率对词元标签；里面没有地方放一个标量分数，也没有地方放相对旧策略的比值。在 `tinyllm/`、`configs/`、`tests/` 里搜 `reward`、`preference`、`checker`、`verifier`、`ppo`、`dpo`、`grpo`，什么也搜不到；搜 `sft` 会返回 `tinyllm/sft.py`、`scripts/build_sft_data.py`、四份 SFT 配置、清单配置和两个测试文件。有两样东西只是后来各层的邻居：`Llama.generate` 能采样一段续写，组采样器可以换几个随机种子调它若干次；`tinyllm/data.py` 里的 `verify_manifest` 校验数据文件的 sha256 摘要，校验的不是答案。地图上在本地有实物的块是：第 26 章的模板实验 E5、第 28 章的掩码算术 E6，以及第 29 章的 SFT 运行；最后一块带着第一层的数字。
 
-合同对顺序的意见是一样的。`TinyLLM-plan` 的 PLAN §6，也就是第一到第二阶段的合同，增加 `tinyllm/sft.py`、`scripts/build_sft_data.py`、`configs/sft-c11m.yaml`，外加测试与报告，不需要改第一阶段代码的任何一行，并把测试切分最后 {{num:splits.reserved.stories}} 个故事留给第二阶段评估。没有任何一行提到偏好对、奖励模型、检查器或 rollout。一句话概括这张地图：今天只有第一层有排期。它的数据来源在第 27 章已经选过：LIMA 的 {{num:lit.lima.examples}} 条人工精选对（Zhou 等，2023）作为"少到什么程度算够"的锚点，HuggingFaceTB/smoltalk 的 {{num:lit.smoltalk.rows}} 行合成数据作为老师生成的那条路。后者就是最朴素的蒸馏：更强模型写出来的输出，存成监督微调的数据对。
+合同对顺序的意见是一样的。`TinyLLM-plan` 的 PLAN §6，也就是第一到第二阶段的合同，增加了 `tinyllm/sft.py`、`scripts/build_sft_data.py`、`configs/sft-c11m.yaml`，外加测试与报告，不需要改第一阶段代码的任何一行，并把测试切分最后 {{num:splits.reserved.stories}} 个故事留给第二阶段评估；PLAN §14 后来把同一层扩到 D-26M，仍然没有任何一行提到偏好对、奖励模型、检查器或 rollout。一句话概括这张地图：只有第一层有排期。实际上它的对来自语料本身（第 27 章，大变体 {{num:sft.data.pairs100k}} 对），不是 LIMA 的 {{num:lit.lima.examples}} 条精选对或 smol-smoltalk 的 {{num:lit.smoltalk.rows}} 行合成数据；那两者仍然是“精选集或教师生成集会长什么样”的锚点，后者就是最朴素的蒸馏。
 
 ## 动手环节
 
@@ -77,10 +77,10 @@ python3 -c "import math; L=math.log(2); t=[L,L,2*L,3*L,4*L]; a=sum(t)/5; r=sum(t
 
 ```
 ls tinyllm/*.py
-grep -rnEi '\b(reward|preference|checker|verifier|sft|ppo|dpo|grpo)\b' tinyllm/ configs/ tests/ --include='*.py' --include='*.yaml' | wc -l
+grep -rnEi '\b(reward|preference|checker|verifier|ppo|dpo|grpo)\b' tinyllm/ configs/ tests/ --include='*.py' --include='*.yaml' | wc -l
 ```
 
-它打印九个文件名，然后是 `0`。没有 `sft.py`，没有 `reward.py`，没有 `checker.py`。练习是凭记忆在一页纸上画这张地图：三行、四列（需要、目标、极限、代价），然后把每一格对着各章核一遍。问一问：哪一层往 $\mathcal{L}_{\text{post}}$ 里加了项，哪一层只动 $x$、$y$ 和掩码；蒸馏从哪里进来（第一层，永远不是新的一层）；检查器属于哪一层，"是程序不是模型"这句话为什么正好是第 33 章和第 35 章的分界。如果你能讲清为什么每一层都是下一层的前提，第七部分就装在一页纸上了。
+它打印十个文件名——九个模块（含 `sft.py`）加 `__init__.py`——然后是 grep 的 `0`，因为这条 grep 已经不再找 `sft`：那个模块就是第一层唯一的实物。练习是凭记忆在一页纸上画这张地图：三行、四列（需要、目标、极限、代价），然后把每一格对着各章核一遍。问一问：哪一层往 $\mathcal{L}_{\text{post}}$ 里加了项，哪一层只动 $x$、$y$ 和掩码；蒸馏从哪里进来（第一层，永远不是新的一层）；检查器属于哪一层，"是程序不是模型"这句话为什么正好是第 33 章和第 35 章的分界。如果你能讲清为什么每一层都是下一层的前提，第七部分就装在一页纸上了。
 
 ## 常见误解
 
@@ -94,7 +94,7 @@ grep -rnEi '\b(reward|preference|checker|verifier|sft|ppo|dpo|grpo)\b' tinyllm/ 
 2. 对 E6 的玩具，给出两个均值和它们的比：{{num:e6.all.nats}}、{{num:e6.resp.nats}}、{{num:e6.ratio}}。为什么监督微调的损失不能和第 6 章的预训练损失直接比？
 3. 哪一层能修格式，哪一层修品味，哪一层修真值？没有哪一层能单独修什么？蒸馏插在地图的哪个位置？
 4. PPO、DPO、配检查器的 GRPO 各保留几份 C-11M 的 fp32 拷贝（{{num:ppo.four.mib}} MiB，后两者 {{num:dpo.two.mib}} MiB）？检查器还额外要什么，为什么说它"是程序不是模型"？
-5. 在 `tinyllm/`、`configs/`、`tests/` 里搜会返回什么？第一到第二阶段的合同加了什么？地图上今天有排期的是哪一层？
+5. 在 `tinyllm/`、`configs/`、`tests/` 里搜会返回什么？第一到第二阶段的合同加了什么？地图上哪一层有排期、哪一层有报告？
 
 ## 本章用到的证据
 
@@ -111,5 +111,6 @@ grep -rnEi '\b(reward|preference|checker|verifier|sft|ppo|dpo|grpo)\b' tinyllm/ 
 | 奖励模型的头 | {{num:rm.head.params}} 个参数，占 C-11M 的 {{num:rm.head.share}}% | 第 32 章 |
 | 监督微调数据锚点 | {{num:lit.lima.examples}} 条精选（LIMA）；{{num:lit.smoltalk.rows}} 行合成 | Zhou 等（2023）；HuggingFaceTB/smoltalk 数据卡 |
 | 留给第二阶段的故事 | {{num:splits.reserved.stories}} | `reports/2026-03-21-splits.md` |
-| TinyLLM 里的后训练代码 | 没有——合同只增加监督微调 | `tinyllm/`、`configs/`、`tests/`；`TinyLLM-plan` PLAN §6 |
+| TinyLLM 里的后训练代码 | 只有监督微调（`tinyllm/sft.py`、`scripts/build_sft_data.py`、`sft-*.yaml`）；没有偏好/RL 代码 | `tinyllm/`、`configs/`、`tests/`；`TinyLLM-plan` PLAN §6、§14 |
+| 第一层实测结果（held-out 对损失，基座 → S2） | {{num:sft.base.heldout}} → {{num:sft.s2.heldout}} | `reports/2026-12-24-sft-bins.md`；第 29 章 |
 | 文献 | Ouyang 等（2022）；Zhou 等（2023）；Christiano 等（2017）；Stiennon 等（2020）；Rafailov 等（2023）；Shao 等（2024）；DeepSeek-R1（2025） | 正文引用；未引用其中数字 |

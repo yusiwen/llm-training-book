@@ -23,14 +23,17 @@ and are not comparable byte-for-byte. The 2026-03-21 report fixes the numbers:
 | split | rows | stories | bytes | tok512 tokens | tokens/byte |
 |---|---|---|---|---|---|
 | test | 0–4,999 | {{num:splits.test.stories}} | {{num:splits.test.bytes}} | {{num:splits.test.tokens}} | {{num:splits.test.tpb}} |
-| reserved | 5,000–9,999 | {{num:splits.reserved.stories}} | never materialised | — | — |
+| reserved | 5,000–9,999 | {{num:splits.reserved.stories}} | not written by Phase 1; Phase 2 held-out pairs | — | — |
 | val | 10,000–19,999 | {{num:splits.val.stories}} | {{num:splits.val.bytes}} | {{num:splits.val.tokens}} | {{num:splits.val.tpb}} |
 | train | 20,000–2,732,633 | {{num:splits.train.stories}} | {{num:splits.train.bytes}} | {{num:splits.train.tokens}} | {{num:splits.train.tpb}} |
 
 Three things are worth reading out of that table. First, the row splits add up: {{num:splits.test.stories}}
 plus {{num:splits.reserved.stories}} plus {{num:splits.val.stories}} plus {{num:splits.train.stories}} is
-the {{num:splits.total.rows}} total rows, and the "reserved" block is *counted and skipped* — it exists so
-that a later phase can have a split nobody has touched (chapter 13). Second, the sizes are stated in
+the {{num:splits.total.rows}} total rows, and the "reserved" block is *counted and skipped* by Phase 1
+— it exists so that a later phase can have a split nobody has touched (chapter 13). Phase 2 later
+read it for the first time, into the held-out pair file only: {{num:sft.data.heldout_pairs}} pairs from
+the {{num:splits.reserved.stories}} rows ({{num:sft.data.heldout_dropped}} rows do not fit the
+512-token window and are dropped; chapter 27). Second, the sizes are stated in
 stories, bytes and tokens at once, because the same split plays two roles: a **training** reservoir
 (the 2.7 million train stories) and a **ruler** (the {{num:splits.val.stories}} validation stories —
 {{num:splits.val.bytes}} bytes — that every bpb in era B is divided by). Third, the three `tokens/byte`
@@ -132,6 +135,15 @@ the split sizes while train is `total_rows - 20000`. The same file checks that t
 `karpathy/tinystories-gpt4-clean` and that the manifest carries a 64-character sha256 and a
 revision — a manifest without provenance fails the test just as a bad range does.
 
+Phase 2 appends one more top-level block to the same schema-1 manifest: `sft`. It records the
+template version ({{num:sft.template.version}}) and its sha256, the builder's sha256, and the
+hashes, sizes and row ranges of the pair files — the first build of {{num:sft.data.pairs20k}} pairs
+(`sft_train.jsonl`, {{num:sft.data.scored20k}} scored tokens), the `variants["100k"]` build of
+{{num:sft.data.pairs100k}} pairs ({{num:sft.data.scored100k}} scored tokens), {{num:sft.data.dev_pairs}}
+dev pairs carved from the training rows, and the {{num:sft.data.heldout_pairs}} held-out pairs
+({{num:sft.data.heldout_scored}} scored tokens) drawn from the reserved rows. `tests/test_sft_data.py`
+asserts those hashes and the row ranges, the way `tests/test_dataset.py` asserts the split rules.
+
 The manifest's `tokenizers` block is where the tokens/byte numbers come from: for each tokenizer
 (`tok512` here) it records the vocabulary size, whether byte fallback is on, the special pieces, and
 per-split token counts and ratios, plus a 1,000-story check with its `<unk>` count and roundtrip
@@ -207,4 +219,7 @@ conversion factor for reading loss and bpb off each other — not as a leaderboa
 | memorisation probe: samples and run lengths | {{num:notes.probe.samples}} samples, {{num:notes.probe.min_run}}–{{num:notes.probe.max_run}} tokens | `docs/data-notes.md` |
 | era A validation ruler | {{num:era_a.val.tokens}} tokens, {{num:era_a.tok512.tokens_per_byte}} tokens/byte | `docs/data-notes.md` |
 | manifest fields and tests | `row_splits`, `reserved_rows_skipped`, `test_manifest_schema_and_split_rules` | `data/manifest.json`; `tests/test_dataset.py` |
+| Phase 2 pair files (train 20k / 100k pairs; dev / held-out pairs) | {{num:sft.data.pairs20k}} / {{num:sft.data.pairs100k}}; {{num:sft.data.dev_pairs}} / {{num:sft.data.heldout_pairs}} | `experiments/E7_sft_contract.py`; `data/manifest.json` `sft` block |
+| Phase 2 scored tokens (20k / 100k builds; held-out) | {{num:sft.data.scored20k}} / {{num:sft.data.scored100k}}; {{num:sft.data.heldout_scored}} | same |
+| reserved rows dropped for the 512-token window | {{num:sft.data.heldout_dropped}} | same |
 | parquet size | 673 MB | `reports/2026-03-21-splits.md` |

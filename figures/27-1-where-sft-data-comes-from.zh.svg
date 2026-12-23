@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="SFT 数据从哪里来：原始来源、过滤、指令-回答对；三个来源及其规模与许可——LIMA 1,000 条人工精选、smol-smoltalk 484,570 行合成数据（apache-2.0）、TinyLLM 保留的 5,000 行（为第二阶段评估留出，CDLA-Sharing-1.0，未跑）">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="SFT 数据从哪里来：原始来源、过滤、指令-回答对；三个来源及其规模与许可——LIMA 1,000 条人工精选、smol-smoltalk 484,570 行合成数据（apache-2.0）、TinyLLM 从 5,000 行保留行得到的 4,812 对 held-out（CDLA-Sharing-1.0）">
 <text x="24" y="28" fill="currentColor" font-size="12" opacity="0.85">SFT 数据从哪里来</text>
-<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">三个来源、三个规模、三个许可——其中一个没有在这里跑过</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">三个来源、三个规模、三个许可——TinyLLM 那份 held-out 集是从保留行渲染出来的</text>
 <rect x="24" y="66" width="200" height="36" rx="4" fill="currentColor" opacity="0.08"/>
 <text x="124" y="89" fill="currentColor" font-size="12" text-anchor="middle">原始来源</text>
 <path d="M230 84 H274" fill="none" stroke="currentColor" stroke-width="1.2"/>
@@ -29,14 +29,14 @@
 <text x="278" y="278" fill="currentColor" font-size="12">apache</text>
 <rect x="504" y="132" width="232" height="176" rx="6" fill="currentColor" opacity="0.06"/>
 <rect x="504" y="132" width="232" height="176" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
-<text x="518" y="158" fill="currentColor" font-size="12" opacity="0.9">TinyLLM——保留的行</text>
-<text x="518" y="196" fill="currentColor" font-size="14">5,000</text>
-<text x="518" y="218" fill="currentColor" font-size="11" opacity="0.75">行，为第二阶段评估留出</text>
+<text x="518" y="158" fill="currentColor" font-size="12" opacity="0.9">TinyLLM——从自己的语料派生</text>
+<text x="518" y="196" fill="currentColor" font-size="14">4,812</text>
+<text x="518" y="218" fill="currentColor" font-size="11" opacity="0.75">对 held-out，来自 5,000 行保留行</text>
 <path d="M518 232 H722" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.4"/>
 <text x="518" y="256" fill="currentColor" font-size="11" opacity="0.75">许可</text>
 <text x="518" y="278" fill="currentColor" font-size="12">CDLA-Sharing-1.0（语料）</text>
 <text x="24" y="332" fill="currentColor" font-size="11" opacity="0.75">规模不可直接比较：1,000 条精选与 484,570 行合成是两个设计点，不是排名</text>
-<text x="24" y="352" fill="currentColor" font-size="11" opacity="0.75">本书把 TinyLLM 第二阶段写成计划而非实测——本图里没有任何东西是在这里训练出来的</text>
+<text x="24" y="352" fill="currentColor" font-size="11" opacity="0.75">TinyLLM 的对由语料经模板派生；held-out 对只来自保留行，清单提示是手写的</text>
 <text x="24" y="372" fill="currentColor" font-size="11" opacity="0.7">来源：LIMA（Zhou 等）；smol-smoltalk 数据集卡片（HuggingFaceTB）；TinyLLM README 路线图；许可版本见正文</text>
 <text x="24" y="404" fill="currentColor" font-size="11" opacity="0.7">许可是表格里的一列，不是脚注：它决定这批对能不能随模型一起发布</text>
 </svg>

@@ -4,6 +4,12 @@ All notable changes to this book. Dates are the edition's own commit dates.
 
 ## Unreleased
 
+- **Phase 2 measured** — TinyLLM's SFT layer is built and run (v0.2.0–v0.3.0): two new
+  experiments (E7, E8), a new figure 38-2 (57 → 58 bilingual pairs), 108 new recorded numbers
+  (272 → 380) and 17 new hand calculations (476 → 493). Chapters 20, 27, 28, 29, 31 and 38
+  carry the result; 27, 29, 31 and 38 move to `kind: measured`, so no chapter is `route`
+  anymore, the guard moves to a 12-item checklist (`off_distribution`, not refusal), and
+  Appendix G, the preface and the README are updated to match.
 - **Preface** (`src/{en,zh}/preface/`) — why the book exists, what is measured and what
   is not, the book's own contract (a printed number = record ∧ dated report ∧ gate), the
   companion TinyLLM project, and the reading lab.

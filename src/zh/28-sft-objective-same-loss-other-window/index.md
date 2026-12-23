@@ -48,7 +48,7 @@ $$ \mathcal{L}\_{\text{SFT}}(\theta) = \frac{\sum\_{(x,t) \in D\_{\text{SFT}}} m
 
 ## 在 TinyLLM 里看哪里
 
-第二阶段微调要用的零件都在：带掩码的损失（`cross_entropy`、`ignore_index=-1`）、钉住它的测试（`test_masked_labels_ignore_index`）、`train.py` 的 `--init-from` / `init_from_checkpoint()`（从 `runs/archive/c11m-v0.1.pt` 起步、带配置与分词器核对，第 27 章），以及固定格式的模板渲染（第 26 章）。不在的是 SFT 数据加载器：仓库里还没有指令对，所以今天的“SFT”就是这些接口加上 E6 的算术，以及一份会说明哪个目标产生了哪个数的报告。
+这个目标需要的带掩码损失是 `tinyllm/model.py` 的 `cross_entropy(..., ignore_index=-1)`，由 `test_masked_labels_ignore_index` 钉住；把一对变成这份损失的加载器是 `tinyllm/sft.py`：`turn_ids` 在 `Assistant:` 角色片之后切开渲染好的轮——提示一侧——而 `make_example` 填一个 512 槽的 `(x, labels)`，每个提示位置都是 `-1`（包括最后一个提示位置，它错位后的目标是一个提示词元），回答结尾是 EOS，padding 也是 `-1`。在第 26 章的对话上这个切分是 {{num:sft.mask.prompt}} 个提示 id、{{num:sft.mask.response}} 个回答 id，总共 {{num:sft.mask.total}} 个（E7）；`tests/test_sft_data.py` 与 `tests/test_sft_mask.py` 钉住这条边界，并把手算掩码的交叉熵与它对齐。初始入口是 `--init-from` / `init_from_checkpoint()`（第 27 章），用这个加载器产出数字的微调是第 29 章的运行。
 
 现有代码里有两个细节，在写那个加载器之前要知道。错位意味着**第一个**被计分目标是回答的第一个词元、由最后一个提示词元预测：若提示结束于下标 $k$，回答从 $k+1$ 开始，那么 $k$ 处那次预测的标签是提示的末词元。掩码也必须把它设成 -1（否则会多计一个提示词元）。而 padding 用的是同一个 -1 约定：在这一损失里批次 padding 与提示掩码是同一个机制，这很方便，也是个陷阱：整行全 -1 的窗口会给出零个目标，而没有有效目标的 `F.cross_entropy` 是 NaN。E6 的五目标玩具两类都有，所以能手算核对。
 
@@ -93,3 +93,5 @@ python3 experiments/E6_mask_loss.py
 | 代码里的掩码 | `cross_entropy(..., ignore_index=-1)` | `tinyllm/model.py` |
 | 被测试钉住 | `test_masked_labels_ignore_index` | `tests/test_model.py` |
 | 第二阶段入口 | `--init-from`、`init_from_checkpoint()` | `tinyllm/train.py` |
+| SFT 加载器 | `turn_ids`、`make_example`、`SFTDataset` | `tinyllm/sft.py`；`tests/test_sft_data.py`；`tests/test_sft_mask.py` |
+| 一对上的掩码边界（提示 / 回答 / 合计 id） | {{num:sft.mask.prompt}} / {{num:sft.mask.response}} / {{num:sft.mask.total}} | `experiments/E7_sft_contract.py` |

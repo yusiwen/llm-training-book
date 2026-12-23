@@ -37,7 +37,7 @@ bash scripts/verify.sh       # the whole gate: self-test, facts, both builds
 
 `scripts/md.sh` uses `mdbook` when it is on PATH and otherwise `nix develop` with the
 pinned flake, so a laptop and CI take the same path. The scripts need only Python's
-standard library; the book's own experiments (E1–E6) additionally need the sibling TinyLLM
+standard library; the book's own experiments (E1–E8) additionally need the sibling TinyLLM
 package.
 
 CI (`.github/workflows/pages.yml`) runs the same `scripts/verify.sh` and publishes the
@@ -63,11 +63,12 @@ There are five ways in. Pick the one that matches the hour you have.
    for obeying.
 5. **"I want the reference tables"** — Appendix B (formula sheet and hand-calculation
    pages), Appendix C (every lab command), Appendix D (the provenance of every number),
-   Appendix G (the ROUTE ledger: what would make each unrun chapter measured).
+   Appendix G (the ROUTE ledger: what made four R chapters measured, and what the rest still need).
 
 Each chapter carries a **kind** badge — M, D or R (table below). A reader who wants only
-claims the repository has actually measured can read the M chapters and treat D and R as
-pointers; every R chapter is ledgered in Appendix G with the evidence it would need.
+claims the repository has actually measured can read the M chapters and treat D as a
+pointer; no chapter carries R in this edition, and Appendix G still ledgers the nine R
+chapters with what each needed to become a measurement.
 
 ## What is in here
 
@@ -76,7 +77,7 @@ pointers; every R chapter is ledgered in Appendix G with the evidence it would n
 | `src/en/`, `src/zh/` | the two editions; `preface/`, one directory per chapter (`NN-slug/index.md`) and per appendix (`appendix/x-slug/index.md`) |
 | `figures/` | the SVG set — masters, bilingual labels, and the rendered `.en.svg` / `.zh.svg` pairs |
 | `facts/` | `numbers.toml` (every printed number and its report), `handcalc.toml`, `pending.toml`, `experiments/` |
-| `experiments/` | the six book experiments (E1–E6), which import the sibling TinyLLM package |
+| `experiments/` | the eight book experiments (E1–E8); E5 and E7 import the sibling TinyLLM package, E8 is standard-library only |
 | `standards/glossary.toml` | the glossary; Appendix A and the Chinese figure labels come from it |
 | `scripts/` | `build.sh`, `verify.sh`, `gate.py` (G1–G8), number expansion, figure rendering, the Appendix D and Appendix H generators |
 | `AUTHORING.md`, `REVIEW.md` | the writing contract and the six human review checks |
@@ -96,14 +97,12 @@ front block, and `scripts/gate.py` checks it against the numbers the chapter pri
 | III Data is the other half | 12–15 | D · D · D · D |
 | IV Inside the model | 16–19 | D · D · D · D |
 | V Same model, different sizes and devices | 20–24 | M · D · M · D · M |
-| VI Post-training I: SFT | 25–31 | D · D · D · D · D · D · D |
-| VII Post-training II: preference and RL | 32–38 | D · D · D · D · D · D · R |
+| VI Post-training I: SFT | 25–31 | D · D · M · D · M · D · M |
+| VII Post-training II: preference and RL | 32–38 | D · D · D · D · D · D · M |
 
 A preface, 39 chapters in the eight parts listed above, 8 appendices (A glossary · B
 formula sheet · C command index · D provenance · E misreadings · F data and licence · G
-route ledger · H index of figures). Chapter 38 is the only chapter that declares `kind: route`, and its figure is
-stamped **NOT RUN**: TinyLLM's Phase 2 contract exists in its plan, the run does not exist
-yet. Appendix G records, chapter by chapter, what that run would have to produce.
+route ledger · H index of figures). No chapter declares `kind: route` in this edition: TinyLLM's Phase 2 SFT layer (v0.2.0–v0.3.0) is built and measured, so chapters 27, 29, 31 and 38 are `measured`. Appendix G still records, chapter by chapter, what the remaining demo chapters would need to become measurements.
 
 ## Licence
 

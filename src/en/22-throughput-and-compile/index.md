@@ -1,7 +1,7 @@
 <!--
 status: draft
 kind: measured
-evidence: reports/2026-05-24-compile.md; reports/2025-07-15-throughput-2080ti.md; tinyllm/train.py
+evidence: reports/2026-05-24-compile.md; reports/2025-07-15-throughput-2080ti.md; reports/2026-12-24-d26m-1b.md; reports/2026-12-24-d26m-2b.md; tinyllm/train.py
 -->
 
 # 22 · Throughput and compile
@@ -128,6 +128,12 @@ the difference of the two step times ({{num:compile.a260k.eager_ms}} −
 which is why the report's advice is not "use compile" but "use compile for longer runs and big
 configs".
 
+Two full-length D-26M runs later confirmed the steady rate over whole schedules, not only a
+200-step bench: 1B tokens ({{num:d26m_1b.steps}} steps) averaged {{num:d26m_1b.tok_s}} tok/s in
+{{num:d26m_1b.wall_s}} s, and 2B tokens ({{num:d26m_2b.steps}} steps) averaged {{num:d26m_2b.tok_s}}
+tok/s in {{num:d26m_2b.wall_s}} s — both `--compile`, with the warm-up and the validation inside
+the same wall clock (`reports/2026-12-24-d26m-1b.md`, `reports/2026-12-24-d26m-2b.md`).
+
 ## Where to look in TinyLLM
 
 `tinyllm/train.py` keeps the switch deliberately tiny:
@@ -248,3 +254,4 @@ and never a utilisation figure for the hardware.
 | per-token time | {{num:launch.a260k.us_per_token}} / {{num:launch.c11m.us_per_token}} µs | hand calculation (`facts/handcalc.toml`) |
 | break-even steps (A / C / D) | {{num:compile.a260k.crossover_steps}} / {{num:compile.c11m.crossover_steps}} / {{num:compile.d26m.crossover_steps}} | hand calculation; same report |
 | the switch | `wrap_model_for_compile`, `--compile` | `tinyllm/train.py`; `tests/test_compile.py` |
+| D-26M full-length compiled runs | 1B: {{num:d26m_1b.tok_s}} tok/s, {{num:d26m_1b.wall_s}} s; 2B: {{num:d26m_2b.tok_s}} tok/s, {{num:d26m_2b.wall_s}} s | `reports/2026-12-24-d26m-1b.md`; `reports/2026-12-24-d26m-2b.md` |

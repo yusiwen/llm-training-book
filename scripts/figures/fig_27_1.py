@@ -2,8 +2,7 @@
 
 The pipeline raw source -> filter -> instruction pairs, and three concrete sources side by side
 with their size and licence: LIMA's curated 1,000 examples (human), HuggingFaceTB/smol-smoltalk
-(synthetic, 484,570 rows, apache-2.0) and TinyLLM's own reserved rows (5,000, corpus licence
-CDLA-Sharing-1.0, phase 2 — not run here). Numbers come from facts/numbers.toml.
+(synthetic, 484,570 rows, apache-2.0) and TinyLLM's pair/Held-out side: {heldout_pairs} held-out pairs built from the 5,000 reserved rows (corpus licence CDLA-Sharing-1.0); the pairs are built and the demo is run. Numbers come from facts/numbers.toml.
 """
 
 from __future__ import annotations
@@ -42,7 +41,7 @@ def master() -> str:
     cards = [
         (24.0, "card_lima", f["lit.lima.examples"], "lic_lima"),
         (264.0, "card_smoltalk", f["lit.smoltalk.rows"], "lic_smoltalk"),
-        (504.0, "card_tinyllm", f["splits.reserved.stories"], "lic_tinyllm"),
+        (504.0, "card_tinyllm", f["sft.data.heldout_pairs"], "lic_tinyllm"),
     ]
     for x, name, count, lic in cards:
         out.append(f'<rect x="{x:.0f}" y="132" width="232" height="176" rx="6" fill="currentColor" opacity="0.06"/>')

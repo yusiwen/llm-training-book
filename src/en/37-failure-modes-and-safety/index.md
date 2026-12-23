@@ -12,10 +12,12 @@ The loss goes down and the samples read like stories. What can still go wrong �
 same objective and the same data that make a model work also produce every one of these
 failures?
 
-This is a literature chapter — **not run here**. TinyLLM has no post-training code, no reward
-model, no preference pairs and no refusal data; no safety evaluation has been run. What the
-repository can do is the cheap checks of earlier chapters (E3's prompt pack, E4's single-story
-overfit, the memorisation probe, val bpb), and the chapter names what each would show. The
+This is a literature chapter — **not run here**. TinyLLM's post-training code is SFT only: no
+reward model, no preference pairs, no refusal data, no safety evaluation. The SFT runs did happen
+(chapter 29), so three shapes below get a measured example beside the named one. What the
+repository can do beyond those is the cheap checks of earlier chapters (E3's prompt pack, E4's
+single-story overfit, the memorisation probe, val bpb), and the chapter names what each would
+show. The
 failure catalogue rests on Amodei et al. (2016), Ouyang et al. (2022) and the Anthropic
 sycophancy note (2023–24), cited by author and year; no number is attributed to them. Every
 number quoted here is a marker earned in chapters 11, 24, 25, 31 to 36.
@@ -78,7 +80,9 @@ story it never saw rises from {{num:e4.other.before}} to {{num:e4.other.after}},
 ln 512 = {{num:e4.uniform_ln512}}. That is a drop of {{num:fm.e4.drop}} and a rise of
 {{num:fm.e4.rise}} nats per token. The local check is a validation split (chapter 6) and
 `tests/test_overfit.py`, whose T7 threshold is {{num:e4.target}}; it catches a broken training
-loop, not a model that has learned too little.
+loop, not a model that has learned too little. The SFT four-epoch sweep is the same shape at
+pair scale: train loss {{num:sft.d2b.final_loss}}, dev {{num:sft.d2b.dev}} against two epochs'
+{{num:sft.d1.dev}}.
 
 **Reward hacking (chapters 32 to 35).** Once the target is a learned score or a checker, the
 target is a proxy, and optimising a proxy walks the policy into the region where the proxy is
@@ -127,18 +131,20 @@ fluent answer is invention. A checker verifies only what its answer key covers (
 **Refusal and over-refusal (chapters 29 to 31).** "The model refuses" is not a base-model
 default: chapter 25 already said the probability of an answer's first token is simply low.
 Refusal is a learned pattern installed by pairs that contain refusals; when the data has none,
-the bucket has no behaviour to imitate and mostly catches degeneration (chapter 31 proposes
-{{num:eval.checklist.refusal}} refusal items in a {{num:eval.checklist.prompts}}-item
-checklist). Over-refusal is the same mechanism on the other side: a model trained to decline
-unsafe pairs can decline benign prompts too, because the cue it learned is surface phrasing,
-not intent. The local check is that refusal bucket scored on a base and a fine-tuned model,
-and the caveat is plain: a filter added at inference is a separate classifier, not a property
+the bucket has no behaviour to imitate and mostly catches degeneration (chapter 31's implemented
+{{num:eval.checklist.prompts}}-item checklist has {{num:eval.checklist.off_distribution}}
+off-distribution items, not refusal pairs). Over-refusal is the same mechanism on the other
+side: a model trained to decline unsafe pairs can decline benign prompts too, because the cue it
+learned is surface phrasing, not intent. The local check is that off-distribution bucket scored
+on a base and a fine-tuned model; measured, every SFT report passes all
+{{num:sft.checklist.pass_rows}} items, and those items came back as stories — the format was
+learned, refusal was not. A filter added at inference is a separate classifier, not a property
 the tiny model possesses.
 
 **Evaluation is blind (chapter 31).** The story ruler sees only the base distribution: val bpb
 can stay flat while the model ignores every prompt, and the SFT loss falls whether or not
-anything general was learned. One pass rate hides the bucket — chapter 31's worked example
-has an overall rate equal to its instruction bucket while refusal is two fifths. And the
+anything general was learned. One pass rate hides the bucket: with three equal buckets the
+pooled rate is just the mean of the three, so it cannot say which one failed. And the
 benchmark is a proxy too: a model can score by matching templates or memorised text. The
 local checks are val against test bpb, where the split's own gap is
 {{num:test.c11m.bpb_delta}} for C-11M and {{num:test.a260k.bpb_delta}} for A-260K, and E4's
@@ -191,13 +197,13 @@ stories, not prompts, which is the evaluation blindness. `tinyllm/data.py` has
 `tests/test_overfit.py` is the T7 bug-catcher: 100 steps on two fixed batches, loss below
 {{num:e4.target}}.
 
-A search for `reward`, `preference`, `checker`, `verifier`, `sft`, `ppo`, `dpo`, `grpo`,
-`safety` or `refusal` across `tinyllm/`, `configs/` and `tests/` returns 0 matches.
-`TinyLLM-plan` PLAN §6 adds `tinyllm/sft.py`, `scripts/build_sft_data.py`,
-`configs/sft-c11m.yaml`, tests and reports for Phase 2 and nothing else: no reward model, no
-checker, no safety filter, no refusal data. So the repository holds local artifacts for the
-prompt pack (E3), the memorisation probe, the overfit toy (E4's shape) and the two validation
-rulers; the post-training failures are named, not testable here.
+A search for `reward`, `preference`, `checker`, `verifier`, `ppo`, `dpo`, `grpo`, `safety` or
+`refusal` across `tinyllm/`, `configs/` and `tests/` returns 0 matches; `sft` now returns
+`tinyllm/sft.py`, `scripts/build_sft_data.py`, the `sft-*.yaml` configs and the two test files —
+the Phase 2 SFT module and nothing else: no reward model, no checker, no safety filter, no
+refusal data. So the repository holds local artifacts for the prompt pack (E3), the memorisation
+probe, the overfit toy (E4's shape), the two validation rulers and layer 1's SFT runs (chapter
+29); the preference and RL failures are named, not testable here.
 
 ## The lab
 
@@ -206,7 +212,7 @@ network:
 
 ```
 python3 -c "print(round(6.2821-0.0157,4), round(7.9667-6.2374,4))"
-grep -rnEi '\b(reward|preference|checker|verifier|sft|ppo|dpo|grpo|safety|refusal)\b' tinyllm/ configs/ tests/ --include='*.py' --include='*.yaml' | wc -l
+grep -rnEi '\b(reward|preference|checker|verifier|ppo|dpo|grpo|safety|refusal)\b' tinyllm/ configs/ tests/ --include='*.py' --include='*.yaml' | wc -l
 ```
 
 It prints:
@@ -223,11 +229,12 @@ configs or its tests.
 
 Then the exercise, on paper. Draw nine rows, one per box of the figure, with four columns:
 the local check that exists today (E3's prompt pack; the memorisation probe; val bpb and E4;
-the DPO and PPO hand arithmetic; the checklist's refusal bucket); what would show up (the
-number or the direction); and whether TinyLLM can produce that number now. Fill the last
+the DPO and PPO hand arithmetic; the checklist's off-distribution bucket); what would show up
+(the number or the direction); and whether TinyLLM can produce that number now. Fill the last
 column honestly. The prompt pack and the probe run against the archived checkpoints, E4 is
-already run, and the reward-hacking, sycophancy, verbosity and refusal rows need a
-post-training run that does not exist — their column is "named, not measured". The final row,
+already run, the overfitting and off-distribution rows now have SFT evidence, and the
+reward-hacking, sycophancy and verbosity rows need a preference or RL run that does not exist —
+their column is "named, not measured". The final row,
 evaluation blind, is the one checkable with numbers the book already has: C-11M's validation
 bpb {{num:era_b.c11m.val_bpb}}, its test bpb {{num:test.c11m.bpb}}, and the gap between them
 {{num:test.c11m.bpb_delta}}. If your table marks more than four rows measurable today, one of
@@ -287,8 +294,10 @@ axes, and a contamination check; a checklist is a proxy too.
 | PPO KL farther policy: penalty, net | {{num:ppo.kl2.penalty}} / {{num:ppo.kl2.net}} | chapter 33 hand calculation |
 | GRPO flat group advantage | {{num:grpo.flat.adv}} | chapter 35 hand calculation |
 | DPO held-out pair accuracy | {{num:dpo.holdout.accuracy}} ({{num:dpo.holdout.correct}} of {{num:dpo.holdout.pairs}}); one flip {{num:dpo.holdout.step}} | chapter 34 toy; not a measurement |
-| proposed checklist | {{num:eval.checklist.prompts}} = {{num:eval.checklist.format}} + {{num:eval.checklist.instruction}} + {{num:eval.checklist.refusal}} | chapter 31 design; not run |
+| checklist | {{num:eval.checklist.prompts}} = {{num:eval.checklist.format}} + {{num:eval.checklist.instruction}} + {{num:eval.checklist.off_distribution}} | chapter 31; run in every SFT report ({{num:sft.checklist.pass_rows}} pass rows) |
+| SFT four-epoch sweep: train / dev loss | {{num:sft.d2b.final_loss}} / {{num:sft.d2b.dev}} (two epochs: {{num:sft.d1.dev}}) | `reports/2026-12-23-sft-c11m-100k-e4.md` |
+| SFT forgetting (C-11M / D-26M 2B) | {{num:sft.r0.delta_forget}} / {{num:sft.s2.delta_forget}} bpb | `reports/2026-12-23-sft-c11m.md`; `reports/2026-12-24-sft-d26m-2b-100k.md` |
 | val-to-test bpb delta | {{num:test.c11m.bpb_delta}} (C-11M); {{num:test.a260k.bpb_delta}} (A-260K) | `reports/2026-11-07-test-once.md` |
 | C-11M val bpb / test bpb | {{num:era_b.c11m.val_bpb}} / {{num:test.c11m.bpb}} | chapters 19 and 13 |
-| post-training or safety code in TinyLLM | none — grep returns 0 | `tinyllm/`, `configs/`, `tests/`; `TinyLLM-plan` PLAN §6 |
+| post-training or safety code in TinyLLM | SFT only; other post-training words grep to 0 | `tinyllm/`, `configs/`, `tests/`; `TinyLLM-plan` PLAN §6, §14 |
 | literature | Amodei et al. (2016); Ouyang et al. (2022); Anthropic sycophancy note (2023–24); Stiennon et al. (2020); DeepSeek-R1 (2025) | cited in the text; no numbers quoted from them |
