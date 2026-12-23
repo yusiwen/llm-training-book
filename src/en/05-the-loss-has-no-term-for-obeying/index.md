@@ -185,15 +185,7 @@ decides which token that is. "Ignored" is a description of the gap between a for
 imagines and the format the training data had. The fix is not a stronger tone in the prompt; it is
 data of the right shape.
 
-**Misreading 2 — "just learn to prompt it better".** Prompts do steer: chapter 23's decoders, and
-few-shot prefixes, change the continuation shape, and a base model can be led into dialogue-like
-text by starting one. But steering is not an objective. A prompt cannot make the model prefer a
-correct answer over a fluent story when its training never separated the two; E3's fifth prompt
-(`The opposite of hot is`) shows the limit — the model gives the continuation most common in the
-corpus, not the one the task asks for. Prompt engineering is real and bounded; it is not a
-substitute for the training window.
-
-**Misreading 3 — "the low loss proves the model was trained to follow".** The loss is an average
+**Misreading 2 — "the low loss proves the model was trained to follow".** The loss is an average
 of $-\ln p$ over the training text with every position equal; it has no way to record whether
 text was an answer to something. That is also why a good bpb on a story split (chapter 6) is not
 evidence of instruction-following: bpb measures predictions on stories, and the probe of chapter

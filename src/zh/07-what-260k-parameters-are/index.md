@@ -196,19 +196,14 @@ python -c "from tinyllm.config import load_config, count_parameters_formula as f
 
 ## 常见误解
 
-**误解一：“模型主要是它的词表”。** 这个模型里嵌入占 {{num:a260k.params.share_emb}}%，五个块是剩下的
-（准确地说，注意力、MLP 和范数合计 {{num:a260k.params.share_attn}}%、{{num:a260k.params.share_mlp}}%
-和 {{num:a260k.params.share_norm}}%）。随 $V$ 增长的是词表那一项，所以 512 词表下它并不大；而如果同
-样的宽度配上大词表，它会接管整个模型。按“词表乘宽度”猜参数量，在这里差了八倍。
-
-**误解二：“注意力才是贵的部分，所以 Transformer 才大”。** 在这个规模下注意力占参数的
+**误解一：“注意力才是贵的部分，所以 Transformer 才大”。** 在这个规模下注意力占参数的
 {{num:a260k.params.share_attn}}%，MLP 占 {{num:a260k.params.share_mlp}}%。注意力是混合**位置**
 的那部分，也是开销随序列长度增长的那部分；而本模型的参数主要是 MLP 的三个矩阵。两句话都对，只
 是在说不同的预算：第 22 章量的是时间那一侧，那里的平衡又是另一个样子。要保持的习惯是：说清一个
 说法谈的是哪个预算：参数个数、缓存的内存，还是每步的毫秒数。它们给各组件的排名并不一样，也没有
 哪个排名等于“这个模型”。
 
-**误解三：“tie_embedding 是个取整级别的小事”。** 不共享的话模型就有
+**误解二：“tie_embedding 是个取整级别的小事”。** 不共享的话模型就有
 {{num:a260k.params.untied}} 个参数而不是 {{num:a260k.params.total}}：多出一个“词表大小乘
 宽度”的矩阵，输入时读一次、输出时再读一次。词表小时这是 {{num:a260k.params.share_emb}}%；
 换成大词表，同样的选择就是整个模型里最大的一笔节省。它还意味着检查点里少一个矩阵要存；这

@@ -156,23 +156,21 @@ turn.
 
 ## Common misreadings
 
-**Misreading 1 — "it refuses to answer".** There is no refusing: the probability assigned to the
-start of an answer is simply not large. Refusal is a behaviour a fine-tuned model can also have,
-but as a *learned* pattern, not as a base-model default: a chat model that says "I can't help with
-that" was trained on such sentences (chapter 30's evaluation looks for exactly these failure
-modes), and the base model never saw the format that would let it say anything at all.
-
-**Misreading 2 — "it knows the answer and will not tell me".** It does not have "the answer" as a
+**Misreading 1 — "it knows the answer and will not tell me".** It does not have "the answer" as a
 unit of knowledge; it has a distribution over next tokens given a prefix. The first tokens after
 `Q: …\nA:` are the top of that distribution, and they spell `Quick!` in the run above — a
 sentence, not a proper noun. Knowledge in a language model is a property of these conditional
-distributions, not a store of answers hidden behind a refusal.
+distributions, not a store of answers hidden behind a refusal. E3 spells this out: greedy runs the full {{num:fig_25_1.tokens}} tokens with `p(EOS)` never above
+{{num:fig_25_1.eos_p_max}}; it does not stop because stopping is nearly absent from the corpus at
+that point, not because it is being stubborn.
 
-**Misreading 3 — "so you have to retrain it from scratch to chat".** No: the base model is the
+**Misreading 2 — "so you have to retrain it from scratch to chat".** No: the base model is the
 starting point. Supervised fine-tuning starts from this checkpoint and changes the data and the
 window (chapters 28–30); preference learning adds a reward term after that. That an 11M model with
 {{num:era_b.c11m.val_bpb}} validation bpb cannot chat is not a defect in the pretraining — it is the pretraining
-working as specified (chapter 5).
+working as specified (chapter 5). Nor does the fix touch the vocabulary: `--init-from` loads the weights and starts a fresh optimizer
+without editing one line of phase 1 (chapters 27 and 29); chapter 26's template and chapter 27's
+pairs derived from the corpus are the first two pieces to add, and the training window is the third.
 
 ### Self-check
 

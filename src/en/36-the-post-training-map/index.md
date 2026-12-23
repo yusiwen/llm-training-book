@@ -207,15 +207,6 @@ group of samples would be all failures: the mean and spread are zero and every a
 model, and the pairs of layer 2 are written in the template layer 1 installed. If the task is
 format, the added term buys only risk: SFT has the shape of the fix for free.
 
-**Misreading 3 — "a verifiable reward is free and cannot be hacked; the reward model is what
-costs."** A checker is a program someone must write per task, and its tests have edges: an
-answer-only match accepts a right number reached through nonsense, a format reward is collected
-while the answer is wrong, a test suite misses the case it did not include. DeepSeek-R1 (2025)
-names reward hacking and language mixing among the problems its runs met. What a checker saves is
-a learned judge; what it costs is the checker plus $G$ samples per prompt, against a single
-completion for PPO. And when no program can check the answer, layer 3 is simply unavailable —
-open-ended text falls back to layer 2's judge, with its leash.
-
 ### Self-check
 
 1. Name the three layers, the input each needs and what each adds to $\mathcal{L}_{\text{post}}$.

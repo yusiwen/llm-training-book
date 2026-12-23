@@ -203,13 +203,7 @@ gains — the most common slip, because they are the smallest rows of the figure
 
 ## Common misreadings
 
-**Misreading 1 — "the model is mostly its vocabulary".** The embedding is {{num:a260k.params.share_emb}}%
-of this model; the five blocks are the rest. The vocabulary term is the one that scales with $V$, so at
-a 512-word vocabulary it is modest — and it is the term that would take over if the same widths were
-paired with a large vocabulary. Guessing a parameter count from "vocabulary times width" is off by a
-factor of eight here.
-
-**Misreading 2 — "attention is the expensive part — that is why transformers are big".** At this size
+**Misreading 1 — "attention is the expensive part — that is why transformers are big".** At this size
 attention is {{num:a260k.params.share_attn}}% of the parameters and the MLP is
 {{num:a260k.params.share_mlp}}%. Attention is the part that mixes *positions*, and it is the part whose
 cost grows with the sequence length; the parameters of this model are mostly the MLP's three matrices.
@@ -218,7 +212,7 @@ the balance is different again. The habit to keep is to say *which* budget a cla
 count, memory of the cache, or milliseconds per step. They rank the components differently, and none of
 them is "the model".
 
-**Misreading 3 — "tie_embedding is a rounding detail".** Without it the model would have
+**Misreading 2 — "tie_embedding is a rounding detail".** Without it the model would have
 {{num:a260k.params.untied}} parameters instead of {{num:a260k.params.total}}: one more matrix the size
 of the vocabulary times the width, read once at the input and once at the output. For a small
 vocabulary that is {{num:a260k.params.share_emb}}%; on a large vocabulary the same choice would be the

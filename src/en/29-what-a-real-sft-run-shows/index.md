@@ -166,17 +166,17 @@ of the two evaluations would move first if $\lambda$ were too large.
 instructions".** The loss is measured on the pairs the model trained on. E4 showed how fast a
 small model can drive one window to nearly zero (chapter 11) without becoming better at anything
 else; the same arithmetic applies to a pair set seen several times. The evidence that a fine-tune
-works is on instructions held out of training (chapter 30's plan), not on its training loss.
+works is on instructions held out of training (chapter 30's plan), not on its training loss. Driving the training loss to near zero and answering a held-out instruction correctly are two
+different things; only the second can serve as the verdict, and the training loss only says the model
+has learned those few thousand pairs by heart.
 
 **Misreading 2 — "forgetting means the fine-tune was too long".** Forgetting is a trade-off, not
 only an accident of schedule: lowering the learning rate, mixing a small $\lambda$ of pretraining
 batches and spending fewer epochs all push it down at the price of a slower SFT side. A report
-that prints $\Delta_{\text{forget}}$ lets a reader see the trade; one that does not has hidden it.
-
-**Misreading 3 — "a lower loss after SFT means a better model on the same ruler".** The two
-numbers are averages over different denominators (chapter 28's E6 toy: the masked mean went *up*
-when the easy prompt targets left it). Comparing an SFT loss with a pretraining loss — or with
-another SFT run that used a different mask or a different template — is not a comparison at all — print the mask next to every loss, or print nothing.
+that prints $\Delta_{\text{forget}}$ lets a reader see the trade; one that does not has hidden it. Chapter 11's dropout is the same kind of trade: give up a little fit for a little generalisation, buy
+regularisation with noise. Forgetting is a trade too, just on other sides: the base distribution
+rises a little while the answer distribution moves. Neither is a bug; what the report should print
+is the price of the trade.
 
 ### Self-check
 

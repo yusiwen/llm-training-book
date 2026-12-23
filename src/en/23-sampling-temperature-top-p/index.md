@@ -178,22 +178,20 @@ a handy trick for testing a decoder without a model, and without a checkpoint of
 thing the code does: it returns early with `argmax`. The limit $T \to 0$ of the softmax is the
 argmax, but writing "deterministic sampling" hides the branch — and it matters, because "temperature
 0" and "top-p" behave differently when combined: the early return ignores top-p and top-k entirely. The report's decoder names spell their settings
-out for the same reason: nothing about a decoder should have to be guessed from a context.
+out for the same reason: nothing about a decoder should have to be guessed from a context. And `temperature=1.0` is not "doing nothing" either: it makes the reshaping an identity while
+`top_p` still cuts. The code divides by the temperature, then applies top-k, then top-p — the order
+is given under the formula, and the two knobs act on different parts of the row.
 
 **Misreading 2 — "top-p drops tokens whose probability is below 0.9".** Top-p is a bound on the
 *cumulative* mass kept, not on any single token: in the toy row it keeps `time` at
 {{num:toy4.p_time}}, which is well under the threshold, and drops `once` at {{num:toy4.p_once}},
 which is the only token whose tail the cut has to remove. Read the rule as "smallest set reaching the
-mass", not "every token above a probability".
-
-**Misreading 3 — "greedy is the model's real answer and sampling adds noise".** The word "noise"
-suggests the distribution is an error bar around the argmax; it is not — it is the model's whole
-statement about what could come next. Sampling reads that statement honestly; greedy reads only its
-peak and pretends the rest was zero. Both decoders read
-the same distribution; greedy takes its mode and sampling draws from it. The 2024-06-08 report shows
-the consequence in both directions: greedy loops on one prompt where sampling keeps moving, and
-sampling drifts off-story on another where greedy stays coherent. The choice of decoder is a choice
-of behaviour — chapter 24 uses exactly that pair to ask what a model remembers and what it makes up.
+mass", not "every token above a probability". One detail you only notice in the code: setting `top_p` to 1.0 switches the cut off altogether.
+`cum - sorted_probs` is the prefix sum before a token, always below 1, so it never crosses the
+threshold; to keep every token, leave `top_p` at 1.0 and do not touch the temperature. That is also
+why a sweep has to move the two knobs separately: once the temperature changes, the set top-p keeps
+changes with it (the $T = 0.5$ case under the formula falls from three tokens to two), so the two are
+not independent measurements.
 
 ### Self-check
 

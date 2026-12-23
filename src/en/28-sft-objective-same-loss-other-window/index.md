@@ -159,17 +159,18 @@ divides by.
 masked targets were the easy ones. Which direction the mean moves depends on which tokens were
 masked; what is certain is that the *number* changed by more than the removed terms, because the
 denominator changed too. That is why an SFT loss and a pretraining loss on the same data cannot be
-compared.
+compared. Read the direction with both terms in view: the removed targets were the easy ones at
+{{num:e6.neglog.1}} nats each, and the denominator went from {{num:e6.targets.all}} to
+{{num:e6.targets.resp}}, which is how the mean moves from {{num:e6.all.nats}} to
+{{num:e6.resp.nats}}; watching only the numerator gets the sign backwards.
 
 **Misreading 2 — "SFT is a different loss function".** It is the same $-\ln p$; what differs is
 the data (pairs instead of stories) and the mask (which positions count). If you change only the
-loss, you get preference learning or nothing; the imitation is in the data.
-
-**Misreading 3 — "the mask is a trick to make the loss look better".** The mask decides what the
-model is trained to predict, not how good it looks: gradient flows only from response positions,
-so the model learns to predict replies conditioned on prompts. Whether the result is a good chat
-model is a different question, measured by chapters 29–30's evaluation, not by the loss value. The loss value it does print is a reading of the *training* signal, and
-only comparable with another number computed the same way.
+loss, you get preference learning or nothing; the imitation is in the data. The mask is not a new formula either: it is `cross_entropy`'s `ignore_index`, pinned by
+`test_masked_labels_ignore_index` — with the first four labels set to -1, the model's loss equals the
+cross-entropy hand-computed on the unmasked targets alone. A window that ends inside the prompt has
+no scored target at all, and the loader must skip it rather than feed it in: `F.cross_entropy` with
+no valid target returns NaN, a property of the loss and not of the mask.
 
 ### Self-check
 
