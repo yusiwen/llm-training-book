@@ -99,7 +99,7 @@ were never in pretraining.
 An SFT dataset is a list of pairs plus a mask (chapter 28). Counting what it actually trains on
 is three sums:
 
-$$ N\_{\text{scored}} = \sum\_{i=1}^{n\_{\text{pairs}}} \left(|\text{prompt}\_i| \, 0 + |\text{response}\_i|\right), \qquad \text{epochs} = \frac{\text{steps} \times \text{batch} \times \text{block}}{N\_{\text{scored}}} $$
+$$ N\_{\text{scored}} = \sum\_{i=1}^{n\_{\text{pairs}}} \left(|\text{prompt}\_i| \\, 0 + |\text{response}\_i|\right), \qquad \text{epochs} = \frac{\text{steps} \times \text{batch} \times \text{block}}{N\_{\text{scored}}} $$
 
 The first sum is the mask in arithmetic: prompt tokens contribute nothing, response tokens count
 once each. The second is the same budget arithmetic as pretraining (chapter 9) with the corpus

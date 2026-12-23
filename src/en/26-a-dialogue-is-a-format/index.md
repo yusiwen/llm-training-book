@@ -71,7 +71,7 @@ and word elsewhere, or one reserved piece whose meaning is learned from scratch 
 
 The template is a string concatenation with placeholders. In the smallest form TinyLLM can render:
 
-$$ \text{turn}_i = \langle \text{BOS} \rangle \; \text{role}_i{=} \text{text} \; \langle \text{EOS} \rangle, \qquad \text{dialogue} = \text{turn}_1 \cdots \text{turn}_k $$
+$$ \text{turn}_i = \langle \text{BOS} \rangle \\; \text{role}_i{=} \text{text} \\; \langle \text{EOS} \rangle, \qquad \text{dialogue} = \text{turn}_1 \cdots \text{turn}_k $$
 
 The token count is the sum of the parts, and each part is a count the tokenizer decides:
 

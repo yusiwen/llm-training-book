@@ -65,7 +65,7 @@ $$ \text{每参数词元数} = \frac{\text{步数} \times \text{批} \times \tex
 
 而花掉的计算是通常的 $6ND$ 估计，$D$ 是见过的词元：
 
-$$ C \approx 6 \, N \, D \;\text{FLOPs} $$
+$$ C \approx 6 \\, N \\, D \\;\text{FLOPs} $$
 
 把三次运行代进去。A-260K：$N$ = 260,032、$D$ = 6,553,600,000 → 每参数 {{num:tpp.a260k}} 词元，训练
 计算 {{num:compute.f.a260k_pflops}} PFLOPs。C-11M：11,408,256 与 999,424,000 → 每参数

@@ -92,7 +92,7 @@ $$ \text{tok/s} = \frac{\text{batch} \times \text{block}}{t_{\text{step}} / 1000
 
 以及报告还会印的有效 TFLOPs，按每个词元 $6ND$ 的常规算法：
 
-$$ \text{TFLOPs} = \frac{6 \, N \cdot \text{tok/s}}{10^{12}} $$
+$$ \text{TFLOPs} = \frac{6 \\, N \cdot \text{tok/s}}{10^{12}} $$
 
 那个 6 有个来历：一个词元经过模型，前向大约 $2N$ 次乘加（每个参数一次乘一次加），反向大约是前向的
 两倍（对激活和对权重的梯度各要一次乘）。于是一次前向加反向约 $6N$。这只是数量级上的账，不含注意力里
@@ -107,7 +107,7 @@ $$ \text{TFLOPs} = \frac{6 \, N \cdot \text{tok/s}}{10^{12}} $$
 
 第三个是回本问题，是一次减法：短跑的总时长里含 compile 的预热，于是 compiled 追平 eager 的步数是
 
-$$ n^{*} = \frac{T_{\text{compiled}} - N \, t_{\text{compiled}}}{t_{\text{eager}} - t_{\text{compiled}}} $$
+$$ n^{*} = \frac{T_{\text{compiled}} - N \\, t_{\text{compiled}}}{t_{\text{eager}} - t_{\text{compiled}}} $$
 
 时间以秒计，$N$ = 200 是这次运行的步数。代入 A-260K：（{{num:compile.a260k.total_compiled_s}} 秒 −
 200 × {{num:compile.a260k.compiled_ms}} 毫秒）除以两种步时之差（{{num:compile.a260k.eager_ms}} −

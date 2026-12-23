@@ -91,7 +91,7 @@ a per-step training metric.
 The probe is one inequality and one search. For a sample $s$ of $m$ tokens and the training
 stream $T$ of $N$ tokens, the longest verbatim match at threshold $n$ is
 
-$$ \ell(s) = \max \{ k \ge n : \exists j,\ s_{i \ldots i+k-1} = T_{j \ldots j+k-1} \} $$
+$$ \ell(s) = \max \\{ k \ge n : \exists j,\ s_{i \ldots i+k-1} = T_{j \ldots j+k-1} \\} $$
 
 and the report aggregates it over the planned sample count $b$: the count of samples with
 $\ell(s) \ge n$, the maximum, and the mean over matched samples. Two protocol decisions are part

@@ -77,7 +77,7 @@ $$ \mathcal{L}\_{\text{SFT}}(\theta) = \frac{\sum\_p -\ln p\_\theta(x\_t \mid x\
 其中求和跑遍对的各个位置，$m_t$ 在回答词元上为 1。若批次里混入比例为 $\lambda$ 的预训练数据，该步的
 目标就是凸组合：
 
-$$ \mathcal{L}(\theta) = (1 - \lambda) \, \mathcal{L}\_{\text{SFT}}(\theta) + \lambda \, \mathcal{L}\_{\text{pre}}(\theta) $$
+$$ \mathcal{L}(\theta) = (1 - \lambda) \\, \mathcal{L}\_{\text{SFT}}(\theta) + \lambda \\, \mathcal{L}\_{\text{pre}}(\theta) $$
 
 $\lambda = 0$ 是纯微调，$\lambda = 1$ 是完全不微调；有价值的是小的非零 $\lambda$，而它的交换在两项评估上
 都看得见：更大的 $\lambda$ 让 $L_{\text{pre}}$ 更贴近它的基础值、同时拖慢 SFT 那一侧的学习。Epoch 数是第

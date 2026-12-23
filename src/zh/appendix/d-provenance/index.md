@@ -34,10 +34,10 @@ evidence: facts/numbers.toml; facts/handcalc.toml
 一条来源记录是一个五元组
 
 $$
-\mathrm{row} = (k,\; v,\; \kappa,\; s,\; h_{12})
+\mathrm{row} = (k,\\; v,\\; \kappa,\\; s,\\; h_{12})
 $$
 
-其中 $k$ 是键（标记里 `num:` 后面那串字符），$v$ 是事实文件里记录的、按原样印出的值，$\kappa \in \{\text{report}, \text{experiment}, \text{literature}, \text{handcalc}\}$ 是类型，$s$ 是来源字符串；$h_{12}$ 在类型为 report 时是所记 SHA-256 摘要的前 12 个十六进制数字，其余三类这一格是破折号。完整的 64 位摘要留在 `facts/numbers.toml` 里，不印在这一页：12 位够肉眼比对，`scripts/check-numbers.py` 比的是全部 64 位。
+其中 $k$ 是键（标记里 `num:` 后面那串字符），$v$ 是事实文件里记录的、按原样印出的值，$\kappa \in \\{\text{report}, \text{experiment}, \text{literature}, \text{handcalc}\\}$ 是类型，$s$ 是来源字符串；$h_{12}$ 在类型为 report 时是所记 SHA-256 摘要的前 12 个十六进制数字，其余三类这一格是破折号。完整的 64 位摘要留在 `facts/numbers.toml` 里，不印在这一页：12 位够肉眼比对，`scripts/check-numbers.py` 比的是全部 64 位。
 
 拿一条记录看。A-260K 在基线报告上的验证损失是 {{num:era_a.a260k.val_loss}} 纳特每词元。它的键是 `era_a.a260k.val_loss`，值是 `1.683051`，类型 report，来源 `reports/2024-05-25-a260k-baseline.md`，摘要以 `bb3ab2839f29` 开头；下面的表在报告部分的第 0 章组里就是这一行。到 `facts/numbers.toml` 里查这个键，五个字段都在，而且能看到完整摘要。改动那份报告里的一个字符，`check-numbers.py` 重算哈希就会失败；改了事实文件里的值却忘了重新生成这一页，门禁的逐字节比对就会失败。手算行同理，只是没有哈希：玩具表走一步之前的损失是 {{num:toy4.loss_before}} 纳特，键 `toy4.loss_before`，来源 `facts/handcalc.toml`，`check-numbers.py` 要求它和同键的 `[[calc]]` 记录一致。文献行的值甚至可以是不能当数来算的字符串：LIMA 的 arXiv 编号在值格里写作 `2305.11206`，它是引用，不是测量。
 

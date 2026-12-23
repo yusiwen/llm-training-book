@@ -38,7 +38,7 @@ $$ A_i = \frac{r_i - \mathrm{mean}(r_1, \dots, r_G)}{\mathrm{std}(r_1, \dots, r_
 
 目标就是带 KL 缰绳的裁剪替代目标，在组内取平均：
 
-$$ J_{\text{GRPO}}(\theta) = \mathbb{E}\Bigg[\frac{1}{G}\sum_{i=1}^{G}\Big(\min\big(\rho_i A_i,\ \operatorname{clip}(\rho_i, 1-\varepsilon, 1+\varepsilon)\, A_i\big) - \beta\,\mathrm{KL}\big(\pi_\theta \Vert \pi_{\text{ref}}\big)\Big)\Bigg], \quad \rho_i = \frac{\pi_\theta(o_i \mid q)}{\pi_{\text{old}}(o_i \mid q)} $$
+$$ J_{\text{GRPO}}(\theta) = \mathbb{E}\Bigg[\frac{1}{G}\sum_{i=1}^{G}\Big(\min\big(\rho_i A_i,\ \operatorname{clip}(\rho_i, 1-\varepsilon, 1+\varepsilon)\\, A_i\big) - \beta\\,\mathrm{KL}\big(\pi_\theta \Vert \pi_{\text{ref}}\big)\Big)\Bigg], \quad \rho_i = \frac{\pi_\theta(o_i \mid q)}{\pi_{\text{old}}(o_i \mid q)} $$
 
 逐个符号读。$q$ 是一条提示；$G$ 是组的大小，是一个设计常数，下面的玩具里取四；$o_i$ 是第 $i$ 个完整回答，$r_i$ 是检查器给它的奖励；均值和标准差只在这一组的 $G$ 个奖励上计算；$A_i$ 是组归一化的优势；$\rho_i$ 是新策略对整段回答的概率除以旧策略的；$\varepsilon$ 是第 33 章的裁剪范围；$\beta$ 是第 33 章的缰绳强度；$\pi_{\text{ref}}$ 是冻结的 SFT 副本。真正的实现里，KL 项按词元求和，旧策略的对数概率跟批次一起存下来，而不是再多留一份模型；下面的玩具根本不算 KL，直接沿用第 33 章的数字。GRPO 只改了 PPO 的一行：优势从哪里来。裁剪、缰绳、参考模型和 on-policy 批次都留着。
 

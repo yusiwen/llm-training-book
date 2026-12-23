@@ -156,8 +156,10 @@ one backslash in front of punctuation while leaving `\x` before a letter alone. 
 `$$...$$` write:
 
 - LaTeX commands with a single backslash: `\theta`, `\frac`, `\begin{pmatrix}`;
-- LaTeX punctuation escapes with **two**: `\\,` (thin space), `\\ ` (control space), `\\!`
-  (negative space), `\\{` `\\}` — the escaper reduces them back to one before MathJax;
+- LaTeX punctuation escapes with **two**: `\\,` (thin space), `\\;` (medium space), `\\!`
+  (negative space), `\\{` `\\}` — the escaper reduces them back to one before MathJax.
+  A single backslash before any of `, ; : ! = { }` is eaten outright (`\\;` becomes a literal `;`
+  in the page); `scripts/check-math.py` flags it in the source;
 - a LaTeX row break in an environment with **four**: `\\\\` so MathJax receives `\\`.
 
 Getting this wrong fails silently and only in the rendered page (a comma where a thin space should be,

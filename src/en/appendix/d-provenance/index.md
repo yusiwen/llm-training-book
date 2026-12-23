@@ -60,7 +60,7 @@ be the only place a decimal lives.
 One provenance row is the five-tuple
 
 $$
-\mathrm{row} = (k,\; v,\; \kappa,\; s,\; h_{12})
+\mathrm{row} = (k,\\; v,\\; \kappa,\\; s,\\; h_{12})
 $$
 
 where $k$ is the key (the string after `num:` in a marker), $v$ is the value recorded in the facts

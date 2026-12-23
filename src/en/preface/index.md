@@ -30,7 +30,7 @@ Three habits hold the whole thing up.
 
 The book holds itself to one rule, and it is worth writing down as a formula because it is checked by a program:
 
-$$ \text{a printed number} \;=\; \text{a record} \;\wedge\; \text{a dated report} \;\wedge\; \text{a gate that re-checks it} $$
+$$ \text{a printed number} \\;=\\; \text{a record} \\;\wedge\\; \text{a dated report} \\;\wedge\\; \text{a gate that re-checks it} $$
 
 Read $\wedge$ as "and all three". The *record* is a line in `facts/numbers.toml` (or `facts/handcalc.toml`) with a key, a value, a source and a chapter; the page prints a `{{num:<key>}}` marker, not the digits. The *report* is a markdown file under the project's `reports/`, whose header names the device, the dtype, the torch version and four hashes, and whose sha256 is stored in the record. The *gate* is `scripts/check-numbers.py`: it re-reads each cited report, re-hashes it and looks for the value, so a report edited after the fact turns the build red instead of quietly making the book wrong.
 

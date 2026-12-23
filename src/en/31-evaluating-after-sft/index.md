@@ -84,7 +84,7 @@ say which of them is better.
 ## The formula
 
 The checklist and the forgetting measurement are two short averages. For a bucket $b$ with $n_b$
-items and per-item pass indicator $p_i \in \{0, 1\}$:
+items and per-item pass indicator $p_i \in \\{0, 1\\}$:
 
 $$ r_b = \frac{1}{n_b} \sum_{i=1}^{n_b} p_i, \qquad \Delta_{\text{forget}} = L_{\text{pre}}(\theta_{\text{after}}) - L_{\text{pre}}(\theta_{\text{before}}) $$
 

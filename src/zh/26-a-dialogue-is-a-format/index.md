@@ -62,7 +62,7 @@ evidence: facts/experiments/E5.md; data/tok2048.checks.json; experiments/E5_temp
 
 模板是带占位符的字符串拼接。在 TinyLLM 能渲染的最小形式里：
 
-$$ \text{turn}_i = \langle \text{BOS} \rangle \; \text{role}_i{=} \text{text} \; \langle \text{EOS} \rangle, \qquad \text{dialogue} = \text{turn}_1 \cdots \text{turn}_k $$
+$$ \text{turn}_i = \langle \text{BOS} \rangle \\; \text{role}_i{=} \text{text} \\; \langle \text{EOS} \rangle, \qquad \text{dialogue} = \text{turn}_1 \cdots \text{turn}_k $$
 
 词元数是各部分之和，而每一部分的计数都由分词器决定：
 

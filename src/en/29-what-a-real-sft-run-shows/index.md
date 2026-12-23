@@ -94,7 +94,7 @@ $$ \mathcal{L}\_{\text{SFT}}(\theta) = \frac{\sum\_p -\ln p\_\theta(x\_t \mid x\
 where the sums run over the pair positions and $m_t$ is 1 on response tokens. If the batches mix
 a fraction $\lambda$ of pretraining data, the step's objective is a convex combination:
 
-$$ \mathcal{L}(\theta) = (1 - \lambda) \, \mathcal{L}\_{\text{SFT}}(\theta) + \lambda \, \mathcal{L}\_{\text{pre}}(\theta) $$
+$$ \mathcal{L}(\theta) = (1 - \lambda) \\, \mathcal{L}\_{\text{SFT}}(\theta) + \lambda \\, \mathcal{L}\_{\text{pre}}(\theta) $$
 
 with $\lambda = 0$ the pure fine-tune and $\lambda = 1$ no fine-tune at all; the interesting choices
 are small nonzero $\lambda$, and the trade is visible in the two evaluations: larger $\lambda$

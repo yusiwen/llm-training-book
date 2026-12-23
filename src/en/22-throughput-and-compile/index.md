@@ -106,7 +106,7 @@ $$ \text{tok/s} = \frac{\text{batch} \times \text{block}}{t_{\text{step}} / 1000
 
 and the effective TFLOPs the reports also print, with the usual $6ND$ FLOPs per token:
 
-$$ \text{TFLOPs} = \frac{6 \, N \cdot \text{tok/s}}{10^{12}} $$
+$$ \text{TFLOPs} = \frac{6 \\, N \cdot \text{tok/s}}{10^{12}} $$
 
 For A-260K at {{num:compile.a260k.eager_tok_s}} tok/s that is {{num:flops.a260k.eager}} TFLOPs
 (compiled: {{num:compile.a260k.compiled_tok_s}} tok/s, {{num:flops.a260k.compiled}} TFLOPs); for
@@ -118,7 +118,7 @@ device's own peak: the same arithmetic on the 2080 Ti's {{num:tput2080.tok_s}} t
 And the break-even question, which is a subtraction: the total of a short run includes the
 compile warm-up, so the steps at which compiled catches up is
 
-$$ n^{*} = \frac{T_{\text{compiled}} - N \, t_{\text{compiled}}}{t_{\text{eager}} - t_{\text{compiled}}} $$
+$$ n^{*} = \frac{T_{\text{compiled}} - N \\, t_{\text{compiled}}}{t_{\text{eager}} - t_{\text{compiled}}} $$
 
 with the times in seconds and $N$ = 200 the number of steps in the run. Plug A-260K in:
 ({{num:compile.a260k.total_compiled_s}} s − 200 × {{num:compile.a260k.compiled_ms}} ms) divided by

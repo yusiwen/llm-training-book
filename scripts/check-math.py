@@ -12,6 +12,11 @@ already happened. Two failures are invisible to the rest of the gate:
    prints a visible backslash inside `\\text{...}` (usually a doubled `\\\\_` in the source).
 3. **A control character in a source file.** A `\\f` typed through a string escape becomes a
    form feed and turns `\\frac` into rubbish.
+4. **A spacing or brace escape written with one backslash.** CommonMark treats a backslash
+   before ASCII punctuation as an escape, so `\\;` `\\,` `\\{` `\\}` in the source arrive at MathJax as
+   bare `;` `,` `{` `}` — the page prints the semicolon instead of a space and loses the set braces
+   (the preface's rule formula printed `;=;`). Write them doubled (`\\\\;`) so one backslash survives;
+   `\\_` is the documented exception (one backslash, markdown turns it into the bare `_` TeX wants).
 
 Run after scripts/build.sh; the source check needs no build.
 Standard library only.
@@ -36,6 +41,8 @@ MATH_RE = re.compile(
 CODE_RE = re.compile(r"<pre.*?</pre>|<code.*?</code>|<script.*?</script>|<style.*?</style>", re.S)
 MAIN_RE = re.compile(r"<main>(.*?)</main>", re.S)
 CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+SRC_MATH_RE = re.compile(r"\$\$.*?\$\$|(?<!\$)\$(?!\$)[^$\n]+?\$(?!\$)", re.S)
+SWALLOWED_RE = re.compile(r"(?<!\\)\\([,;:!={}])")
 
 
 def check_body(body: str, label: str) -> list[str]:
@@ -76,6 +83,15 @@ def check_sources(root: Path) -> list[str]:
                 f"{path.relative_to(root)}:{line}: control character U+{ord(m.group(0)):04X} "
                 "(a LaTeX command was written through a string escape)"
             )
+        for span in SRC_MATH_RE.finditer(text):
+            for m in SWALLOWED_RE.finditer(span.group(0)):
+                at = span.start() + m.start()
+                line = text.count("\n", 0, at) + 1
+                snippet = text[at:at + 40].splitlines()[0]
+                errs.append(
+                    f"{path.relative_to(root)}:{line}: markdown swallows \\{m.group(1)} inside math "
+                    f"(write \\\\{m.group(1)} in the source): {snippet}"
+                )
     return errs
 
 
@@ -124,7 +140,15 @@ def selftest() -> int:
         if not check_sources(root):
             print("[FAIL] selftest source-ff: a form feed was not reported", file=sys.stderr)
             failed += 1
-        print(f"check-math selftest: {len(CASES)} page cases + 2 source cases, {failed} failed")
+        (root / "src/en/x/index.md").write_text("ok\n$$ a \\;= b $$\n", encoding="utf-8")
+        if not check_sources(root):
+            print("[FAIL] selftest source-esc: a swallowed \\; was not reported", file=sys.stderr)
+            failed += 1
+        (root / "src/en/x/index.md").write_text("ok\n$$ a \\\\;= b, x\\_1 $$\n", encoding="utf-8")
+        if check_sources(root):
+            print("[FAIL] selftest source-esc-clean: doubled \\\\; or \\_ was reported", file=sys.stderr)
+            failed += 1
+        print(f"check-math selftest: {len(CASES)} page cases + 4 source cases, {failed} failed")
         return 1 if failed else 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -151,7 +175,7 @@ def main() -> int:
         return 1
     if not args.quiet:
         pages = sum(1 for p in book.rglob("index.html") if len(p.relative_to(book).parts) >= 3)
-        print(f"math: {pages} pages clean (no tag inside math, no stray \\_, no control character)")
+        print(f"math: {pages} pages clean (no tag inside math, no stray \\_, no swallowed escape, no control character)")
     return 0
 
 

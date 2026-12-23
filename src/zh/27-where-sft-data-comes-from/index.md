@@ -83,7 +83,7 @@ TinyLLM 派生对的语料是 CDLA-Sharing-1.0，要署名；而 smol-smoltalk �
 
 一份 SFT 数据集是若干对加一个掩码（第 28 章）。数清它真正训练了什么，是三个求和：
 
-$$ N\_{\text{scored}} = \sum\_{i=1}^{n\_{\text{pairs}}} \left(|\text{prompt}\_i| \, 0 + |\text{response}\_i|\right), \qquad \text{epochs} = \frac{\text{steps} \times \text{batch} \times \text{block}}{N\_{\text{scored}}} $$
+$$ N\_{\text{scored}} = \sum\_{i=1}^{n\_{\text{pairs}}} \left(|\text{prompt}\_i| \\, 0 + |\text{response}\_i|\right), \qquad \text{epochs} = \frac{\text{steps} \times \text{batch} \times \text{block}}{N\_{\text{scored}}} $$
 
 第一个求和就是掩码的算术：提示词元贡献 0，回答词元各算一次。第二个与预训练同一条预算算术（第 9 章），
 只是把语料换成被计分的词元。对的长度之所以要紧，也在这里：{{num:lit.lima.examples}} 条每条 200 个回答词元

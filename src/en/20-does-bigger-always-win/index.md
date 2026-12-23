@@ -87,7 +87,7 @@ $$ \text{tokens per parameter} = \frac{\text{steps} \times \text{batch} \times \
 
 and the compute spent is the usual $6ND$ estimate, with $D$ the tokens seen:
 
-$$ C \approx 6 \, N \, D \;\text{FLOPs} $$
+$$ C \approx 6 \\, N \\, D \\;\text{FLOPs} $$
 
 Plug the three runs in. A-260K: $N$ = 260,032, $D$ = 6,553,600,000 → {{num:tpp.a260k}} tokens per
 parameter, {{num:compute.f.a260k_pflops}} PFLOPs of training compute. C-11M: 11,408,256 and

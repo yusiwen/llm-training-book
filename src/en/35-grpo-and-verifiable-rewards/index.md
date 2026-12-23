@@ -79,7 +79,7 @@ $$ A_i = \frac{r_i - \mathrm{mean}(r_1, \dots, r_G)}{\mathrm{std}(r_1, \dots, r_
 
 and the objective is the clipped surrogate with a KL leash, averaged over the group:
 
-$$ J_{\text{GRPO}}(\theta) = \mathbb{E}\Bigg[\frac{1}{G}\sum_{i=1}^{G}\Big(\min\big(\rho_i A_i,\ \operatorname{clip}(\rho_i, 1-\varepsilon, 1+\varepsilon)\, A_i\big) - \beta\,\mathrm{KL}\big(\pi_\theta \Vert \pi_{\text{ref}}\big)\Big)\Bigg], \quad \rho_i = \frac{\pi_\theta(o_i \mid q)}{\pi_{\text{old}}(o_i \mid q)} $$
+$$ J_{\text{GRPO}}(\theta) = \mathbb{E}\Bigg[\frac{1}{G}\sum_{i=1}^{G}\Big(\min\big(\rho_i A_i,\ \operatorname{clip}(\rho_i, 1-\varepsilon, 1+\varepsilon)\\, A_i\big) - \beta\\,\mathrm{KL}\big(\pi_\theta \Vert \pi_{\text{ref}}\big)\Big)\Bigg], \quad \rho_i = \frac{\pi_\theta(o_i \mid q)}{\pi_{\text{old}}(o_i \mid q)} $$
 
 Read every symbol. $q$ is a prompt; $G$ is the group size, a design constant — four in the toy
 below; $o_i$ is the $i$-th complete answer and $r_i$ its reward from the checker; mean and std are

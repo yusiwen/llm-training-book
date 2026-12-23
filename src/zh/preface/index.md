@@ -30,7 +30,7 @@ evidence: reports/gate-v0.1.md; reports/2026-11-07-test-once.md; reports/2026-04
 
 这本书给自己定一条规则。它写成了一条公式，因为程序会检查它：
 
-$$ \text{印出来的数} \;=\; \text{一条记录} \;\wedge\; \text{一份有日期的报告} \;\wedge\; \text{一道会重查它的门禁} $$
+$$ \text{印出来的数} \\;=\\; \text{一条记录} \\;\wedge\\; \text{一份有日期的报告} \\;\wedge\\; \text{一道会重查它的门禁} $$
 
 $\wedge$ 读作“三者都要”。*记录*是 `facts/numbers.toml`（或 `facts/handcalc.toml`）里的一行，有键、值、来源与章号；页面印的是一个 `{{num:<key>}}` 标记，不是那几位数字。*报告*是项目 `reports/` 下的一份 markdown，头部写着设备、dtype、torch 版本和四个哈希，而它的 sha256 存在那条记录里。*门禁*是 `scripts/check-numbers.py`：它把每份被引用的报告读回来、重算哈希、在里面找那个值。一份事后被改过的报告会把构建变红，而不会悄悄让书说错话。
 
