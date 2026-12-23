@@ -91,7 +91,7 @@ python -m tinyllm.evaluate --config configs/c11m.yaml --ckpt runs/archive/c11m-v
 
 这是 2026-11-07 在 GPU 上（NVIDIA GB10，把 bf16 检查点以 fp32 权重加载）跑的两条评估命令，只是照抄留档，本章不重跑。`add_bpb()` 用 `split_meta_from_manifest()` 从 `data/manifest.json` 读到的词元数与字节数把平均词元损失换成 bpb，所以字节分母就是测试切分自己的 {{num:splits.test.bytes}} 字节。切分测试在 `tests/test_dataset.py`：`test_manifest_schema_and_split_rules` 断言四段范围与跳过数，`test_test_and_val_stories_are_disjoint` 断言验证集与测试集的文本集合没有共同故事。
 
-## 动手
+## 动手环节
 
 用标准库从清单里读出四段范围，再用报告印出的两个 bpb 重算差值。两条命令都只跑 CPU：
 

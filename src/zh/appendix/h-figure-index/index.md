@@ -102,9 +102,9 @@ $ \text{id} = (\text{chapter}, k), \qquad \text{caption} = \text{图 } + \text{i
 | `figures/labels/*.toml` | 每张图一张标签表，每个槽位都写英文与中文 |
 | `scripts/gen_figure_index.py` | 上面那张表：`--write`、`--check`、`--stats` |
 
-## 动手
+## 动手环节
 
-动手是三条只读命令；`--check` 就是门禁跑的那条。
+动手环节是三条只读命令；`--check` 就是门禁跑的那条。
 
 ```bash
 cd ~/git/llm-training-book

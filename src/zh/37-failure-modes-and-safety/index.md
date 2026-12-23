@@ -62,7 +62,7 @@ $$ \\mathcal{L}(\\theta) = \\frac{1}{N}\\sum_{i=1}^{N}\\frac{1}{|T_i|}\\sum_{t \
 
 在 `tinyllm/`、`configs/` 和 `tests/` 里搜 `reward`、`preference`、`checker`、`verifier`、`sft`、`ppo`、`dpo`、`grpo`、`safety`、`refusal`，命中 0 行。`TinyLLM-plan` PLAN §6 为第二阶段只加 `tinyllm/sft.py`、`scripts/build_sft_data.py`、`configs/sft-c11m.yaml`、测试和报告：没有奖励模型、没有校验器、没有安全过滤器、没有拒绝数据。所以仓库持有的本地材料是提示包（E3）、记忆化探针、过拟合玩具（E4 的形状）和两把验证标尺；后训练的失败只能点名，在这里测不了。
 
-## 动手
+## 动手环节
 
 在 `~/git/TinyLLM` 里跑；只用标准库算术和一次 grep，不训练、不联网：
 

@@ -37,7 +37,7 @@ calculus beyond "slope".
 | 2 | `## Intuition first` | `## 先建立直觉` | one analogy + the chapter's figure; no formula yet |
 | 3 | `## The formula` | `## 公式` | at most one formula, every symbol defined, a worked number |
 | 4 | `## Where to look in TinyLLM` | `## 在 TinyLLM 里看哪里` | file and function names; ≤ 15 lines of code, only if it carries meaning |
-| 5 | `## The lab` | `## 动手` | one command or one hand calculation, its real output, the report it cites |
+| 5 | `## The lab` | `## 动手环节` | one command or one hand calculation, its real output, the report it cites |
 | 6 | `## Three common misreadings` | `## 三条常见误解` | three wrong mental models and the fix; closes with `### Self-check` / `### 自测` and three questions |
 
 Rules that the gate checks (G5): all six headings present, in this order; the file opens

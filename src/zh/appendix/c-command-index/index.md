@@ -10,7 +10,7 @@ evidence: scripts/verify.sh; experiments/E1_loss_decomposition.py; experiments/E
 
 这本书里真正用到的命令有哪些——每一条读什么、印出什么、又默认了哪些东西？
 
-第 0 章到第 37 章，每一章的「动手」最后都落在一条命令或一次铅笔算术上。铅笔那一类收在附录 B；命令这一类来自两个并排的仓库：书仓库负责门禁、图和实验，TinyLLM 仓库负责模型、语料流水线和训练循环。本附录按任务给这些命令编索引，列出准确的命令行、它读什么、它印出或写出什么，以及哪一章解释它。有一个事实要放在最前面，因为章标题容易让人误会：TinyLLM 包里没有安装好的 `tinyllm` 可执行文件，也没有 `[project.scripts]` 那样的控制台入口。`pyproject.toml` 里没有声明任何项目脚本，所以书里说「一条 tinyllm 命令」，指的永远是 `python -m tinyllm.<模块>`。带命令行界面的模块只有四个：`train`、`evaluate`、`sample` 和 `data`。其余的命令都是 `scripts/` 或 `experiments/` 下的脚本。
+第 0 章到第 37 章，每一章的「动手环节」最后都落在一条命令或一次铅笔算术上。铅笔那一类收在附录 B；命令这一类来自两个并排的仓库：书仓库负责门禁、图和实验，TinyLLM 仓库负责模型、语料流水线和训练循环。本附录按任务给这些命令编索引，列出准确的命令行、它读什么、它印出或写出什么，以及哪一章解释它。有一个事实要放在最前面，因为章标题容易让人误会：TinyLLM 包里没有安装好的 `tinyllm` 可执行文件，也没有 `[project.scripts]` 那样的控制台入口。`pyproject.toml` 里没有声明任何项目脚本，所以书里说「一条 tinyllm 命令」，指的永远是 `python -m tinyllm.<模块>`。带命令行界面的模块只有四个：`train`、`evaluate`、`sample` 和 `data`。其余的命令都是 `scripts/` 或 `experiments/` 下的脚本。
 
 ## 先建立直觉
 
@@ -50,11 +50,11 @@ python3 scripts/<script>.py [flags]
 | `scripts/prep_corpus.py` | 下载、切分、分词、清单、核对 | `main` 里的子命令；读写都在 `data/` 下 |
 | `scripts/make_tokenizer.py` | 训练一个 sentencepiece BPE 分词器 | `main`；写 `<名字>.model`、`.vocab` 和 `.checks.json` |
 | `scripts/verify.sh` | TinyLLM 自己的门禁 | shell 脚本；ruff、pytest，再把二十步 CPU 冒烟跑两遍 |
-| `scripts/export_bin.py` | 可选的 llama2.c 风格 fp32 导出 | `--ckpt` 和 `--out`；不属于任何一章的动手 |
+| `scripts/export_bin.py` | 可选的 llama2.c 风格 fp32 导出 | `--ckpt` 和 `--out`；不属于任何一章的动手环节 |
 
-书的工具在这道篱笆的另一边一一对应。`scripts/verify.sh` 是核对整本书的唯一入口；`scripts/gate.py` 实现 G2 到 G8，带一个 `--selftest`，必须保证那些故意做坏的样例仍然会失败；`scripts/check-numbers.py` 核对 `facts/numbers.toml` 和 `facts/handcalc.toml`；`scripts/expand-numbers.py --check` 证明标记展开后的值没有漂移；`scripts/figures/build.py` 把每对母版与标签表渲染成两个语种的 SVG；`scripts/build.sh` 调 `scripts/md.sh`，在展开过数字的暂存副本上跑 mdBook；`experiments/E1_loss_decomposition.py` 到 `E6_mask_loss.py` 是六页实验。`scripts/sync-assets.py` 是维护随包主题资源的辅助脚本，不是章节动手。两个仓库里都没有 `scripts/bench.py`：讲吞吐的章节是用带 `--synthetic` 和步数上限的 `tinyllm.train` 来做对照的，所以下面「测吞吐」那一行实际上是一条训练命令。
+书的工具在这道篱笆的另一边一一对应。`scripts/verify.sh` 是核对整本书的唯一入口；`scripts/gate.py` 实现 G2 到 G8，带一个 `--selftest`，必须保证那些故意做坏的样例仍然会失败；`scripts/check-numbers.py` 核对 `facts/numbers.toml` 和 `facts/handcalc.toml`；`scripts/expand-numbers.py --check` 证明标记展开后的值没有漂移；`scripts/figures/build.py` 把每对母版与标签表渲染成两个语种的 SVG；`scripts/build.sh` 调 `scripts/md.sh`，在展开过数字的暂存副本上跑 mdBook；`experiments/E1_loss_decomposition.py` 到 `E6_mask_loss.py` 是六页实验。`scripts/sync-assets.py` 是维护随包主题资源的辅助脚本，不是章节的动手环节。两个仓库里都没有 `scripts/bench.py`：讲吞吐的章节是用带 `--synthetic` 和步数上限的 `tinyllm.train` 来做对照的，所以下面「测吞吐」那一行实际上是一条训练命令。
 
-## 动手
+## 动手环节
 
 索引按读者遇到任务的顺序排列。没有特别说明时，命令都在标题所说仓库的根目录执行。下面每一行都对着检出目录里的参数解析器或 shell 脚本体核对过，仓库里不存在的命令不会出现在这里。
 
@@ -152,7 +152,7 @@ python3 scripts/figures/build.py --check --quiet
 
 ## 三条常见误解
 
-**「每一章的动手都是一条 tinyllm 命令。」** 时间线上那句口号是简写，不是对文件系统的字面描述。有些动手是 `python3 -c "…"` 对报告做的算术，有些是 `python3 experiments/E*.py` 脚本，有些是 `bash scripts/verify.sh` 这样的书检查，而数据流水线走的是 `scripts/prep_corpus.py`。TinyLLM 没有 `tinyllm` 控制台脚本，它的命令是 `python -m tinyllm.train`、`.evaluate`、`.sample` 和 `.data`。另一个意外是 benchmark 脚本：两个仓库里都没有 `scripts/bench.py`，表里说「bench」的地方指的是 `tinyllm.train --synthetic --steps …` 的一次运行。
+**「每一章的动手环节都是一条 tinyllm 命令。」** 时间线上那句口号是简写，不是对文件系统的字面描述。有些动手环节是 `python3 -c "…"` 对报告做的算术，有些是 `python3 experiments/E*.py` 脚本，有些是 `bash scripts/verify.sh` 这样的书检查，而数据流水线走的是 `scripts/prep_corpus.py`。TinyLLM 没有 `tinyllm` 控制台脚本，它的命令是 `python -m tinyllm.train`、`.evaluate`、`.sample` 和 `.data`。另一个意外是 benchmark 脚本：两个仓库里都没有 `scripts/bench.py`，表里说「bench」的地方指的是 `tinyllm.train --synthetic --steps …` 的一次运行。
 
 **「索引里的命令在哪里都能安全运行。」** 每条命令都有工作目录、读取集合和代价。TinyLLM 的模块命令要求当前目录是 TinyLLM 检出并使用它的虚拟环境（或等价的、装了 torch、numpy、PyYAML 和 sentencepiece 的 Python）；书的脚本要求书仓库根目录，其中 `check-numbers.py` 还需要兄弟目录 `../TinyLLM`。这些命令都不依赖 `git`。代价把差距拉得很开：完整训练会写检查点，可能在 GPU 上跑上几个小时；E1、E2、E6 只是纯算术，门禁冒烟则是一次很小的 CPU 运行。有人把训练那一行贴进终端，以为是一个快速测试，那就是误读了它的用途。运行之前先看「读什么」那一列；只有在明确要跑冒烟或基准时才用 `--synthetic` 或 `--device cpu`。
 

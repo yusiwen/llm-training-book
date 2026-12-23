@@ -27,7 +27,7 @@ C-11M 的六个样本全部命中（{{num:probe.c11m.matched}} / {{num:probe.c11
 五分之一强（{{num:probe.c11m.match_share}}%）。Era A 的 A-260K 在 2024 年那套分词器上做同样的探测，也是
 {{num:probe.a260k.matched}} / {{num:probe.a260k.samples}}，最长 {{num:probe.a260k.max}}、均值
 {{num:probe.a260k.mean}} 词元（{{num:probe.a260k.match_share}}%）。拿逐样本列表自己算一遍，均值能与报告
-对上，动手那一节就是这件事。这些连续段不是随机的：它们落在故事开头那些模板上，也就是第 12 章说的
+对上，动手环节那一节就是这件事。这些连续段不是随机的：它们落在故事开头那些模板上，也就是第 12 章说的
 “Once upon a time, there was a little girl named …”。
 
 读一个 C-11M 的样本就能看出它的形状。提示 `Once upon a time`，贪心续写是 “Once upon a time, there
@@ -123,7 +123,7 @@ data/tokenized/tok2048/train.bin`，运行时把 `out.json` 写在 `samples.md` 
 有多长”，不是“模型多诚实”。如果要做统计意义上的比较，至少要多提示、多温度、多样化提示类型，这也是为
 什么这个探测被放在证据表里而不是被当成判决书。
 
-## 动手
+## 动手环节
 
 用报告印出的六个逐样本数，重算两个均值，以及 128 词元样本里逐字占比：
 

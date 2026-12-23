@@ -140,7 +140,7 @@ sorted_probs = sorted_probs.masked_fill(drop, 0.0)
 `generate_samples` 对每个提示词固定种子，让每个解码器的抽取从同一处出发，并对每一个（解码器、提示词）组合
 调一次 `generate`；它的文档字符串把这一对写出来：六个提示词乘两个解码器，每个提示词固定种子。
 
-## 动手
+## 动手环节
 
 在 TinyLLM 的检出目录里：
 

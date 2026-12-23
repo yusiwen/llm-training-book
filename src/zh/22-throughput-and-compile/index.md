@@ -161,7 +161,7 @@ block_size, vocab_size, seed, step)` 现算，它的随机数生成器按 `seed 
 且每一步的输入都可复现。真实数据时把 `--synthetic` 去掉、给上 `--data-dir`，走的是第 14 章的
 `DocumentSampler`，两条路径共用同一个 `train_steps` 与同一套计数字段。
 
-## 动手
+## 动手环节
 
 用编译报告自己的两栏，重算它的两个头条数：每步词元数除以每步毫秒数，以及随之而来的有效 TFLOPs。
 

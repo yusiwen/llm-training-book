@@ -131,7 +131,7 @@ loss = cross_entropy(logits[:, :-1], labels[:, 1:])
 迈一步；这个循环不知道对话。E5（`experiments/E5_template_render.py`）后来用 tok2048 渲染出第一个聊天模板，
 用来说明模板加了什么：一个边界与一个回合结束词元，都是学来的行为，基础模型里都没有。
 
-## 动手
+## 动手环节
 
 自己复现这五个续写（脚本要用 TinyLLM 的 venv，只跑 CPU）：
 

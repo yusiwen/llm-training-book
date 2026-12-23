@@ -33,7 +33,7 @@ HEADINGS = {
     "en": ["## The question", "## Intuition first", "## The formula",
            "## Where to look in TinyLLM", "## The lab", "## Three common misreadings"],
     "zh": ["## 问题", "## 先建立直觉", "## 公式",
-           "## 在 TinyLLM 里看哪里", "## 动手", "## 三条常见误解"],
+           "## 在 TinyLLM 里看哪里", "## 动手环节", "## 三条常见误解"],
 }
 SELF_CHECK = {"en": "### Self-check", "zh": "### 自测"}
 STATUSES = ("outline", "draft", "review", "done")
@@ -588,7 +588,7 @@ evidence: —
 
 `tinyllm/train.py` 就是这一章要讲的那段循环。
 
-## 动手
+## 动手环节
 
 跑一次，读输出。这里再多写几句，让字数落在区间里，也让段落自己站得住。
 
@@ -667,7 +667,7 @@ evidence: —
 
 `tinyllm/train.py`。
 
-## 动手
+## 动手环节
 
 跑一次。
 
@@ -745,7 +745,7 @@ evidence: standards/glossary.toml
 
 一个文件。
 
-## 动手
+## 动手环节
 
 一条命令。
 

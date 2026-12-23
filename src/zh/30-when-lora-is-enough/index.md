@@ -168,7 +168,7 @@ the corpus; the `runs/archive/c11m-v0.1.pt` checkpoint is the intended starting 
 阶段的完成路线和第二阶段分开画；在本章这个位置，诚实的说法是：LoRA 是文献里成熟的办法，但在这个
 11M 参数的仓库里，它现在只是一笔可算的账，不是一条已经存在的路。
 
-## 动手
+## 动手环节
 
 把形状从仓库里读出来，再用手算这笔账。不训练、不联网；在 `~/git/TinyLLM` 里跑：
 

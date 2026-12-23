@@ -159,7 +159,7 @@ for row, di in enumerate(docs):
 顺序变而批次的内容仍然只来自这几篇故事。测试里的 `test_sampler_deterministic_and_epoch_seed` 检查的正是
 这一点：相同种子的两次采样一致，epoch 推进时顺序改变。
 
-## 动手
+## 动手环节
 
 在 TinyLLM 的检出目录里，对着清单验证产物：它把清单点名的每个文件重新哈希，并印一行：
 

@@ -58,7 +58,7 @@ $$ L_{\text{post}}(\theta) = \underset{\text{第 4、28 章：同一个损失，
 
 合同对顺序的意见是一样的。`TinyLLM-plan` 的 PLAN §6，也就是第一到第二阶段的合同，增加 `tinyllm/sft.py`、`scripts/build_sft_data.py`、`configs/sft-c11m.yaml`，外加测试与报告，不需要改第一阶段代码的任何一行，并把测试切分最后 {{num:splits.reserved.stories}} 个故事留给第二阶段评估。没有任何一行提到偏好对、奖励模型、检查器或 rollout。一句话概括这张地图：今天只有第一层有排期。它的数据来源在第 27 章已经选过：LIMA 的 {{num:lit.lima.examples}} 条人工精选对（Zhou 等，2023）作为"少到什么程度算够"的锚点，HuggingFaceTB/smoltalk 的 {{num:lit.smoltalk.rows}} 行合成数据作为老师生成的那条路。后者就是最朴素的蒸馏：更强模型写出来的输出，存成监督微调的数据对。
 
-## 动手
+## 动手环节
 
 下面的算术只用标准库 Python，不从 TinyLLM 里导入任何东西。它从 $\ln 2$ 重算掩码玩具，并算一份、两份、四份 fp32 拷贝的内存：
 
