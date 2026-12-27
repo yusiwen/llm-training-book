@@ -3956,3 +3956,99 @@ value = "12/12"
 kind = "experiment"
 source = "E10.md"
 chapter = "30"
+
+[[number]]
+key = "p3.recipeM.overall"
+value = "0.3225"
+kind = "report"
+source = "reports/2026-12-27-recipeM-ppo.md"
+sha256 = "df63a6950de7c0685f06dd4dce92063e4eb9a1b5123310ad083d486422031861"
+chapter = "39"
+
+[[number]]
+key = "p3.recipeM.s2"
+value = "0.2988"
+kind = "report"
+source = "reports/2026-12-27-recipeM-ppo.md"
+sha256 = "df63a6950de7c0685f06dd4dce92063e4eb9a1b5123310ad083d486422031861"
+chapter = "39"
+
+[[number]]
+key = "p3.recipeM.delta"
+value = "+0.0237"
+kind = "report"
+source = "reports/2026-12-27-recipeM-ppo.md"
+sha256 = "df63a6950de7c0685f06dd4dce92063e4eb9a1b5123310ad083d486422031861"
+chapter = "39"
+
+[[number]]
+key = "p3.recipeM.loss"
+value = "0.9692"
+kind = "report"
+source = "reports/2026-12-27-recipeM-ppo.md"
+sha256 = "df63a6950de7c0685f06dd4dce92063e4eb9a1b5123310ad083d486422031861"
+chapter = "39"
+
+[[number]]
+key = "p3.recipeM.bpb"
+value = "0.402803"
+kind = "report"
+source = "reports/2026-12-27-recipeM-ppo.md"
+sha256 = "df63a6950de7c0685f06dd4dce92063e4eb9a1b5123310ad083d486422031861"
+chapter = "39"
+
+[[number]]
+key = "p3.recipeM.wall"
+value = "4021.9"
+kind = "report"
+source = "reports/2026-12-27-recipeM-ppo.md"
+sha256 = "df63a6950de7c0685f06dd4dce92063e4eb9a1b5123310ad083d486422031861"
+chapter = "39"
+
+[[number]]
+key = "p3.recipeM.subject"
+value = "+0.1950"
+kind = "report"
+source = "reports/2026-12-27-recipeM-ppo.md"
+sha256 = "df63a6950de7c0685f06dd4dce92063e4eb9a1b5123310ad083d486422031861"
+chapter = "39"
+
+[[number]]
+key = "p3.recipeM.two"
+value = "-0.1450"
+kind = "report"
+source = "reports/2026-12-27-recipeM-ppo.md"
+sha256 = "df63a6950de7c0685f06dd4dce92063e4eb9a1b5123310ad083d486422031861"
+chapter = "39"
+
+[[number]]
+key = "p3.recipeM.target"
+value = "+0.0450"
+kind = "report"
+source = "reports/2026-12-27-recipeM-ppo.md"
+sha256 = "df63a6950de7c0685f06dd4dce92063e4eb9a1b5123310ad083d486422031861"
+chapter = "39"
+
+[[number]]
+key = "p3.recipeM.three"
+value = "+0.0000"
+kind = "report"
+source = "reports/2026-12-27-recipeM-ppo.md"
+sha256 = "df63a6950de7c0685f06dd4dce92063e4eb9a1b5123310ad083d486422031861"
+chapter = "39"
+
+[[number]]
+key = "p3.recipeM.worst"
+value = "-0.1450"
+kind = "report"
+source = "reports/2026-12-27-recipeM-ppo.md"
+sha256 = "df63a6950de7c0685f06dd4dce92063e4eb9a1b5123310ad083d486422031861"
+chapter = "39"
+
+[[number]]
+key = "p3.recipeM.improved"
+value = "1"
+kind = "report"
+source = "reports/2026-12-27-recipeM-ppo.md"
+sha256 = "df63a6950de7c0685f06dd4dce92063e4eb9a1b5123310ad083d486422031861"
+chapter = "39"

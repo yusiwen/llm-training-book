@@ -85,6 +85,8 @@ PPO 先输了一次。用 K4 奖励检查点在 RLVR 提示上训练时，策略
 
 50k 偏好数据则提供了一个正向的对照：同一套 26M 模型和同一套 SFT 起点，仅仅把训练对从 20k 扩到 50k 并提高困难族比例，held-out 奖励模型准确率就从 20k 平台大约 {{num:p3.rm.f4.held}} 跳到 {{num:p3.rm.j2.acc}}；但同一个 J2 模型的 checklist 与长度护栏挂了，说明数据规模能买到判别力，买不到生成侧的保持，后者要靠锚、checklist 探针和更保守的更新强度一起守住。两条教训合起来才是第三阶段真正的方法论结论：先把奖励与数据做对，再用护栏约束优化；离线指标过线只说明代理在它的测试分布上成立，不说明它可以被放心地拿去驱动策略。
 
+L2 之后还有一轮预注册的后续实验（Recipe M，PLAN §16.2），问的是把程序验证器加进终端奖励能不能修好家族失衡。除奖励外每个 L2 稳定化设置都不变，奖励只改成 `0.1 * (1.0 * RM + 5.0 * verifier)`。300 步运行再次完成了协议：SFT 对损失 {{num:p3.recipeM.loss}}，val bpb {{num:p3.recipeM.bpb}}，checklist 12/12，长度护栏通过，墙钟 {{num:p3.recipeM.wall}} 秒，护栏未触发。held-out RLVR 贪心总体是 {{num:p3.recipeM.overall}}，对 S2 {{num:p3.recipeM.s2}}（{{num:p3.recipeM.delta}}，比 L2 的 {{num:p3.l2.overall}} 略高），但预注册的质量验收线三项都没过：总体增量低于 +0.05 这条线，最差家族增量 {{num:p3.recipeM.worst}} 低于 −0.05（two_subjects 增量 {{num:p3.recipeM.two}}），并且只有 {{num:p3.recipeM.improved}} 个家族提升至少 0.05（subject {{num:p3.recipeM.subject}}；target_word {{num:p3.recipeM.target}}；three_sentences {{num:p3.recipeM.three}}）。这个负面结果如实记录；验收线没有移动，PPO 质量这条线到此关闭，L2 仍是完成协议的 PPO 结果。
+
 ## 常见误解
 
 **误解一——「奖励模型过了线，就可以安全地当 PPO 的奖励」。** K4 奖励模型在固定的偏好测试上同时过了准确率和保持，PPO 仍然在 RLVR 提示上不到五十步就崩了。held-out 成对准确率说的是某个分布里的偏好对；策略自己生成的回答离开这个分布，而奖励的尺度又是任意的。PPO 的硬停就是「好奖励模型会让 PPO 安全」这句话的反例。
@@ -126,4 +128,7 @@ PPO 先输了一次。用 K4 奖励检查点在 RLVR 提示上训练时，策略
 | L0 Spearman(RM, pass) / Spearman(RM, 长度) | {{num:p3.l0.sp.pass}} / {{num:p3.l0.sp.len}} | `reports/2026-12-25-recipeL-l0.md` |
 | L2 保持对损失 / bpb / checklist | {{num:p3.l2.loss}} / {{num:p3.l2.bpb}} / {{num:p3.l2.checklist}} | `runs/2026-12-26-recipeL-ppo-l2/metrics.json` |
 | L2 held-out RLVR 总体 / S2 | {{num:p3.l2.overall}} / {{num:p3.l2.s2}} | `reports/2026-12-26-recipeL-l2.md` |
+| Recipe M 协议：对损失 / bpb / 墙钟 | {{num:p3.recipeM.loss}} / {{num:p3.recipeM.bpb}} / {{num:p3.recipeM.wall}} s | `reports/2026-12-27-recipeM-ppo.md` |
+| Recipe M held-out 总体 / S2 / 增量 | {{num:p3.recipeM.overall}} / {{num:p3.recipeM.s2}} / {{num:p3.recipeM.delta}} | `reports/2026-12-27-recipeM-ppo.md` |
+| Recipe M 家族增量 / 提升家族数 | {{num:p3.recipeM.subject}} / {{num:p3.recipeM.two}} / {{num:p3.recipeM.target}} / {{num:p3.recipeM.three}}；{{num:p3.recipeM.improved}} | `reports/2026-12-27-recipeM-ppo.md` |
 | E9 实验 | `experiments/E9_phase3_results.py` | 第三阶段报告输入汇总在 `facts/experiments/E9.md` |

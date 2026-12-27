@@ -99,7 +99,7 @@ appendix D: zh table matches facts
 
 <!-- BEGIN GENERATED: provenance -->
 
-### 报告数字——334 行
+### 报告数字——346 行
 
 #### 第 0 章——12 行
 
@@ -544,6 +544,23 @@ appendix D: zh table matches facts
 | `sft.s2.reduction` | `24.0` | report | `reports/2026-12-24-sft-d26m-2b-100k.md` | `e0f762de1dba` |
 | `sft.s2.val_bpb` | `0.397011` | report | `reports/2026-12-24-sft-d26m-2b-100k.md` | `e0f762de1dba` |
 | `sft.s2.wall_s` | `1700.0` | report | `reports/2026-12-24-sft-d26m-2b-100k.md` | `e0f762de1dba` |
+
+#### 第 39 章——12 行
+
+| 键 | 值 | 类型 | 来源 | sha256 |
+|---|---|---|---|---|
+| `p3.recipeM.bpb` | `0.402803` | report | `reports/2026-12-27-recipeM-ppo.md` | `df63a6950de7` |
+| `p3.recipeM.delta` | `+0.0237` | report | `reports/2026-12-27-recipeM-ppo.md` | `df63a6950de7` |
+| `p3.recipeM.improved` | `1` | report | `reports/2026-12-27-recipeM-ppo.md` | `df63a6950de7` |
+| `p3.recipeM.loss` | `0.9692` | report | `reports/2026-12-27-recipeM-ppo.md` | `df63a6950de7` |
+| `p3.recipeM.overall` | `0.3225` | report | `reports/2026-12-27-recipeM-ppo.md` | `df63a6950de7` |
+| `p3.recipeM.s2` | `0.2988` | report | `reports/2026-12-27-recipeM-ppo.md` | `df63a6950de7` |
+| `p3.recipeM.subject` | `+0.1950` | report | `reports/2026-12-27-recipeM-ppo.md` | `df63a6950de7` |
+| `p3.recipeM.target` | `+0.0450` | report | `reports/2026-12-27-recipeM-ppo.md` | `df63a6950de7` |
+| `p3.recipeM.three` | `+0.0000` | report | `reports/2026-12-27-recipeM-ppo.md` | `df63a6950de7` |
+| `p3.recipeM.two` | `-0.1450` | report | `reports/2026-12-27-recipeM-ppo.md` | `df63a6950de7` |
+| `p3.recipeM.wall` | `4021.9` | report | `reports/2026-12-27-recipeM-ppo.md` | `df63a6950de7` |
+| `p3.recipeM.worst` | `-0.1450` | report | `reports/2026-12-27-recipeM-ppo.md` | `df63a6950de7` |
 
 ### 实验数字——152 行
 

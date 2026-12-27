@@ -4,6 +4,13 @@ All notable changes to this book. Dates are the edition's own commit dates.
 
 ## Unreleased
 
+- **Recipe M follow-up recorded** — TinyLLM v0.18.0 adds the reward-mix PPO run
+  (`reward_source: mix`, `0.1*(1.0*RM+5.0*verifier)`, 300 steps). It completed
+  the protocol (retention all pass) but missed the pre-registered strict quality
+  bar: overall RLVR greedy 0.3225 vs S2 0.2988 (+0.0237 < +0.05), worst family
+  delta -0.145, one family improved by >=0.05. Chapter 39 records the negative
+  result; 12 new recorded numbers (492 → 504); preface, README, Appendix G and
+  provenance updated.
 - **LoRA becomes measured** — TinyLLM v0.17.0 adds the rank-8 attention adapter
   arm (`tinyllm/lora.py`, `configs/sft-c11m-100k-lora.yaml`). Chapter 30 flips
   from `kind: demo` to `kind: measured` (EN+ZH); new E10 ledger

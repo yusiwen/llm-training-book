@@ -134,7 +134,8 @@ for chapter 30 and E10.
 | 35 | `grpo-and-verifiable-rewards` | Group mean and spread by hand, advantages under two standard-deviation conventions, the flat group, three copies in memory ({{num:grpo.three.mib}} MiB); Phase 3 code exists and chapter 39 reports the CG2 measurements | `— (literature)`; `kind: demo` | nothing missing as code — the measured GRPO campaign is chapter 39 |
 | 36 | `the-post-training-map` | One loss plus one layer term; the mask decides which positions count (E6's ratio {{num:e6.ratio}}); the cost of each layer in copies of the model; all three layers now have code | `— (literature)`; `kind: demo` | nothing missing as code — measured results are in chapter 39 |
 | 37 | `failure-modes-and-safety` | One loss, with no term for truth or obedience, produces the whole failure list; E4's drop {{num:fm.e4.drop}} against its rise {{num:fm.e4.rise}}; nine failure rows, with SFT evidence for overfitting and off-distribution | `— (literature)`; `kind: demo` | measured failures are chapter 39; sycophancy/refusal data and safety filter still missing |
-| 38 | `tinyllm-phase-2-route` | What Phase 2 built and measured: contract files, template v1, mask boundary, first run R0, the D-26M ladder, S1 and S2, the bar {{num:sft.bar.target}} met at {{num:sft.s2.reduction}}% | SFT reports plus `E7`/`E8`; `kind: measured` | nothing for Phase 2; the preference and RL layers remain future chapters |
+| 38 | `tinyllm-phase-2-route` | What Phase 2 built and measured: contract files, template v1, mask boundary, first run R0, the D-26M ladder, S1 and S2, the bar {{num:sft.bar.target}} met at {{num:sft.s2.reduction}}% | SFT reports plus `E7`/`E8`; `kind: measured` | nothing for Phase 2; preference/RL are chapter 39 |
+| 39 | `tinyllm-phase-3` | Phase 3 built and measured: RM K4 {{num:p3.rm.acc}} against the {{num:p3.rm.bar}} bar; DPO D3 implicit {{num:p3.dpo.acc}}; GRPO CG2 three families improved; PPO hard stop at step {{num:p3.ppo.step}}, L2 completion, and Recipe M negative quality bar (v0.18.0) | Phase 3 reports plus `E9` and `reports/2026-12-27-recipeM-ppo.md`; `kind: measured` | nothing missing for Phase 3 |
 
 The floors column is copied from the plan's chapter table; each cell fills the day a report lands.
 
@@ -235,7 +236,7 @@ now exists and chapter 39 measures it. A badge is a claim about a record in
 
 1. State G4 in one sentence, and say which of its two halves applies now that chapter 39 is a
    measured record of the Phase 3 arms described by chapters 33, 35, 36 and 37.
-2. Why does chapter 30 still carry a report-kind marker when its evidence line says
+2. Why does chapter 33 still carry a report-kind marker when its evidence line says
    "literature"? Name one such marker and the number it prints.
 3. Chapter 35 prints no report or experiment marker today. What now exists in TinyLLM that makes
    the old "no verifier" description obsolete, and where are the measurements recorded?

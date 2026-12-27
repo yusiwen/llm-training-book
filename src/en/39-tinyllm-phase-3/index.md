@@ -200,6 +200,21 @@ score {{num:p3.l2.rm.first}} → {{num:p3.l2.rm.last}}, true pass {{num:p3.l2.tr
 {{num:p3.l2.true.last}}, tokens {{num:p3.l2.tok.first}} → {{num:p3.l2.tok.last}}, KL
 {{num:p3.l2.kl.first}} → {{num:p3.l2.kl.last}}.
 
+After L2, a pre-registered follow-up (Recipe M, PLAN §16.2) asked whether adding the
+programmatic verifier to the terminal reward would repair the family imbalance. It kept every
+L2 stabilizing setting and changed only the reward to `0.1 * (1.0 * RM + 5.0 * verifier)`.
+The 300-step run completed the protocol again: SFT pair loss {{num:p3.recipeM.loss}}, val bpb
+{{num:p3.recipeM.bpb}}, checklist 12/12, length guard pass, wall {{num:p3.recipeM.wall}} s,
+guard not triggered. Overall held-out RLVR greedy came out at {{num:p3.recipeM.overall}} vs S2
+{{num:p3.recipeM.s2}} ({{num:p3.recipeM.delta}}, slightly above L2's
+{{num:p3.l2.overall}}). The pre-registered quality bar failed on all three checks: the overall
+delta was below its +0.05 minimum, the worst family delta {{num:p3.recipeM.worst}} was below
+−0.05 (two_subjects delta {{num:p3.recipeM.two}}), and only {{num:p3.recipeM.improved}} family
+improved by at least 0.05 (subject {{num:p3.recipeM.subject}}; target_word
+{{num:p3.recipeM.target}}; three_sentences {{num:p3.recipeM.three}}). The negative result is
+recorded as-is; the bar was not moved, the PPO quality line is closed, and L2 remains the
+protocol-completed PPO result.
+
 ## Common misreadings
 
 **Misreading 1 — "the RM cleared its bar, so it is safe as a PPO reward."** The K4 reward
@@ -268,4 +283,7 @@ only after the held-out read.
 | L0 Spearman(RM, pass) / Spearman(RM, length) | {{num:p3.l0.sp.pass}} / {{num:p3.l0.sp.len}} | `reports/2026-12-25-recipeL-l0.md` |
 | L2 retention pair loss / bpb / checklist | {{num:p3.l2.loss}} / {{num:p3.l2.bpb}} / {{num:p3.l2.checklist}} | `runs/2026-12-26-recipeL-ppo-l2/metrics.json` |
 | L2 held-out RLVR overall / S2 | {{num:p3.l2.overall}} / {{num:p3.l2.s2}} | `reports/2026-12-26-recipeL-l2.md` |
+| Recipe M protocol: pair loss / bpb / wall | {{num:p3.recipeM.loss}} / {{num:p3.recipeM.bpb}} / {{num:p3.recipeM.wall}} s | `reports/2026-12-27-recipeM-ppo.md` |
+| Recipe M held-out overall / S2 / delta | {{num:p3.recipeM.overall}} / {{num:p3.recipeM.s2}} / {{num:p3.recipeM.delta}} | `reports/2026-12-27-recipeM-ppo.md` |
+| Recipe M family deltas / improved count | {{num:p3.recipeM.subject}} / {{num:p3.recipeM.two}} / {{num:p3.recipeM.target}} / {{num:p3.recipeM.three}}; {{num:p3.recipeM.improved}} | `reports/2026-12-27-recipeM-ppo.md` |
 | E9 experiment | `experiments/E9_phase3_results.py` | Phase 3 report inputs collected in `facts/experiments/E9.md` |

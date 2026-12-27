@@ -102,7 +102,7 @@ front block, and `scripts/gate.py` checks it against the numbers the chapter pri
 
 A preface, 40 chapters in the eight parts listed above, 8 appendices (A glossary · B
 formula sheet · C command index · D provenance · E misreadings · F data and licence · G
-route ledger · H index of figures). No chapter declares `kind: route` in this edition: TinyLLM's Phase 2 SFT layer (v0.2.0–v0.3.0), Phase 3 preference/RL layer (v0.4.0–v0.16.0) and Phase 4 LoRA arm (v0.17.0) are built and measured, so chapters 27, 29, 30, 31 and 38 are `measured`, plus the new chapter 39. Appendix G still records, chapter by chapter, what the remaining demo chapters would need to become measurements.
+route ledger · H index of figures). No chapter declares `kind: route` in this edition: TinyLLM's Phase 2 SFT layer (v0.2.0–v0.3.0), Phase 3 preference/RL layer (v0.4.0–v0.16.0), Phase 4 LoRA arm (v0.17.0) and Recipe M follow-up (v0.18.0, negative quality bar) are built and measured, so chapters 27, 29, 30, 31 and 38 are `measured`, plus the new chapter 39. Appendix G still records, chapter by chapter, what the remaining demo chapters would need to become measurements.
 
 ## Licence
 
