@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-label="示意图：第三阶段的四条后训练臂——奖励模型、DPO、GRPO 与 PPO——每张卡片写明数据、目标和记录的结果">
+<text x="24" y="28" fill="currentColor" font-size="14" opacity="0.9">第三阶段的四条臂：越过监督微调的四种走法</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">每条臂都从同一个监督微调检查点出发，使用同一批保留行；结果记录在最后一章和它的实验页</text>
+<rect x="24" y="66" width="336" height="128" rx="6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.8"/>
+<text x="38" y="88" fill="currentColor" font-size="11" opacity="0.6">臂 · 奖励模型</text>
+<text x="38" y="110" fill="currentColor" font-size="14" font-weight="bold" opacity="0.95">奖励模型：学一个分数</text>
+<text x="38" y="132" fill="currentColor" font-size="11" opacity="0.82">数据：50,000 个偏好对</text>
+<text x="38" y="150" fill="currentColor" font-size="11" opacity="0.82">目标：成对 Bradley–Terry + 监督微调锚</text>
+<text x="38" y="168" fill="currentColor" font-size="11" opacity="0.82">结果：准确率与保持两条验收线都过</text>
+<rect x="400" y="66" width="336" height="128" rx="6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.8"/>
+<text x="414" y="88" fill="currentColor" font-size="11" opacity="0.6">臂 · DPO</text>
+<text x="414" y="110" fill="currentColor" font-size="14" font-weight="bold" opacity="0.95">DPO：直接拟合偏好对</text>
+<text x="414" y="132" fill="currentColor" font-size="11" opacity="0.82">数据：同一批偏好对</text>
+<text x="414" y="150" fill="currentColor" font-size="11" opacity="0.82">目标：相对参考模型的隐式奖励差</text>
+<text x="414" y="168" fill="currentColor" font-size="11" opacity="0.82">结果：隐式准确率与保持都过线</text>
+<rect x="24" y="212" width="336" height="128" rx="6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.8"/>
+<text x="38" y="234" fill="currentColor" font-size="11" opacity="0.6">臂 · GRPO</text>
+<text x="38" y="256" fill="currentColor" font-size="14" font-weight="bold" opacity="0.95">GRPO：用程序验证</text>
+<text x="38" y="278" fill="currentColor" font-size="11" opacity="0.82">数据：四类约束任务的提示</text>
+<text x="38" y="296" fill="currentColor" font-size="11" opacity="0.82">目标：组内归一化优势 + KL</text>
+<text x="38" y="314" fill="currentColor" font-size="11" opacity="0.82">结果：三个族提升，保持过线</text>
+<rect x="400" y="212" width="336" height="128" rx="6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.8"/>
+<text x="414" y="234" fill="currentColor" font-size="11" opacity="0.6">臂 · PPO</text>
+<text x="414" y="256" fill="currentColor" font-size="14" font-weight="bold" opacity="0.95">PPO：牵着缰绳爬奖励</text>
+<text x="414" y="278" fill="currentColor" font-size="11" opacity="0.82">数据：奖励模型分数 + 约束提示 + 冻结参考</text>
+<text x="414" y="296" fill="currentColor" font-size="11" opacity="0.82">目标：裁剪替代目标 + GAE + KL 惩罚</text>
+<text x="414" y="314" fill="currentColor" font-size="11" opacity="0.82">结果：先触发硬停，稳定化后协议完成</text>
+<text x="24" y="346" fill="currentColor" font-size="11" opacity="0.7">示意图——实测值以标记形式写在最后一章和它的实验页里</text>
+</svg>

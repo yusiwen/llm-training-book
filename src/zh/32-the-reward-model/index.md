@@ -10,8 +10,7 @@ evidence: — (hand calculation)
 
 同一个提示有两个回答，有人说其中哪个更好。怎样把这一句判断变成一个训练循环可以往上爬的数，这个数又是从哪里来的？
 
-这是一章手算章，**未在这里跑过**。TinyLLM 里没有奖励模型：包里没有输出一个标量得分的模块，数据清单里没有偏好对，第一到第二阶段的合同只点名了一个 SFT 模块。下面所有数字都是手算的两对玩具样本，并用 `python3` 复核过；下面那张图画的是精确的数学函数，图上标出的两个点是玩具样本自己的得分。这里没有训练过任何奖励模型，也没有测过与人的一致率。
-
+这是一章手算章：下面的玩具对子不是一次运行。TinyLLM 现在已经实现本章描述的奖励模型（`tinyllm/reward.py`），第 39 章报告了第三阶段的实测战役；早先「仓库里没有奖励模型」的状态已经被取代。文献来源仍是 Christiano 等（2017）、Stiennon 等（2020）与 Ouyang 等（2022）。
 ## 先建立直觉
 
 想象一位评委，你从不问“给这篇文章打个十分制的分”，只把两篇摆在他面前，问一句：哪篇更好？问得够多，你就能预测他对没见过的两篇会怎么选。之后你再让他给单独一篇打分，答案是不确定的：他的刻度没有零点，也没有单位。另一位口味完全相同的评委，刻度可以整体平移任意一个常数。两位评委真正交出来的东西是比较，而比较就是训练循环需要的全部。
@@ -60,13 +59,8 @@ $$ \frac{dL}{d\Delta} = \sigma(\Delta) - 1 = -\big(1 - \sigma(\Delta)\big) $$
 
 ## 在 TinyLLM 里看哪里
 
-`tinyllm/model.py` 里已经有一个奖励模型要复用的两半，而两半都不是奖励模型。`Llama.forward` 产生归一化之后的隐藏状态（`x = self.norm_f(x)`）并把它变成词表上的 logits；标量的头会接在同一个张量上。`cross_entropy()` 是包里唯一的损失，它在每个位置拿词表大小的 logits 向量去对词元标签：它要求被比的东西是一个词，所以它表达不了一对回答。包里没有第二个输出，没有比较，也没有任何地方能返回一个标量奖励。
+第三阶段已经把这个模块造出来了。`tinyllm/reward.py` 里有 `RewardModel`（标量头、Bradley–Terry 成对损失、last/last_mean_prompt 池化、SFT 回放锚、评估与报告写出器）；`scripts/build_pref_data.py` 与 `scripts/build_pref_data_v2.py` 构建 20k 与 50k 偏好集；`data/manifest.json` 记录了带哈希的 `pref` 与 `pref_50k` 块。选中的检查点是 `runs/2026-12-25-recipeK-rm-selected/ckpt.pt`，第 39 章报告了实测的奖励模型战役、它的准确率与保持护栏。下面的玩具对子和手算仍然是本章自己的演示，不重新标成测量。
 
-这个空缺查一下就知道，不能靠假设：在 `tinyllm/`、`configs/`、`tests/` 里不区分大小写搜 `reward` 或 `preference`，什么都没有；配置文件里也没有奖励相关的字段。数据这一边同样没有对子。`data/manifest.json` 切的是故事行，供下一词元窗口使用，`scripts/prep_corpus.py` 写出 `train.bin`、`val.bin`、`test.bin`；没有任何文件装的是“一条提示加两个回答”。
-
-计划把顺序写得很清楚。`TinyLLM-plan` PLAN §6 的第一到第二阶段合同列出第二阶段要加的东西：`tinyllm/sft.py`、`scripts/build_sft_data.py`、`configs/sft-c11m.yaml`、测试和报告。它保留逐篇原始文本“用于推导模板化指令对子”，并且靠 `cross_entropy(..., ignore_index=-1)` 把提示那一部分遮掉。奖励模型不在其中任何一行：没有对子生成器，没有标量的头，没有成对损失。这三样自然的家是第三阶段；而且奖励模型只是三步里的第一步：还需要一个策略优化器来消费这个标量（第 33 章），需要一份报告写明它在留出对子上的准确率和与人判断的一致率（第 31 章的第二把标尺）。奖励模型自己什么都不改变：它只是打分。
-
-还有一件事说明流水线必须按顺序搭。要收集比较，得先有一个能产出值得比较的回答的模型；SFT 之前没有这样的回答。第 27 章的对子给出第一批回答，第 29 章的那次 SFT 给出一个可以复制的检查点，之后才谈得上把一对摸到人面前。合同里只提了一个 SFT 模块，原因就在这里：写那份合同时，还没有东西可以比较。
 
 ## 动手环节
 
@@ -104,7 +98,7 @@ python3 -c "import math; s=lambda z:1/(1+math.exp(-z)); L=lambda m:math.log(1+ma
 2. 手算间隔 +0.80 和 −1.20 两种情况的损失和梯度。哪一对拉得更狠？两个得分各自往哪个方向动？
 3. C-11M 里标量的头读的是什么？它加了多少参数？为什么不能复用语言模型的输出层？
 4. 留出对准确率 {{num:rm.holdout.accuracy}} 意味着什么？它不能告诉你关于拿这个奖励模型训练的策略的什么事？
-5. TinyLLM 里的哪一次搜索、第一到第二阶段合同的哪一行说明没有奖励模型？第三阶段这一行要加什么？
+5. 奖励模型现在住在 TinyLLM 的哪个文件里？第 39 章报告的选中运行和保持护栏是什么？
 
 ## 本章用到的证据
 
@@ -120,6 +114,6 @@ python3 -c "import math; s=lambda z:1/(1+math.exp(-z)); L=lambda m:math.log(1+ma
 | 留出对准确率 | {{num:rm.holdout.accuracy}}（{{num:rm.holdout.correct}} / {{num:rm.holdout.pairs}}） | 本章玩具留出集；不是实测 |
 | C-11M 上的标量头 | {{num:rm.head.params}} 个参数，占基础模型的 {{num:rm.head.share}}% | 384 + 1 偏置；`configs/c11m.yaml`；`era_b.c11m.params` |
 | C-11M 参数量 | {{num:era_b.c11m.params}} | `reports/2026-04-25-c11m.md`；第 19 章 |
-| TinyLLM 里的奖励模型 | 没有——没有标量输出，没有对子，没有模块 | `tinyllm/`、`configs/`、`data/manifest.json` |
+| TinyLLM 里的奖励模型 | 已在 `tinyllm/reward.py`；实测 K4 结果见第 39 章 | `tinyllm/reward.py`、`scripts/build_pref_data*.py`；`reports/2026-12-25-recipeK-rm.md` |
 | 第二阶段合同 | 加 `tinyllm/sft.py`、`scripts/build_sft_data.py`、`configs/sft-c11m.yaml`；没有奖励模型 | `TinyLLM-plan` PLAN §6 |
 | 文献 | Christiano 等（2017）；Stiennon 等（2020）；Ouyang 等（2022）；Amodei 等（2016） | 正文引用 |

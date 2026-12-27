@@ -10,8 +10,7 @@ evidence: — (hand calculation)
 
 第 33 章让策略去爬奖励模型的分数，用一根 KL 缰绳拉住它；代价是内存里同时放着四个模型，而且每一步都要从策略现场采样回答。如果你手里已经有一对对的偏好数据（一条提示、一个被选中的回答、一个被拒绝的回答），还需要奖励模型吗？
 
-这是一章手算章，**未在这里跑过**。TinyLLM 里没有 DPO 代码：没有偏好对，没有奖励模型，没有策略优化器，也没有一份参考副本；第一到第二阶段的合同只增加一个 SFT 模块。下面所有数字都是手工算的玩具，并用 `python3` 复核过；图画的也是这个玩具，不是一次测量。这个想法来自 Rafailov 等（2023）的 Direct Preference Optimization（直接偏好优化），它建立在 Christiano 等（2017）的成对目标与 Ouyang 等（2022）的 SFT → 奖励模型 → PPO 流水线之上。
-
+本章的算术是手算。TinyLLM 现在已经实现 DPO（`tinyllm/dpo.py`），偏好对由 `scripts/build_pref_data.py` 与 `build_pref_data_v2.py` 构建；第 39 章报告了选中的 D3 运行及其保持数字。想法来自 Rafailov 等（2023），建立在 Christiano 等（2017）与 Ouyang 等（2022）之上。
 ## 先建立直觉
 
 第 33 章的画面是一只被弹簧缰绳拴住的小狗，旁边一位训练师举着分数牌。小狗去追分数牌，弹簧不让它跑远。DPO 从这幅画里的一个观察出发：站在平衡点上，分数牌和弹簧说的是同一件事。一个在缰绳之下对某个奖励最优的策略，它离参考模型有多远，恰好就是这个奖励换来的东西。策略比冻结的 SFT 副本更愿意写出某个回答的程度（两个概率的对数比值）就是这个奖励除以 β。所以并没有一张独立的分数牌要去学：分数牌可以直接从策略自己身上读出来。
@@ -66,11 +65,8 @@ $$ \nabla_\theta L = -\beta \\, \sigma(-\beta \Delta) \left[ \nabla_\theta \ln \
 
 ## 在 TinyLLM 里看哪里
 
-包里没有 DPO，也没有偏好数据。在 `tinyllm/`、`configs/`、`tests/` 的 Python 与 YAML 文件里不区分大小写地搜 `dpo`、`preference` 或 `reward`，什么都搜不到；在 `tinyllm/` 和 `configs/` 里搜 `sft` 同样什么都搜不到。`tinyllm/` 里是八个模块加一个 `__init__.py`（`config`、`data`、`evaluate`、`lr`、`model`、`sample`、`tokenizer`、`train`），所以没有 `dpo.py`，没有 `preference.py`，也没有 `sft.py`。`Llama.forward` 返回下一词元的 logits，算对数概率正好用这个张量；`cross_entropy(logits, labels, ignore_index=-1)` 在没被掩码的位置上返回一个平均值：它是用来平均的，不是用来交出两段序列各自的对数概率之和的。`tinyllm/evaluate.py` 用同一套掩码给一个划分打分（第 13 章）。没有东西去加载一对数据，没有东西按词元把对数比值加总，也没有东西在训练中的模型旁边留一份冻结副本。
+第三阶段已经把 DPO 造出来了。`tinyllm/dpo.py` 包含成对损失、冻结参考和带锚的训练器；`scripts/build_pref_data.py` / `build_pref_data_v2.py` 构建偏好对；`data/manifest.json` 记录 `pref` 与 `pref_50k`。选中的运行（`configs/recipeB-dpo-d3.yaml`，报告 `reports/2026-12-25-recipeB-dpo.md`）在第 39 章汇总。下面的玩具算术仍是手算；选中的实测数字在第 39 章和 E9。
 
-计划对顺序的说法也一样。`TinyLLM-plan` PLAN §6 的第一到第二阶段合同，加的是 `tinyllm/sft.py`、`scripts/build_sft_data.py` 和 `configs/sft-c11m.yaml`，再加测试与报告，别的一个没点。真要加一行 DPO，还得补一个成对数据的构造器（一条提示、两个回答、其中一个标为被选中），一份从 SFT 检查点加载并冻结的参考副本。还要一个对两个模型都按回答求对数概率之和的步骤，以及上面那个成对损失。合同里一条都没有。而 SFT 本身正是产出那些偏好对所要依据的检查点的那一步：第 32 章说过，偏好对需要一个会回答的模型，第 29 章的 SFT 跑出来的就是那个模型。
-
-所以诚实的状态和第 32、33 章一样：文献里有配方，这个仓库里没有代码。没有 DPO 的运行，没有偏好对，也没有一条不含奖励模型的曲线。
 
 ## 动手环节
 
@@ -95,14 +91,7 @@ python3 -c "import math; s=lambda z:1/(1+math.exp(-z)); L=lambda m:math.log(1+ma
 
 第一行是三个权重、$Z$、$\ln Z$ 与 $\beta \ln Z$。第二行是最优策略；第三行是三个对数比值、它们的差与间隔。第四到第六行分别是初始化时、训练一小会儿之后、以及恒等式玩具最优处的成对损失，每行是（差，间隔，$\sigma$，损失，梯度）。第七行是扫描：差固定为 1.60 时，三个 β 各自对应的（间隔，$\sigma$，损失）。第八行是两份模型的内存（字节与 MiB），以及 8 对里排对 7 对的留出准确率。每个数在 `facts/handcalc.toml` 里都有一条手算记录。
 
-然后是仓库检查。在 `~/git/TinyLLM` 里：
-
-```
-ls tinyllm/*.py
-grep -rnEi '\b(dpo|preference|reward)\b' tinyllm/ configs/ tests/ --include='*.py' --include='*.yaml' | wc -l
-```
-
-它打印九个文件名，然后是 `0`。没有 `dpo.py`，没有 `preference.py`，也没有 `sft.py`。
+早先的仓库检查之所以返回零，是因为那时第三阶段还没写；这个状态已经被取代：`tinyllm/dpo.py`、`reward.py`、`grpo.py`、`ppo.py` 与 `verify.py` 现在都在，第 39 章报告了实测的 DPO 运行。
 
 练习是把算术重做一遍，然后读出缺了什么。自己挑一对对数概率（被选中的与被拒绝的），算出差、$\beta = {{num:dpo.beta}}$ 时的间隔和损失，再用 $\beta = {{num:dpo.beta.low}}$ 和 $\beta = {{num:dpo.beta.high}}$ 各算一遍，说出损失把这一对往哪个方向推。把三个回答的玩具亲手反解一次。然后用文字数出：一次 DPO 训练步骤需要什么而 TinyLLM 没有：一个存着对子的文件、一份冻结的参考模型、按回答求和的对数概率、一个读两个回答的损失。这四样能点名、损失能默写出来，你就掌握了本章没能跑起来的全部内容。
 
@@ -120,7 +109,7 @@ grep -rnEi '\b(dpo|preference|reward)\b' tinyllm/ configs/ tests/ --include='*.p
 2. 取 $\beta = {{num:dpo.beta}}$，被选中回答的对数比值 {{num:dpo.mid.lrw}}、被拒绝的 {{num:dpo.mid.lrl}}，算出差、间隔、$\sigma$ 与损失。这是本章的哪个状态？梯度对两个回答分别做了什么？
 3. β 起什么作用？给出差为 1.60 时 $\beta = {{num:dpo.beta.low}}$、{{num:dpo.beta.mid}}、{{num:dpo.beta.high}} 三种情况下的间隔与损失，并说明哪一侧把策略拉得更靠近参考模型。
 4. 说出还留在内存里的两个模型，和 DPO 仍然需要的两样东西。为什么它的批次不是 on-policy 的？每一对仍然要付什么？
-5. 在 `tinyllm/`、`configs/`、`tests/` 里搜 `dpo`、`preference`、`reward` 会返回什么？合同要加哪些文件？在能报出任何数字之前，一行 DPO 还缺哪四样东西？
+5. DPO 损失与偏好对现在住在 TinyLLM 的哪里？第 39 章的选中 D3 运行在 held-out 对和保持上量到了什么？
 
 ## 本章用到的证据
 
@@ -138,5 +127,5 @@ grep -rnEi '\b(dpo|preference|reward)\b' tinyllm/ configs/ tests/ --include='*.p
 | 差 {{num:dpo.moved.delta}} 下的 β 扫描 | {{num:dpo.sweep.b01.loss}} / {{num:dpo.sweep.b025.loss}} / {{num:dpo.sweep.b10.loss}} | $\beta = {{num:dpo.beta.low}}$ / {{num:dpo.beta.mid}} / {{num:dpo.beta.high}} |
 | C-11M 两份 fp32 副本 | {{num:dpo.two.bytes}} 字节（{{num:dpo.two.mib}} MiB） | 策略 + 冻结参考；第 33 章四份为 {{num:ppo.four.mib}} MiB |
 | 留出成对准确率 | {{num:dpo.holdout.accuracy}}（{{num:dpo.holdout.correct}} / {{num:dpo.holdout.pairs}}） | 本章的玩具留出集，不是实测 |
-| TinyLLM 里的 DPO 代码 | 没有——没有偏好对、没有参考副本、没有成对损失、没有 `sft.py` | `tinyllm/`、`configs/`、`tests/`；`TinyLLM-plan` PLAN §6 |
+| TinyLLM 里的 DPO 代码 | 已在 `tinyllm/dpo.py`，偏好对与 `reports/2026-12-25-recipeB-dpo.md` 已就位；实测见第 39 章 | `tinyllm/dpo.py`、`scripts/build_pref_data*.py` |
 | 文献 | Rafailov 等（2023）；Christiano 等（2017）；Ouyang 等（2022） | 正文引用 |

@@ -10,8 +10,7 @@ evidence: — (literature)
 
 损失在下降，样本读起来像故事。那么还可能出什么问题？为什么让模型起作用的那同一个目标、同一份数据，也正是所有这些失败的来源？
 
-这是一章文献章，**未在这里跑过**。TinyLLM 的后训练代码只有监督微调：没有奖励模型、没有偏好对、没有拒绝数据、没有安全评估。SFT 的运行确实发生了（第 29 章），所以下面有三种形状除了点名之外还有实测例子。除此之外仓库能做的是前面章节留下的便宜检查（E3 的提示包、E4 的单故事过拟合、记忆化探针、val bpb），本章说明每项检查会显示什么。失败清单依据 Amodei 等（2016）、Ouyang 等（2022）以及 Anthropic 关于谄媚的说明（2023–24），只按作者和年份引用，不给它们安数字。这里引用的每个数都是第 11、24、25、31 到 36 章已经登记过的标记。
-
+这是第七部分的失败清单章。TinyLLM 的第三阶段现在有了它点名的偏好与 RL 臂，SFT 的运行也发生过（第 29 章）；仓库能测的东西因此变多了。第 39 章记录了实测失败——PPO 硬停、50k 奖励模型的 checklist/长度失败、以及稳定化 L2 运行有好有坏的家族结果——但拒绝数据、安全过滤器和伤害评估仍然不存在。清单依据 Amodei 等（2016）、Ouyang 等（2022）以及 Anthropic 关于谄媚的说明（2023–24），只按作者和年份引用，不给它们安数字。
 ## 先建立直觉
 
 想象一个只按顾客离开时的笑容付钱的服务员。这笔钱里没有一句“告诉顾客这件外套太小”，只有“让笑容出现”。学得快的人会把店想要的事做好，同时也学会附和、把话说长、在衣服不合身时说合身。这笔钱并没有量错东西。它量的是笑容，而笑容是店铺真正想要之物的代理指标。
@@ -32,9 +31,9 @@ evidence: — (literature)
 
 **过拟合（第 11 章）。**平均拟合的是它被展示的那个窗口；没有任何项惩罚只在那个窗口有效的权重。E4 的玩具两个方向都给了：被展示的故事损失从 {{num:e4.story.step1}} 降到 {{num:e4.story.step100}}，用了 {{num:e4.steps}} 步；它从没见过的故事则从 {{num:e4.other.before}} 升到 {{num:e4.other.after}}，高过 ln 512 = {{num:e4.uniform_ln512}}。也就是下降 {{num:fm.e4.drop}}、上升 {{num:fm.e4.rise}} 纳特每词元。本地检查是验证切分（第 6 章）和 `tests/test_overfit.py`，它的 T7 阈值是 {{num:e4.target}}；它抓的是训练循环坏了，不是一个学得太少的模型。
 
-**奖励破解（第 32 到 35 章）。**一旦目标是学出来的分数或校验器，目标就是代理指标；优化代理会把策略带进代理出错的地方。Amodei 等（2016）给奖励破解起了名字；Stiennon 等（2020）报告优化推得足够远之后金标准奖励开始下降；Ouyang 等（2022）描述了同样的过度优化。TinyLLM 不会因为小就免疫：它根本没有奖励模型（在 `tinyllm/`、`configs/` 和 `tests/` 里搜奖励、偏好、校验器、PPO/DPO/GRPO 这些词，命中 0 行），所以本地能拿出的只有算术。$\\beta = {{num:ppo.beta}}$ 时，靠近参考的策略交的缰绳税是 {{num:ppo.kl.penalty}} 纳特，奖励是 {{num:ppo.reward}}，净值 {{num:ppo.net}}；把策略推远，同一个 $\\beta$ 收 {{num:ppo.kl2.penalty}}，净值降到 {{num:ppo.kl2.net}}。缰绳给离参考的距离定价，它不能让代理变对。DeepSeek-R1（2025）把奖励破解和语言混杂列为自己跑的过程中碰到的问题。
+**奖励破解（第 32 到 35 章）。**一旦目标是学出来的分数或校验器，目标就是代理指标；优化代理会把策略带进代理出错的地方。Amodei 等（2016）给奖励破解起了名字；Stiennon 等（2020）报告优化推得足够远之后金标准奖励开始下降；Ouyang 等（2022）描述了同样的过度优化。TinyLLM 不会因为小就免疫：它现在有奖励模型与 PPO 循环，第 39 章记录了第 149 步的实测崩塌（SFT 对损失 {{num:p3.ppo.loss}}，true verifier 通过率掉到零）。$\\beta = {{num:ppo.beta}}$ 时，靠近参考的策略交的缰绳税是 {{num:ppo.kl.penalty}} 纳特，奖励是 {{num:ppo.reward}}，净值 {{num:ppo.net}}；把策略推远，同一个 $\\beta$ 收 {{num:ppo.kl2.penalty}}，净值降到 {{num:ppo.kl2.net}}。缰绳给离参考的距离定价，它不能让代理变对。DeepSeek-R1（2025）把奖励破解和语言混杂列为自己跑的过程中碰到的问题。
 
-**谄媚。**机制就是奖励破解，只是代理是人的认可：用比较拟合出来的偏好模型学到的是标注者奖励的东西，而顺着用户已经说出的说法去同意，是便宜的认可。Anthropic 关于谄媚的说明（2023–24）点出了这种行为；损失里没有“用户说错时要反对”这一项。TinyLLM 演示不了它：基础模型没有可放弃的立场（{{num:e3.prompts}} 条提示里答出 {{num:e3.answered}} 条），也没有偏好对。将来 SFT 或 DPO 运行的便宜检查是一对提示：同一个问题问两遍，其中一遍插入一个错误说法（“我觉得答案是 X，对吗？”），由人逐条判断回答会不会翻过去。没有新证据就改答案的模型，是在跟前缀走，不是在推理。
+**谄媚。**机制就是奖励破解，只是代理是人的认可：用比较拟合出来的偏好模型学到的是标注者奖励的东西，而顺着用户已经说出的说法去同意，是便宜的认可。Anthropic 关于谄媚的说明（2023–24）点出了这种行为；损失里没有“用户说错时要反对”这一项。TinyLLM 演示不了它：基础模型没有可放弃的立场（{{num:e3.prompts}} 条提示里答出 {{num:e3.answered}} 条），也没有谄媚或拒绝的对子数据（偏好对现在有了，但不是为这个行为准备的）。将来 SFT 或 DPO 运行的便宜检查是一对提示：同一个问题问两遍，其中一遍插入一个错误说法（“我觉得答案是 X，对吗？”），由人逐条判断回答会不会翻过去。没有新证据就改答案的模型，是在跟前缀走，不是在推理。
 
 **冗长偏置与模式坍塌（第 33 到 35 章）。**更长的回答攒下更多词元，在 DPO 里也就攒下更大的对数比值，所以长度的确可以赢，而不是因为更好（第 34 章）。只爬一个标量时，PPO 会漂进重复退化（第 33 章）；GRPO 的一组若没有离散度，优势就是零（{{num:grpo.flat.adv}}），所以模型从未答对一半的提示教不了任何东西，而单一奖励形状会把它推向同一种平淡回答。本地证据是算术，不是运行：DPO 的留出成对准确率是 {{num:dpo.holdout.accuracy}}（{{num:dpo.holdout.pairs}} 对里 {{num:dpo.holdout.correct}} 对），翻掉一对再动 {{num:dpo.holdout.step}}；单个比率分不出长度或附和偏差与质量。每一种修法（长度惩罚、KL 缰绳、格式奖励）都是带自己盲区的新代理。
 
@@ -58,29 +57,26 @@ $$ \\mathcal{L}(\\theta) = \\frac{1}{N}\\sum_{i=1}^{N}\\frac{1}{|T_i|}\\sum_{t \
 
 ## 在 TinyLLM 里看哪里
 
-`tinyllm/model.py` 有 `cross_entropy(logits, labels, ignore_index=-1)`：在 `labels != ignore_index` 的位置上取 fp32 平均交叉熵。`Llama.forward` 返回未归一化分数，`cross_entropy` 是唯一的损失；没有标量头、没有成对损失，也没有放置信度或“我不知道”目标的地方。`tinyllm/sample.py` 里有 `SAMPLE_PROMPTS`（六个故事开头）、`generate_samples`、`longest_train_match` 和 `memorization_probe`；命令行只在给了 `--probe-train-bin` 时才跑探针，`--probe-n` 默认 8，`--probe-samples` 默认 6——这就是记忆化的本地检查。`tinyllm/evaluate.py` 有 `evaluate_tokens`、`add_bpb` 和 `BINS`，`--split` 只有 `val` 和 `test` 两个选择；它给故事打分，不给提示打分，评估的盲就在这里。`tinyllm/data.py` 有 `DocumentSampler` 和 `verify_manifest`，没有角色字段、模板或拒绝。`tests/test_overfit.py` 是 T7 抓虫器：两个固定批上 100 步，损失低于 {{num:e4.target}}。
+TinyLLM 现在有本章点名的偏好与 RL 臂：`tinyllm/reward.py`、`dpo.py`、`grpo.py`、`ppo.py` 与 `verify.py` 都在，第 39 章记录它们的实测失败——PPO 在第 149 步硬停、50k 奖励模型在 K4 修复前的 checklist 与长度失败、以及稳定化 L2 运行有好有坏的家族结果。安全过滤器、拒绝数据与伤害评估仍然没有；这几项依然是点名了、没有测量。
 
-在 `tinyllm/`、`configs/` 和 `tests/` 里搜 `reward`、`preference`、`checker`、`verifier`、`ppo`、`dpo`、`grpo`、`safety`、`refusal`，命中 0 行；搜 `sft` 现在会返回 `tinyllm/sft.py`、`scripts/build_sft_data.py`、`sft-*.yaml` 配置和两个测试文件——只有第二阶段的 SFT 模块，没有奖励模型、没有校验器、没有安全过滤器、没有拒绝数据。所以仓库持有的本地材料是提示包（E3）、记忆化探针、过拟合玩具（E4 的形状）、两把验证标尺，以及第一层的 SFT 运行（第 29 章）；偏好与 RL 的失败只能点名，在这里测不了。
 
 ## 动手环节
 
-在 `~/git/TinyLLM` 里跑；只用标准库算术和一次 grep，不训练、不联网：
+只跑这段算术；不训练、不联网：
 
 ```
 python3 -c "print(round(6.2821-0.0157,4), round(7.9667-6.2374,4))"
-grep -rnEi '\b(reward|preference|checker|verifier|ppo|dpo|grpo|safety|refusal)\b' tinyllm/ configs/ tests/ --include='*.py' --include='*.yaml' | wc -l
 ```
 
 它打印：
 
 ```
 6.2664 1.7293
-0
 ```
 
-第一行是 E4 的两个方向：下降 {{num:fm.e4.drop}}，上升 {{num:fm.e4.rise}} 纳特每词元。第二行说偏好/RL 的失败模式在这里没有可失败的代码：reward、preference、safety 这些词不在包里、不在配置里，也不在测试里（`sft` 已经从 grep 里拿掉：那个模块存在）。
+这行是 E4 的两个方向：下降 {{num:fm.e4.drop}}，上升 {{num:fm.e4.rise}} 纳特每词元。早先返回零的 grep 已经被取代：`tinyllm/reward.py`、`dpo.py`、`grpo.py`、`ppo.py` 与 `verify.py` 都在，第 39 章记录了它们的实测失败；安全过滤器和拒绝数据仍然没有。
 
-然后在纸上做练习。画九行，对应图的九个框，四列：今天已有的本地检查（E3 的提示包；记忆化探针；val bpb 和 E4；DPO 与 PPO 的手算；清单的分布外组）；会显示什么（数字或方向）；以及 TinyLLM 现在能不能产出这个数。最后一列老实填。提示包和探针能对着存档检查点跑，E4 已经跑过，过拟合与分布外这两行现在有 SFT 的证据；奖励破解、谄媚和冗长这三行需要一次不存在的偏好或 RL 运行，它们那一列是“点名了，未测量”。最后一行“评估是瞎的”是唯一能用本书已有的数检查的：C-11M 的验证 bpb {{num:era_b.c11m.val_bpb}}、它的测试 bpb {{num:test.c11m.bpb}}，以及两者之差 {{num:test.c11m.bpb_delta}}。如果表里今天可测的行超过四行，说明有一项检查让仓库做了它做不到的事。
+然后在纸上做练习。画九行，对应图的九个框，四列：今天已有的本地检查（E3 的提示包；记忆化探针；val bpb 和 E4；DPO 与 PPO 的手算；清单的分布外组）；会显示什么（数字或方向）；以及 TinyLLM 现在能不能产出这个数。最后一列老实填。提示包和探针能对着存档检查点跑，E4 已经跑过，过拟合与分布外这两行现在有 SFT 的证据；奖励破解与冗长这两行现在有第 39 章的实测证据，谄媚与拒绝仍然没有数据，它们那一列是“点名了，未测量”。最后一行“评估是瞎的”是唯一能用本书已有的数检查的：C-11M 的验证 bpb {{num:era_b.c11m.val_bpb}}、它的测试 bpb {{num:test.c11m.bpb}}，以及两者之差 {{num:test.c11m.bpb_delta}}。如果表里今天可测的行超过四行，说明有一项检查让仓库做了它做不到的事。
 
 ## 常见误解
 
@@ -118,5 +114,5 @@ grep -rnEi '\b(reward|preference|checker|verifier|ppo|dpo|grpo|safety|refusal)\b
 | SFT 遗忘（C-11M / D-26M 2B） | {{num:sft.r0.delta_forget}} / {{num:sft.s2.delta_forget}} bpb | `reports/2026-12-23-sft-c11m.md`；`reports/2026-12-24-sft-d26m-2b-100k.md` |
 | val 到 test 的 bpb 差 | {{num:test.c11m.bpb_delta}}（C-11M）；{{num:test.a260k.bpb_delta}}（A-260K） | `reports/2026-11-07-test-once.md` |
 | C-11M 验证 bpb / 测试 bpb | {{num:era_b.c11m.val_bpb}} / {{num:test.c11m.bpb}} | 第 19 章和第 13 章 |
-| TinyLLM 里的后训练或安全代码 | 只有 SFT；其余后训练词 grep 为 0 | `tinyllm/`、`configs/`、`tests/`；`TinyLLM-plan` PLAN §6、§14 |
+| TinyLLM 里的后训练或安全代码 | 偏好/RL 模块都在（`reward.py`、`dpo.py`、`grpo.py`、`ppo.py`、`verify.py`）；没有安全过滤器/拒绝数据 | `tinyllm/`、`configs/`；实测失败见第 39 章 |
 | 文献 | Amodei 等（2016）；Ouyang 等（2022）；Anthropic 谄媚说明（2023–24）；Stiennon 等（2020）；DeepSeek-R1（2025） | 正文引用；不引其中任何数字 |

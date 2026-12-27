@@ -4,6 +4,15 @@ All notable changes to this book. Dates are the edition's own commit dates.
 
 ## Unreleased
 
+- **Phase 3 measured** — TinyLLM's preference and RL layers are built and run
+  (v0.4.0–v0.16.0): new chapter 39 (EN+ZH), experiment E9, figure 39-1, 98+ new
+  recorded numbers (380 → 481), 40 chapters and 59 bilingual figure pairs. The
+  chapter records the RM data expansion (20k → 50k hard-family pairs, K4 RM bar met
+  at 0.9840 with checklist 12/12), DPO D3 (implicit 0.9850), GRPO CG2 (three
+  families improved, retention met), the gated PPO hard stop at step 149, and the
+  stabilized Recipe L L2 completion (300 steps, retention all pass, mixed family
+  result). Chapters 32–37 no longer claim the code is absent and point to chapter
+  39 for the measurements; preface, README, Appendix G and provenance are updated.
 - **Phase 2 measured** — TinyLLM's SFT layer is built and run (v0.2.0–v0.3.0): two new
   experiments (E7, E8), a new figure 38-2 (57 → 58 bilingual pairs), 108 new recorded numbers
   (272 → 380) and 17 new hand calculations (476 → 493). Chapters 20, 27, 28, 29, 31 and 38

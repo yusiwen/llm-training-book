@@ -10,8 +10,7 @@ evidence: — (literature)
 
 第 33 章的 PPO 要在内存里同时放四个模型：策略、冻结的参考模型、奖励模型和评论家；第 34 章的 DPO 扔掉了奖励模型，却仍然需要一对对写好的偏好数据。如果任务有一个计算机能检查的答案（一道算式末尾的数字、一段能通过测试的程序），那么同一条提示下的一组回答能不能自己当自己的基线，而检查器本身能不能就是奖励？
 
-这是一章文献章，**未在这里跑过**。TinyLLM 里没有强化学习代码：没有 rollout，没有评论家，没有奖励模型，没有答案检查器，也没有偏好对。第一到第二阶段的合同只增加一个 SFT 模块；RL 循环是更后面才有的想法。下面每个数字都是手工算的玩具，并用 `python3` 复核过；图 35-1 是示意图，不是测量。文献来源是 Shao 等（2024）的 DeepSeekMath，它提出了 GRPO；DeepSeek-R1（2025），它报告了在推理任务上用规则奖励做训练；Schulman 等（2017），GRPO 留下的那个裁剪替代目标出自这里；以及 Rafailov 等（2023）：奖励与离参考模型的距离是同一件事的两个侧面，本章读 KL 项的方式与第 34 章相同。
-
+本章的数字都是手算，图是示意图。TinyLLM 现在已经实现 GRPO（`tinyllm/grpo.py`）、程序化的约束检查器（`tinyllm/verify.py`）和 RLVR 提示（`scripts/build_rl_data.py`）；第 39 章报告了选中的 CG2 运行。文献来源仍是 Shao 等（2024）、DeepSeek-R1（2025）、Schulman 等（2017）与 Rafailov 等（2023）。
 ## 先建立直觉
 
 第 33 章是让一个学出来的评论家回答"这个回答对这条提示来说是不是超出预期"。GRPO 不为此再训练一个网络，它用这条提示自己的回答来回答：把同一条提示交给模型若干次，让一个检查器给每个回答打分，再把每个分数与这一组的平均值比。想象四个学生考同一张卷子：一位没看过卷子的老师也能说出第三位是不是考得比全班好：班级平均分就是基线，全班的分数散布告诉你这个差距算大还是算小。不需要学一个"典型回答能得多少分"的模型；同一条提示的几个回答本身就是一个。
@@ -58,11 +57,8 @@ $$ J_{\text{GRPO}}(\theta) = \mathbb{E}\Bigg[\frac{1}{G}\sum_{i=1}^{G}\Big(\min\
 
 ## 在 TinyLLM 里看哪里
 
-包里没有 GRPO，也没有 GRPO 循环的任何零件。在 `tinyllm/`、`configs/`、`tests/` 里不区分大小写地搜 `grpo`、`ppo`、`reward`、`preference`、`critic`、`advantage`、`rlhf`、`dpo`、`verifier` 或 `verifiable`，什么都搜不到，一行都没有。`tinyllm/` 里是八个模块加 `__init__.py`：`config`、`data`、`evaluate`、`lr`、`model`、`sample`、`tokenizer`、`train`。rollout 能复用的两件东西在那里，但都不是 RL：`Llama.generate(idx, max_new_tokens, temperature, top_k, top_p, seed, use_cache, eos_id)` 从一条提示采样续写，所以组采样器可以用不同的 seed 调它 $G$ 次；`tinyllm/sample.py` 已经把确定性样本写进一个 markdown 文件，还带一个记忆探针 `longest_train_match`，检查样本是不是抄了训练文本，这是对文本的检查，不是对答案的检查。包里没有任何答案解析器、测试运行器、奖励函数，也没有检查最终结果的检查器；`tinyllm/data.py` 里那个叫 `verify_manifest` 的函数校验的是数据文件的 sha256 摘要，不是答案。`cross_entropy(logits, labels, ignore_index=-1)` 仍是唯一的损失，它拿词表 logits 去对词元标签：里面没有任何位置能放一个标量优势，或一个对旧策略的比值。
+第三阶段已经把 GRPO 造出来了。`tinyllm/grpo.py` 包含 rollout 辅助、组内归一化优势、裁剪替代目标与 KL 项；`tinyllm/verify.py` 是四类约束任务的程序检查器；`scripts/build_rl_data.py` 构建提示，`data/manifest.json` 记录 `rlvr` 块。选中的运行（`configs/recipeC-grpo-cg2.yaml`，报告 `reports/2026-12-25-recipeC-grpo.md`）在第 39 章汇总。下面的玩具算术仍是手算；实测的约束提升在第 39 章。
 
-计划对顺序的说法也一样。`TinyLLM-plan` PLAN §6 的第一到第二阶段合同增加 `tinyllm/sft.py`、`scripts/build_sft_data.py` 和 `configs/sft-c11m.yaml`，加测试与报告，以及日期在 2026-12-05 之后的提交，并且对第一阶段代码零改动；测试切分的第 5,000–9,999 行留给第二阶段的评估。没有一行提到奖励、检查器、rollout 或 GRPO。而 SFT 在前，理由上面的算术已经说清了：基座模型几乎什么都答不对，一组四个就是四个零，均值和散布都是零，每个优势都是零。第 29 章的 SFT 检查点，才是让每一组里有对有错、有东西可学的那一步。
-
-真要加一行 GRPO，还得补：带 seed 的组采样器、按任务各自的检查器、存旧策略逐词元对数概率的地方、带零散布保护的组归一化、带逐词元 KL 的裁剪替代目标（相对冻结的参考模型）。再加上一份把留出准确率与奖励、回答长度、平均 KL 并排记录的报告。这些仓库里都没有，所以诚实的状态和第 33 章一样：文献里有配方，没有曲线可看。
 
 ## 动手环节
 
@@ -84,14 +80,7 @@ python3 -c "import math; r=(1.0,0.0,0.0,0.0); n=len(r); m=sum(r)/n; d=[x-m for x
 
 第一行是均值、四个偏差、样本标准差和总体标准差。第二行是两种约定下的优势以及它们的和。第三行是裁剪：先是边界，然后对每一对（比值，优势）给出被裁剪后的比值、$\rho A$、$\operatorname{clip}(\rho)A$ 和最小值。第四行是"平"的那一组：均值、散布和四个零优势。第五行是 C-11M 三份拷贝（策略、参考模型、奖励模型）和两份拷贝（策略、参考模型）的内存，单位是字节和 MiB。每个数在 `facts/handcalc.toml` 里都有一条手算记录。
 
-然后是仓库检查。在 `~/git/TinyLLM` 里：
-
-```
-ls tinyllm/*.py
-grep -rnEi '\b(grpo|ppo|reward|preference|critic|advantage|rlhf|dpo|verifier|verifiable)\b' tinyllm/ configs/ tests/ | wc -l
-```
-
-它打印九个文件名，然后是 `0`。没有 `grpo.py`，没有 `ppo.py`，没有 `reward.py`，没有 `checker.py`，也没有 `sft.py`。
+早先的仓库检查之所以返回零，是因为那时第三阶段还没写；这个状态已经被取代：`tinyllm/grpo.py`、`verify.py`、`reward.py`、`dpo.py` 与 `ppo.py` 现在都在，第 39 章报告了实测的 GRPO 运行。
 
 练习是把算术重做一遍，然后读出缺了什么。自己挑一组四个奖励（要有对有错，比如两对两错），算出均值、两种标准差和两种约定下的优势，再拿最好的那个回答的优势，在比值 1.3 和 0.7 上跑裁剪替代目标，逐种情形回答：通过比值的梯度是不是零。然后取一组四个全通过，用一句话说清更新做了什么。最后用文字数出：一步 GRPO 需要什么而 TinyLLM 没有：组采样器、检查器、存下来的旧对数概率、零散布保护，以及一份带 KL 求和的冻结参考模型。这五样能点名、目标能默写出来，你就掌握了本章没能跑起来的全部内容。
 
@@ -109,7 +98,7 @@ grep -rnEi '\b(grpo|ppo|reward|preference|critic|advantage|rlhf|dpo|verifier|ver
 2. 对奖励 $({{num:grpo.r1}}, {{num:grpo.r2}}, {{num:grpo.r3}}, {{num:grpo.r4}})$，算均值、偏差和两种标准差约定下的优势。四个全通过的一组给出什么？这对"哪些提示教得动"意味着什么？
 3. 取 $\varepsilon = {{num:ppo.eps}}$、比值 ${{num:ppo.toy.ratio}}$，算 $A = {{num:grpo.adv1}}$ 和 $A = {{num:grpo.adv2}}$ 两种情形的裁剪替代目标。哪一支的梯度是零？负优势的情形有什么不同？
 4. 数一数 C-11M 在 fp32 下，配学出来的奖励模型和配检查器时各有几份拷贝。抵消掉评论家的新代价是什么？为什么 SFT 是前提而不是被替代的对象？
-5. 在 `tinyllm/`、`configs/`、`tests/` 里搜会返回什么？第一到第二阶段的合同加了什么？在能报出任何奖励数字之前，一行 GRPO 还缺哪五样？
+5. GRPO 循环与约束检查器现在住在 TinyLLM 的哪里？第 39 章的选中 CG2 运行在四个族上量到了什么？
 
 ## 本章用到的证据
 
@@ -127,5 +116,5 @@ grep -rnEi '\b(grpo|ppo|reward|preference|critic|advantage|rlhf|dpo|verifier|ver
 | 比值 {{num:ppo.toy.low.ratio}} 时 | {{num:grpo.step.low.pos.min}} / {{num:grpo.step.low.neg.min}} | 信任区另一侧 |
 | C-11M 三份 fp32 拷贝 | {{num:grpo.three.bytes}} 字节（{{num:grpo.three.mib}} MiB） | 策略、参考、奖励模型；单份 {{num:ppo.copy.bytes}} 字节 |
 | 两份 fp32 拷贝 | {{num:dpo.two.bytes}} 字节（{{num:dpo.two.mib}} MiB） | 策略与冻结参考；第 33 章四份 {{num:ppo.four.mib}} MiB |
-| TinyLLM 里的 GRPO 代码 | 没有——没有 rollout、没有评论家、没有检查器、没有奖励模型 | `tinyllm/`、`configs/`、`tests/`；`TinyLLM-plan` PLAN §6 |
+| TinyLLM 里的 GRPO 代码 | 已在 `tinyllm/grpo.py`、`verify.py`，RLVR 提示与 `reports/2026-12-25-recipeC-grpo.md` 已就位；实测见第 39 章 | `tinyllm/grpo.py`、`tinyllm/verify.py`、`scripts/build_rl_data.py` |
 | 文献 | Shao 等（2024）；DeepSeek-R1（2025）；Schulman 等（2017）；Rafailov 等（2023） | 正文引用；未引用其中数字 |

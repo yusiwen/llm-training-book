@@ -12,13 +12,7 @@ Chapter 33 trained a policy to climb a reward model's score with a KL leash, and
 models in memory and fresh samples from the policy at every step. If you already hold preference
 pairs — a prompt, a chosen answer, a rejected one — do you need the reward model at all?
 
-This is a hand-calculation chapter — **not run here**. TinyLLM has no DPO code: no preference
-pairs, no reward model, no policy optimiser, no reference copy, and the Phase 1 → Phase 2 contract
-adds only an SFT module. Everything numeric below is a toy computed by hand and re-checked with
-`python3`; the figure draws that toy, and nothing here is a measurement. The idea is Rafailov et
-al. (2023), Direct Preference Optimization, which builds on the pairwise objective of Christiano
-et al. (2017) and on the SFT → reward model → PPO pipeline of Ouyang et al. (2022).
-
+This chapter's own arithmetic is a hand calculation. TinyLLM now implements DPO (`tinyllm/dpo.py`) with the preference pairs built by `scripts/build_pref_data.py` and `build_pref_data_v2.py`; chapter 39 reports the selected D3 run and its retention numbers. The idea is Rafailov et al. (2023), building on Christiano et al. (2017) and Ouyang et al. (2022).
 ## Intuition first
 
 Chapter 33's picture was a puppy on a spring leash with a trainer holding up a scorecard. The
@@ -152,28 +146,13 @@ needed, and the reference is a second model to keep.
 
 ## Where to look in TinyLLM
 
-The package has no DPO and no preference data. A case-insensitive search for `dpo`, `preference`
-or `reward` across `tinyllm/`, `configs/` and `tests/`, in Python and YAML files, returns nothing;
-a search for `sft` across `tinyllm/` and `configs/` returns nothing either. `tinyllm/` holds eight
-modules plus `__init__.py` — `config`, `data`, `evaluate`, `lr`, `model`, `sample`, `tokenizer`,
-`train` — so there is no `dpo.py`, no `preference.py` and no `sft.py`. `Llama.forward` returns
-next-token logits, which is the tensor a log-probability would be computed from, and
-`cross_entropy(logits, labels, ignore_index=-1)` returns one mean over the positions where labels
-are not masked: it is built to average, not to hand back two sequences' summed log-probabilities.
-`tinyllm/evaluate.py` consumes the same mask to score a split (chapter 13). Nothing loads a pair,
-nothing sums a log-ratio over tokens, and nothing keeps a frozen copy of the model beside the
-trained one.
+Phase 3 has built DPO. `tinyllm/dpo.py` holds the pair loss, the frozen reference and the
+anchor-enabled trainer; `scripts/build_pref_data.py` / `build_pref_data_v2.py` build the
+preference pairs; `data/manifest.json` records `pref` and `pref_50k`. The selected run
+(`configs/recipeB-dpo-d3.yaml`, report `reports/2026-12-25-recipeB-dpo.md`) is summarized in
+chapter 39. The toy arithmetic below is still a hand calculation; the measured selected-arm
+numbers are in chapter 39 and E9.
 
-The contract agrees about the order. `TinyLLM-plan` PLAN §6, the Phase 1 → Phase 2 contract, adds
-`tinyllm/sft.py`, `scripts/build_sft_data.py` and `configs/sft-c11m.yaml`, plus tests and reports,
-and names nothing else. A DPO row would have to add a pair builder (a prompt, two responses, one
-marked chosen), a reference copy loaded from the SFT checkpoint and frozen, a per-response
-log-probability sum for both models, and the pair loss above — none of which appears in the
-contract. SFT is also what produces the checkpoint that pairs would be written from: chapter 32
-made the point that pairs need a model that can answer, and chapter 29's SFT run is that model.
-
-The honest state is chapter 32's and chapter 33's again: the recipe is in the literature and the
-code is not in this repository. No DPO run, no preference pairs, no reward-model-free curve.
 
 ## The lab
 
@@ -206,14 +185,7 @@ pairs (margin, $\sigma$, loss) for the three $\beta$ values. The eighth is the t
 bytes and MiB and the held-out accuracy of 7 right pairs out of 8. Every number has a
 hand-calculation record in `facts/handcalc.toml`.
 
-Now the repository check. In `~/git/TinyLLM`:
-
-```
-ls tinyllm/*.py
-grep -rnEi '\b(dpo|preference|reward)\b' tinyllm/ configs/ tests/ --include='*.py' --include='*.yaml' | wc -l
-```
-
-It prints the nine file names and then `0`. There is no `dpo.py`, no `preference.py`, no `sft.py`.
+The old repository check returned zero matches because Phase 3 had not been written yet. That state is superseded: `tinyllm/dpo.py`, `reward.py`, `grpo.py`, `ppo.py` and `verify.py` now exist, and chapter 39 reports the measured DPO run.
 
 The exercise is to redo the arithmetic and then read off what is missing. Pick your own pair of
 log-probabilities for a chosen and a rejected answer, compute the gap, the margin at
@@ -270,9 +242,8 @@ same leash chapter 33 drew, only pulled by the pair loss instead of a reward mod
    side holds the policy closer to the reference.
 4. Name the two models still in memory and the two things DPO still needs. Why is the batch not
    on-policy, and what is still paid for every pair?
-5. What does the search of `tinyllm/`, `configs/` and `tests/` return for `dpo`, `preference` and
-   `reward`? Which files does the contract add, and what four pieces would a DPO row need before
-   any number could be reported?
+5. Where do the DPO loss and preference pairs now live in TinyLLM, and what did the selected D3
+   run in chapter 39 measure on held-out pairs and retention?
 
 ## Evidence used in this chapter
 
@@ -290,5 +261,5 @@ same leash chapter 33 drew, only pulled by the pair loss instead of a reward mod
 | $\beta$ sweep at gap {{num:dpo.moved.delta}} | {{num:dpo.sweep.b01.loss}} / {{num:dpo.sweep.b025.loss}} / {{num:dpo.sweep.b10.loss}} | at $\beta = {{num:dpo.beta.low}}$ / {{num:dpo.beta.mid}} / {{num:dpo.beta.high}} |
 | two fp32 copies of C-11M | {{num:dpo.two.bytes}} bytes ({{num:dpo.two.mib}} MiB) | policy + frozen reference; four copies in chapter 33 = {{num:ppo.four.mib}} MiB |
 | held-out pair accuracy | {{num:dpo.holdout.accuracy}} ({{num:dpo.holdout.correct}} of {{num:dpo.holdout.pairs}}) | toy held-out set, this chapter; not a measurement |
-| DPO code in TinyLLM | none — no pairs, no reference copy, no pair loss, no `sft.py` | `tinyllm/`, `configs/`, `tests/`; `TinyLLM-plan` PLAN §6 |
+| DPO code in TinyLLM | present: `tinyllm/dpo.py`, preference pairs and `reports/2026-12-25-recipeB-dpo.md`; measured in chapter 39 | `tinyllm/dpo.py`, `scripts/build_pref_data*.py` |
 | literature | Rafailov et al. (2023); Christiano et al. (2017); Ouyang et al. (2022) | cited in the text |

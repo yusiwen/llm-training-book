@@ -15,9 +15,12 @@ This appendix is the ledger behind the book's nine R chapters. It adds no measur
 training. It states the gate rule that binds a route chapter (G4), notes that no chapter carries
 the `kind: route` badge in this edition anymore, names the nine chapters the plan calls R, prints
 for each one its status today and what is still missing, and records why four of them — 27, 29,
-31 and 38 — flipped to `kind: measured` when the Phase 2 artifacts and reports landed, while the
-five that need preference or RL work still carry `kind: demo`. Every command in the lab is
-read-only; both repositories are read where they stand.
+31 and 38 — flipped to `kind: measured` when the Phase 2 artifacts and reports landed. The
+preference and RL layers those five others waited on were built in Phase 3 (v0.4.0–v0.16.0) and
+measured in chapter 39: chapters 33, 35, 36 and 37 still carry `kind: demo` because their own
+evidence is hand calculation or literature, and they now point to chapter 39 for the measured
+results; chapter 30 still waits on a LoRA arm. Every command in the lab is read-only; both
+repositories are read where they stand.
 
 ## Intuition first
 
@@ -96,6 +99,7 @@ D is `kind: demo`, M is `measured`, R is `route`. No chapter is R today.
 | 36 | D | the last to flip: at least the preference and RL layers with reports |
 | 37 | D | a preference/RL-trained model to fail, and a probe per failure |
 | 38 | M | the SFT reports, checklist and D-26M ladder behind its numbers |
+| 39 | M | new Phase 3 record: RM, DPO, GRPO, PPO — bars, hard stop and L2 completion |
 
 A chapter whose floor is built flips to `measured`: the report exists in `reports/`, its numbers
 get `kind = report` or `kind = experiment` records with a source path and a sha256, the `evidence`
@@ -107,25 +111,14 @@ in its header paragraph, and G4 does not bind them.
 
 ## Where to look in TinyLLM
 
-The ledger's last column is a list of absences, and an absence is easier to check than a
-presence. Phase 2 filled the SFT side; the preference and RL side is still empty:
-
-| Path | What it holds today | What the ledger is still waiting for |
-|---|---|---|
-| `tinyllm/` | ten files: `__init__` and nine modules (`config`, `data`, `evaluate`, `lr`, `model`, `sample`, `sft`, `tokenizer`, `train`) | reward model, preference loss, verifier, RL loop — a search for `reward`, `preference`, `checker`, `verifier`, `ppo`, `dpo`, `grpo`, `lora`, `adapter`, `critic`, `advantage` returns 0 |
-| `scripts/` | `prep_corpus.py`, `make_tokenizer.py`, `export_bin.py`, `build_sft_data.py`, `verify.sh` | a preference-pair builder or verifier script |
-| `configs/` | `a260k`, `b1m`, `c11m`, `d26m`, `d26m-2b`, `exp/lr3e-4`, `exp/lr1e-3`, and seven `sft-*.yaml` (including `sft-checklist.yaml`) | preference/RL configs |
-| `data/manifest.json` | schema 1: `dataset`, `total_rows`, `row_splits`, `reserved_rows_skipped`, `processed`, `tokenizers`, `scripts_sha256`, and an `sft` block with template version, hashes, pair counts and the `variants["100k"]` build | an `rl` or `preference` block |
-| `data/processed/` | `val.jsonl` and `test.jsonl` (one story per line), the three text files, plus `sft_train.jsonl`, `sft_heldout.jsonl`, `sft_train_100k.jsonl`, `sft_dev_100k.jsonl`, `sft_heldout_100k.jsonl` | preference pairs, reward-model data |
-| `tinyllm/evaluate.py` | `--split` accepts `val` or `test`; the instruction rulers live in `tinyllm/sft.py` | a scorer for preference outputs |
-| `runs/archive/c11m-v0.1.pt` | present in the local checkout, untracked, beside its `.sha256` — the Phase 2 init | nothing; it was the starting point |
-| `README.md` | Phase 2 section: pair builder, SFT module, v0.2.0; later v0.3.0 with D-26M 2B meeting the bar | a roadmap line for preference/RL layers |
-
-Two things that already existed made Phase 2 additive rather than a rewrite: `train.py` accepts
-`--init-from` and loads weights only, with a fresh optimizer, and `Llama.generate` takes
-`temperature`, `top_k` and `top_p`. The first is the start of the SFT runs the ledger was waiting
-for; the second is the sampler a group-relative rollout in chapter 35 would need. Neither is a
-measured result by itself, and neither is a reward.
+The inventory has grown with Phase 3. The SFT layer is still in `tinyllm/sft.py`,
+`scripts/build_sft_data.py` and `configs/sft-*.yaml`; the preference and RL layers are in
+`tinyllm/reward.py`, `tinyllm/dpo.py`, `tinyllm/grpo.py`, `tinyllm/ppo.py`,
+`tinyllm/verify.py` and `tinyllm/anchor.py`. The data side now has `scripts/build_pref_data.py`,
+`scripts/build_pref_data_v2.py` and `scripts/build_rl_data.py`, and `data/manifest.json` records
+`pref`, `pref_50k` and `rlvr` beside `sft`. The measured results are in the Phase 3 reports
+(`reports/2026-12-25-recipeK-rm.md`, `-recipeB-dpo.md`, `-recipeC-grpo.md`,
+`-recipeK-ppo.md`, `-2026-12-26-recipeL-l2.md`) and are summarized in chapter 39 and E9.
 
 ### The ledger — nine R chapters
 
@@ -146,13 +139,23 @@ The floors column is copied from the plan's chapter table; each cell fills the d
 ## The lab
 
 Three read-only commands from the TinyLLM checkout, then one from the book directory. The first
-counts the post-training words above SFT (SFT itself exists, so it is excluded):
+checks that the Phase 3 modules exist:
 
 ```bash
-grep -rnEi '\b(reward|preference|checker|verifier|ppo|dpo|grpo|lora|adapter|critic|advantage)\b' tinyllm/ configs/ tests/ --include='*.py' --include='*.yaml' | wc -l
+for f in tinyllm/reward.py tinyllm/dpo.py tinyllm/grpo.py tinyllm/ppo.py tinyllm/verify.py; do test -e "$f" && echo "present $f" || echo "absent $f"; done
 ```
 
-It prints `0`. The second asks for the three Phase 2 files:
+It prints five present lines:
+
+```text
+present tinyllm/reward.py
+present tinyllm/dpo.py
+present tinyllm/grpo.py
+present tinyllm/ppo.py
+present tinyllm/verify.py
+```
+
+The second asks for the three Phase 2 files:
 
 ```bash
 for f in tinyllm/sft.py scripts/build_sft_data.py configs/sft-c11m.yaml; do test -e "$f" && echo "present $f" || echo "absent $f"; done
@@ -166,15 +169,15 @@ present scripts/build_sft_data.py
 present configs/sft-c11m.yaml
 ```
 
-The third reads the manifest and reports the schema, whether an `sft` block exists, the reserved
+The third reads the manifest and reports the schema, the post-training blocks, the reserved
 range and the skipped count:
 
 ```bash
-python3 -c "import json; m=json.load(open('data/manifest.json')); print(m['schema'], 'sft' in m, m['row_splits']['reserved'], m['reserved_rows_skipped'])"
+python3 -c "import json; m=json.load(open('data/manifest.json')); print(m['schema'], 'sft' in m, 'pref' in m, 'pref_50k' in m, 'rlvr' in m, m['row_splits']['reserved'], m['reserved_rows_skipped'])"
 ```
 
 ```text
-1 True [5000, 10000] 5000
+1 True True True True [5000, 10000] 5000
 ```
 
 Now the ledger rebuilt from the book itself. This command reads the front block of each of the
@@ -191,18 +194,18 @@ python3 -c "import re,pathlib,tomllib;s='27 29 30 31 33 35 36 37 38'.split();n={
 31 measured 20
 33 demo 1
 35 demo 0
-36 demo 4
-37 demo 19
+36 demo 3
+37 demo 20
 38 measured 67
 ```
 
 Read the table against the badges. Four chapters — 27, 29, 31 and 38 — are `measured` and carry
-report or experiment markers; the five that remain are `demo`: 30, 33, 36 and 37 carry report
-markers from Phase 1 dimensions, and chapter 35 carries none. No row is `route`: the route badge
-has an empty set this edition, and G4's string test has nothing to look up. The exercise is to
-take one row that is still `demo` — say 33, the PPO chapter — and write on paper the header of the
-report that would empty its cell: config hash, manifest sha256, tokenizer sha256, checkpoint
-sha256, the split it was scored on, and the mask.
+report or experiment markers; the five that remain are `demo`: 30, 33, 35, 36 and 37. Chapter 30
+still has no measured arm; chapters 33, 35, 36 and 37 now point to chapter 39, whose measured
+Phase 3 results answer what those chapters described. No row is `route`: the route badge has an
+empty set this edition, and G4's string test has nothing to look up. The exercise is to take
+chapter 39's row and write on paper the header of the measured report it summarizes: config hash,
+manifest sha256, tokenizer sha256, checkpoint sha256, the split it was scored on, and the mask.
 
 ## Common misreadings
 
@@ -216,25 +219,28 @@ still borrow Phase 1 numbers as dimensions; a borrowed number is still a report 
 Nothing on the pegboard can be fixed by writing. The missing column is an artifact in the
 sibling checkout — a module, a config, a pair file, a report — and the book cannot manufacture it
 by arguing harder. Chapter 38 changed its row only because files and runs appeared in `TinyLLM`;
-the remaining five rows wait for code that does not exist yet.
+chapters 33, 35, 36 and 37 now point to the Phase 3 code and chapter 39's measurements, while
+chapter 30 still waits on a LoRA arm.
 
 **"`kind` is a label; flipping it is a one-word edit."** Flipping a chapter to `measured` means
 the report must exist, the number records must be `report` or `experiment` records with a sha256,
 the `evidence` line must name the report, and the prose must print the measured result rather
 than a borrowed dimension. That is why 27, 29, 31 and 38 moved — four chapters, dozens of new
-records, eight reports — and why 30, 33, 35, 36 and 37 did not. A badge is a claim about a record
-in `facts/`, not a word about the author's confidence.
+records, eight reports — and why 30, 33, 35, 36 and 37 still carry `demo` even though the
+preference/RL code now exists and chapter 39 measures it. A badge is a claim about a record in
+`facts/`, not a word about the author's confidence.
 
 ### Self-check
 
-1. State G4 in one sentence, and say which of its two halves would apply if a later edition
-   re-declared chapter 35 or 37 as `route`.
+1. State G4 in one sentence, and say which of its two halves applies now that chapter 39 is a
+   measured record of the Phase 3 arms described by chapters 33, 35, 36 and 37.
 2. Why does chapter 30 still carry a report-kind marker when its evidence line says
    "literature"? Name one such marker and the number it prints.
-3. Chapter 35 prints no report or experiment marker today. What would stop a later edition from
-   declaring it `route`, and what would still be missing from TinyLLM after that edit?
-4. Four chapters flipped to `measured` in this edition. Name the report or experiment behind each,
-   and what had to exist in TinyLLM's manifest for chapters 27 and 31 to flip.
+3. Chapter 35 prints no report or experiment marker today. What now exists in TinyLLM that makes
+   the old "no verifier" description obsolete, and where are the measurements recorded?
+4. Five chapters are `measured` in this edition (27, 29, 31, 38 and 39). Name the report or
+   experiment behind each, and what had to exist in TinyLLM's manifest for chapters 27 and 31 to
+   flip.
 5. Name the three files the Phase 2 contract adds, and the two mechanisms TinyLLM already had
    that Phase 2 relied on.
 
@@ -255,3 +261,4 @@ in `facts/`, not a word about the author's confidence.
 | four copies / three copies of C-11M | {{num:ppo.four.mib}} / {{num:grpo.three.mib}} MiB | `facts/handcalc.toml`; chapters 33, 35 |
 | E4 drop / rise | {{num:fm.e4.drop}} / {{num:fm.e4.rise}} | `facts/handcalc.toml`; chapter 37 |
 | one-shot validation/test gap | {{num:test.c11m.bpb_delta}} | `reports/2026-11-07-test-once.md`; chapter 31 |
+| Phase 3 RM K4 / PPO hard stop / L2 RLVR overall | {{num:p3.rm.acc}} / step {{num:p3.ppo.step}} / {{num:p3.l2.overall}} | `reports/2026-12-25-recipeK-rm.md`, `-recipeK-ppo.md`, `-2026-12-26-recipeL-l2.md`; chapter 39 |

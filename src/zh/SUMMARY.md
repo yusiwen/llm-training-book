@@ -64,6 +64,7 @@
 - [36 · 后训练地图](36-the-post-training-map/index.md)
 - [37 · 失败模式与安全](37-failure-modes-and-safety/index.md)
 - [38 · TinyLLM 第二阶段：造了什么，量到了什么](38-tinyllm-phase-2-route/index.md)
+- [39 · TinyLLM 第三阶段：偏好与强化学习——造了什么，量到了什么](39-tinyllm-phase-3/index.md)
 
 # 附录
 

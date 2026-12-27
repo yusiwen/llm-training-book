@@ -200,7 +200,7 @@ appendix D: zh table matches facts
 
 | 键 | 值 | 类型 | 来源 | sha256 |
 |---|---|---|---|---|
-| `data.corpus.bytes` | `672825299` | report | `data/manifest.json` | `e2c69e87fb1f` |
+| `data.corpus.bytes` | `672825299` | report | `data/manifest.json` | `613d0e42c624` |
 | `notes.leak.dropped` | `6,601` | report | `docs/data-notes.md` | `3eb238330d3f` |
 | `notes.probe.max_run` | `35` | report | `docs/data-notes.md` | `3eb238330d3f` |
 | `notes.probe.min_run` | `12` | report | `docs/data-notes.md` | `3eb238330d3f` |
@@ -534,7 +534,7 @@ appendix D: zh table matches facts
 | `sft.s2.val_bpb` | `0.397011` | report | `reports/2026-12-24-sft-d26m-2b-100k.md` | `e0f762de1dba` |
 | `sft.s2.wall_s` | `1700.0` | report | `reports/2026-12-24-sft-d26m-2b-100k.md` | `e0f762de1dba` |
 
-### 实验数字——46 行
+### 实验数字——147 行
 
 #### 第 1 章——5 行
 
@@ -616,6 +616,112 @@ appendix D: zh table matches facts
 | 键 | 值 | 类型 | 来源 | sha256 |
 |---|---|---|---|---|
 | `sft.checklist.pass_rows` | `12/12` | experiment | `facts/experiments/E7.md` | `—` |
+
+#### 第 39 章——101 行
+
+| 键 | 值 | 类型 | 来源 | sha256 |
+|---|---|---|---|---|
+| `p3.data.dev` | `1,000` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.data.heldout` | `2,000` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.data.shuffle` | `20,000` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.data.swap` | `15,000` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.data.train` | `50,000` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.data.trunc` | `5,000` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.data.wrong` | `10,000` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.dpo.acc` | `0.9850` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.dpo.bpb` | `0.405064` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.dpo.checklist` | `12/12` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.dpo.len.check` | `1.007` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.dpo.len.held` | `0.961` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.dpo.loss` | `0.9684` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.grpo.bpb` | `0.405310` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.grpo.delta.subject` | `+0.305` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.grpo.delta.target` | `+0.555` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.grpo.delta.three` | `+0.000` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.grpo.delta.two` | `+0.650` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.grpo.families` | `3` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.grpo.loss` | `0.9707` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.grpo.subject.after` | `0.990` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.grpo.subject.base` | `0.685` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.grpo.target.after` | `0.760` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.grpo.target.base` | `0.205` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.grpo.three` | `0.000` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.grpo.two.after` | `0.955` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.grpo.two.base` | `0.305` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l0.n` | `128` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l0.pass` | `0.2266` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l0.rm.fail` | `2.07` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l0.rm.pass` | `16.84` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l0.sp.len` | `-0.604` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l0.sp.pass` | `+0.519` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l1a.pass` | `0.1719` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l1b.pass` | `0.1406` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.bpb` | `0.400589` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.checklist` | `12/12` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.delta` | `+0.0150` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.delta.subj` | `+0.2150` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.delta.target` | `+0.0200` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.delta.three` | `+0.0000` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.delta.two` | `-0.1750` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.kl.first` | `-0.0008` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.kl.last` | `+0.0194` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.len.check` | `0.8605` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.len.held` | `0.8517` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.loss` | `0.960119` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.overall` | `0.3138` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.rm.first` | `+4.7891` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.rm.last` | `+4.6204` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.s2` | `0.2988` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.subj.ppo` | `0.900` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.subj.s2` | `0.685` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.target.ppo` | `0.225` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.target.s2` | `0.205` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.three` | `0.000` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.tok.first` | `179.4` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.tok.last` | `171.9` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.true.first` | `0.2325` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.true.last` | `0.2400` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.two.ppo` | `0.130` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.l2.two.s2` | `0.305` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.ppo.bpb` | `1.003877` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.ppo.checklist` | `0/12` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.ppo.excess` | `7.8` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.ppo.kl.first` | `+0.3496` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.ppo.kl.last` | `+3.6971` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.ppo.loss` | `8.1299` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.ppo.rm.first` | `+3.9323` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.ppo.rm.last` | `-0.0600` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.ppo.step` | `149` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.ppo.tok.first` | `163.0` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.ppo.tok.last` | `192.0` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.ppo.true.first` | `0.3312` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.ppo.true.last` | `0.0000` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.ret.bpb.limit` | `0.405990` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.ret.loss.limit` | `0.994615` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.acc` | `0.9840` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.bar` | `0.9735` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.baseline` | `0.9235` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.bpb` | `0.402258` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.checklist` | `12/12` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.f4.held` | `0.97225` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.fam.shuffle` | `1.0000` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.fam.swap` | `0.9600` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.fam.trunc` | `1.0000` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.fam.wrong` | `0.9600` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.h2.dev` | `0.9220` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.h2.held` | `0.9080` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.j2.acc` | `0.9855` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.j2.checklist` | `11/12` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.j2.len` | `1.1798` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.len` | `1.0417` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.len16` | `0.9718` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.loss` | `0.956691` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.margin` | `+0.0105` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.pairs` | `2000` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.probe.cv` | `0.9320` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.ties` | `2` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.wins` | `1967` | experiment | `facts/experiments/E9.md` | `—` |
+| `p3.rm.wins_plus` | `1968` | experiment | `facts/experiments/E9.md` | `—` |
 
 ### 文献数字——6 行
 

@@ -10,8 +10,7 @@ evidence: — (literature)
 
 第 32 章造出了一个会给回答打分的评委，第 29 章得到了一个会写回答的 SFT 模型。怎样训练这个语言模型去爬评委的分数，同时不让它的语言垮掉，又是什么拦住了它去钻评委的空子？
 
-这是一章文献章，**未在这里跑过**。TinyLLM 里没有强化学习代码：没有 PPO 模块，没有评论家，没有参考策略，没有奖励模型，也没有偏好对；第一到第二阶段的合同只增加一个 SFT 模块，强化学习循环是更后面的想法。下面所有数字都是在玩具上的手算，并用 `python3` 复核过；第一张图是示意图，不是实测。文献来源是 Schulman 等（2017）的 PPO、Christiano 等（2017）与 Stiennon 等（2020）的偏好优化，以及 Ouyang 等（2022）在大规模上搭起的 SFT → 奖励模型 → PPO 流水线。
-
+本章的公式与玩具都是手算，图是示意图。TinyLLM 现在已经实现 PPO（`tinyllm/ppo.py`，奖励来自 `tinyllm/reward.py`，约束检查器在 `tinyllm/verify.py`），第 39 章报告了第一次硬停的运行与稳定化后的完成版。文献来源仍是 Schulman 等（2017）、Christiano 等（2017）、Stiennon 等（2020）与 Ouyang 等（2022）。
 ## 先建立直觉
 
 想象一只小狗被一根长长的弹簧缰绳拴在主人身边。小狗是策略，也就是你正在训练的那个语言模型。主人是参考模型，也就是 SFT 之后那个模型冻结起来的一份副本，站着不动。旁边一位训练师举着一张分数牌：第 32 章的奖励模型。小狗想让分数往上涨。没有缰绳的话，它会高高兴兴地学会任何能让牌上数字变大的行为，哪怕是对着一根奇怪的调子叫，只要训练师碰巧喜欢。可要是把缰绳拉得太紧，小狗又一步也走不了。弹簧的张力就是策略的词元分布与参考分布之间的 KL 散度：策略把概率放到参考几乎不放的地方，张力就变大，并把策略往 SFT 的语言拉回去。
@@ -76,11 +75,8 @@ $$ \rho_t(\theta) = \frac{\pi_\theta(y_t \mid x, y_{<t})}{\pi_{\text{old}}(y_t \
 
 ## 在 TinyLLM 里看哪里
 
-包里没有 PPO，也没有强化学习循环。在 `tinyllm/`、`configs/`、`tests/` 里不区分大小写地搜 `ppo`、`reward`、`preference`、`critic`、`advantage`、`rlhf`、`dpo` 和 `kl_penalty`，一行都搜不到。`tinyllm/model.py` 里有两样强化学习循环会复用的机制，但两样都不是强化学习：`Llama.forward` 返回下一词元的 logits，`generate()` 能采样一段续写，所以回答是产得出来的；`cross_entropy(logits, labels, ignore_index=-1)` 仍然是包里唯一的损失，它拿词表大小的 logits 去对词元标签。它没有地方放标量奖励、优势、对旧策略的比值或参考模型的对数概率。也没有 `sft.py`：`tinyllm/` 里只有 `config.py`、`data.py`、`evaluate.py`、`lr.py`、`model.py`、`sample.py`、`tokenizer.py` 和 `train.py`。
+第三阶段已经把循环造出来了。`tinyllm/ppo.py` 包含策略更新、冻结参考、价值头、GAE、裁剪替代目标、逐词元 KL 与预注册硬停护栏；`tinyllm/reward.py` 提供标量奖励，`tinyllm/grpo.py` 提供 rollout 辅助。`configs/recipeK-ppo.yaml` 是第一份 PPO 配方，`configs/recipeL-ppo-l2.yaml` 是稳定化后的完成版；第 39 章报告了第 149 步的硬停与 300 步 L2 协议。下面的裁剪和 KL 玩具仍是手算：它们讲机制，不是那次运行。
 
-计划对顺序的说法也一样。`TinyLLM-plan` PLAN §6 的第一到第二阶段合同，为第二阶段点名的文件正好三个：`tinyllm/sft.py`、`scripts/build_sft_data.py` 和 `configs/sft-c11m.yaml`，再加测试与报告。奖励模型（第 32 章）、策略优化器、评论家、参考副本和 KL 系数都不在其中任何一行。保留行 5,000–9,999 是留给第二阶段评估的（第 31 章），不是用来跑强化学习的。第三阶段要把这些全补上：一个记录旧策略与参考模型逐词元对数概率的 rollout 循环，一个标量奖励模型和它的成对数据，一个带 GAE 的价值头，一个 β 调度。再加一份把平均奖励、平均 KL 和回答长度记在一起的报告。还得有一份留出清单来判断这些到底有没有让回答变好。
-
-所以诚实的状态和第 32 章一样：文献里有配方，这个仓库里没有代码。本章没有任何 TinyLLM 的测量，也没有奖励曲线可以展示。
 
 ## 动手环节
 
@@ -103,14 +99,7 @@ python3 -c "import math; e=0.2; lo,hi=1-e,1+e; c=lambda r:min(hi,max(lo,r)); f=l
 
 第一行是裁剪的上下界和裁过的比值；第二行是四个目标值（比值 {{num:ppo.toy.ratio}} 分别配正优势与负优势，比值 {{num:ppo.toy.low.ratio}} 分别配正优势与负优势）。第三行是两个词元的对数比值；第四行是 KL、它在 β = {{num:ppo.beta}} 下的惩罚以及较近策略的净奖励；第五行对较远的策略做同样的事；第六行是反向 KL。每个数在 `facts/handcalc.toml` 里都有一条手算记录。
 
-接下来是仓库检查。在 `~/git/TinyLLM` 里：
-
-```
-ls tinyllm/*.py
-grep -rnEi '\b(ppo|reward|preference|critic|advantage|rlhf|dpo|kl_penalty)\b' tinyllm/ configs/ tests/ | wc -l
-```
-
-它打印出八个模块名，然后是 `0`。第二行就是 TinyLLM 全部强化学习支持：包、配置、测试里没有任何一行匹配这些词。第一行说明没有 `sft.py`、没有 `ppo.py`、没有 `reward.py`，也没有 `value.py`。
+早先的仓库检查之所以返回零，是因为那时第三阶段还没写；这个状态已经被取代：`tinyllm/ppo.py`、`reward.py`、`grpo.py` 与 `verify.py` 现在都在，第 39 章报告了实测的 PPO 运行。
 
 练习是在纸上把缺的零件搭出来。取一个两词元的回答，用上面的玩具分布，写出带 β = {{num:ppo.beta}} 的塑形奖励 $R$，手算 KL，检查每一项的符号。再取比值 {{num:ppo.toy.ratio}}，把正优势与负优势两种情况的裁剪替代目标都填出来，说出哪一支的梯度为零。最后算 C-11M 在 fp32 下四个模型的权重内存，并指出哪两个需要梯度。这三件事能不回头地做完，你就掌握了本章没能跑起来的整套机制。
 
@@ -120,7 +109,7 @@ grep -rnEi '\b(ppo|reward|preference|critic|advantage|rlhf|dpo|kl_penalty)\b' ti
 
 **误解二：“裁剪常数是学习率，裁剪就是给奖励封顶”。** 比值裁剪是在概率比值上的信赖域，不是权重的步长，也不是分数的上限。目标取两项的最小值：优势为正时，比值涨过 $1 + \varepsilon$ 之后它就不再给钱；优势为负时，比值跌到 $1 - \varepsilon$ 以下之后它就不再给钱；另一侧那一项照样拉。所以在比值 {{num:ppo.toy.ratio}} 的玩具里，正优势项被裁到 {{num:ppo.toy.pos.min}}，而负优势项保留完整的 {{num:ppo.toy.neg.min}}。奖励仍然由奖励模型说了算；裁剪限制的只是一个词元的概率朝已经有利的方向猛跑时，替代目标还能被抬高多少。
 
-**误解三：“奖励涨了，所以策略变好了”。** 奖励模型的分数在涨，说的是代理指标的事，不是回答的事。诊断要一组数一起读：平均奖励、相对参考的平均 KL、回答长度，还有第 31 章那份独立的留出清单。在过度优化区间里，奖励继续涨，KL 也在涨，而人或金标准的评估在跌；只报奖励的报告分不出改进和钻空子。这也是本章对 TinyLLM 没有任何进步可报的原因：这里既没有奖励模型，也没有 PPO 循环，更没有可以打分的 rollout 数据。
+**误解三：“奖励涨了，所以策略变好了”。** 奖励模型的分数在涨，说的是代理指标的事，不是回答的事。诊断要一组数一起读：平均奖励、相对参考的平均 KL、回答长度，还有第 31 章那份独立的留出清单。在过度优化区间里，奖励继续涨，KL 也在涨，而人或金标准的评估在跌；只报奖励的报告分不出改进和钻空子。TinyLLM 现在有循环也有 rollout 数据：第 39 章报告了第一次 PPO 在第 149 步硬停，以及稳定化 L2 运行完成但家族结果有好有坏。
 
 ### 自测
 
@@ -128,7 +117,7 @@ grep -rnEi '\b(ppo|reward|preference|critic|advantage|rlhf|dpo|kl_penalty)\b' ti
 2. 取 $\rho = {{num:ppo.toy.ratio}}$、$\varepsilon = {{num:ppo.eps}}$，计算 $A = {{num:ppo.toy.adv_pos}}$ 与 $A = {{num:ppo.toy.adv_neg}}$ 时的裁剪替代目标。哪一个被裁了？为什么最小值让另一个不被裁？
 3. 计算 $\pi = ({{num:ppo.kl.p1}}, {{num:ppo.kl.p2}}, {{num:ppo.kl.p3}})$ 与参考 $({{num:ppo.kl.q1}}, {{num:ppo.kl.q2}}, {{num:ppo.kl.q3}})$ 之间的 $\mathrm{KL}(\pi \Vert \pi_{\text{ref}})$；给出 $\beta = {{num:ppo.beta}}$ 下的惩罚，以及 $r = {{num:ppo.reward}}$ 时的净奖励。为什么反向 KL 不一样？
 4. 说出内存里的四个模型，并指出哪两个被训练。C-11M 在 fp32 下四份副本占多少字节？评论家给更新提供什么？
-5. 在 `tinyllm/`、`configs/`、`tests/` 里搜 `ppo`、`reward`、`critic` 会返回什么？`TinyLLM-plan` PLAN §6 说第二阶段要加哪些文件？在能报出任何奖励数字之前，第三阶段的一行还得补什么？
+5. PPO 循环与奖励模型现在住在 TinyLLM 的哪些文件里？第 39 章记录第一次硬停与稳定化 L2 完成时给出了什么？
 
 ## 本章用到的证据
 
@@ -147,5 +136,5 @@ grep -rnEi '\b(ppo|reward|preference|critic|advantage|rlhf|dpo|kl_penalty)\b' ti
 | 四份 fp32 副本 | {{num:ppo.four.bytes}} 字节（{{num:ppo.four.mib}} MiB） | 策略、参考模型、奖励模型、评论家 |
 | C-11M 参数量 | {{num:era_b.c11m.params}} | `reports/2026-04-25-c11m.md`；第 19 章 |
 | C-11M 上的标量头 | {{num:rm.head.params}} 个参数 | 第 32 章手算 |
-| TinyLLM 里的强化学习代码 | 没有——没有 PPO、评论家、参考、奖励模型、`sft.py` | `tinyllm/`、`configs/`、`tests/`；`TinyLLM-plan` PLAN §6 |
+| TinyLLM 里的强化学习代码 | 已在 `tinyllm/ppo.py`、`reward.py`、`grpo.py`、`verify.py`；实测见第 39 章 | `tinyllm/`、`configs/`；`reports/2026-12-25-recipeK-ppo.md`、`2026-12-26-recipeL-l2.md` |
 | 文献 | Schulman 等（2017）；Christiano 等（2017）；Stiennon 等（2020）；Ouyang 等（2022）；Amodei 等（2016） | 正文引用 |

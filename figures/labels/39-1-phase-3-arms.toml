@@ -1,0 +1,24 @@
+aria = { en = "schematic: four Phase 3 post-training arms — reward model, DPO, GRPO and PPO — each card naming the data, the objective and the recorded outcome", zh = "示意图：第三阶段的四条后训练臂——奖励模型、DPO、GRPO 与 PPO——每张卡片写明数据、目标和记录的结果" }
+head = { en = "the Phase 3 arms: four ways to move past SFT", zh = "第三阶段的四条臂：越过监督微调的四种走法" }
+sub = { en = "each arm uses the same SFT checkpoint and the same reserved rows; outcomes are recorded in the final chapter and its experiment page", zh = "每条臂都从同一个监督微调检查点出发，使用同一批保留行；结果记录在最后一章和它的实验页" }
+tag_rm = { en = "arm · reward model", zh = "臂 · 奖励模型" }
+t_rm = { en = "RM: learn a score", zh = "奖励模型：学一个分数" }
+rm1 = { en = "data: fifty thousand preference pairs", zh = "数据：50,000 个偏好对" }
+rm2 = { en = "objective: pairwise Bradley–Terry + SFT anchor", zh = "目标：成对 Bradley–Terry + 监督微调锚" }
+rm3 = { en = "outcome: accuracy and retention bars met", zh = "结果：准确率与保持两条验收线都过" }
+tag_dpo = { en = "arm · DPO", zh = "臂 · DPO" }
+t_dpo = { en = "DPO: fit the pair directly", zh = "DPO：直接拟合偏好对" }
+dpo1 = { en = "data: the same preference pairs", zh = "数据：同一批偏好对" }
+dpo2 = { en = "objective: implicit reward margin against a reference", zh = "目标：相对参考模型的隐式奖励差" }
+dpo3 = { en = "outcome: implicit accuracy and retention met", zh = "结果：隐式准确率与保持都过线" }
+tag_grpo = { en = "arm · GRPO", zh = "臂 · GRPO" }
+t_grpo = { en = "GRPO: verify with a program", zh = "GRPO：用程序验证" }
+grpo1 = { en = "data: prompts with four constraint families", zh = "数据：四类约束任务的提示" }
+grpo2 = { en = "objective: group-normalised advantage + KL", zh = "目标：组内归一化优势 + KL" }
+grpo3 = { en = "outcome: three families improve, retention met", zh = "结果：三个族提升，保持过线" }
+tag_ppo = { en = "arm · PPO", zh = "臂 · PPO" }
+t_ppo = { en = "PPO: climb a reward with a leash", zh = "PPO：牵着缰绳爬奖励" }
+ppo1 = { en = "data: RM score + RLVR prompts + frozen reference", zh = "数据：奖励模型分数 + 约束提示 + 冻结参考" }
+ppo2 = { en = "objective: clipped surrogate + GAE + KL penalty", zh = "目标：裁剪替代目标 + GAE + KL 惩罚" }
+ppo3 = { en = "outcome: hard stop, then a stabilized protocol completes", zh = "结果：先触发硬停，稳定化后协议完成" }
+foot = { en = "schematic — the measured values are markers in the final chapter and its experiment page", zh = "示意图——实测值以标记形式写在最后一章和它的实验页里" }

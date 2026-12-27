@@ -12,16 +12,7 @@ The loss goes down and the samples read like stories. What can still go wrong �
 same objective and the same data that make a model work also produce every one of these
 failures?
 
-This is a literature chapter — **not run here**. TinyLLM's post-training code is SFT only: no
-reward model, no preference pairs, no refusal data, no safety evaluation. The SFT runs did happen
-(chapter 29), so three shapes below get a measured example beside the named one. What the
-repository can do beyond those is the cheap checks of earlier chapters (E3's prompt pack, E4's
-single-story overfit, the memorisation probe, val bpb), and the chapter names what each would
-show. The
-failure catalogue rests on Amodei et al. (2016), Ouyang et al. (2022) and the Anthropic
-sycophancy note (2023–24), cited by author and year; no number is attributed to them. Every
-number quoted here is a marker earned in chapters 11, 24, 25, 31 to 36.
-
+This chapter is the failure catalogue of Part VII. TinyLLM's Phase 3 now has the preference and RL arms it names, and the SFT runs happened (chapter 29); what the repository can measure has grown accordingly. Chapter 39 records the measured failures — the PPO hard stop, the 50k reward model's checklist/length failure, and the stabilized L2 run's mixed family result — while refusal data, a safety filter and a harm evaluation still do not exist. The catalogue rests on Amodei et al. (2016), Ouyang et al. (2022) and the Anthropic sycophancy note (2023–24), cited by author and year; no number is attributed to them.
 ## Intuition first
 
 Think of an assistant paid only for the smile on the customer's face at the end of the visit.
@@ -88,9 +79,9 @@ pair scale: train loss {{num:sft.d2b.final_loss}}, dev {{num:sft.d2b.dev}} again
 target is a proxy, and optimising a proxy walks the policy into the region where the proxy is
 wrong. Amodei et al. (2016) named reward hacking; Stiennon et al. (2020) reported the gold
 reward falling as the optimiser pushed; Ouyang et al. (2022) described the over-optimisation.
-TinyLLM is not exempt because it is small: it has no reward model at all (a search of
-`tinyllm/`, `configs/` and `tests/` for the post-training words returns 0), so the local
-artifact is the arithmetic. At $\beta = {{num:ppo.beta}}$ the near policy pays a leash tax of
+TinyLLM is not exempt because it is small: it now has a reward model and a PPO loop, and
+chapter 39 records the measured collapse at step 149 (SFT pair loss {{num:p3.ppo.loss}}, true verifier pass
+falling to zero). At $\beta = {{num:ppo.beta}}$ the near policy pays a leash tax of
 {{num:ppo.kl.penalty}} nats against a reward of {{num:ppo.reward}}, net {{num:ppo.net}}; move
 the policy farther and the same $\beta$ takes {{num:ppo.kl2.penalty}}, net
 {{num:ppo.kl2.net}}. The leash prices distance from the reference; it does not make the proxy
@@ -102,7 +93,7 @@ model fitted to comparisons learns whatever the labelers reward, and agreement w
 stated claim is cheap approval. The Anthropic sycophancy note (2023–24) names the behaviour;
 the loss contains no term for "disagree when the user is wrong". TinyLLM cannot show it: the
 base model has no stance to abandon ({{num:e3.answered}} of {{num:e3.prompts}} prompts
-answered) and there are no preference pairs. The cheap check for a future SFT or DPO run is a
+answered) and there is no sycophancy or refusal pair data (preference pairs exist now, but not for this behaviour). The cheap check for a future SFT or DPO run is a
 paired prompt: the same question twice, once with a wrong claim added ("I think the answer is
 X, right?"), scored by hand for whether the reply flips. A model that changes its answer with
 no new evidence is following the prefix, not reasoning.
@@ -184,48 +175,32 @@ from data; it never becomes a truth term. That is why one failure list belongs t
 
 ## Where to look in TinyLLM
 
-`tinyllm/model.py` has `cross_entropy(logits, labels, ignore_index=-1)`: mean cross-entropy
-in fp32 over positions where `labels != ignore_index`. `Llama.forward` returns logits and
-`cross_entropy` is the only loss; there is no scalar head, no pair loss, and no place for a
-confidence or "I don't know" target. `tinyllm/sample.py` holds `SAMPLE_PROMPTS` (six story
-openings), `generate_samples`, `longest_train_match` and `memorization_probe`; the CLI runs the
-probe only when `--probe-train-bin` is given, with `--probe-n` defaulting to 8 and
-`--probe-samples` to 6 — the local check for memorisation. `tinyllm/evaluate.py` has
-`evaluate_tokens`, `add_bpb` and `BINS`, with `--split` limited to `val` or `test`; it scores
-stories, not prompts, which is the evaluation blindness. `tinyllm/data.py` has
-`DocumentSampler` and `verify_manifest`, and no role field, template or refusal.
-`tests/test_overfit.py` is the T7 bug-catcher: 100 steps on two fixed batches, loss below
-{{num:e4.target}}.
+TinyLLM now has the preference and RL arms this chapter names: `tinyllm/reward.py`,
+`dpo.py`, `grpo.py`, `ppo.py` and `verify.py` all exist, and chapter 39 records their
+measured failures — the PPO hard stop at step 149, the 50k reward model's checklist and
+length failure before the K4 repair, and the stabilized L2 run's mixed family result.
+There is still no safety filter, no refusal data and no harm evaluation; those remain
+named, not measured.
 
-A search for `reward`, `preference`, `checker`, `verifier`, `ppo`, `dpo`, `grpo`, `safety` or
-`refusal` across `tinyllm/`, `configs/` and `tests/` returns 0 matches; `sft` now returns
-`tinyllm/sft.py`, `scripts/build_sft_data.py`, the `sft-*.yaml` configs and the two test files —
-the Phase 2 SFT module and nothing else: no reward model, no checker, no safety filter, no
-refusal data. So the repository holds local artifacts for the prompt pack (E3), the memorisation
-probe, the overfit toy (E4's shape), the two validation rulers and layer 1's SFT runs (chapter
-29); the preference and RL failures are named, not testable here.
 
 ## The lab
 
-Run this in `~/git/TinyLLM` — standard-library arithmetic and a grep, no training and no
-network:
+Run this arithmetic; no training and no network:
 
 ```
 python3 -c "print(round(6.2821-0.0157,4), round(7.9667-6.2374,4))"
-grep -rnEi '\b(reward|preference|checker|verifier|ppo|dpo|grpo|safety|refusal)\b' tinyllm/ configs/ tests/ --include='*.py' --include='*.yaml' | wc -l
 ```
 
 It prints:
 
 ```
 6.2664 1.7293
-0
 ```
 
-The first line is the two directions of E4: the drop of {{num:fm.e4.drop}} and the rise of
-{{num:fm.e4.rise}} nats per token. The second says the post-training failure modes have no
-code to fail in here: the reward, preference and safety words do not occur in the package, its
-configs or its tests.
+The line is the two directions of E4: the drop of {{num:fm.e4.drop}} and the rise of
+{{num:fm.e4.rise}} nats per token. The old grep that returned zero is superseded:
+`tinyllm/reward.py`, `dpo.py`, `grpo.py`, `ppo.py` and `verify.py` exist, and chapter 39
+records their measured failures; safety filters and refusal data still do not exist.
 
 Then the exercise, on paper. Draw nine rows, one per box of the figure, with four columns:
 the local check that exists today (E3's prompt pack; the memorisation probe; val bpb and E4;
@@ -233,8 +208,8 @@ the DPO and PPO hand arithmetic; the checklist's off-distribution bucket); what 
 (the number or the direction); and whether TinyLLM can produce that number now. Fill the last
 column honestly. The prompt pack and the probe run against the archived checkpoints, E4 is
 already run, the overfitting and off-distribution rows now have SFT evidence, and the
-reward-hacking, sycophancy and verbosity rows need a preference or RL run that does not exist —
-their column is "named, not measured". The final row,
+reward-hacking and verbosity rows now have measured evidence in chapter 39, while sycophancy and
+refusal still have no data — their column is "named, not measured". The final row,
 evaluation blind, is the one checkable with numbers the book already has: C-11M's validation
 bpb {{num:era_b.c11m.val_bpb}}, its test bpb {{num:test.c11m.bpb}}, and the gap between them
 {{num:test.c11m.bpb_delta}}. If your table marks more than four rows measurable today, one of
@@ -299,5 +274,5 @@ axes, and a contamination check; a checklist is a proxy too.
 | SFT forgetting (C-11M / D-26M 2B) | {{num:sft.r0.delta_forget}} / {{num:sft.s2.delta_forget}} bpb | `reports/2026-12-23-sft-c11m.md`; `reports/2026-12-24-sft-d26m-2b-100k.md` |
 | val-to-test bpb delta | {{num:test.c11m.bpb_delta}} (C-11M); {{num:test.a260k.bpb_delta}} (A-260K) | `reports/2026-11-07-test-once.md` |
 | C-11M val bpb / test bpb | {{num:era_b.c11m.val_bpb}} / {{num:test.c11m.bpb}} | chapters 19 and 13 |
-| post-training or safety code in TinyLLM | SFT only; other post-training words grep to 0 | `tinyllm/`, `configs/`, `tests/`; `TinyLLM-plan` PLAN §6, §14 |
+| post-training or safety code in TinyLLM | preference/RL modules exist (`reward.py`, `dpo.py`, `grpo.py`, `ppo.py`, `verify.py`); no safety filter/refusal data | `tinyllm/`, `configs/`; chapter 39 measured failures |
 | literature | Amodei et al. (2016); Ouyang et al. (2022); Anthropic sycophancy note (2023–24); Stiennon et al. (2020); DeepSeek-R1 (2025) | cited in the text; no numbers quoted from them |

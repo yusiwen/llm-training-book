@@ -12,13 +12,7 @@ You have two answers to the same prompt and a human tells you which one is bette
 turn that one judgement into a number a training loop can climb — and where does the number come
 from?
 
-This is a hand-calculation chapter — **not run here**. TinyLLM has no reward model: there is no
-module that produces a scalar score, no preference pairs in the data manifest, and the
-Phase 1 → Phase 2 contract names only an SFT module. Everything numeric below is a two-pair toy
-computed by hand and re-checked with `python3`; the figure below plots exact mathematics, and the two
-points marked on it are the toy's own scores. No reward model was trained, and nothing here is a
-measurement of agreement with humans.
-
+This chapter's own demonstration is a hand calculation — the toy pairs below are not a run. TinyLLM now implements the reward model described here (`tinyllm/reward.py`), and chapter 39 reports the measured Phase 3 campaign; the earlier "no reward model exists" state is superseded. The literature anchors remain Christiano et al. (2017), Stiennon et al. (2020) and Ouyang et al. (2022).
 ## Intuition first
 
 Picture a judge who is never asked "mark this essay out of ten". They are shown two essays and
@@ -133,34 +127,15 @@ the score has to normalise it (chapter 33).
 
 ## Where to look in TinyLLM
 
-`tinyllm/model.py` already contains both halves a reward model would reuse, and neither is a
-reward model. `Llama.forward` produces the normed hidden state (`x = self.norm_f(x)`) and turns it
-into vocabulary logits; a scalar head would sit on the same tensor. `cross_entropy()` is the only
-loss in the package, and it compares a vector of vocabulary logits at every position against token
-labels — it needs something to be a *word*, so it cannot express a pair of answers. There is no
-second output, no comparison, and no place in the package where a scalar reward could be returned.
+Phase 3 has built the module this chapter described. `tinyllm/reward.py` holds the
+`RewardModel` (scalar head, Bradley–Terry pair loss, last/last_mean_prompt pooling, the SFT
+replay anchor, evaluation and report writer); `scripts/build_pref_data.py` and
+`scripts/build_pref_data_v2.py` build the 20k and 50k preference sets; `data/manifest.json`
+records the `pref` and `pref_50k` blocks with hashes. The selected checkpoint is
+`runs/2026-12-25-recipeK-rm-selected/ckpt.pt`, and chapter 39 reports the measured RM
+campaign, its accuracy and its retention guard. The toy pairs and hand calculations below
+remain this chapter's own demonstration; they are not re-labelled as measurements.
 
-The absence is easy to check and worth checking rather than assuming: a case-insensitive search
-for `reward` or `preference` across `tinyllm/`, `configs/` and `tests/` finds nothing, and the
-config files have no reward field. The data side has no pairs either. `data/manifest.json` divides
-story *rows* for next-token windows, and `scripts/prep_corpus.py` writes `train.bin`, `val.bin` and
-`test.bin`; nowhere is there a file with one prompt and two responses.
-
-The plan is explicit about the order. `TinyLLM-plan` PLAN §6, the Phase 1 → Phase 2 contract,
-lists what Phase 2 adds: `tinyllm/sft.py`, `scripts/build_sft_data.py`, `configs/sft-c11m.yaml`,
-tests and reports. It keeps the per-story raw text "for deriving template instruction pairs" and
-relies on `cross_entropy(..., ignore_index=-1)` to mask the prompt. A reward model appears in none
-of those lines: no pair builder, no scalar head, no comparison loss. Phase 3 is the natural home
-for all three, and even then the reward model is only the first of three pieces — it needs a policy
-optimiser to consume the scalar (chapter 33), and a report that states its held-out pair accuracy
-against human agreement (chapter 31's second ruler). An RM on its own changes no behaviour at all:
-it only scores.
-
-One more reading is worth doing, because it shows the pipeline has to be built in order. To
-collect comparisons you need a model that produces answers worth comparing; before SFT there are
-none. Chapter 27's pairs give the model its first answers, chapter 29's SFT run gives it a
-checkpoint to copy, and only then can a pair be put in front of a person. That is why the contract
-mentions an SFT module and nothing else: at the time it was written there was nothing to compare.
 
 ## The lab
 
@@ -244,8 +219,8 @@ correctness.
    model's output layer not reused?
 4. What does held-out pair accuracy of {{num:rm.holdout.accuracy}} mean — and what does it fail to
    tell you about a policy trained against this reward model?
-5. Which search in TinyLLM and which line of the Phase 1 → Phase 2 contract show that no reward
-   model exists, and what would a Phase 3 row have to add?
+5. Where does the reward model now live in TinyLLM, and what does chapter 39 report about the
+   selected run and its retention guard?
 
 ## Evidence used in this chapter
 
@@ -261,6 +236,6 @@ correctness.
 | held-out pair accuracy | {{num:rm.holdout.accuracy}} ({{num:rm.holdout.correct}} of {{num:rm.holdout.pairs}}) | toy held-out set, this chapter; not a measurement |
 | scalar head on C-11M | {{num:rm.head.params}} parameters = {{num:rm.head.share}}% of the base | 384 + 1 bias; `configs/c11m.yaml`; `era_b.c11m.params` |
 | C-11M parameter count | {{num:era_b.c11m.params}} | `reports/2026-04-25-c11m.md`; chapter 19 |
-| reward model in TinyLLM | none — no scalar output, no pairs, no module | `tinyllm/`, `configs/`, `data/manifest.json` |
+| reward model in TinyLLM | present in `tinyllm/reward.py`; measured K4 results in chapter 39 | `tinyllm/reward.py`, `scripts/build_pref_data*.py`; `reports/2026-12-25-recipeK-rm.md` |
 | Phase 2 contract | adds `tinyllm/sft.py`, `scripts/build_sft_data.py`, `configs/sft-c11m.yaml`; no reward model | `TinyLLM-plan` PLAN §6 |
 | literature | Christiano et al. (2017); Stiennon et al. (2020); Ouyang et al. (2022); Amodei et al. (2016) | cited in the text |

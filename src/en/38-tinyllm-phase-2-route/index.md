@@ -20,7 +20,7 @@ acceptance bar; a bounded campaign — seven more SFT runs (a lambda mix, a larg
 two dev-only sweeps, a bigger-model probe, two full D-26M fine-tunes) — closed the gap and met
 it. This chapter is the record: what Phase 2 built, what the
 first run showed, how the analysis turned a miss into a plan, and what the final run measured.
-The preference and RL layers of Part VII remain unbuilt; this is the SFT layer only.
+The preference and RL layers were built in Phase 3 and are measured in chapter 39; this chapter is the SFT layer only.
 
 ## Intuition first
 

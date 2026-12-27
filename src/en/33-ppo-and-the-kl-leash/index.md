@@ -12,14 +12,7 @@ Chapter 32 built a judge that gives an answer a score; chapter 29 produced an SF
 can write answers. How do you train that model to climb the judge's score without its language
 falling apart — and what stops it from gaming the judge instead?
 
-This is a literature chapter — **not run here**. TinyLLM has no reinforcement-learning code: no
-PPO module, no critic, no reference policy, no reward model, and no preference pairs. The
-Phase 1 → Phase 2 contract adds only an SFT module; an RL loop is a later idea. Everything
-numeric below is a hand calculation on a toy, re-checked with `python3`; the first figure is a
-schematic, not a measurement. The sources are Schulman et al. (2017) for PPO, Christiano et al.
-(2017) and Stiennon et al. (2020) for preference optimisation, and Ouyang et al. (2022) for the
-SFT → reward model → PPO pipeline at scale.
-
+This chapter's own formula and toys are hand calculations; the figures are schematics. TinyLLM now implements PPO (`tinyllm/ppo.py`, with `tinyllm/reward.py` as the reward and the RLVR verifier in `tinyllm/verify.py`), and chapter 39 reports both the first hard-stopped run and the stabilized completion. The literature anchors remain Schulman et al. (2017), Christiano et al. (2017), Stiennon et al. (2020) and Ouyang et al. (2022).
 ## Intuition first
 
 Imagine a puppy on a long spring leash tied to its owner. The puppy is the policy — the
@@ -196,30 +189,14 @@ contrast, needs one copy of the model and one forward-backward pass over a fixed
 
 ## Where to look in TinyLLM
 
-There is no PPO and no RL loop in the package. A case-insensitive grep for the words `ppo`,
-`reward`, `preference`, `critic`, `advantage`, `rlhf`, `dpo` and `kl_penalty` across `tinyllm/`,
-`configs/` and `tests/` returns nothing — not one line. `tinyllm/model.py` has the two
-mechanisms an RL loop would reuse and neither is RL: `Llama.forward` returns next-token logits
-and `generate()` samples a continuation, so responses can be produced;
-`cross_entropy(logits, labels, ignore_index=-1)` is still the only loss in the package, and it
-compares vocabulary logits against token labels. It has no place to put a scalar reward, an
-advantage, a ratio to an old policy, or a reference log-probability. There is no `sft.py`
-either: `tinyllm/` contains `config.py`, `data.py`, `evaluate.py`, `lr.py`, `model.py`,
-`sample.py`, `tokenizer.py` and `train.py`, and nothing else.
+Phase 3 has built the loop. `tinyllm/ppo.py` contains the policy update, the frozen
+reference, the value head, GAE, the clipped surrogate, per-token KL and the pre-registered
+hard-stop guard; `tinyllm/reward.py` supplies the scalar reward and
+`tinyllm/grpo.py` supplies rollout helpers. `configs/recipeK-ppo.yaml` is the first PPO
+recipe and `configs/recipeL-ppo-l2.yaml` is the stabilized completion; chapter 39 reports
+the hard stop at step 149 and the 300-step L2 protocol. The clip and KL toys below remain
+hand calculations; they are the mechanism, not the run.
 
-The plan agrees about the order. `TinyLLM-plan` PLAN §6, the Phase 1 → Phase 2 contract, adds
-exactly three named files for Phase 2: `tinyllm/sft.py`, `scripts/build_sft_data.py` and
-`configs/sft-c11m.yaml`, plus tests and reports. A reward model (chapter 32), a policy
-optimizer, a critic, a reference copy and a KL coefficient appear in none of those lines. The
-reserved rows 5,000–9,999 are kept for Phase 2 evaluation (chapter 31), not for RL rollouts. A
-Phase 3 would have to add all of it: a rollout loop that stores per-token log-probabilities
-under the old policy and the reference, a scalar reward model and its pair data, a value head
-with GAE, a β schedule and a report that logs mean reward, mean KL and response length together
-— and a held-out checklist to tell whether any of it improved the answers.
-
-The honest state is therefore the same as chapter 32's: the pipeline has a recipe in the
-literature and no code in this repository. Nothing in this chapter is a TinyLLM measurement,
-and there is no reward curve to show.
 
 ## The lab
 
@@ -249,15 +226,7 @@ log-ratios; the fourth is KL, its penalty at β = {{num:ppo.beta}} and the net r
 closer policy; the fifth does the same for the farther policy; the sixth is the reversed KL.
 Every number has a hand-calculation record in `facts/handcalc.toml`.
 
-Now the repository check. In `~/git/TinyLLM`:
-
-```
-ls tinyllm/*.py
-grep -rnEi '\b(ppo|reward|preference|critic|advantage|rlhf|dpo|kl_penalty)\b' tinyllm/ configs/ tests/ | wc -l
-```
-
-It prints the eight module names and then `0`: nothing in the package, configs or tests matches
-any of those words, and there is no `sft.py`, `ppo.py`, `reward.py` or `value.py`.
+The old repository check returned zero matches because Phase 3 had not been written yet. That state is superseded: `tinyllm/ppo.py`, `reward.py`, `grpo.py` and `verify.py` now exist, and chapter 39 reports the measured PPO run.
 
 The exercise is to build the missing pieces on paper. Take a two-token response with the toy
 distributions above. Write the shaped reward $R$ with β = {{num:ppo.beta}}, compute KL by hand,
@@ -294,8 +263,9 @@ score is a statement about the proxy, not about the answers. The diagnostic is a
 read together: mean reward, mean KL from the reference, response length, and the independent
 held-out checklist of chapter 31. In the over-optimisation regime the reward keeps rising while
 KL rises and human or gold evaluation falls; a report that shows only reward cannot distinguish
-improvement from hacking. This is also why the chapter has no improvement to report for
-TinyLLM: there is no reward model, no PPO loop and no rollout data here to score.
+improvement from hacking. TinyLLM now has the loop and the rollout data: chapter 39 reports
+the first PPO run hard-stopping at step 149 and the stabilized L2 run completing with a mixed
+family result.
 
 ### Self-check
 
@@ -311,9 +281,8 @@ TinyLLM: there is no reward model, no PPO loop and no rollout data here to score
    reverse KL different?
 4. Name the four models in memory and say which two are trained. For C-11M in fp32, how many
    bytes do four copies take, and what does the critic supply to the update?
-5. What does a search of `tinyllm/`, `configs/` and `tests/` return for `ppo`, `reward` and
-   `critic`? Which files does `TinyLLM-plan` PLAN §6 say Phase 2 adds, and what would a Phase 3
-   row have to add before any reward number could be reported?
+5. Where do the PPO loop and reward model now live in TinyLLM, and what did chapter 39 record
+   about the first hard-stopped run and the stabilized L2 completion?
 
 ## Evidence used in this chapter
 
@@ -332,5 +301,5 @@ TinyLLM: there is no reward model, no PPO loop and no rollout data here to score
 | four fp32 copies | {{num:ppo.four.bytes}} bytes ({{num:ppo.four.mib}} MiB) | policy, reference, reward model, critic |
 | C-11M parameter count | {{num:era_b.c11m.params}} | `reports/2026-04-25-c11m.md`; chapter 19 |
 | scalar head on C-11M | {{num:rm.head.params}} parameters | chapter 32 hand calculation |
-| RL code in TinyLLM | none — no PPO, critic, reference, reward model, `sft.py` | `tinyllm/`, `configs/`, `tests/`; `TinyLLM-plan` PLAN §6 |
+| RL code in TinyLLM | present: `tinyllm/ppo.py`, `reward.py`, `grpo.py`, `verify.py`; measured runs in chapter 39 | `tinyllm/`, `configs/`; `reports/2026-12-25-recipeK-ppo.md`, `2026-12-26-recipeL-l2.md` |
 | literature | Schulman et al. (2017); Christiano et al. (2017); Stiennon et al. (2020); Ouyang et al. (2022); Amodei et al. (2016) | cited in the text |

@@ -14,15 +14,7 @@ task has an answer a computer can check — the number at the end of a sum, a pr
 tests — can the group of answers to one prompt be its own baseline, and can the checker itself be
 the reward?
 
-This is a literature chapter — **not run here**. TinyLLM has no reinforcement-learning code: no
-rollouts, no critic, no reward model, no answer checker, no preference pairs. The Phase 1 → Phase 2
-contract adds only an SFT module; an RL loop is a later idea. Every number below is a toy computed
-by hand and re-checked with `python3`, and the figure is a schematic, not a measurement. The
-sources are Shao et al. (2024), DeepSeekMath, which introduces GRPO; DeepSeek-R1 (2025), which
-reports training with rule-based rewards on reasoning tasks; Schulman et al. (2017) for the clipped
-surrogate that GRPO keeps; and Rafailov et al. (2023), whose identity — reward and distance from the
-reference are two views of one thing — is the same reading of the KL term used in chapter 34.
-
+This chapter's own numbers are hand calculations; the figures are schematics. TinyLLM now implements GRPO (`tinyllm/grpo.py`) with a programmatic constraint checker (`tinyllm/verify.py`) and RLVR prompts (`scripts/build_rl_data.py`); chapter 39 reports the selected CG2 run. The sources remain Shao et al. (2024), DeepSeek-R1 (2025), Schulman et al. (2017) and Rafailov et al. (2023).
 ## Intuition first
 
 Chapter 33 asked a learned critic, "was this answer better than expected for this prompt?" GRPO
@@ -150,35 +142,14 @@ critic is hard to fit.
 
 ## Where to look in TinyLLM
 
-There is no GRPO in the package, and no part of a GRPO loop either. A case-insensitive search for
-`grpo`, `ppo`, `reward`, `preference`, `critic`, `advantage`, `rlhf`, `dpo`, `verifier` or
-`verifiable` across `tinyllm/`, `configs/` and `tests/` returns nothing — not one line. `tinyllm/`
-holds eight modules plus `__init__.py`: `config`, `data`, `evaluate`, `lr`, `model`, `sample`,
-`tokenizer`, `train`. The two pieces a roll-out could reuse are there and neither is RL:
-`Llama.generate(idx, max_new_tokens, temperature, top_k, top_p, seed, use_cache, eos_id)` samples a
-continuation from a prompt, so a group sampler could call it $G$ times with different seeds; and
-`tinyllm/sample.py` already writes deterministic samples to a markdown file with a memorisation
-probe, `longest_train_match`, which checks whether a sample copies training text — a check on
-text, not on an answer. There is no answer parser, no test runner, no reward function and no
-checker of a final result anywhere in the package; the one function named `verify_manifest` in
-`tinyllm/data.py` checks sha256 digests of data artifacts, not answers. `cross_entropy(logits,
-labels, ignore_index=-1)` is still the only loss, and it compares vocabulary logits with token
-labels: it has no place for a scalar advantage or a ratio to an old policy.
+Phase 3 has built GRPO. `tinyllm/grpo.py` holds the rollout helper, group-normalized
+advantage, clipped surrogate and KL term; `tinyllm/verify.py` is the programmatic checker
+for the four constraint families; `scripts/build_rl_data.py` builds the prompts and
+`data/manifest.json` records the `rlvr` block. The selected run
+(`configs/recipeC-grpo-cg2.yaml`, report `reports/2026-12-25-recipeC-grpo.md`) is summarized
+in chapter 39. The toy arithmetic below remains a hand calculation; the measured constraint
+gains are in chapter 39.
 
-The contract agrees about the order. `TinyLLM-plan` PLAN §6, the Phase 1 → Phase 2 contract, adds
-`tinyllm/sft.py`, `scripts/build_sft_data.py` and `configs/sft-c11m.yaml`, plus tests and reports
-and commits dated after 2026-12-05, and needs zero edits to Phase 1 code; the rows 5,000–9,999 of
-the test split are held back for Phase 2 evaluation. No line names a reward, a checker, a rollout or
-GRPO. And SFT comes first for a reason the arithmetic above makes plain: a base model answers
-almost nothing correctly, so a group of four would be four zeros, the mean and the spread would be
-zero, and every advantage would be zero. Chapter 29's SFT checkpoint is what gives the groups any
-mix of right and wrong to learn from.
-
-A Phase 3 GRPO row would have to add a seeded group sampler, a checker per task, storage for the
-old policy's per-token log-probabilities, the group normalisation with its zero-spread guard, the
-clipped surrogate with a per-token KL to a frozen reference, and a report that logs held-out
-accuracy beside reward, response length and mean KL. None of that is in this repository, so the
-honest state is chapter 33's again: a recipe in the literature and no curve to show.
 
 ## The lab
 
@@ -209,15 +180,7 @@ zero advantages. The fifth is the memory of three copies of C-11M (policy, refer
 and of two copies (policy, reference), in bytes and MiB. Every number has a hand-calculation record
 in `facts/handcalc.toml`.
 
-Now the repository check. In `~/git/TinyLLM`:
-
-```
-ls tinyllm/*.py
-grep -rnEi '\b(grpo|ppo|reward|preference|critic|advantage|rlhf|dpo|verifier|verifiable)\b' tinyllm/ configs/ tests/ | wc -l
-```
-
-It prints the nine file names and then `0`. There is no `grpo.py`, no `ppo.py`, no `reward.py`, no
-`checker.py` and no `sft.py`.
+The old repository check returned zero matches because Phase 3 had not been written yet. That state is superseded: `tinyllm/grpo.py`, `verify.py`, `reward.py`, `dpo.py` and `ppo.py` now exist, and chapter 39 reports the measured GRPO run.
 
 The exercise is to redo the arithmetic and then read off what is missing. Pick your own group of
 four rewards — mixed, like two passes and two failures — compute the mean, the two standard
@@ -273,9 +236,8 @@ instead of {{num:grpo.adv1}}. That is why the toy above prints both.
 4. Count the copies of C-11M in fp32 for GRPO with a learned reward model and with a checker. What
    is the new cost that offsets the critic, and why is SFT a prerequisite rather than a
    replacement?
-5. What does the search of `tinyllm/`, `configs/` and `tests/` return? What does the
-   Phase 1 → Phase 2 contract add, and what five pieces would a GRPO row need before any reward
-   number could be reported?
+5. Where do the GRPO loop and the constraint checker now live in TinyLLM, and what did the
+   selected CG2 run in chapter 39 measure across the four families?
 
 ## Evidence used in this chapter
 
@@ -293,5 +255,5 @@ instead of {{num:grpo.adv1}}. That is why the toy above prints both.
 | surrogate at ratio {{num:ppo.toy.low.ratio}} | {{num:grpo.step.low.pos.min}} / {{num:grpo.step.low.neg.min}} | other side of the trust region |
 | three fp32 copies of C-11M | {{num:grpo.three.bytes}} bytes ({{num:grpo.three.mib}} MiB) | policy, reference, reward model; one copy = {{num:ppo.copy.bytes}} bytes |
 | two fp32 copies | {{num:dpo.two.bytes}} bytes ({{num:dpo.two.mib}} MiB) | policy and frozen reference; chapter 33's four = {{num:ppo.four.mib}} MiB |
-| GRPO code in TinyLLM | none — no rollout, no critic, no checker, no reward model | `tinyllm/`, `configs/`, `tests/`; `TinyLLM-plan` PLAN §6 |
+| GRPO code in TinyLLM | present: `tinyllm/grpo.py`, `verify.py`, RLVR prompts and `reports/2026-12-25-recipeC-grpo.md`; measured in chapter 39 | `tinyllm/grpo.py`, `tinyllm/verify.py`, `scripts/build_rl_data.py` |
 | literature | Shao et al. (2024); DeepSeek-R1 (2025); Schulman et al. (2017); Rafailov et al. (2023) | cited in the text; no numbers quoted from them |

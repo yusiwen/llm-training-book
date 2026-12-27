@@ -2311,7 +2311,7 @@ key = "data.corpus.bytes"
 value = "672825299"
 kind = "report"
 source = "data/manifest.json"
-sha256 = "e2c69e87fb1fa5a84f15d87e971030a44cc0ed621a33a6ea214111c9d422e1c5"
+sha256 = "613d0e42c6244ebec400d04cd4ffd5a521cb41d91c5c504951300cbfb3812c0b"
 chapter = "12"
 note = "raw gpt4-clean parquet bytes; the manifest prints it without thousands separators (Appendix F)"
 
@@ -3164,3 +3164,712 @@ value = "12/12"
 kind = "experiment"
 source = "E7.md"
 chapter = "31"
+
+# --- Recipe 39: Phase 3 post-training results (E9) ------------------------------------
+
+[[number]]
+key = "p3.data.train"
+value = "50,000"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.data.shuffle"
+value = "20,000"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.data.swap"
+value = "15,000"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.data.wrong"
+value = "10,000"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.data.trunc"
+value = "5,000"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.data.dev"
+value = "1,000"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.data.heldout"
+value = "2,000"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.baseline"
+value = "0.9235"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.bar"
+value = "0.9735"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.acc"
+value = "0.9840"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.wins"
+value = "1967"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.ties"
+value = "2"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.pairs"
+value = "2000"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.fam.shuffle"
+value = "1.0000"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.fam.swap"
+value = "0.9600"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.fam.trunc"
+value = "1.0000"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.fam.wrong"
+value = "0.9600"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.loss"
+value = "0.956691"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.bpb"
+value = "0.402258"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.checklist"
+value = "12/12"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.len"
+value = "1.0417"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.len16"
+value = "0.9718"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.margin"
+value = "+0.0105"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.j2.acc"
+value = "0.9855"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.j2.checklist"
+value = "11/12"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.j2.len"
+value = "1.1798"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.h2.dev"
+value = "0.9220"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.h2.held"
+value = "0.9080"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.probe.cv"
+value = "0.9320"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.f4.held"
+value = "0.97225"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.dpo.acc"
+value = "0.9850"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.dpo.loss"
+value = "0.9684"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.dpo.bpb"
+value = "0.405064"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.dpo.checklist"
+value = "12/12"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.dpo.len.check"
+value = "1.007"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.dpo.len.held"
+value = "0.961"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.grpo.subject.base"
+value = "0.685"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.grpo.subject.after"
+value = "0.990"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.grpo.two.base"
+value = "0.305"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.grpo.two.after"
+value = "0.955"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.grpo.target.base"
+value = "0.205"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.grpo.target.after"
+value = "0.760"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.grpo.three"
+value = "0.000"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.grpo.families"
+value = "3"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.grpo.loss"
+value = "0.9707"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.grpo.bpb"
+value = "0.405310"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.grpo.delta.subject"
+value = "+0.305"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.grpo.delta.two"
+value = "+0.650"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.grpo.delta.target"
+value = "+0.555"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.grpo.delta.three"
+value = "+0.000"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.ppo.step"
+value = "149"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.ppo.loss"
+value = "8.1299"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.ppo.bpb"
+value = "1.003877"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.ppo.checklist"
+value = "0/12"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.ppo.rm.first"
+value = "+3.9323"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.ppo.rm.last"
+value = "-0.0600"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.ppo.true.first"
+value = "0.3312"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.ppo.true.last"
+value = "0.0000"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.ppo.kl.first"
+value = "+0.3496"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.ppo.kl.last"
+value = "+3.6971"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.ppo.tok.first"
+value = "163.0"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.ppo.tok.last"
+value = "192.0"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.ppo.excess"
+value = "7.8"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l0.n"
+value = "128"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l0.pass"
+value = "0.2266"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l0.rm.pass"
+value = "16.84"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l0.rm.fail"
+value = "2.07"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l0.sp.pass"
+value = "+0.519"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l0.sp.len"
+value = "-0.604"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l1a.pass"
+value = "0.1719"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l1b.pass"
+value = "0.1406"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.loss"
+value = "0.960119"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.bpb"
+value = "0.400589"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.checklist"
+value = "12/12"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.len.check"
+value = "0.8605"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.len.held"
+value = "0.8517"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.overall"
+value = "0.3138"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.s2"
+value = "0.2988"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.delta"
+value = "+0.0150"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.subj.ppo"
+value = "0.900"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.subj.s2"
+value = "0.685"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.two.ppo"
+value = "0.130"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.two.s2"
+value = "0.305"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.target.ppo"
+value = "0.225"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.target.s2"
+value = "0.205"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.three"
+value = "0.000"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.rm.first"
+value = "+4.7891"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.rm.last"
+value = "+4.6204"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.true.first"
+value = "0.2325"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.true.last"
+value = "0.2400"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.tok.first"
+value = "179.4"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.tok.last"
+value = "171.9"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.kl.first"
+value = "-0.0008"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.kl.last"
+value = "+0.0194"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.delta.subj"
+value = "+0.2150"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.delta.two"
+value = "-0.1750"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.delta.target"
+value = "+0.0200"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.l2.delta.three"
+value = "+0.0000"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.rm.wins_plus"
+value = "1968"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.ret.loss.limit"
+value = "0.994615"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"
+
+[[number]]
+key = "p3.ret.bpb.limit"
+value = "0.405990"
+kind = "experiment"
+source = "E9.md"
+chapter = "39"

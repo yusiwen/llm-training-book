@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-label="schematic: four Phase 3 post-training arms — reward model, DPO, GRPO and PPO — each card naming the data, the objective and the recorded outcome">
+<text x="24" y="28" fill="currentColor" font-size="14" opacity="0.9">the Phase 3 arms: four ways to move past SFT</text>
+<text x="24" y="48" fill="currentColor" font-size="11" opacity="0.7">each arm uses the same SFT checkpoint and the same reserved rows; outcomes are recorded in the final chapter and its experiment page</text>
+<rect x="24" y="66" width="336" height="128" rx="6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.8"/>
+<text x="38" y="88" fill="currentColor" font-size="11" opacity="0.6">arm · reward model</text>
+<text x="38" y="110" fill="currentColor" font-size="14" font-weight="bold" opacity="0.95">RM: learn a score</text>
+<text x="38" y="132" fill="currentColor" font-size="11" opacity="0.82">data: fifty thousand preference pairs</text>
+<text x="38" y="150" fill="currentColor" font-size="11" opacity="0.82">objective: pairwise Bradley–Terry + SFT anchor</text>
+<text x="38" y="168" fill="currentColor" font-size="11" opacity="0.82">outcome: accuracy and retention bars met</text>
+<rect x="400" y="66" width="336" height="128" rx="6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.8"/>
+<text x="414" y="88" fill="currentColor" font-size="11" opacity="0.6">arm · DPO</text>
+<text x="414" y="110" fill="currentColor" font-size="14" font-weight="bold" opacity="0.95">DPO: fit the pair directly</text>
+<text x="414" y="132" fill="currentColor" font-size="11" opacity="0.82">data: the same preference pairs</text>
+<text x="414" y="150" fill="currentColor" font-size="11" opacity="0.82">objective: implicit reward margin against a reference</text>
+<text x="414" y="168" fill="currentColor" font-size="11" opacity="0.82">outcome: implicit accuracy and retention met</text>
+<rect x="24" y="212" width="336" height="128" rx="6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.8"/>
+<text x="38" y="234" fill="currentColor" font-size="11" opacity="0.6">arm · GRPO</text>
+<text x="38" y="256" fill="currentColor" font-size="14" font-weight="bold" opacity="0.95">GRPO: verify with a program</text>
+<text x="38" y="278" fill="currentColor" font-size="11" opacity="0.82">data: prompts with four constraint families</text>
+<text x="38" y="296" fill="currentColor" font-size="11" opacity="0.82">objective: group-normalised advantage + KL</text>
+<text x="38" y="314" fill="currentColor" font-size="11" opacity="0.82">outcome: three families improve, retention met</text>
+<rect x="400" y="212" width="336" height="128" rx="6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.8"/>
+<text x="414" y="234" fill="currentColor" font-size="11" opacity="0.6">arm · PPO</text>
+<text x="414" y="256" fill="currentColor" font-size="14" font-weight="bold" opacity="0.95">PPO: climb a reward with a leash</text>
+<text x="414" y="278" fill="currentColor" font-size="11" opacity="0.82">data: RM score + RLVR prompts + frozen reference</text>
+<text x="414" y="296" fill="currentColor" font-size="11" opacity="0.82">objective: clipped surrogate + GAE + KL penalty</text>
+<text x="414" y="314" fill="currentColor" font-size="11" opacity="0.82">outcome: hard stop, then a stabilized protocol completes</text>
+<text x="24" y="346" fill="currentColor" font-size="11" opacity="0.7">schematic — the measured values are markers in the final chapter and its experiment page</text>
+</svg>
