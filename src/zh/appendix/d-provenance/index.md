@@ -99,7 +99,7 @@ appendix D: zh table matches facts
 
 <!-- BEGIN GENERATED: provenance -->
 
-### 报告数字——328 行
+### 报告数字——334 行
 
 #### 第 0 章——12 行
 
@@ -501,6 +501,17 @@ appendix D: zh table matches facts
 | `sft.s1.heldout` | `0.998195` | report | `reports/2026-12-24-sft-bins.md` | `30afa2706554` |
 | `sft.s2.heldout` | `0.947252` | report | `reports/2026-12-24-sft-bins.md` | `30afa2706554` |
 
+#### 第 30 章——6 行
+
+| 键 | 值 | 类型 | 来源 | sha256 |
+|---|---|---|---|---|
+| `lora.run.adapter_bytes` | `605523` | report | `reports/2026-12-27-sft-c11m-100k-lora.md` | `47237de92bcc` |
+| `lora.run.delta_forget` | `+0.001824` | report | `reports/2026-12-27-sft-c11m-100k-lora.md` | `47237de92bcc` |
+| `lora.run.heldout` | `1.0561` | report | `reports/2026-12-27-sft-c11m-100k-lora.md` | `47237de92bcc` |
+| `lora.run.reduction` | `15.3` | report | `reports/2026-12-27-sft-c11m-100k-lora.md` | `47237de92bcc` |
+| `lora.run.val_bpb` | `0.438254` | report | `reports/2026-12-27-sft-c11m-100k-lora.md` | `47237de92bcc` |
+| `lora.run.wall_s` | `1519.7` | report | `reports/2026-12-27-sft-c11m-100k-lora.md` | `47237de92bcc` |
+
 #### 第 31 章——5 行
 
 | 键 | 值 | 类型 | 来源 | sha256 |
@@ -534,7 +545,7 @@ appendix D: zh table matches facts
 | `sft.s2.val_bpb` | `0.397011` | report | `reports/2026-12-24-sft-d26m-2b-100k.md` | `e0f762de1dba` |
 | `sft.s2.wall_s` | `1700.0` | report | `reports/2026-12-24-sft-d26m-2b-100k.md` | `e0f762de1dba` |
 
-### 实验数字——147 行
+### 实验数字——152 行
 
 #### 第 1 章——5 行
 
@@ -610,6 +621,16 @@ appendix D: zh table matches facts
 | `sft.mask.prompt` | `16` | experiment | `facts/experiments/E7.md` | `—` |
 | `sft.mask.response` | `5` | experiment | `facts/experiments/E7.md` | `—` |
 | `sft.mask.total` | `21` | experiment | `facts/experiments/E7.md` | `—` |
+
+#### 第 30 章——5 行
+
+| 键 | 值 | 类型 | 来源 | sha256 |
+|---|---|---|---|---|
+| `lora.run.bar` | `1.1496` | experiment | `facts/experiments/E10.md` | `—` |
+| `lora.run.checklist` | `12/12` | experiment | `facts/experiments/E10.md` | `—` |
+| `lora.run.full_reduction` | `15.6` | experiment | `facts/experiments/E10.md` | `—` |
+| `lora.run.margin` | `+0.0935` | experiment | `facts/experiments/E10.md` | `—` |
+| `lora.run.recovered` | `98.0` | experiment | `facts/experiments/E10.md` | `—` |
 
 #### 第 31 章——1 行
 

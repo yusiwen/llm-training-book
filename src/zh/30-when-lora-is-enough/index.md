@@ -1,7 +1,7 @@
 <!--
 status: draft
-kind: demo
-evidence: — (literature)
+kind: measured
+evidence: reports/2026-12-27-sft-c11m-100k-lora.md; experiments/E10_lora_ledger.py; TinyLLM-plan PLAN §16.1
 -->
 
 # 30 · LoRA 什么时候够用
@@ -10,7 +10,7 @@ evidence: — (literature)
 
 第 29 章那次微调动了模型里的每一个权重。非动不可吗？还能算作一次微调的最小改动是什么，而这个小改动又到什么时候就不够了？
 
-这是一章文献章，**未在这里跑过**。LoRA（低秩适配，Hu 等，2021）来自文献，它的算术是在 TinyLLM 的 C-11M 配置上用纸笔算的。没有训练过任何适配器，仓库里没有一行 LoRA 代码，图 30-1 是按 `configs/c11m.yaml` 手算的账。本章不报告任何一次运行。
+这一章现在立在一次实测运行上。LoRA（低秩适配，Hu 等，2021）仍是文献里的方法，下面的算术仍是在 TinyLLM 的 C-11M 配置上手算的；但 TinyLLM v0.17.0 已经加了 `tinyllm/lora.py`，并在 C-11M 上跑了一次预注册的秩 8 注意力适配器（PLAN §16.1）。这次运行过了预注册的验收线，数字在 `reports/2026-12-27-sft-c11m-100k-lora.md`；E10 复算这本账。图 30-1 仍是按 `configs/c11m.yaml` 的手算。
 
 ## 先建立直觉
 
@@ -44,7 +44,7 @@ evidence: — (literature)
 
 *什么时候不够。* 有四种情况会把适配器放到线的另一边。第一是知识层面的改变，例如事实、词汇，或者答案不在基础里的任务：基础权重是冻结的，适配器只是对它们已有计算的修正。第二是分布层面的广泛改变，需要每个矩阵朝低秩乘积表达不了的方向去动；秩是容量旋钮（秩 4：{{num:lora.r4.params}} 个参数、 {{num:lora.r4.share}}%；秩 8：{{num:lora.c11m.params}} 个、{{num:lora.c11m.share}}%；秩 16： {{num:lora.r16.params}} 个、{{num:lora.r16.share}}%；秩 32：{{num:lora.r32.params}} 个、 {{num:lora.r32.share}}%），而对这些方阵来说，$r$ 等于矩阵宽度时“省”就消失了，因为 $B A$ 和 $W$ 一样大。第三是需要同时改动处处权重的任务：加上 MLP 投影有帮助，但每多挂一处适配器，就多一个超参数、多一种在小对集上过拟合的方式。第四，也是最实际的一条：“够不够”是评估的性质，不是参数数目的性质。LoRA 适配器仍然可以改到足以忘记基础分布（第 29 章的 $\Delta_{\text{forget}}$），也仍然可以被喂错数据（第 27 章）。对“这里 LoRA 够不够”唯一诚实的回答是：两条都跑，都在留出指令上打分，再把两份账摆在一起。
 
-还有一层设计选择要说清。“LoRA 的参数量”并不是一个数，而是三个决定的结果：秩 $r$、挂在哪些矩阵上，以及缩放 $\alpha / r$ 怎么取。论文把适配器加在注意力的投影上；工程实践里也常把 MLP 的三个矩阵一起加上，或者只加 $q$ 和 $v$ 两个。每多挂一类矩阵，可训练参数就按 $(d_{\text{in}} + d_{\text{out}})$ 的比例增加，检查点也跟着变大。缩放 $\alpha$ 不增加任何参数，却会改变同一秩下更新的有效大小：$\alpha$ 取 $r$ 时缩放为一，取别的值时等于把秩的效果重新加权。也正因为如此，比较两次 LoRA 实验时，至少要一起报告秩、目标矩阵和 $\alpha$，否则“LoRA 的结果”这句话没有可复现的含义。本章的账本固定了三个选择：秩 8、四个注意力投影、缩放一，这样每个数字都能从 `configs/c11m.yaml` 的形状重新算出来。
+还有一层设计选择要说清。“LoRA 的参数量”并不是一个数，而是三个决定的结果：秩 $r$、挂在哪些矩阵上，以及缩放 $\alpha / r$ 怎么取。论文把适配器加在注意力的投影上；工程实践里也常把 MLP 的三个矩阵一起加上，或者只加 $q$ 和 $v$ 两个。每多挂一类矩阵，可训练参数就按 $(d_{\text{in}} + d_{\text{out}})$ 的比例增加，检查点也跟着变大。缩放 $\alpha$ 不增加任何参数，却会改变同一秩下更新的有效大小：$\alpha$ 取 $r$ 时缩放为一，取别的值时等于把秩的效果重新加权。也正因为如此，比较两次 LoRA 实验时，至少要一起报告秩、目标矩阵和 $\alpha$，否则“LoRA 的结果”这句话没有可复现的含义。本章的算术账本固定了三个形状选择：秩 8、四个注意力投影、缩放一（α=8），这样参数数字都能从 `configs/c11m.yaml` 的形状重新算出来；P1 实测采用 α=16（缩放二），参数个数不变。
 
 ## 公式
 
@@ -62,35 +62,53 @@ $$ N_{\text{LoRA}} = r \cdot (d_{\text{in}} + d_{\text{out}}) \qquad M_{\text{we
 
 ## 在 TinyLLM 里看哪里
 
-TinyLLM 里没有 LoRA：没有 `lora.py`，没有 `adapter` 模块，配置里没有秩这个键，`README.md` 和 `CHANGELOG.md` 里也没提。已经存在的是适配器本来会包住的那些矩阵。`tinyllm/model.py` 里的 `CausalSelfAttention.__init__` 定义了四个注意力投影：
+LoRA 现在住在 TinyLLM 里。`tinyllm/lora.py` 定义了 `LoRALinear`（冻结的基础线性层加上 `scale * B @ A`，`B` 零初始化）、`apply_lora()`（冻结模型、包住匹配的投影、报告可训练与总参数）、`load_adapter()`，以及 `save_adapter()`（只含适配器的检查点，同时记下基础模型哈希、分词器哈希与清单哈希）。`tinyllm/sft.py` 读一个可选的 `lora:` 块，在加载基础检查点之后应用适配器，只对可训练参数建 AdamW，保存 `adapter.pt` 而不是 `ckpt.pt`，并把秩、alpha、目标、模块数与可训练参数数量写进报告。实测配置是 `configs/sft-c11m-100k-lora.yaml`（秩 8、alpha 16、目标 `wq`/`wk`/`wv`/`wo`、lr 1.0e-3、2 个 epoch、seed 1234）。报告在 `reports/2026-12-27-sft-c11m-100k-lora.md`，本书的 `experiments/E10_lora_ledger.py` 复算下面的对照。
+
+适配器包住的矩阵仍是 `tinyllm/model.py` 里 `CausalSelfAttention.__init__` 那四个投影：
 
 ```python
-self.wq = nn.Linear(cfg.d_model, cfg.n_head * self.head_dim, bias=False)
-self.wk = nn.Linear(cfg.d_model, cfg.n_kv_heads * self.head_dim, bias=False)
-self.wv = nn.Linear(cfg.d_model, cfg.n_kv_heads * self.head_dim, bias=False)
-self.wo = nn.Linear(cfg.n_head * self.head_dim, cfg.d_model, bias=False)
+self.wq = nn.Linear(cfg.d_model, cfg.n_head * cfg.head_dim, bias=False)
+self.wk = nn.Linear(cfg.d_model, cfg.n_kv_heads * cfg.head_dim, bias=False)
+self.wv = nn.Linear(cfg.d_model, cfg.n_kv_heads * cfg.head_dim, bias=False)
+self.wo = nn.Linear(cfg.n_head * cfg.head_dim, cfg.d_model, bias=False)
 ```
 
-同一个文件里的 `SwiGLU.__init__` 定义了三个 MLP 矩阵（`gate`、`up`、`down`）；`Llama.__init__` 加上词嵌入，又因为 C-11M 的 `tie_embedding` 为真，没有单独的输出头。`configs/c11m.yaml` 给出形状： `d_model` 384、六层、六个查询头与六个 KV 头、SwiGLU 隐藏大小 {{num:c11m.params.hidden_dim}}。 `tinyllm/config.py` 的 `count_parameters_formula()` 对这些设置返回 {{num:era_b.c11m.params}}，也就是本章账本的起点。
+同一个文件里的 `SwiGLU.__init__` 定义了三个 MLP 矩阵（`gate`、`up`、`down`）；`Llama.__init__` 加上词嵌入，又因为 C-11M 的 `tie_embedding` 为真，没有单独的输出头。`configs/c11m.yaml` 给出形状：`d_model` 384、六层、六个查询头与六个 KV 头、SwiGLU 隐藏大小 {{num:c11m.params.hidden_dim}}。`tinyllm/config.py` 的 `count_parameters_formula()` 对这些设置返回 {{num:era_b.c11m.params}}，也就是本章账本的起点。
 
-`TinyLLM-plan` PLAN §6 的第一阶段→第二阶段契约是另一个要读的地方，因为它说明微调到底是什么。第二阶段新增了 `tinyllm/sft.py`、`scripts/build_sft_data.py` 与 `configs/sft-c11m.yaml`，加上测试、报告和 v0.2.0 版本号；它靠 `train.py --init-from <ckpt>` 从归档的 C-11M 权重出发（只加载权重、全新优化器、从第 0 步开始；`init_from_checkpoint()` 核对配置和分词器的 sha）——这些现在都存在了，第 29 章报告了运行结果。它没有点名任何适配器、LoRA 或参数高效方法：第二阶段，按规格也按实际运行（先在 C-11M，后到 D-26M），都是全参微调。`README.md` 的第二阶段一节写的是同一份配方。所以本章写的是仓库至今没有实现的一条路线，而它的算术说明在这个尺度上全参微调是合理选择：全参的优化器状态是 {{num:lora.full.opt_mb}} MB。
+`TinyLLM-plan` PLAN §6 的第一阶段→第二阶段契约仍是该读的历史：第二阶段新增了 `tinyllm/sft.py`、`scripts/build_sft_data.py` 与 `configs/sft-c11m.yaml`，加上测试、报告和 v0.2.0 版本号；它靠 `train.py --init-from <ckpt>` 做全参微调（只加载权重、全新优化器、从第 0 步开始；`init_from_checkpoint()` 核对配置和分词器的 sha）。第二阶段没有点名适配器；P1 是另一条追加式路径，复用同一份检查点加载与 SFT 循环，不改任何第二阶段报告。适配器检查点由 `save_adapter()` 写出：每个被包住的投影只存两个矩阵；实测文件大小与完整比较见下面的动手环节。
 
-如果以后真要加一条 LoRA 路线，要读的检查点函数是 `tinyllm/train.py` 里的 `save_checkpoint()`：它存模型状态和优化器状态（“optimizer for resume”那一行）。适配器运行只要存两个矩阵，也就是那 {{num:lora.c11m.w_mb}} MB 对 {{num:era_b.c11m.ckpt_mb}} MB 的算术。
-
-这也解释了为什么仓库今天不急着加 LoRA。第二阶段契约的整个设计前提是“只做加法”：不改第一阶段任何代码，用 `--init-from` 从已有的 C-11M 权重出发，用已经支持任意 `labels` 掩码的损失去跑 `sft.py`。要加 LoRA，就得在 `model.py` 里加包装层、在 `train.py` 里加只保存适配器的检查点分支、在配置里加秩和目标矩阵。那是一次新的接口设计，不是一次数据或超参数的改动。第 38 章会把第一阶段的完成路线和第二阶段分开画；在本章这个位置，诚实的说法是：LoRA 是文献里成熟的办法，但在这个 11M 参数的仓库里，它现在只是一笔可算的账，不是一条已经存在的路。
 
 ## 动手环节
 
-把形状从仓库里读出来，再用手算这笔账。不训练、不联网；在 `~/git/TinyLLM` 里跑：
+把形状从仓库里读出来，再跑账本。不训练、不联网；在 `~/git/TinyLLM` 里跑：
 
 ```
 python3 -c "from tinyllm.config import load_config, count_parameters_formula; c = load_config('configs/c11m.yaml'); print(count_parameters_formula(c), c.model.d_model, c.model.hidden_dim)"
-grep -rli "lora\|adapter" tinyllm configs tests README.md CHANGELOG.md | wc -l
+grep -rli --exclude-dir=__pycache__ "lora\|adapter" tinyllm configs tests README.md CHANGELOG.md | wc -l
 ```
 
-它打印 `11408256 384 1024`，然后是 `0`。第一行是闭式公式给出的基础模型参数数目；第二个数是包、配置、测试和顶层文档里提到 LoRA 或适配器的文件个数。
+它打印 `11408256 384 1024`，然后是 `6`（包、配置、测试与顶层文档里现在提到 LoRA 或适配器的文件数）。接着跑本书的账本检查：
 
-现在动手算适配器：秩 8 下一个注意力矩阵是 $8 \times (384 + 384)$；乘四个投影；乘六个块；乘 AdamW 两个矩的八字节；再除以 $2^{20}$ 换成 MB。拿这个乘积和全部 {{num:era_b.c11m.params}} 个参数的同一笔账对比。然后在纸上回答两个问题：(1) 秩 4、8、16、32 时，适配器各占基础模型的多少，小到什么时候就不算“一个小文件”了？(2) 如果你想给 TinyLLM 的第二阶段提 LoRA，契约里要加什么：一个新文件和一个新检查点，还是什么都不用加？这道读题有固定答案：契约现在写的是从 `--init-from` 出发的全参微调；秩 $r$ 的适配器对模板化故事对够不够，正是留出评估（第 31 章）要决定的事。
+```
+python3 experiments/E10_lora_ledger.py
+```
+
+它打印：
+
+```
+LoRA rank-8 attention ledger checks
+trainable 147,456 / base 11,408,256 = 1.29%
+base 1.246891 -> full FT 1.0523 (15.6% reduction)
+LoRA 1.0561 (15.3% reduction); bar <= 1.1496 -> margin +0.0935 (met)
+share of full-FT reduction recovered: 98.0%
+checklist 12/12; val bpb 0.438254 <= 0.440544 (met)
+adapter file 605,523 bytes = 0.58 MB; wall 1519.7 s vs full 1431.3 s
+```
+
+这就是实测对照。全参微调（第 29 章，C-11M，100k 对，2 个 epoch）把 held-out 对损失从 {{num:sft.base.heldout}} 推到 {{num:sft.d1.heldout}}（下降 {{num:lora.run.full_reduction}}%），val bpb 是 {{num:sft.d1.val_bpb}}。秩 8 注意力适配器在基础冻结、只有 {{num:lora.c11m.params}} 个可训练参数（C-11M 的 {{num:lora.c11m.share}}%）的情况下到达 {{num:lora.run.heldout}}——下降 {{num:lora.run.reduction}}%、回收了全参微调降幅的 {{num:lora.run.recovered}}%——checklist {{num:lora.run.checklist}}，val bpb {{num:lora.run.val_bpb}}（Δ_forget {{num:lora.run.delta_forget}}）。预注册的检查全部通过：held-out 损失验收线是 {{num:lora.run.bar}}，余量 {{num:lora.run.margin}}；val bpb 的线是 {{num:sft.d1.val_bpb}}。墙钟时间是 {{num:lora.run.wall_s}} 秒，对全参微调的 {{num:sft.d1.wall_s}} 秒，所以适配器跑得差不多快、并没有更快；缩小的是可训练状态与检查点（{{num:lora.run.adapter_bytes}} 字节，约 0.58 MB，对 43.5 MB 的基础检查点）。
+
+现在动手算适配器：秩 8 下一个注意力矩阵是 $8 \times (384 + 384)$；乘四个投影；乘六个块；乘 AdamW 两个矩的八字节；再除以 $2^{20}$ 换成 MB。拿这个乘积和全部 {{num:era_b.c11m.params}} 个参数的同一笔账对比。然后在纸上回答两个问题：(1) 秩 4、8、16、32 时，适配器各占基础模型的多少，小到什么时候就不算“一个小文件”了？(2) 这道读题现在有了实测答案：在这个格式变化上，秩 8 注意力适配器按预注册的线是够的；但那个线只关于这个模型、这份数据和这个种子，不是普遍承诺。
+
 
 ## 常见误解
 
@@ -100,13 +118,16 @@ grep -rli "lora\|adapter" tinyllm configs tests README.md CHANGELOG.md | wc -l
 
 **误解三：“LoRA 改不了模型，所以不会遗忘”。** 合并后的权重 $W + \frac{\alpha}{r} B A$ 是另一个矩阵，函数已经变了；改变回答分布的微调仍可能移动预训练分布（第 29 章）。秩限制的是改变的**方向**，不是它的大小。在窄对集上反复训练的低秩适配器，是一次小而准的更新，但它仍然可能遗忘。
 
+**误解四：“低秩适配器在真实的变化上一定追不上全参微调”。** 在这次实测里，四个注意力投影上的秩 8 适配器到达 {{num:lora.run.heldout}}，全参微调是 {{num:sft.d1.heldout}}，回收了 {{num:lora.run.recovered}}% 的降幅，checklist 为 {{num:lora.run.checklist}}。这是关于 C-11M 这次格式变化的证据，不说明秩 8 对知识变化、更大的模型或别的秩/矩阵选择也够。
+
 ### 自测
 
 1. 写出对一个 $d_{\text{out}} \times d_{\text{in}}$ 矩阵的低秩更新，并用 $d_{\text{in}}$、 $d_{\text{out}}$ 和 $r$ 写出它的参数数目。
 2. 对 C-11M，秩 8、适配四个注意力投影时，算出适配器的参数数目、它占基础模型的份额，以及它的 AdamW 状态占多少 MB。
 3. 为什么 LoRA 不减少激活内存？它减少的到底是什么？
 4. 举出两种低秩适配器很可能不够的情况，再说一项能告诉你它够不够的评估。
-5. TinyLLM 的第一阶段→第二阶段契约实际点名了什么？它提到 LoRA 吗？
+5. 秩 8 注意力适配器回收了全参微调降幅的多少？预注册的验收线由哪几项检查决定？
+6. LoRA 包装层、配置与只存适配器的检查点现在住在 TinyLLM 的哪里？第一阶段→第二阶段契约对原来的全参微调仍是怎么说的？
 
 ## 本章用到的证据
 
@@ -122,7 +143,15 @@ grep -rli "lora\|adapter" tinyllm configs tests README.md CHANGELOG.md | wc -l
 | 全参与适配器之比 | {{num:lora.ratio}} | 本章手算 |
 | 秩变体（4 / 16 / 32，注意力） | {{num:lora.r4.params}} / {{num:lora.r16.params}} / {{num:lora.r32.params}} | 本章手算 |
 | 秩 8、全部七个投影 | {{num:lora.all.params}}（{{num:lora.all.share}}%） | 本章手算 |
-| TinyLLM 里的 LoRA 代码 | 没有——`grep` 一个文件也找不到 | `tinyllm/`、`configs/`、`tests/`、`README.md`、`CHANGELOG.md` |
+| TinyLLM 里的 LoRA 代码 | 已有：`tinyllm/lora.py`、`configs/sft-c11m-100k-lora.yaml`、`tests/test_lora.py`；实测报告 | `reports/2026-12-27-sft-c11m-100k-lora.md` |
 | 第二阶段新增（已建；全参微调，无适配器） | `tinyllm/sft.py`、`scripts/build_sft_data.py`、`configs/sft-c11m.yaml`、v0.2.0 | `TinyLLM-plan` PLAN §6；`reports/2026-12-23-sft-c11m.md` |
-| 初始点 | `--init-from`、`init_from_checkpoint()` | `tinyllm/train.py` |
+| 基础 C-11M held-out 对损失 | {{num:sft.base.heldout}} | `reports/2026-12-24-sft-bins.md` |
+| 全参微调 held-out 对损失 / 降幅 | {{num:sft.d1.heldout}} / {{num:lora.run.full_reduction}}% | `reports/2026-12-23-sft-c11m-100k.md` |
+| 全参微调 val bpb / 墙钟 | {{num:sft.d1.val_bpb}} / {{num:sft.d1.wall_s}} s | `reports/2026-12-23-sft-c11m-100k.md` |
+| LoRA held-out 对损失 / 降幅 / 回收份额 | {{num:lora.run.heldout}} / {{num:lora.run.reduction}}% / {{num:lora.run.recovered}}% | `reports/2026-12-27-sft-c11m-100k-lora.md`；`experiments/E10_lora_ledger.py` |
+| LoRA 预注册验收线 / 余量 | {{num:lora.run.bar}} / {{num:lora.run.margin}} | `TinyLLM-plan` PLAN §16.1 |
+| LoRA checklist / val bpb / Δ_forget | {{num:lora.run.checklist}} / {{num:lora.run.val_bpb}} / {{num:lora.run.delta_forget}} | `reports/2026-12-27-sft-c11m-100k-lora.md` |
+| LoRA 适配器文件 / 墙钟 | {{num:lora.run.adapter_bytes}} 字节 / {{num:lora.run.wall_s}} s | `reports/2026-12-27-sft-c11m-100k-lora.md` |
+| 初始点 | `--init-from`、`init_from_checkpoint()`；适配器读写见 `tinyllm/lora.py` | `tinyllm/train.py`、`tinyllm/lora.py` |
+| E10 实验 | `experiments/E10_lora_ledger.py` | `facts/experiments/E10.md` |
 | 文献 | LoRA（Hu 等 2021）；LIMA（Zhou 等 2023）；灾难性遗忘（Kirkpatrick 等 2017） | 正文引用 |

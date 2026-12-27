@@ -1,7 +1,7 @@
 <!--
 status: draft
-kind: demo
-evidence: — (literature)
+kind: measured
+evidence: reports/2026-12-27-sft-c11m-100k-lora.md; experiments/E10_lora_ledger.py; TinyLLM-plan PLAN §16.1
 -->
 
 # 30 · When LoRA is enough
@@ -12,10 +12,12 @@ The fine-tune of chapter 29 moved every weight in the model. Does it have to? Wh
 smallest change that still counts as a fine-tune — and when does that small change stop being
 enough?
 
-This chapter is a literature chapter — **not run here**. LoRA (low-rank adaptation; Hu et al.,
-2021) is described in the literature, and its arithmetic is worked on paper on TinyLLM's C-11M
-config. No adapter was trained, no LoRA code exists in the repository, and Figure 30-1 is a
-hand calculation from `configs/c11m.yaml`. Nothing in this chapter reports a run.
+This chapter now rests on a measured run. LoRA (low-rank adaptation; Hu et al., 2021) is still
+the literature method, and the arithmetic below is still worked by hand on TinyLLM's C-11M
+config; but TinyLLM v0.17.0 added `tinyllm/lora.py` and a pre-registered rank-8 attention adapter
+run on C-11M (PLAN §16.1). The run cleared its pre-registered bar, and the numbers are in
+`reports/2026-12-27-sft-c11m-100k-lora.md`; E10 recomputes the ledger. Figure 30-1 remains a
+hand calculation from `configs/c11m.yaml`.
 
 ## Intuition first
 
@@ -139,15 +141,26 @@ both sides are multiplied by the same bytes per parameter.
 
 ## Where to look in TinyLLM
 
-There is no LoRA in TinyLLM: no `lora.py`, no `adapter` module, no rank key in a config, and no
-mention in `README.md` or `CHANGELOG.md`. What exists are the matrices an adapter would wrap.
-`CausalSelfAttention.__init__` in `tinyllm/model.py` defines the four attention projections:
+LoRA now lives in TinyLLM. `tinyllm/lora.py` defines `LoRALinear` (the frozen base linear
+plus `scale * B @ A` with `B` zero-initialised), `apply_lora()` (freeze the model, wrap the
+matching projections, report trainable and total counts), `load_adapter()`, and
+`save_adapter()` (an adapter-only checkpoint carrying the base hash, tokenizer hash and
+manifest hash). `tinyllm/sft.py` reads an optional `lora:` block, applies the adapter after
+loading the base checkpoint, builds AdamW only over the trainable parameters, saves
+`adapter.pt` instead of `ckpt.pt`, and records the rank, alpha, targets, module count and
+trainable counts in the report. The measured config is `configs/sft-c11m-100k-lora.yaml`
+(rank 8, alpha 16, targets `wq`/`wk`/`wv`/`wo`, lr 1.0e-3, 2 epochs, seed 1234). Its report
+is `reports/2026-12-27-sft-c11m-100k-lora.md`, and `experiments/E10_lora_ledger.py` in this
+book recomputes the comparison below.
+
+The matrices the adapter wraps are still the ones in `CausalSelfAttention.__init__` in
+`tinyllm/model.py`:
 
 ```python
-self.wq = nn.Linear(cfg.d_model, cfg.n_head * self.head_dim, bias=False)
-self.wk = nn.Linear(cfg.d_model, cfg.n_kv_heads * self.head_dim, bias=False)
-self.wv = nn.Linear(cfg.d_model, cfg.n_kv_heads * self.head_dim, bias=False)
-self.wo = nn.Linear(cfg.n_head * self.head_dim, cfg.d_model, bias=False)
+self.wq = nn.Linear(cfg.d_model, cfg.n_head * cfg.head_dim, bias=False)
+self.wk = nn.Linear(cfg.d_model, cfg.n_kv_heads * cfg.head_dim, bias=False)
+self.wv = nn.Linear(cfg.d_model, cfg.n_kv_heads * cfg.head_dim, bias=False)
+self.wo = nn.Linear(cfg.n_head * cfg.head_dim, cfg.d_model, bias=False)
 ```
 
 `SwiGLU.__init__` in the same file defines the three MLP matrices (`gate`, `up`, `down`), and
@@ -157,46 +170,67 @@ query and six KV heads, SwiGLU hidden size {{num:c11m.params.hidden_dim}}. `tiny
 `count_parameters_formula()` returns {{num:era_b.c11m.params}} for these settings, which is the
 number the chapter's ledger starts from.
 
-The Phase 1 → Phase 2 contract in `TinyLLM-plan` PLAN §6 is the other place to read, because
-it says what the fine-tune actually is. Phase 2 added `tinyllm/sft.py`,
-`scripts/build_sft_data.py` and `configs/sft-c11m.yaml`, plus tests, reports and a v0.2.0
-bump, and relies on `train.py --init-from <ckpt>` to start from the archived C-11M weights
+The Phase 1 → Phase 2 contract in `TinyLLM-plan` PLAN §6 is still the history to read: Phase 2
+added `tinyllm/sft.py`, `scripts/build_sft_data.py` and `configs/sft-c11m.yaml`, plus tests,
+reports and a v0.2.0 bump, and relied on `train.py --init-from <ckpt>` for a full fine-tune
 (weights only, fresh optimizer, step 0; `init_from_checkpoint()` checks the config and the
-tokenizer sha) — all of it exists now, and chapter 29 reports the runs. It names no adapter, no
-LoRA and no parameter-efficient method at all: Phase 2, as specified and as run (on C-11M and
-later D-26M), is a full fine-tune. `README.md`'s Phase 2 section describes the same recipe. This
-chapter therefore describes an option the repository still has not implemented, and its
-arithmetic says why full fine-tuning is a reasonable choice at this scale: the full-fine-tune
-optimizer state is {{num:lora.full.opt_mb}} MB.
-
-If a LoRA route were added later, the checkpoint function to read is `save_checkpoint()` in
-`tinyllm/train.py`: it stores the model state and the optimizer state (the "optimizer for
-resume" line). An adapter run would store only its two matrices, which is the
-{{num:lora.c11m.w_mb}} MB against {{num:era_b.c11m.ckpt_mb}} MB arithmetic.
+tokenizer sha). Phase 2 did not name an adapter; the P1 arm is a separate, additive path that
+reuses the same checkpoint loading and SFT loop without changing any Phase 2 report. The
+adapter checkpoint is written by `save_adapter()`: it stores only the two matrices per wrapped
+projection; the measured file size and the full comparison are below.
 
 ## The lab
 
-Read the shapes off the repository and do the ledger by hand. No training, no network; run
-this in `~/git/TinyLLM`:
+Read the shapes off the repository and run the ledger. No training, no network; run this in
+`~/git/TinyLLM`:
 
 ```
 python3 -c "from tinyllm.config import load_config, count_parameters_formula; c = load_config('configs/c11m.yaml'); print(count_parameters_formula(c), c.model.d_model, c.model.hidden_dim)"
-grep -rli "lora\|adapter" tinyllm configs tests README.md CHANGELOG.md | wc -l
+grep -rli --exclude-dir=__pycache__ "lora\|adapter" tinyllm configs tests README.md CHANGELOG.md | wc -l
 ```
 
-It prints `11408256 384 1024` and then `0`. The first line is the base model's parameter count
-from the closed-form formula; the second is the count of files that mention LoRA or an adapter
-anywhere in the package, configs, tests and top-level docs.
+It prints `11408256 384 1024` and then `6` (the package, configs, tests and top-level docs
+that now mention LoRA or an adapter). Then run the book's ledger check:
+
+```
+python3 experiments/E10_lora_ledger.py
+```
+
+It prints:
+
+```
+LoRA rank-8 attention ledger checks
+trainable 147,456 / base 11,408,256 = 1.29%
+base 1.246891 -> full FT 1.0523 (15.6% reduction)
+LoRA 1.0561 (15.3% reduction); bar <= 1.1496 -> margin +0.0935 (met)
+share of full-FT reduction recovered: 98.0%
+checklist 12/12; val bpb 0.438254 <= 0.440544 (met)
+adapter file 605,523 bytes = 0.58 MB; wall 1519.7 s vs full 1431.3 s
+```
+
+Those are the measured comparison. The full fine-tune (chapter 29, C-11M, 100k pairs, 2
+epochs) moved held-out pair loss from {{num:sft.base.heldout}} to {{num:sft.d1.heldout}}
+({{num:lora.run.full_reduction}}% reduction) and set val bpb at {{num:sft.d1.val_bpb}}. The
+rank-8 attention adapter, with the base frozen and only its {{num:lora.c11m.params}}
+trainable parameters ({{num:lora.c11m.share}}% of C-11M), reached
+{{num:lora.run.heldout}} — a {{num:lora.run.reduction}}% reduction and
+{{num:lora.run.recovered}}% of the full-fine-tune reduction — with checklist
+{{num:lora.run.checklist}} and val bpb {{num:lora.run.val_bpb}} (Δ_forget
+{{num:lora.run.delta_forget}}). It cleared every pre-registered check: the held-out
+loss bar was {{num:lora.run.bar}}, so the margin was {{num:lora.run.margin}}, and the
+val-bpb bar was {{num:sft.d1.val_bpb}}. The wall time was {{num:lora.run.wall_s}} s
+against {{num:sft.d1.wall_s}} s for the full fine-tune, so the adapter run was about as
+fast, not faster; what shrank is the trainable state and the checkpoint
+({{num:lora.run.adapter_bytes}} bytes, or about 0.58 MB, against the 43.5 MB base
+checkpoint).
 
 Now compute the adapter by hand: one attention matrix at rank 8 is $8 \times (384 + 384)$;
 times four projections; times six blocks; times eight bytes for AdamW's two moments; divide
 by $2^{20}$ for MB. Compare with the same product for all {{num:era_b.c11m.params}} parameters.
 Then answer two questions on paper: (1) at rank 4, 8, 16 and 32, what is the adapter's share of
-the base model, and where does it stop being "a small file"? (2) If you proposed LoRA for
-TinyLLM's Phase 2, what would you have to add to the contract — a new file and a new checkpoint, or
-nothing? The reading exercise has a fixed answer: the contract currently
-names a full fine-tune from `--init-from`, and whether a rank-$r$ adapter would be enough for
-templated story pairs is exactly what a held-out evaluation (chapter 31) would have to decide.
+the base model, and where does it stop being "a small file"? (2) The reading exercise now has a
+measured answer: a rank-8 attention adapter on this format shift was enough by the
+pre-registered bar, but the bar is about this model, data and seed — not a general promise.
 
 ## Common misreadings
 
@@ -219,6 +253,14 @@ fine-tune that changes the response distribution can still move the pretraining 
 (chapter 29). The rank bounds the *direction* of the change, not its size. A low-rank adapter
 trained hard on a narrow pair set is a small, well-aimed update that can still forget.
 
+**Misreading 4 — "a low-rank adapter cannot match a full fine-tune on a real shift."** In
+this measured run, rank 8 on the four attention projections reached
+{{num:lora.run.heldout}} against the full fine-tune's {{num:sft.d1.heldout}}, recovering
+{{num:lora.run.recovered}}% of the reduction, with the checklist at
+{{num:lora.run.checklist}}. That is evidence for *this* format shift at C-11M; it does not
+show that rank 8 is enough for a knowledge shift, a larger model or a different rank/matrix
+choice.
+
 ### Self-check
 
 1. Write the low-rank update for a $d_{\text{out}} \times d_{\text{in}}$ matrix and count its
@@ -228,7 +270,10 @@ trained hard on a narrow pair set is a small, well-aimed update that can still f
 3. Why does LoRA not reduce activation memory, and what does it reduce?
 4. Name two situations in which a low-rank adapter is likely to be insufficient, and one
    evaluation that would tell you whether it was enough.
-5. What does TinyLLM's Phase 1 → Phase 2 contract actually name, and does it mention LoRA?
+5. What share of the full-fine-tune reduction did the rank-8 attention adapter recover, and
+   which pre-registered checks decided its bar?
+6. Where do the LoRA wrapper, config and adapter-only checkpoint live in TinyLLM now, and
+   what does the Phase 1 → Phase 2 contract still say about the original full fine-tune?
 
 ## Evidence used in this chapter
 
@@ -244,7 +289,15 @@ trained hard on a narrow pair set is a small, well-aimed update that can still f
 | full-to-adapter ratio | {{num:lora.ratio}} | this chapter's hand calculation |
 | rank variants (4 / 16 / 32, attention) | {{num:lora.r4.params}} / {{num:lora.r16.params}} / {{num:lora.r32.params}} | this chapter's hand calculation |
 | rank 8 on all seven projections | {{num:lora.all.params}} ({{num:lora.all.share}}%) | this chapter's hand calculation |
-| LoRA code in TinyLLM | none — the `grep` returns no files | `tinyllm/`, `configs/`, `tests/`, `README.md`, `CHANGELOG.md` |
+| LoRA code in TinyLLM | present: `tinyllm/lora.py`, `configs/sft-c11m-100k-lora.yaml`, `tests/test_lora.py`; measured report | `reports/2026-12-27-sft-c11m-100k-lora.md` |
 | Phase 2 additions (built; full fine-tune, no adapter) | `tinyllm/sft.py`, `scripts/build_sft_data.py`, `configs/sft-c11m.yaml`, v0.2.0 | `TinyLLM-plan` PLAN §6; `reports/2026-12-23-sft-c11m.md` |
-| the init point | `--init-from`, `init_from_checkpoint()` | `tinyllm/train.py` |
+| base C-11M held-out pair loss | {{num:sft.base.heldout}} | `reports/2026-12-24-sft-bins.md` |
+| full fine-tune held-out pair loss / reduction | {{num:sft.d1.heldout}} / {{num:lora.run.full_reduction}}% | `reports/2026-12-23-sft-c11m-100k.md` |
+| full fine-tune val bpb / wall | {{num:sft.d1.val_bpb}} / {{num:sft.d1.wall_s}} s | `reports/2026-12-23-sft-c11m-100k.md` |
+| LoRA held-out pair loss / reduction / share recovered | {{num:lora.run.heldout}} / {{num:lora.run.reduction}}% / {{num:lora.run.recovered}}% | `reports/2026-12-27-sft-c11m-100k-lora.md`; `experiments/E10_lora_ledger.py` |
+| LoRA pre-registered bar / margin | {{num:lora.run.bar}} / {{num:lora.run.margin}} | `TinyLLM-plan` PLAN §16.1 |
+| LoRA checklist / val bpb / Δ_forget | {{num:lora.run.checklist}} / {{num:lora.run.val_bpb}} / {{num:lora.run.delta_forget}} | `reports/2026-12-27-sft-c11m-100k-lora.md` |
+| LoRA adapter file / wall | {{num:lora.run.adapter_bytes}} bytes / {{num:lora.run.wall_s}} s | `reports/2026-12-27-sft-c11m-100k-lora.md` |
+| the init point | `--init-from`, `init_from_checkpoint()`; adapter save/load in `tinyllm/lora.py` | `tinyllm/train.py`, `tinyllm/lora.py` |
+| E10 experiment | `experiments/E10_lora_ledger.py` | `facts/experiments/E10.md` |
 | literature | LoRA (Hu et al. 2021); LIMA (Zhou et al. 2023); catastrophic forgetting (Kirkpatrick et al. 2017) | cited in the text |

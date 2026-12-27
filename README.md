@@ -37,7 +37,7 @@ bash scripts/verify.sh       # the whole gate: self-test, facts, both builds
 
 `scripts/md.sh` uses `mdbook` when it is on PATH and otherwise `nix develop` with the
 pinned flake, so a laptop and CI take the same path. The scripts need only Python's
-standard library; the book's own experiments (E1–E9) additionally need the sibling TinyLLM
+standard library; the book's own experiments (E1–E10) additionally need the sibling TinyLLM
 package.
 
 CI (`.github/workflows/pages.yml`) runs the same `scripts/verify.sh` and publishes the
@@ -77,7 +77,7 @@ chapters with what each needed to become a measurement.
 | `src/en/`, `src/zh/` | the two editions; `preface/`, one directory per chapter (`NN-slug/index.md`) and per appendix (`appendix/x-slug/index.md`) |
 | `figures/` | the SVG set — masters, bilingual labels, and the rendered `.en.svg` / `.zh.svg` pairs |
 | `facts/` | `numbers.toml` (every printed number and its report), `handcalc.toml`, `pending.toml`, `experiments/` |
-| `experiments/` | the nine book experiments (E1–E9); E5 and E7 import the sibling TinyLLM package, E8 and E9 are standard-library only |
+| `experiments/` | the ten book experiments (E1–E10); E5 and E7 import the sibling TinyLLM package, E8–E10 are standard-library only |
 | `standards/glossary.toml` | the glossary; Appendix A and the Chinese figure labels come from it |
 | `scripts/` | `build.sh`, `verify.sh`, `gate.py` (G1–G8), number expansion, figure rendering, the Appendix D and Appendix H generators |
 | `AUTHORING.md`, `REVIEW.md` | the writing contract and the six human review checks |
@@ -97,12 +97,12 @@ front block, and `scripts/gate.py` checks it against the numbers the chapter pri
 | III Data is the other half | 12–15 | D · D · D · D |
 | IV Inside the model | 16–19 | D · D · D · D |
 | V Same model, different sizes and devices | 20–24 | M · D · M · D · M |
-| VI Post-training I: SFT | 25–31 | D · D · M · D · M · D · M |
+| VI Post-training I: SFT | 25–31 | D · D · M · D · M · M · M |
 | VII Post-training II: preference and RL | 32–39 | D · D · D · D · D · D · M · M |
 
 A preface, 40 chapters in the eight parts listed above, 8 appendices (A glossary · B
 formula sheet · C command index · D provenance · E misreadings · F data and licence · G
-route ledger · H index of figures). No chapter declares `kind: route` in this edition: TinyLLM's Phase 2 SFT layer (v0.2.0–v0.3.0) and Phase 3 preference/RL layer (v0.4.0–v0.16.0) are built and measured, so chapters 27, 29, 31 and 38 are `measured`, plus the new chapter 39. Appendix G still records, chapter by chapter, what the remaining demo chapters would need to become measurements.
+route ledger · H index of figures). No chapter declares `kind: route` in this edition: TinyLLM's Phase 2 SFT layer (v0.2.0–v0.3.0), Phase 3 preference/RL layer (v0.4.0–v0.16.0) and Phase 4 LoRA arm (v0.17.0) are built and measured, so chapters 27, 29, 30, 31 and 38 are `measured`, plus the new chapter 39. Appendix G still records, chapter by chapter, what the remaining demo chapters would need to become measurements.
 
 ## Licence
 

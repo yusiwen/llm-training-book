@@ -4,6 +4,14 @@ All notable changes to this book. Dates are the edition's own commit dates.
 
 ## Unreleased
 
+- **LoRA becomes measured** — TinyLLM v0.17.0 adds the rank-8 attention adapter
+  arm (`tinyllm/lora.py`, `configs/sft-c11m-100k-lora.yaml`). Chapter 30 flips
+  from `kind: demo` to `kind: measured` (EN+ZH); new E10 ledger
+  (`experiments/E10_lora_ledger.py`, `facts/experiments/E10.md`); 11 new recorded
+  numbers (481 → 492); ten experiments (E1–E10); 16 measured / 24 demo chapters.
+  The pre-registered bar was met (held-out pair loss 1.0561 ≤ 1.1496; checklist
+  12/12; val bpb 0.438254 ≤ 0.440544). Preface, README, Appendix G and provenance
+  are updated.
 - **Phase 3 measured** — TinyLLM's preference and RL layers are built and run
   (v0.4.0–v0.16.0): new chapter 39 (EN+ZH), experiment E9, figure 39-1, 98+ new
   recorded numbers (380 → 481), 40 chapters and 59 bilingual figure pairs. The

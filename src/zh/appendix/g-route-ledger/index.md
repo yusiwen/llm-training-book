@@ -10,7 +10,7 @@ evidence: PLAN.md §13.2 evidence floors; TinyLLM-plan PLAN §6, §13, §14; rep
 
 这本书里还有哪些章在等一次运行或一份报告——而在每一章能被叫作一次测量之前，TinyLLM 里必须先存在什么？
 
-这个附录是全书九章 R 类章的台账。它不添加任何测量，也不跑任何训练。它写出约束路线章的闸门规则（G4），记下这一版里已经没有哪一章再挂 `kind: route` 徽章，点名计划里叫作 R 的九章，逐章印出今天的状态与仍缺的东西，并说明为什么 27、29、31 和 38 这四章在第二阶段产物与报告落地后变成了 `kind: measured`。其余五章等待的偏好与 RL 层已在第三阶段建成（v0.4.0–v0.16.0）并在第 39 章测量：33、35、36、37 仍挂 `kind: demo`，因为它们自己的证据是手算或文献，现在都指向第 39 章的实测；第 30 章还在等 LoRA 臂。实验环节里的每条命令都是只读的；两个仓都在原地读。
+这个附录是全书九章 R 类章的台账。它不添加任何测量，也不跑任何训练。它写出约束路线章的闸门规则（G4），记下这一版里已经没有哪一章再挂 `kind: route` 徽章，点名计划里叫作 R 的九章，逐章印出今天的状态与仍缺的东西，并说明为什么 27、29、31 和 38 这四章在第二阶段产物与报告落地后变成了 `kind: measured`。其中第 30 章随着第四阶段 LoRA 实验臂（v0.17.0，E10）也成了 `kind: measured`；其余 33、35、36、37 等待的偏好与 RL 层已在第三阶段建成（v0.4.0–v0.16.0）并在第 39 章测量，它们仍挂 `kind: demo`，因为自身证据是手算或文献，现在指向第 39 章的实测。实验环节里的每条命令都是只读的；两个仓都在原地读。
 
 ## 先建立直觉
 
@@ -46,7 +46,7 @@ D 是 `kind: demo`，M 是 `measured`，R 是 `route`。今天没有哪一章是
 |---|---|---|
 | 27 | M | 对生成器、对文件、清单 `sft` 块、模板 v1 成为代码 |
 | 29 | M | 八份 SFT 报告，带 held-out 对损失、val bpb / Δ_forget 与清单表 |
-| 30 | D | 一个在清单上打分的 LoRA 对照组（第二阶段是全参微调） |
+| 30 | M | 第四阶段 LoRA 臂：C-11M 上秩 8 注意力适配器通过预注册验收（v0.17.0，E10） |
 | 31 | M | 每次 SFT 运行都打分的 12 条清单，加上 held-out 对尺子 |
 | 33 | D | 第三阶段建好了循环；第 39 章记录了硬停与 L2 完成 |
 | 35 | D | 第三阶段建好了循环与校验器；第 39 章记录了 CG2 实测 |
@@ -54,11 +54,11 @@ D 是 `kind: demo`，M 是 `measured`，R 是 `route`。今天没有哪一章是
 | 37 | D | 第三阶段臂在实测中失败（第 39 章）；仍无安全过滤器/拒绝数据 |
 | 38 | M | SFT 报告、清单与 D-26M 梯子；偏好/RL 层在第 39 章 |
 
-地基建好后，章就翻成 `measured`：报告存在 `reports/` 里，它的数得到带来源路径与 sha256 的 `kind = report` 或 `kind = experiment` 记录，`evidence` 行点名来源，正文把借用的维度换成新结果。27、29、31 和 38 就是这么发生的：保留行数不再是借来的维度，而是 held-out 对数；第 38 章那条路线在三个文件与它们的一次次运行存在之后成了一章测量。五章里 33、35、36、37 已在第三阶段有代码和实测，结果记在第 39 章；它们仍挂 `demo`，因为自身证据仍是手算或文献。第 30 章还在等 LoRA 臂。
+地基建好后，章就翻成 `measured`：报告存在 `reports/` 里，它的数得到带来源路径与 sha256 的 `kind = report` 或 `kind = experiment` 记录，`evidence` 行点名来源，正文把借用的维度换成新结果。27、29、31 和 38 就是这么发生的：保留行数不再是借来的维度，而是 held-out 对数；第 38 章那条路线在三个文件与它们的一次次运行存在之后成了一章测量。五章里 30 随 LoRA 臂成了 `measured`（v0.17.0，E10）；33、35、36、37 已在第三阶段有代码和实测，结果记在第 39 章，它们仍挂 `demo`，因为自身证据仍是手算或文献。
 
 ## 在 TinyLLM 里看哪里
 
-这份清单随着第三阶段变长了。监督微调层仍在 `tinyllm/sft.py`、`scripts/build_sft_data.py` 和 `configs/sft-*.yaml`；偏好与 RL 层在 `tinyllm/reward.py`、`tinyllm/dpo.py`、`tinyllm/grpo.py`、`tinyllm/ppo.py`、`tinyllm/verify.py` 与 `tinyllm/anchor.py`。数据侧现在有 `scripts/build_pref_data.py`、`scripts/build_pref_data_v2.py` 和 `scripts/build_rl_data.py`，`data/manifest.json` 在 `sft` 旁边记录 `pref`、`pref_50k` 和 `rlvr`。实测结果在第三阶段报告里（`reports/2026-12-25-recipeK-rm.md`、`-recipeB-dpo.md`、`-recipeC-grpo.md`、`-recipeK-ppo.md`、`-2026-12-26-recipeL-l2.md`），并由第 39 章和 E9 汇总。
+这份清单随着第三阶段变长了。监督微调层仍在 `tinyllm/sft.py`、`scripts/build_sft_data.py` 和 `configs/sft-*.yaml`；偏好与 RL 层在 `tinyllm/reward.py`、`tinyllm/dpo.py`、`tinyllm/grpo.py`、`tinyllm/ppo.py`、`tinyllm/verify.py`、`tinyllm/anchor.py` 与 `tinyllm/lora.py`。数据侧现在有 `scripts/build_pref_data.py`、`scripts/build_pref_data_v2.py` 和 `scripts/build_rl_data.py`，`data/manifest.json` 在 `sft` 旁边记录 `pref`、`pref_50k` 和 `rlvr`。实测结果在第三阶段报告里（`reports/2026-12-25-recipeK-rm.md`、`-recipeB-dpo.md`、`-recipeC-grpo.md`、`-recipeK-ppo.md`、`-2026-12-26-recipeL-l2.md`），并由第 39 章和 E9 汇总；LoRA 臂新增 `configs/sft-c11m-100k-lora.yaml` 与 `reports/2026-12-27-sft-c11m-100k-lora.md`，供第 30 章和 E10 使用。
 
 ### 台账——九章 R 类章
 
@@ -66,7 +66,7 @@ D 是 `kind: demo`，M 是 `measured`，R 是 `route`。今天没有哪一章是
 |---|---|---|---|---|
 | 27 | `where-sft-data-comes-from` | 三个对来源——LIMA 的 {{num:lit.lima.examples}} 条精选例子、smol-smoltalk 的 {{num:lit.smoltalk.rows}} 行（其中训练 {{num:lit.smoltalk.train}}）、语料派生的模板对；许可与污染过滤；造出的对 {{num:sft.data.pairs20k}} / {{num:sft.data.pairs100k}}，从保留行得到 held-out {{num:sft.data.heldout_pairs}} | `reports/2026-12-24-sft-bins.md`、`E7`；`kind: measured` | SFT 一侧不缺；偏好对与 RL 数据仍缺 |
 | 29 | `what-a-real-sft-run-shows` | 真实 SFT 运行显示什么：训练损失下降（{{num:sft.r0.first_loss}} → {{num:sft.r0.final_loss}}），held-out 对损失是判据（{{num:sft.r0.heldout}} → {{num:sft.s2.heldout}}），val bpb / Δ_forget 与清单都和掩码一起印出 | 八份 SFT 报告；`kind: measured` | SFT 一侧不缺；基础检查点的清单列还没跑 |
-| 30 | `when-lora-is-enough` | 秩 8 适配器账本：{{num:lora.c11m.params}} 个参数、占基座 {{num:lora.c11m.share}}%、可训练状态 {{num:lora.c11m.total_mb}} MB 对全参 {{num:lora.full.total_mb}} MB；包里零处提到 LoRA；契约点名全参微调 | `— (literature)`；`kind: demo` | 适配器实现、适配器配置、一个可比较的第二条 SFT 对照 |
+| 30 | `when-lora-is-enough` | 秩 8 注意力适配器：{{num:lora.c11m.params}} 个可训练参数（占基础 {{num:lora.c11m.share}}%），held-out {{num:lora.run.heldout}} 对全参 {{num:sft.d1.heldout}}，验收线 {{num:lora.run.bar}} 通过，checklist {{num:lora.run.checklist}}，val bpb {{num:lora.run.val_bpb}} | `reports/2026-12-27-sft-c11m-100k-lora.md`、`E10`；`kind: measured` | 这条臂不缺 |
 | 31 | `evaluating-after-sft` | 两个轴：故事标尺与 {{num:eval.checklist.prompts}} 条清单（{{num:eval.checklist.format}} 格式、{{num:eval.checklist.instruction}} 指令、{{num:eval.checklist.off_distribution}} 分布外）；held-out 对损失；污染控制 | `reports/2026-12-24-sft-bins.md`、`configs/sft-checklist.yaml`、`E7`；`kind: measured` | 基础模型的清单列；SFT 一侧已建并打分（{{num:sft.checklist.pass_rows}}） |
 | 33 | `ppo-and-the-kl-leash` | 剪裁与 KL 玩具手算；内存里四份模型（{{num:ppo.four.mib}} MiB）；第三阶段代码已在，第 39 章报告了实测运行 | `— (literature)`；`kind: demo` | 代码不缺——实测 PPO 战役见第 39 章 |
 | 35 | `grpo-and-verifiable-rewards` | 组均值与散布手算、两种标准差约定下的优势、平坦组、内存三份（{{num:grpo.three.mib}} MiB）；第三阶段代码已在，第 39 章报告了 CG2 实测 | `— (literature)`；`kind: demo` | 代码不缺——实测 GRPO 战役见第 39 章 |
@@ -128,7 +128,7 @@ python3 -c "import re,pathlib,tomllib;s='27 29 30 31 33 35 36 37 38'.split();n={
 ```text
 27 measured 12
 29 measured 62
-30 demo 2
+30 measured 17
 31 measured 20
 33 demo 1
 35 demo 0
@@ -137,13 +137,13 @@ python3 -c "import re,pathlib,tomllib;s='27 29 30 31 33 35 36 37 38'.split();n={
 38 measured 67
 ```
 
-把这张表对着徽章读。27、29、31、38 四章是 `measured`，带着报告或实验标记；其余五章是 `demo`：30 还在等 LoRA 臂，33、35、36、37 现在指向第 39 章的第三阶段实测。没有一行是 `route`：这一版的路线章集合是空的，G4 的字符串测试没有东西可查。练习是拿第 39 章这一行，在纸上写出它汇总的实测报告头：配置哈希、清单 sha256、分词器 sha256、检查点 sha256、评估用的切分、掩码。
+把这张表对着徽章读。27、29、30、31、38 五章是 `measured`，带着报告或实验标记；其余四章是 `demo`：33、35、36、37 现在指向第 39 章的第三阶段实测。没有一行是 `route`：这一版的路线章集合是空的，G4 的字符串测试没有东西可查。练习是拿第 39 章这一行，在纸上写出它汇总的实测报告头：配置哈希、清单 sha256、分词器 sha256、检查点 sha256、评估用的切分、掩码。
 
 ## 常见误解
 
-**“已经没有路线章了，台账和 G4 可以撤了。”** 规则是徽章存在时让它保持诚实的东西，同一个机制也保护下一章不得不说“这里没跑过”的章：若作者一边挂 `route` 一边引报告数字，G4 会让构建失败，而台账就是必须点名 slug 的那一页。上面五章 `demo` 里，30 仍然把第一阶段的数借来当维度；33、35、36、37 已经指向第 39 章的实测结果。
+**“已经没有路线章了，台账和 G4 可以撤了。”** 规则是徽章存在时让它保持诚实的东西，同一个机制也保护下一章不得不说“这里没跑过”的章：若作者一边挂 `route` 一边引报告数字，G4 会让构建失败，而台账就是必须点名 slug 的那一页。上面四章 `demo`（33、35、36、37）已经指向第 39 章的实测结果，但它们自身仍靠手算或文献立章。
 
-**“台账列出的是这本书没能测量到的东西，换个更好的草稿就能测。”** 插板上的东西不能靠写修好。缺的那一列是兄弟检出里的产物——模块、配置、对文件、报告——书没法靠更用力地论证把它造出来。第 38 章能改它那一行，只因为 `TinyLLM` 里出现了文件与运行；其余五行里，30 还在等 LoRA 臂，33、35、36、37 已指向第三阶段的代码与第 39 章的测量。
+**“台账列出的是这本书没能测量到的东西，换个更好的草稿就能测。”** 插板上的东西不能靠写修好。缺的那一列是兄弟检出里的产物——模块、配置、对文件、报告——书没法靠更用力地论证把它造出来。第 38 章能改它那一行，只因为 `TinyLLM` 里出现了文件与运行；其余五行里，30 已随 LoRA 臂（v0.17.0，E10）转成实测；33、35、36、37 已指向第三阶段的代码与第 39 章的测量。
 
 **“`kind` 只是个标签，翻它就是改一个词。”** 翻成 `measured` 意味着报告必须存在，数字记录必须是带 sha256 的 `report` 或 `experiment` 记录，`evidence` 行必须点名报告，正文必须印测量结果而不是一个借来的维度。这就是 27、29、31、38 动了——四章、几十条新记录、八份报告——以及 39 章作为第三阶段新实测章落地，而 30、33、35、36、37 仍保留 `demo` 的原因。徽章是关于 `facts/` 里一条记录的断言，不是作者自信心的用词。
 
@@ -152,7 +152,7 @@ python3 -c "import re,pathlib,tomllib;s='27 29 30 31 33 35 36 37 38'.split();n={
 1. 用一句话写出 G4，并说明在第 39 章已经成为 33、35、36、37 章所述第三阶段臂的实测记录之后，它的两半各起什么作用。
 2. 第 30 章的证据行写的是“literature”，为什么它仍带 report 类标记？举一个例子并写出那个数。
 3. 第 35 章今天没有报告或实验标记。TinyLLM 里现在有什么让早先「没有校验器」的描述过时了？测量记在哪里？
-4. 这一版有五章是 `measured`（27、29、31、38、39）。说出每一章背后的报告或实验，以及 27 与 31 能翻，清单里必须先有什么。
+4. 这一版有六章是 `measured`（27、29、30、31、38、39）。说出每一章背后的报告或实验，以及 27 与 31 能翻，清单里必须先有什么。
 5. 说出第二阶段合同加的三个文件，以及第二阶段依赖的两个 TinyLLM 原有机制。
 
 ## 本附录用到的证据

@@ -3873,3 +3873,86 @@ value = "0.405990"
 kind = "experiment"
 source = "E9.md"
 chapter = "39"
+
+[[number]]
+key = "lora.run.heldout"
+value = "1.0561"
+kind = "report"
+source = "reports/2026-12-27-sft-c11m-100k-lora.md"
+sha256 = "47237de92bcc3a3820bd0b8912c813bba5404ffb4aec8a7b12f6a8bc3b8c8f44"
+chapter = "30"
+
+[[number]]
+key = "lora.run.reduction"
+value = "15.3"
+kind = "report"
+source = "reports/2026-12-27-sft-c11m-100k-lora.md"
+sha256 = "47237de92bcc3a3820bd0b8912c813bba5404ffb4aec8a7b12f6a8bc3b8c8f44"
+chapter = "30"
+
+[[number]]
+key = "lora.run.val_bpb"
+value = "0.438254"
+kind = "report"
+source = "reports/2026-12-27-sft-c11m-100k-lora.md"
+sha256 = "47237de92bcc3a3820bd0b8912c813bba5404ffb4aec8a7b12f6a8bc3b8c8f44"
+chapter = "30"
+
+[[number]]
+key = "lora.run.delta_forget"
+value = "+0.001824"
+kind = "report"
+source = "reports/2026-12-27-sft-c11m-100k-lora.md"
+sha256 = "47237de92bcc3a3820bd0b8912c813bba5404ffb4aec8a7b12f6a8bc3b8c8f44"
+chapter = "30"
+
+[[number]]
+key = "lora.run.wall_s"
+value = "1519.7"
+kind = "report"
+source = "reports/2026-12-27-sft-c11m-100k-lora.md"
+sha256 = "47237de92bcc3a3820bd0b8912c813bba5404ffb4aec8a7b12f6a8bc3b8c8f44"
+chapter = "30"
+
+[[number]]
+key = "lora.run.adapter_bytes"
+value = "605523"
+kind = "report"
+source = "reports/2026-12-27-sft-c11m-100k-lora.md"
+sha256 = "47237de92bcc3a3820bd0b8912c813bba5404ffb4aec8a7b12f6a8bc3b8c8f44"
+chapter = "30"
+
+[[number]]
+key = "lora.run.bar"
+value = "1.1496"
+kind = "experiment"
+source = "E10.md"
+chapter = "30"
+
+[[number]]
+key = "lora.run.margin"
+value = "+0.0935"
+kind = "experiment"
+source = "E10.md"
+chapter = "30"
+
+[[number]]
+key = "lora.run.recovered"
+value = "98.0"
+kind = "experiment"
+source = "E10.md"
+chapter = "30"
+
+[[number]]
+key = "lora.run.full_reduction"
+value = "15.6"
+kind = "experiment"
+source = "E10.md"
+chapter = "30"
+
+[[number]]
+key = "lora.run.checklist"
+value = "12/12"
+kind = "experiment"
+source = "E10.md"
+chapter = "30"
