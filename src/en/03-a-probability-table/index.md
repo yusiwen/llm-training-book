@@ -56,16 +56,16 @@ weighs {{num:toy4.p_upon}} $\times$ {{num:toy4.p_true}} = {{num:toy4.chain.upon_
 weighs {{num:toy4.p_true}} $\times$ {{num:toy4.p_time}} = {{num:toy4.chain.a_time}}. One row does
 not score one word; it scores a whole tree of continuations, and a string is one path through it.
 
-The second thing the row can do is price a surprise. The model put {{num:toy4.p_true}} on the token
+The second thing the row can do is report the cost of one position. The model put {{num:toy4.p_true}} on the token
 that actually came next, and the cost of that position is the negative logarithm of that number,
 {{num:toy4.loss_before}} nats. To see whether that is good, compare with a flat table that gives
 every word a quarter: it would charge $\ln 4$ = {{num:toy4.uniform_baseline}} nats, whatever came
 next. So on this one position the table is already ahead — it charged {{num:toy4.loss_before}}
-instead of {{num:toy4.uniform_baseline}}. Chapter 4 says why the logarithm is the honest price of a
-probability; here it is enough to notice that the price of a row is computed entry by entry, not
+instead of {{num:toy4.uniform_baseline}}. Chapter 4 says why the cost takes the negative logarithm of
+a probability; here it is enough to notice that the cost of a row is computed entry by entry, not
 from an opinion about the whole row.
 
-A row also has a price of its own, before any token happens. Weight each entry's surprise by that
+A row also has a cost of its own, before any token happens. Weight each entry's cost by that
 entry's probability and add: the row of Figure 3-1 charges, on average, {{num:toy4.entropy}} nats
 per token — between the {{num:toy4.loss_before}} the true token happened to cost and the
 {{num:toy4.uniform_baseline}} of a flat table. That average is the entropy of the row; it is the
@@ -192,7 +192,7 @@ two.
 matters. The loss needs the entry of the token that actually occurred, which may be far from the
 top: in the toy row the true token is the second entry, and the model is charged
 {{num:toy4.loss_before}} where the top entry would have been cheaper. Sampling needs every entry;
-the product rule multiplies across positions; the row's entropy — its average price,
+the product rule multiplies across positions; the row's entropy — its average cost,
 {{num:toy4.entropy}} here — is what training moves. Reading one number off a row — the maximum — throws
 away the information the rest of the chapter is about.
 

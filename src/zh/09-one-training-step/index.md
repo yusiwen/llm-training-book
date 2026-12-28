@@ -20,7 +20,7 @@ evidence: reports/2024-05-25-a260k-baseline.md; configs/a260k.yaml; tinyllm/trai
 
 图 9-1 · 一次训练步：取批、前向、损失、反向、裁剪、更新——以及它留下的日志行和报告
 
-把真实运行的数字读进这些方框里。**批**是 {{num:era_a.a260k.batch_size}} 个长 {{num:era_a.a260k.block_size}} 的词元窗口：一步吃掉 {{num:a260k.tokens_per_step}} 个词元， {{num:era_a.a260k.iters}} 步吃掉 {{num:era_a.a260k.train_tokens}} 个，正是基线报告里印的那个数。 **前向**在 GPU 上开着 bf16 自动混合精度跑这个批，损失本身在 fp32 里算。**损失**是所有这些窗口的每个被预测位置上的平均意外——一个标量，公式与第 3 章相同，只是对成千上万个位置取了平均。 **反向**把第 8 章那些逐位置的梯度取平均，填进 {{num:era_a.a260k.params}} 个参数各自的 `.grad`。**裁剪**在梯度范数超过 {{num:era_a.a260k.grad_clip}} 时把整个梯度向量等比缩回。 **更新**用这一步的学习率施加 AdamW 更新：满值是 {{num:era_a.a260k.lr}}，经过 {{num:era_a.a260k.warmup_iters}} 步线性预热达到，之后再朝着这个值的 {{num:era_a.a260k.min_lr_ratio}} 衰减。
+把真实运行的数字读进这些方框里。**批**是 {{num:era_a.a260k.batch_size}} 个长 {{num:era_a.a260k.block_size}} 的词元窗口：一步吃掉 {{num:a260k.tokens_per_step}} 个词元， {{num:era_a.a260k.iters}} 步吃掉 {{num:era_a.a260k.train_tokens}} 个，正是基线报告里印的那个数。 **前向**在 GPU 上开着 bf16 自动混合精度跑这个批，损失本身在 fp32 里算。**损失**是所有这些窗口的每个被预测位置上的平均代价——一个标量，公式与第 3 章相同，只是对成千上万个位置取了平均。 **反向**把第 8 章那些逐位置的梯度取平均，填进 {{num:era_a.a260k.params}} 个参数各自的 `.grad`。**裁剪**在梯度范数超过 {{num:era_a.a260k.grad_clip}} 时把整个梯度向量等比缩回。 **更新**用这一步的学习率施加 AdamW 更新：满值是 {{num:era_a.a260k.lr}}，经过 {{num:era_a.a260k.warmup_iters}} 步线性预热达到，之后再朝着这个值的 {{num:era_a.a260k.min_lr_ratio}} 衰减。
 
 这六个方框里没有新的数学；整章讲的都是记账。可它仍然要紧，因为关于一次训练运行的争论多半就是记账的争论：哪个批、哪个损失、哪个梯度、谁的平均、什么时候被缩放过、跑在哪块设备上。基线报告的页眉就是把记账摊在明面上：每次迭代 {{num:era_a.a260k.ms_per_iter}} 毫秒、每秒 {{num:era_a.a260k.tok_per_s}} 个词元、墙钟 {{num:era_a.a260k.wall}}，也就是每次迭代那么多毫秒乘以 {{num:era_a.a260k.iters}} 步，再加上保存与评估的开销。如果你自己跑出来的数和它对不上，六个方框会告诉你该去哪里找。
 

@@ -15,7 +15,7 @@ runs used different tokenizers, which of the three can you still compare?
 
 They are three rulers for the same length. The loss is the direct measurement, in the unit the
 training loop happens to work in: nats per token. The perplexity is that same number pushed
-through an exponential — $e^{\text{loss}}$ — so it is no longer linear in surprise; a ruler with
+through an exponential — $e^{\text{loss}}$ — so it is no longer linear in the cost; a ruler with
 its markings squared. And bits per byte is the one that changes units twice: from nats to bits
 (dividing by $\ln 2$) and from per token to per byte of raw text (multiplying by tokens per
 byte). That last ruler is the only one that survives a change of tokenizer, because bytes are a
@@ -38,12 +38,12 @@ Figure 6-1 · one val split, two tokenizers, one comparable number: val bpb bars
 C-11M on the same val bytes, with the gate line between them
 
 A three-token toy makes the second ruler concrete. Suppose the model gave the three true
-tokens the probabilities 1/2, 1/4 and 1/8. The surprises in nats are $\ln 2$, $\ln 4$ and
+tokens the probabilities 1/2, 1/4 and 1/8. The costs in nats are $\ln 2$, $\ln 4$ and
 $\ln 8$; the mean loss is $\tfrac{1}{3}(\ln 2 + \ln 4 + \ln 8) = \ln 4$, about
 {{num:ppl_toy.loss_nats}} nats per token. Perplexity is $e^{\ln 4}$ = {{num:ppl_toy.ppl}} —
 exactly the geometric mean of the three inverse probabilities, $(2 \cdot 4 \cdot 8)^{1/3} =
 {{num:ppl_toy.geomean}}$. That is what an exponential of an average of logs does: it turns
-"average surprise in nats" into "the equally-likely branching factor with the same surprise".
+"average cost in nats" into "the equally-likely branching factor with the same cost".
 If one of the three tokens had probability 99/100 instead, the arithmetic mean of the inverse
 probabilities would be dragged around by the small number, but the geometric mean — and so the
 perplexity — would barely move. A geometric mean is the right average for a product of
@@ -195,7 +195,7 @@ saw the same shapes score {{num:era_a.a260k.val_bpb.a2000}} on the older corpus 
 $e^{\mathcal{L}}$, a geometric mean of inverse probabilities, not a branching factor. A
 uniform model over a vocabulary of $V$ has ppl exactly $V$ — so a 512-vocabulary model cannot
 have ppl above 512, and a perplexity of {{num:era_a.a260k.val_ppl}} on a 512-token vocab means
-the model's average surprise is about 5.38 "equally likely" tokens' worth of nats. It says
+the model's average cost is about 5.38 "equally likely" tokens' worth of nats. It says
 nothing about how many continuations are grammatical; it is a summary of the loss and nothing
 else. (And it is monotone in the loss, so quoting both is a courtesy, not information.)
 

@@ -83,7 +83,7 @@ the pairwise form is the $k = 2$ case, and it is what preference training uses, 
 question to a person is one comparison.
 
 The loss over one pair is the negative log probability of the choice the human actually made —
-chapter 4's surprise, on a two-way outcome:
+chapter 4's cost, on a two-way outcome:
 
 $$ L(\theta) = -\ln \sigma(\Delta) = \ln\big(1 + e^{-\Delta}\big), \qquad \Delta = r_\theta(x, y_+) - r_\theta(x, y_-) $$
 

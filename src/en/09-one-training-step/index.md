@@ -27,7 +27,7 @@ windows of {{num:era_a.a260k.block_size}} token ids: one step consumes
 {{num:a260k.tokens_per_step}} tokens, and {{num:era_a.a260k.iters}} steps consume
 {{num:era_a.a260k.train_tokens}} of them, the number printed in the baseline report. The **forward**
 pass runs the model on that batch under bf16 autocast on the GPU, with the loss itself computed in
-fp32. The **loss** is the average surprise over all predicted positions of all those windows — one
+fp32. The **loss** is the average cost over all predicted positions of all those windows — one
 scalar, the same formula as chapter 3 but averaged over tens of thousands of positions. **Backward**
 fills `.grad` on every one of the {{num:era_a.a260k.params}} parameters with the average of the
 per-position gradients of chapter 8. **Clip** rescales the whole gradient vector if its norm exceeds

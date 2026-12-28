@@ -60,7 +60,7 @@ the same line applied elementwise. The four-word table is not a simplification o
 of object; it is the object with the other entries left out.
 
 In a real run the same thing happens to every parameter at once, with two differences of bookkeeping.
-First, the loss is averaged over a batch of positions instead of being one position's surprise, so
+First, the loss is averaged over a batch of positions instead of being one position's cost, so
 the gradient is an average of many p − y vectors, one per position. Second, the optimiser is not
 plain descent: the project's training loop uses AdamW, which rescales each parameter's step by a
 running estimate of the gradient's size, and clips the global gradient norm before stepping. Both

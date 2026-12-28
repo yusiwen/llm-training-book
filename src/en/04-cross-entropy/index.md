@@ -8,13 +8,19 @@ evidence: facts/experiments/E1.md; reports/2026-05-06-compare.md; tinyllm/evalua
 
 ## The question
 
-A text of a thousand tokens has a thousand surprises, one per token. How do you add them into
-the one number a training log calls `loss` — and what does that number promise?
+A text of a thousand tokens records one cost at every predicted position. How do those costs add
+up into the one number a training log calls `loss` — and what does that number promise?
+
+> **Cost**: the model gives probability $p$ to the token that actually came next, and that
+> position is charged $-\ln p$ nats. The less probability it gives, the more it is charged:
+> {{num:ce.neglog.p05}} nats at $p=0.5$, {{num:ce.neglog.p001}} nats at $p=0.01$, and a table that
+> knows nothing over 512 words is charged {{num:ce.ln512}} nats at every position. This book calls
+> the number a position's **cost**; this chapter averages a thousand of them into one.
 
 ## Intuition first
 
 Chapter 3 priced a single position: if the model put $p$ on the token that came next, that
-position cost $-\ln p$ nats. Figure 4-1 is that price as a curve. Read three points off it: a
+position cost $-\ln p$ nats. Figure 4-1 is that cost as a curve. Read three points off it: a
 probability of 0.5 costs {{num:ce.neglog.p05}} nats, 0.1 costs {{num:ce.neglog.p01}}, 0.01
 costs {{num:ce.neglog.p001}}. The curve falls fast and then flattens: the difference between
 being sure and being quite sure is worth a fraction of a nat, while the difference between
@@ -24,7 +30,7 @@ doubt and confidence is worth two.
 {{#include ../../../figures/04-1-minus-log-p-is-the-surprise.en.svg}}
 </figure>
 
-Figure 4-1 · the price of a probability: −ln p (nats) against p, with three points marked and
+Figure 4-1 · the cost of a probability: −ln p (nats) against p, with three points marked and
 the knows-nothing line at ln 512
 
 The dashed line is the reference every chapter since uses. A model that knows nothing spreads its

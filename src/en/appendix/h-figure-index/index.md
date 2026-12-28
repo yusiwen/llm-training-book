@@ -57,7 +57,7 @@ bare ids and leaves the word "Figure" to the header.
 | 1-1 | 1 | Two reads of the same table: nearly certain, then a real choice | G |
 | 2-1 | 2 | One sentence cut three ways, and the ratio that survives the cut | G |
 | 3-1 | 3 | The four-word table after the prefix `once upon`, and what two of its entries multiply to | S |
-| 4-1 | 4 | the price of a probability: −ln p (nats) against p, with three points marked and the knows-nothing line at ln 512 | S |
+| 4-1 | 4 | the cost of a probability: −ln p (nats) against p, with three points marked and the knows-nothing line at ln 512 | S |
 | 4-2 | 4 | one number twice: perplexity is $e^{\text{loss}}$; the chapter 3 toy, the A-260K gpt4-clean pass, the Era A baseline and the uniform-512 model are marked | S |
 | 5-1 | 5 | every position weighs the same — the five-target toy of chapter 28: two prompt positions and three response positions, each counted once, mean −log p {{num:e6.all.nats}} | G |
 | 5-2 | 5 | what would have to change — the same five targets with the two prompt positions labelled −1: the mean is over the three response targets only, {{num:e6.resp.nats}} nats with a ratio of {{num:e6.ratio}} to the all-token mean (chapter 28) | G |
