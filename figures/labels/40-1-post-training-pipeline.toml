@@ -1,0 +1,43 @@
+aria = { en = "schematic: TinyLLM's post-training pipeline — three deterministic data builds feed one SFT start; three parallel arms (reward model, DPO, GRPO) plus a gated PPO and a LoRA side door; each arm clears its own bar and the shared retention ruler", zh = "示意图：TinyLLM 的后训练流水线——三份确定性数据汇入同一个监督微调起点；三条并行臂（奖励模型、DPO、GRPO）加闸门后的 PPO 与 LoRA 侧路；每条臂各过自己的线，并共用同一条保留护栏" }
+head = { en = "TinyLLM's post-training pipeline: three data streams, one start, four products", zh = "TinyLLM 的后训练流水线：三股数据、一个起点、四种产物" }
+sub = { en = "one tokenizer, one template; the SFT checkpoint (S2) is every arm's start and frozen reference", zh = "同一个分词器、同一份模板；监督微调检查点（S2）既是每条臂的起点，也是它的冻结参考" }
+d_sft_tag = { en = "data · build_sft_data.py", zh = "数据 · build_sft_data.py" }
+d_sft_t = { en = "SFT pairs", zh = "监督微调数据" }
+d_sft_1 = { en = "train: 20k and 100k builds", zh = "训练对：二万与十万两次构建" }
+d_sft_2 = { en = "held-out pairs from reserved rows", zh = "held-out 对来自保留行" }
+d_pref_tag = { en = "data · build_pref_data.py", zh = "数据 · build_pref_data.py" }
+d_pref_t = { en = "preference pairs", zh = "偏好对数据" }
+d_pref_1 = { en = "pref: 20k → 50k, four families", zh = "偏好对：二万 → 五万，四类损坏族" }
+d_pref_2 = { en = "dev tunes; held-out read once", zh = "dev 选参；held-out 只读一次" }
+d_rlvr_tag = { en = "data · build_rl_data.py", zh = "数据 · build_rl_data.py" }
+d_rlvr_t = { en = "constraint tasks", zh = "约束任务数据" }
+d_rlvr_1 = { en = "four families, binary verifier", zh = "四族约束提示，二值程序检查器" }
+d_rlvr_2 = { en = "three splits from the SFT files", zh = "三份切分取自三份 SFT 文件" }
+s2_tag = { en = "start · S2", zh = "起点 · S2" }
+s2_t = { en = "the shared start", zh = "监督微调起点" }
+s2_1 = { en = "D-26M + 100k SFT pairs", zh = "D-26M 预训练 + 十万对 SFT" }
+s2_2 = { en = "weights-only, fresh optimizer", zh = "只载权重，优化器全新" }
+rm_tag = { en = "arm · reward model", zh = "臂 · 奖励模型" }
+rm_t = { en = "RM: learn a scorer", zh = "奖励模型：学打分器" }
+rm_1 = { en = "pref pairs → one scalar", zh = "偏好对 → 一个标量分数" }
+rm_2 = { en = "product: ckpt.pt (reward)", zh = "产物：ckpt.pt（kind reward）" }
+rm_3 = { en = "a scorer, not a policy", zh = "它是打分器，不是策略" }
+dpo_tag = { en = "arm · DPO", zh = "臂 · DPO" }
+dpo_t = { en = "DPO: fit the pair directly", zh = "DPO：直接拟合偏好对" }
+dpo_1 = { en = "preference pairs → implicit policy", zh = "偏好对 → 隐式策略" }
+dpo_2 = { en = "product: ckpt.pt, full weights", zh = "产物：ckpt.pt，完整权重" }
+grpo_tag = { en = "arm · GRPO", zh = "臂 · GRPO" }
+grpo_t = { en = "GRPO: verify with a program", zh = "GRPO：用程序验证" }
+grpo_1 = { en = "constraint prompts → binary reward", zh = "约束提示 → 二值奖励" }
+grpo_2 = { en = "product: ckpt.pt, full weights", zh = "产物：ckpt.pt，完整权重" }
+gate = { en = "gate: RM bar first", zh = "闸门：RM 先过线" }
+ppo_tag = { en = "arm · PPO (gated)", zh = "臂 · PPO（闸门之后）" }
+ppo_t = { en = "PPO: climb a reward with a leash", zh = "PPO：牵着缰绳爬奖励" }
+ppo_1 = { en = "S2 + frozen RM + KL leash + critic", zh = "S2 + 冻结 RM + KL 缰绳 + 评论家" }
+ppo_2 = { en = "products: ckpt.pt + value_head.pt", zh = "产物：ckpt.pt + value_head.pt" }
+ppo_3 = { en = "the value head is training-only", zh = "值头只用于训练，推理不用" }
+guard_tag = { en = "one ruler for every arm", zh = "每条臂共用的尺子" }
+guard_t = { en = "retention and one read", zh = "保留护栏与只读一次" }
+guard_1 = { en = "each arm clears its own bar, then the shared retention ruler: SFT pair loss,", zh = "每条臂过自己的线，再过共用的保留护栏：SFT 对损失、故事 val bpb、" }
+guard_2 = { en = "val bpb, checklist, length; dev tunes, held-out read once; LoRA (adapter.pt)", zh = "检查清单、长度；dev 选参，held-out 只读一次；LoRA 是侧路（adapter.pt）" }
+foot = { en = "schematic — measured values live in the last two chapters and experiment E11", zh = "示意图——实测值见最后两章与实验 E11" }

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" role="img" aria-label="schematic: TinyLLM's post-training pipeline — three deterministic data builds feed one SFT start; three parallel arms (reward model, DPO, GRPO) plus a gated PPO and a LoRA side door; each arm clears its own bar and the shared retention ruler">
+<defs><marker id="m00" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<text x="24" y="26" fill="currentColor" font-size="14" opacity="0.9">TinyLLM's post-training pipeline: three data streams, one start, four products</text>
+<text x="24" y="46" fill="currentColor" font-size="11" opacity="0.7">one tokenizer, one template; the SFT checkpoint (S2) is every arm's start and frozen reference</text>
+<rect x="24" y="62" width="224" height="70" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="36" y="80" fill="currentColor" font-size="11" opacity="0.6">data · build_sft_data.py</text>
+<text x="36" y="100" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">SFT pairs</text>
+<text x="36" y="112" fill="currentColor" font-size="11" opacity="0.82">train: 20k and 100k builds</text>
+<text x="36" y="125" fill="currentColor" font-size="11" opacity="0.82">held-out pairs from reserved rows</text>
+<rect x="268" y="62" width="224" height="70" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="280" y="80" fill="currentColor" font-size="11" opacity="0.6">data · build_pref_data.py</text>
+<text x="280" y="100" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">preference pairs</text>
+<text x="280" y="112" fill="currentColor" font-size="11" opacity="0.82">pref: 20k → 50k, four families</text>
+<text x="280" y="125" fill="currentColor" font-size="11" opacity="0.82">dev tunes; held-out read once</text>
+<rect x="512" y="62" width="224" height="70" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="524" y="80" fill="currentColor" font-size="11" opacity="0.6">data · build_rl_data.py</text>
+<text x="524" y="100" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">constraint tasks</text>
+<text x="524" y="112" fill="currentColor" font-size="11" opacity="0.82">four families, binary verifier</text>
+<text x="524" y="125" fill="currentColor" font-size="11" opacity="0.82">three splits from the SFT files</text>
+<path d="M136 132 L300 156" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m00)"/>
+<path d="M380 132 L380 156" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m00)"/>
+<path d="M624 132 L460 156" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m00)"/>
+<rect x="270" y="158" width="220" height="66" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="282" y="176" fill="currentColor" font-size="11" opacity="0.6">start · S2</text>
+<text x="282" y="196" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">the shared start</text>
+<text x="282" y="208" fill="currentColor" font-size="11" opacity="0.82">D-26M + 100k SFT pairs</text>
+<text x="282" y="221" fill="currentColor" font-size="11" opacity="0.82">weights-only, fresh optimizer</text>
+<path d="M330 224 L136 246" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m00)"/>
+<path d="M380 224 L380 246" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m00)"/>
+<path d="M430 224 L624 246" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m00)"/>
+<rect x="24" y="248" width="224" height="88" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="36" y="266" fill="currentColor" font-size="11" opacity="0.6">arm · reward model</text>
+<text x="36" y="286" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">RM: learn a scorer</text>
+<text x="36" y="298" fill="currentColor" font-size="11" opacity="0.82">pref pairs → one scalar</text>
+<text x="36" y="311" fill="currentColor" font-size="11" opacity="0.82">product: ckpt.pt (reward)</text>
+<text x="36" y="324" fill="currentColor" font-size="11" opacity="0.82">a scorer, not a policy</text>
+<rect x="268" y="248" width="224" height="88" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="280" y="266" fill="currentColor" font-size="11" opacity="0.6">arm · DPO</text>
+<text x="280" y="286" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">DPO: fit the pair directly</text>
+<text x="280" y="298" fill="currentColor" font-size="11" opacity="0.82">preference pairs → implicit policy</text>
+<text x="280" y="311" fill="currentColor" font-size="11" opacity="0.82">product: ckpt.pt, full weights</text>
+<rect x="512" y="248" width="224" height="88" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="524" y="266" fill="currentColor" font-size="11" opacity="0.6">arm · GRPO</text>
+<text x="524" y="286" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">GRPO: verify with a program</text>
+<text x="524" y="298" fill="currentColor" font-size="11" opacity="0.82">constraint prompts → binary reward</text>
+<text x="524" y="311" fill="currentColor" font-size="11" opacity="0.82">product: ckpt.pt, full weights</text>
+<path d="M136 336 L136 370" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#m00)"/>
+<text x="146" y="360" fill="currentColor" font-size="11" opacity="0.7">gate: RM bar first</text>
+<rect x="24" y="372" width="224" height="88" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="36" y="390" fill="currentColor" font-size="11" opacity="0.6">arm · PPO (gated)</text>
+<text x="36" y="410" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">PPO: climb a reward with a leash</text>
+<text x="36" y="422" fill="currentColor" font-size="11" opacity="0.82">S2 + frozen RM + KL leash + critic</text>
+<text x="36" y="435" fill="currentColor" font-size="11" opacity="0.82">products: ckpt.pt + value_head.pt</text>
+<text x="36" y="448" fill="currentColor" font-size="11" opacity="0.82">the value head is training-only</text>
+<rect x="268" y="372" width="468" height="88" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="280" y="390" fill="currentColor" font-size="11" opacity="0.6">one ruler for every arm</text>
+<text x="280" y="410" fill="currentColor" font-size="13" font-weight="bold" opacity="0.95">retention and one read</text>
+<text x="280" y="422" fill="currentColor" font-size="11" opacity="0.82">each arm clears its own bar, then the shared retention ruler: SFT pair loss,</text>
+<text x="280" y="435" fill="currentColor" font-size="11" opacity="0.82">val bpb, checklist, length; dev tunes, held-out read once; LoRA (adapter.pt)</text>
+<text x="24" y="474" fill="currentColor" font-size="11" opacity="0.7">schematic — measured values live in the last two chapters and experiment E11</text>
+</svg>

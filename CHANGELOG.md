@@ -4,6 +4,12 @@ All notable changes to this book. Dates are the edition's own commit dates.
 
 ## Unreleased
 
+- **Post-training pipeline chapter** — new chapter 40 (EN+ZH), figure 40-1 and
+  experiment E11 (`experiments/E11_pipeline_ledger.py`, `facts/experiments/E11.md`);
+  6 new recorded numbers for the RLVR split counts (504 → 510), 41 chapters and 60
+  bilingual figure pairs. Chapter 39 gains a products-and-files table and RLVR
+  held-out provenance. Preface, README, Appendix C, Appendix D, Appendix H and
+  provenance updated.
 - **Recipe M follow-up recorded** — TinyLLM v0.18.0 adds the reward-mix PPO run
   (`reward_source: mix`, `0.1*(1.0*RM+5.0*verifier)`, 300 steps). It completed
   the protocol (retention all pass) but missed the pre-registered strict quality

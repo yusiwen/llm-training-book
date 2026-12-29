@@ -10,7 +10,7 @@ evidence: scripts/verify.sh; experiments/E1_loss_decomposition.py; experiments/E
 
 Which commands does this book actually use — and what does each one read, print and assume?
 
-Every lab in chapters 0–37 ends in either a command or a pencil calculation. The pencil pages are
+Every lab in chapters 0–40 ends in either a command or a pencil calculation. The pencil pages are
 Appendix B. The commands come from two repositories that sit side by side: the book repository,
 which owns the gate, the figures and the experiments, and the TinyLLM repository, which owns the
 model, the corpus pipeline and the training loop. This appendix is the index to those commands,
@@ -38,7 +38,7 @@ later step consumes: `scripts/figures/build.py` renders figures, `scripts/build.
 editions of the book, `scripts/prep_corpus.py` and `scripts/make_tokenizer.py` produce the data and
 tokenizer artifacts, and `python -m tinyllm.train` writes a checkpoint, a log and a config copy.
 **Experiments** live in the book's `experiments/` directory and replay a small arithmetic or a
-recorded model run: E1, E2 and E6 use only the standard library; E3, E4 and E5 need the TinyLLM
+recorded model run: E1, E2, E6 and E8–E11 use only the standard library; E3, E4, E5 and E7 need the TinyLLM
 virtual environment because they import PyTorch or sentencepiece.
 
 Read the safety label before you type a command. A full training run is not a quick check: chapter
@@ -100,7 +100,7 @@ must keep failing fixture cases; `scripts/check-numbers.py` validates `facts/num
 `facts/handcalc.toml`; `scripts/expand-numbers.py --check` proves the markers still expand to the
 same values; `scripts/figures/build.py` renders every master-and-label pair into the two SVG
 editions; `scripts/build.sh` calls `scripts/md.sh` to run mdBook over a staging copy with numbers
-expanded; and `experiments/E1_loss_decomposition.py` through `E6_mask_loss.py` hold the six
+expanded; and `experiments/E1_loss_decomposition.py` through `E11_pipeline_ledger.py` hold the eleven
 experiment pages. `scripts/sync-assets.py` is a maintenance helper for the vendored theme assets,
 not a chapter lab. There is no `scripts/bench.py` anywhere in either repository: the throughput
 chapters benchmark by running `tinyllm.train` with `--synthetic` and a step budget, which is why
@@ -245,9 +245,14 @@ python3 experiments/E6_mask_loss.py
 ../TinyLLM/.venv/bin/python experiments/E3_base_continuation.py
 ../TinyLLM/.venv/bin/python experiments/E4_single_story_overfit.py
 ../TinyLLM/.venv/bin/python experiments/E5_template_render.py
+../TinyLLM/.venv/bin/python experiments/E7_sft_contract.py
+python3 experiments/E8_d26m_ladder.py
+python3 experiments/E9_phase3_results.py
+python3 experiments/E10_lora_ledger.py
+python3 experiments/E11_pipeline_ledger.py
 ```
 
-All six run from the book repository root. E1, E2 and E6 need only the standard library: E1
+All eleven run from the book repository root. E1, E2 and E6 need only the standard library: E1
 recombines the three loss bins of both era B reports and checks the sum against the reported
 validation loss; E2 replays the four-word gradient step and asserts the hand-calculation values;
 E6 replays the masked-loss toy and asserts the same. E3, E4 and E5 need the TinyLLM virtual
@@ -258,7 +263,10 @@ model on one story for 100 steps on CPU and prints the two losses before and aft
 pieces of a two-turn template. Each accepts `--tinyllm` to point at another checkout; E3 adds
 `--device` and `--probs`, E4 adds `--trajectory`, and E5 adds `--model`. Chapters 4, 8, 11, 25, 26
 and 28 explain them. None of E1, E2, E4, E5 or E6 needs a GPU; E3 defaults to CPU and only uses a
-device when you pass one.
+device when you pass one. E7 reads the manifest and the checklist config and checks the template,
+the mask and the bar; E8–E11 need only the standard library: E8 recomputes the D-26M scale ladder,
+E9 the Phase 3 selected arms, E10 the LoRA ledger and E11 the whole post-training pipeline's data
+and products. Chapters 20, 22, 29, 30, 31, 39 and 40 explain them.
 
 ### Render the figures
 

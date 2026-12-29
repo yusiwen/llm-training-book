@@ -111,6 +111,7 @@ bare ids and leaves the word "Figure" to the header.
 | 38-1 | 38 | Phase 2: the five waypoints — C-11M (or D-26M) checkpoint, reserved rows, templated pairs, SFT with the labels mask, evaluation — each stamped with what the run measured; the three files the contract named exist, and their report hashes are in Appendix D | G |
 | 38-2 | 38 | The bar campaign: held-out pair loss reduction (1 − L_after / L_base, each against its own base) for the five runs that carried the line, with the pre-registered 20% bar dashed; S2 is the only run above it | G |
 | 39-1 | 39 | the Phase 3 arms — four ways to move past SFT, each card naming its data, objective and recorded outcome; schematic, the measured values are markers in this chapter | G |
+| 40-1 | 40 | TinyLLM's post-training pipeline — three data builds, one SFT start (S2), three parallel arms plus PPO behind the reward-model gate, and the shared retention ruler; schematic — measured values are in chapters 39–40 and E11 | G |
 <!-- END GENERATED: figure-index -->
 
 ## Where to look in TinyLLM

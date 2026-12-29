@@ -65,6 +65,7 @@
 - [37 · Failure modes and safety](37-failure-modes-and-safety/index.md)
 - [38 · TinyLLM Phase 2: what was built and measured](38-tinyllm-phase-2-route/index.md)
 - [39 · TinyLLM Phase 3: preference and RL — what was built and measured](39-tinyllm-phase-3/index.md)
+- [40 · The post-training pipeline: from data to products](40-post-training-pipeline/index.md)
 
 # Appendices
 

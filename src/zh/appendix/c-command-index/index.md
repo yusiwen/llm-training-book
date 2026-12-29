@@ -10,13 +10,13 @@ evidence: scripts/verify.sh; experiments/E1_loss_decomposition.py; experiments/E
 
 这本书里真正用到的命令有哪些——每一条读什么、印出什么、又默认了哪些东西？
 
-第 0 章到第 37 章，每一章的「动手环节」最后都落在一条命令或一次铅笔算术上。铅笔那一类收在附录 B；命令这一类来自两个并排的仓库：书仓库负责门禁、图和实验，TinyLLM 仓库负责模型、语料流水线和训练循环。本附录按任务给这些命令编索引，列出准确的命令行、它读什么、它印出或写出什么，以及哪一章解释它。有一个事实要放在最前面，因为章标题容易让人误会：TinyLLM 包里没有安装好的 `tinyllm` 可执行文件，也没有 `[project.scripts]` 那样的控制台入口。`pyproject.toml` 里没有声明任何项目脚本，所以书里说「一条 tinyllm 命令」，指的永远是 `python -m tinyllm.<模块>`。带命令行界面的模块只有四个：`train`、`evaluate`、`sample` 和 `data`。其余的命令都是 `scripts/` 或 `experiments/` 下的脚本。
+第 0 章到第 40 章，每一章的「动手环节」最后都落在一条命令或一次铅笔算术上。铅笔那一类收在附录 B；命令这一类来自两个并排的仓库：书仓库负责门禁、图和实验，TinyLLM 仓库负责模型、语料流水线和训练循环。本附录按任务给这些命令编索引，列出准确的命令行、它读什么、它印出或写出什么，以及哪一章解释它。有一个事实要放在最前面，因为章标题容易让人误会：TinyLLM 包里没有安装好的 `tinyllm` 可执行文件，也没有 `[project.scripts]` 那样的控制台入口。`pyproject.toml` 里没有声明任何项目脚本，所以书里说「一条 tinyllm 命令」，指的永远是 `python -m tinyllm.<模块>`。带命令行界面的模块只有四个：`train`、`evaluate`、`sample` 和 `data`。其余的命令都是 `scripts/` 或 `experiments/` 下的脚本。
 
 ## 先建立直觉
 
 想象一间共用的大工坊，里面有两张工作台和一块规矩板。书那边的工作台放量具：一道检查文字的闸门、一个重新生成图片的渲染器、一个核对数字的脚本，还有一架小实验。TinyLLM 那边的工作台放制造工具：一条处理语料的流水线、一个训练分词器的脚本，以及训练、评估、采样这三条命令。规矩板就是这一页。每件工具挂在自己的钩子上，旁边有四张标签：在哪里跑、读什么、留下什么、代价是免费、昂贵还是需要 GPU。
 
-这些工具分成三类。**检查**只读仓库并给出结论，不修改重要的东西：`scripts/gate.py`、`scripts/check-numbers.py`、`scripts/expand-numbers.py --check`、`scripts/figures/build.py --check`；TinyLLM 那边的 `scripts/verify.sh` 和 `python -m tinyllm.data check` 也属于这一类。**生成**会把文件写下来，供下一步使用：`scripts/figures/build.py` 生成图，`scripts/build.sh` 构建两个语种的整本书，`scripts/prep_corpus.py` 和 `scripts/make_tokenizer.py` 产出数据与分词器文件，`python -m tinyllm.train` 写出检查点、日志和配置副本。**实验**住在书的 `experiments/` 目录里，复算一小段算术或一次记录过的模型运行：E1、E2、E6 只用标准库；E3、E4、E5 要导入 PyTorch 或 sentencepiece，所以需要 TinyLLM 的虚拟环境。
+这些工具分成三类。**检查**只读仓库并给出结论，不修改重要的东西：`scripts/gate.py`、`scripts/check-numbers.py`、`scripts/expand-numbers.py --check`、`scripts/figures/build.py --check`；TinyLLM 那边的 `scripts/verify.sh` 和 `python -m tinyllm.data check` 也属于这一类。**生成**会把文件写下来，供下一步使用：`scripts/figures/build.py` 生成图，`scripts/build.sh` 构建两个语种的整本书，`scripts/prep_corpus.py` 和 `scripts/make_tokenizer.py` 产出数据与分词器文件，`python -m tinyllm.train` 写出检查点、日志和配置副本。**实验**住在书的 `experiments/` 目录里，复算一小段算术或一次记录过的模型运行：E1、E2、E6 与 E8–E11 只用标准库；E3、E4、E5、E7 要导入 PyTorch 或 sentencepiece，所以需要 TinyLLM 的虚拟环境。
 
 敲命令之前先看安全标签。完整的训练不是小检查：第 0 章记录 A-260K 基线在一张 12 GB 显卡上跑了大约三小时，所以每条训练命令都要把设备、数据目录和输出目录一起写清楚。门禁里的二十步冒烟不一样：它用合成词元在 CPU 上跑，几秒钟就结束。准备语料介于两者之间：它下载或转换文件，写到 `data/` 下。一条命令存在，并不代表你的磁盘上就有它的输入；索引把「读什么」写出来，就是为了让缺文件成为一个明明白白的答复，而不是一团迷。
 
@@ -52,7 +52,7 @@ python3 scripts/<script>.py [flags]
 | `scripts/verify.sh` | TinyLLM 自己的门禁 | shell 脚本；ruff、pytest，再把二十步 CPU 冒烟跑两遍 |
 | `scripts/export_bin.py` | 可选的 llama2.c 风格 fp32 导出 | `--ckpt` 和 `--out`；不属于任何一章的动手环节 |
 
-书的工具在这道篱笆的另一边一一对应。`scripts/verify.sh` 是核对整本书的唯一入口；`scripts/gate.py` 实现 G2 到 G8，带一个 `--selftest`，必须保证那些故意做坏的样例仍然会失败；`scripts/check-numbers.py` 核对 `facts/numbers.toml` 和 `facts/handcalc.toml`；`scripts/expand-numbers.py --check` 证明标记展开后的值没有漂移；`scripts/figures/build.py` 把每对母版与标签表渲染成两个语种的 SVG；`scripts/build.sh` 调 `scripts/md.sh`，在展开过数字的暂存副本上跑 mdBook；`experiments/E1_loss_decomposition.py` 到 `E6_mask_loss.py` 是六页实验。`scripts/sync-assets.py` 是维护随包主题资源的辅助脚本，不是章节的动手环节。两个仓库里都没有 `scripts/bench.py`：讲吞吐的章节是用带 `--synthetic` 和步数上限的 `tinyllm.train` 来做对照的，所以下面「测吞吐」那一行实际上是一条训练命令。
+书的工具在这道篱笆的另一边一一对应。`scripts/verify.sh` 是核对整本书的唯一入口；`scripts/gate.py` 实现 G2 到 G8，带一个 `--selftest`，必须保证那些故意做坏的样例仍然会失败；`scripts/check-numbers.py` 核对 `facts/numbers.toml` 和 `facts/handcalc.toml`；`scripts/expand-numbers.py --check` 证明标记展开后的值没有漂移；`scripts/figures/build.py` 把每对母版与标签表渲染成两个语种的 SVG；`scripts/build.sh` 调 `scripts/md.sh`，在展开过数字的暂存副本上跑 mdBook；`experiments/E1_loss_decomposition.py` 到 `E11_pipeline_ledger.py` 是十一页实验。`scripts/sync-assets.py` 是维护随包主题资源的辅助脚本，不是章节的动手环节。两个仓库里都没有 `scripts/bench.py`：讲吞吐的章节是用带 `--synthetic` 和步数上限的 `tinyllm.train` 来做对照的，所以下面「测吞吐」那一行实际上是一条训练命令。
 
 ## 动手环节
 
@@ -137,9 +137,14 @@ python3 experiments/E6_mask_loss.py
 ../TinyLLM/.venv/bin/python experiments/E3_base_continuation.py
 ../TinyLLM/.venv/bin/python experiments/E4_single_story_overfit.py
 ../TinyLLM/.venv/bin/python experiments/E5_template_render.py
+../TinyLLM/.venv/bin/python experiments/E7_sft_contract.py
+python3 experiments/E8_d26m_ladder.py
+python3 experiments/E9_phase3_results.py
+python3 experiments/E10_lora_ledger.py
+python3 experiments/E11_pipeline_ledger.py
 ```
 
-六条都在书仓库根目录运行。E1、E2、E6 只需要标准库：E1 把两个 B 时期报告的三个损失分箱重新合成，检查加总是否回到报告里的验证损失；E2 重放四词表的一步梯度，并断言手算页上的数值；E6 重放掩码损失的小表并断言同样的数值。E3、E4、E5 需要 TinyLLM 的虚拟环境：E3 加载归档的 C-11M 检查点，每个提示印出一段续写，并对照 `facts/experiments/E3.md` 里记录的输出印 `PASS` 或 `DIFF`；E4 在 CPU 上用一个故事训练一个很小的模型 100 步，读 `data/processed/train.txt` 和 `val.txt`，印出训练前后两个损失；E5 加载 `data/tok2048.model`，印出一个两轮对话模板的词元编号和分片。每个脚本都接受 `--tinyllm` 指向别的检出目录；E3 另有 `--device` 和 `--probs`，E4 有 `--trajectory`，E5 有 `--model`。第 4、8、11、25、26、28 章解释它们。E1、E2、E4、E5、E6 都不需要 GPU；E3 默认在 CPU 上跑，只有你显式传设备时才会用它。
+十一条都在书仓库根目录运行。E1、E2、E6 只需要标准库：E1 把两个 B 时期报告的三个损失分箱重新合成，检查加总是否回到报告里的验证损失；E2 重放四词表的一步梯度，并断言手算页上的数值；E6 重放掩码损失的小表并断言同样的数值。E3、E4、E5 需要 TinyLLM 的虚拟环境：E3 加载归档的 C-11M 检查点，每个提示印出一段续写，并对照 `facts/experiments/E3.md` 里记录的输出印 `PASS` 或 `DIFF`；E4 在 CPU 上用一个故事训练一个很小的模型 100 步，读 `data/processed/train.txt` 和 `val.txt`，印出训练前后两个损失；E5 加载 `data/tok2048.model`，印出一个两轮对话模板的词元编号和分片。每个脚本都接受 `--tinyllm` 指向别的检出目录；E3 另有 `--device` 和 `--probs`，E4 有 `--trajectory`，E5 有 `--model`。第 4、8、11、25、26、28 章解释它们。E1、E2、E4、E5、E6 都不需要 GPU；E3 默认在 CPU 上跑，只有你显式传设备时才会用它。E7 读清单与检查清单配置，核对模板、掩码与验收线；E8–E11 只用标准库：E8 算 D-26M 的三档规模账，E9 复算第三阶段四条臂的选中结果，E10 复算 LoRA 适配器的账本，E11 复算整条后训练流水线的数据与产物账。第 20、22、29、30、31、39、40 章是它们的说明页。
 
 ### 生成图
 
