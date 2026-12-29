@@ -48,6 +48,20 @@ $$ A = \frac{1}{N}\sum_{i=1}^{N} \left( \mathbf{1}[r(x_i, y_{i,+]}) > r(x_i, y_{
 
 50k 偏好数据的构建刻意做成追加式。它从第 20,000 行起的语料里采样候选，写出新的 {{num:p3.data.train}} 对训练文件和匹配的 dev 文件，原来的 20k 训练集、1k dev 和 2,000 对 held-out 文件逐字节不动；manifest 在新的 pref_50k 块旁边保留旧的 pref 块。困难族（swap_last_two 与 wrong_story）从新配方的五分之二变成一半，正是这个杠杆把 held-out 奖励模型准确率从 20k 平台大约 {{num:p3.rm.f4.held}} 推到 50k J2 的 {{num:p3.rm.j2.acc}}。教训不是「数据永远越多越好」——同一个 J2 模型挂了保持——而是数据配比决定了在保持权衡开始之前有多少准确率可用。
 
+RLVR 提示也分三份，由同一个 builder 从三份 SFT 文件派生：`rlvr_train` 从 `sft_train_100k`、`rlvr_dev` 从 `sft_dev_100k`、`rlvr_heldout` 从 `sft_heldout_100k`，所以 held-out 仍来自保留行 5,000–9,999；四族（subject、two_subjects、target_word、three_sentences）每族 {{num:rlvr.per.train}} / {{num:rlvr.per.dev}} / {{num:rlvr.per.heldout}} 题，合计 {{num:rlvr.train}} / {{num:rlvr.dev}} / {{num:rlvr.heldout}} 题。dev 只给网格选参，held-out 在最后只读一次；实验 E11 把这些数字连同产物账一起复算。
+
+**产物与文件。** 每条臂训练完都在自己的 `runs/<日期>-<名字>/` 下写一个 `ckpt.pt`，同目录还有 `config.yaml`、`log.jsonl`、`metrics.json` 与 `run.log`；书里引用的结论只认入库的 `reports/*.md`。检查点是自描述的：配置、配置哈希、步数、种子、清单哈希与分词器哈希都在里面，加载时先用 `ckpt["config"]` 建模型，再核对分词器 sha256。
+
+| 阶段 | 产物文件 | 里面是什么 | 谁来用 |
+|---|---|---|---|
+| 监督微调 | `runs/2026-12-24-sft-d26m-2b-100k/ckpt.pt` | 全参 Llama 的 `model_state_dict`，加配置、哈希、步数、种子与优化器状态 | 四条臂共同的起点与冻结参考 |
+| 奖励模型 | `ckpt.pt`（`kind: "reward"`） | S2 骨干加一个标量头；打分器，不是能对话的策略 | PPO 的冻结奖励 |
+| DPO / GRPO | 各自的 `ckpt.pt` | 全参 Llama；各自就是一个模型，推理不再需要基座 | 各自的候选终态 |
+| PPO | `ckpt.pt` 加 `value_head.pt` | 策略的全参权重，加一个单独存的价值头；参考与奖励模型是外部冻结检查点 | 候选终态 |
+| LoRA | `adapter.pt` | 两矩阵增量 {{num:lora.run.adapter_bytes}} 字节，附基础模型、分词器与清单哈希 | 挂在冻结的 C-11M 上 |
+
+除 LoRA 的适配器外，每个 `ckpt.pt` 都是**完整权重**：它从 S2 出发一路更新下来，本身就是那个模型，推理时不再需要预训练或 SFT 的检查点。奖励模型的检查点也含完整骨干，只是头是一个 {{num:rm.head.params}} 个参数的标量头，角色是打分器，不是策略。PPO 另写一个 `value_head.pt`（评论家的价值头，推理用不上）；参考模型与奖励模型从不复制进它的产物。
+
 ## 动手环节
 
 运行本书的第三阶段实验。它不加载权重、不训练，只从记录的数值重新算选中臂的检查：

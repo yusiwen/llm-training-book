@@ -4052,3 +4052,47 @@ kind = "report"
 source = "reports/2026-12-27-recipeM-ppo.md"
 sha256 = "df63a6950de7c0685f06dd4dce92063e4eb9a1b5123310ad083d486422031861"
 chapter = "39"
+
+# --- RLVR split counts: the post-training pipeline ledger (E11) ---------------------------
+
+[[number]]
+key = "rlvr.per.train"
+value = "1,200"
+kind = "experiment"
+source = "E11.md"
+chapter = "39"
+
+[[number]]
+key = "rlvr.per.dev"
+value = "100"
+kind = "experiment"
+source = "E11.md"
+chapter = "39"
+
+[[number]]
+key = "rlvr.per.heldout"
+value = "200"
+kind = "experiment"
+source = "E11.md"
+chapter = "39"
+
+[[number]]
+key = "rlvr.train"
+value = "4,800"
+kind = "experiment"
+source = "E11.md"
+chapter = "39"
+
+[[number]]
+key = "rlvr.dev"
+value = "400"
+kind = "experiment"
+source = "E11.md"
+chapter = "39"
+
+[[number]]
+key = "rlvr.heldout"
+value = "800"
+kind = "experiment"
+source = "E11.md"
+chapter = "39"

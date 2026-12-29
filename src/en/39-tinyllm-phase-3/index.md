@@ -114,6 +114,36 @@ the 50k J2 value {{num:p3.rm.j2.acc}}. The lesson is not "more data is always be
 same J2 model failed retention — but that the data mix decides how much accuracy is
 available before the retention trade-off starts.
 
+The RLVR prompts also come in three files from one builder: `rlvr_train` derives from
+`sft_train_100k`, `rlvr_dev` from `sft_dev_100k`, and `rlvr_heldout` from
+`sft_heldout_100k`, so the held-out split still comes from reserved rows 5,000–9,999. The
+four families (subject, two_subjects, target_word, three_sentences) contribute
+{{num:rlvr.per.train}} / {{num:rlvr.per.dev}} / {{num:rlvr.per.heldout}} prompts each, for
+{{num:rlvr.train}} / {{num:rlvr.dev}} / {{num:rlvr.heldout}} in total. Dev is read only by
+the grid; held-out is read once at the end. Experiment E11 recomputes these counts together
+with the product ledger.
+
+**Products and files.** Every arm writes one `ckpt.pt` under its own `runs/<date>-<name>/`,
+next to `config.yaml`, `log.jsonl`, `metrics.json` and `run.log`; the conclusions this book
+quotes come from the tracked `reports/*.md`. A checkpoint is self-describing: config,
+config hash, step, seed, manifest sha256 and tokenizer sha256 travel inside it, and a loader
+builds the model from `ckpt["config"]` and checks the tokenizer sha256 first.
+
+| stage | product file | what is inside | who uses it |
+|---|---|---|---|
+| SFT | `runs/2026-12-24-sft-d26m-2b-100k/ckpt.pt` | full Llama `model_state_dict` plus config, hashes, step, seed and optimizer state | the shared start and frozen reference of all four arms |
+| reward model | `ckpt.pt` (`kind: "reward"`) | the S2 backbone plus a scalar head; a scorer, not a chat policy | PPO's frozen reward |
+| DPO / GRPO | their own `ckpt.pt` | a full Llama; each one is the model, no base needed at inference | each arm's candidate policy |
+| PPO | `ckpt.pt` plus `value_head.pt` | the full policy weights and a separately saved value head; reference and reward model are external frozen checkpoints | candidate policy |
+| LoRA | `adapter.pt` | the two-matrix delta, {{num:lora.run.adapter_bytes}} bytes, with base, tokenizer and manifest hashes | mounted on the frozen C-11M |
+
+Except for the LoRA adapter, every `ckpt.pt` holds **full weights**: it starts from S2 and
+evolves from there, so it is the model by itself and needs neither the pretrained nor the
+SFT checkpoint at inference. The reward model's checkpoint carries the full backbone too,
+but its head is a scalar with {{num:rm.head.params}} parameters and its role is scoring, not
+policy. PPO writes an extra `value_head.pt` (the critic's value head, unused at inference);
+the reference and the reward model are never copied into its product.
+
 ## The lab
 
 Run the book's Phase 3 experiment. It reads no weights and trains nothing; it recomputes

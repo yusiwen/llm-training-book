@@ -631,7 +631,7 @@ The generated tables follow.
 | `p3.recipeM.wall` | `4021.9` | report | `reports/2026-12-27-recipeM-ppo.md` | `df63a6950de7` |
 | `p3.recipeM.worst` | `-0.1450` | report | `reports/2026-12-27-recipeM-ppo.md` | `df63a6950de7` |
 
-### Experiment numbers — 152 rows
+### Experiment numbers — 158 rows
 
 #### Chapter 1 — 5 rows
 
@@ -724,7 +724,7 @@ The generated tables follow.
 |---|---|---|---|---|
 | `sft.checklist.pass_rows` | `12/12` | experiment | `facts/experiments/E7.md` | `—` |
 
-#### Chapter 39 — 101 rows
+#### Chapter 39 — 107 rows
 
 | Key | Value | Kind | Source | sha256 |
 |---|---|---|---|---|
@@ -829,6 +829,12 @@ The generated tables follow.
 | `p3.rm.ties` | `2` | experiment | `facts/experiments/E9.md` | `—` |
 | `p3.rm.wins` | `1967` | experiment | `facts/experiments/E9.md` | `—` |
 | `p3.rm.wins_plus` | `1968` | experiment | `facts/experiments/E9.md` | `—` |
+| `rlvr.dev` | `400` | experiment | `facts/experiments/E11.md` | `—` |
+| `rlvr.heldout` | `800` | experiment | `facts/experiments/E11.md` | `—` |
+| `rlvr.per.dev` | `100` | experiment | `facts/experiments/E11.md` | `—` |
+| `rlvr.per.heldout` | `200` | experiment | `facts/experiments/E11.md` | `—` |
+| `rlvr.per.train` | `1,200` | experiment | `facts/experiments/E11.md` | `—` |
+| `rlvr.train` | `4,800` | experiment | `facts/experiments/E11.md` | `—` |
 
 ### Literature numbers — 6 rows
 
