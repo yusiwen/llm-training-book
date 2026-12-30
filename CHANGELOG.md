@@ -4,6 +4,13 @@ All notable changes to this book. Dates are the edition's own commit dates.
 
 ## Unreleased
 
+- **Appendix I — the shape of the training data** (EN+ZH, `appendix/i-data-shapes`):
+  a specimen sheet of real rows from the seed-1234 TinyLLM data build — pretraining
+  `text` row, pretraining id window, SFT pair, rendered template with the scored
+  boundary, preference pair with the four corruption families, RLVR prompt rows with
+  `checks`, and the on-the-fly GRPO group — plus a shape comparison table, lab
+  commands and chapter pointers from ch 12, 14, 26, 27, 28, 32, 35 and 40. Counts:
+  9 appendices (preface, ch 0, README, SUMMARY updated).
 - **Post-training pipeline chapter** — new chapter 40 (EN+ZH), figure 40-1 and
   experiment E11 (`experiments/E11_pipeline_ledger.py`, `facts/experiments/E11.md`);
   6 new recorded numbers for the RLVR split counts (504 → 510), 41 chapters and 60

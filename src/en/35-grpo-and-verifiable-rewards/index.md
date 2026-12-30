@@ -151,6 +151,8 @@ in chapter 39. The toy arithmetic below remains a hand calculation; the measured
 gains are in chapter 39.
 
 
+Appendix I, §6 prints the four prompt rows with their `checks`, and §7 the group shape.
+
 ## The lab
 
 The arithmetic below is standard-library Python. Run it from the book directory; it imports

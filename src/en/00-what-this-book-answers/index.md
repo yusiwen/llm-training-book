@@ -67,10 +67,11 @@ scale and hardware; Parts VI and VII are post-training. Two shorter routes work 
 train models and want the argument, read chapters 4, 5 and 6 and then the last part — the claim of
 chapter 5, that the pretraining loss contains no term for obeying, is what Parts VI and VII are
 about. If you want to *see* it rather than read it, every chapter's lab is one command or one hand
-calculation, and the figures can be re-drawn from the scripts. There are eight appendices: a
+calculation, and the figures can be re-drawn from the scripts. There are nine appendices: a
 glossary, a formula sheet, an index of every command in the book, a provenance table for every
 number, a list of common misreadings, a note on data and licence, a ledger of the chapters that
-are routes rather than measurements, and an index of every figure in the book.
+are routes rather than measurements, an index of every figure in the book, and the shape of the
+training data — one real row of every pretraining and post-training shape.
 
 Figure 0-2 is the same route drawn as a map: eight parts, the one question each answers, and a
 footer for the appendices and the three kinds of chapter.

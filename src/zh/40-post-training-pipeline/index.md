@@ -74,6 +74,8 @@ $$ \theta_a = \operatorname{Fit}\big(\theta_{S2}, D_a, L_a\big) \quad \text{for 
 
 三份 held-out 各管一件事：SFT 的 {{num:sft.data.heldout_pairs}} 对量监督微调目标在没见过的故事上是否泛化；偏好集的 {{num:p3.data.heldout}} 对量奖励模型与 DPO 的成对判别；RLVR 的 {{num:rlvr.heldout}} 题量 GRPO 与 PPO 在四族约束上的通过率。它们与 dev（{{num:sft.data.dev_pairs}} / {{num:p3.data.dev}} / {{num:rlvr.dev}}）的分工是这条流水线能被比较的前提，也是第 13、27 章那条切分规则在后训练里的延续。
 
+每种数据形状的一行真实样本——预训练文本、窗口、SFT 对、偏好对、RLVR 提示——逐字印在附录 I。
+
 ## 动手环节
 
 从记录的计数重新算这本账——不加载权重、不训练：

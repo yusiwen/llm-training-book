@@ -137,6 +137,9 @@ campaign, its accuracy and its retention guard. The toy pairs and hand calculati
 remain this chapter's own demonstration; they are not re-labelled as measurements.
 
 
+Appendix I, §5 prints a real pair row and one `rejected` per family, with the token-length
+controls.
+
 ## The lab
 
 The hand calculation is three lines of arithmetic on the standard library. Run this in the book

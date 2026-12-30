@@ -153,6 +153,9 @@ first sentence, so part of the answer is already hinted in the prompt — which 
 format and is why the held-out loss of chapter 29 lands where it does, but it is not a test of
 open-ended question answering.
 
+A real SFT row (three fields) and a real preference row (seven fields) are printed in Appendix I,
+§3 and §5.
+
 ## The lab
 
 Check the built data off the repository itself — no training, no network:

@@ -100,9 +100,9 @@ front block, and `scripts/gate.py` checks it against the numbers the chapter pri
 | VI Post-training I: SFT | 25–31 | D · D · M · D · M · M · M |
 | VII Post-training II: preference and RL | 32–40 | D · D · D · D · D · D · M · M · M |
 
-A preface, 41 chapters in the eight parts listed above, 8 appendices (A glossary · B
+A preface, 41 chapters in the eight parts listed above, 9 appendices (A glossary · B
 formula sheet · C command index · D provenance · E misreadings · F data and licence · G
-route ledger · H index of figures). No chapter declares `kind: route` in this edition: TinyLLM's Phase 2 SFT layer (v0.2.0–v0.3.0), Phase 3 preference/RL layer (v0.4.0–v0.16.0), Phase 4 LoRA arm (v0.17.0) and Recipe M follow-up (v0.18.0, negative quality bar) are built and measured, so chapters 27, 29, 30, 31 and 38 are `measured`, plus the new chapters 39 and 40. Appendix G still records, chapter by chapter, what the remaining demo chapters would need to become measurements.
+route ledger · H index of figures · I data shapes). No chapter declares `kind: route` in this edition: TinyLLM's Phase 2 SFT layer (v0.2.0–v0.3.0), Phase 3 preference/RL layer (v0.4.0–v0.16.0), Phase 4 LoRA arm (v0.17.0) and Recipe M follow-up (v0.18.0, negative quality bar) are built and measured, so chapters 27, 29, 30, 31 and 38 are `measured`, plus the new chapters 39 and 40. Appendix G still records, chapter by chapter, what the remaining demo chapters would need to become measurements.
 
 ## Licence
 

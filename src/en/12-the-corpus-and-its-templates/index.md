@@ -158,6 +158,9 @@ train/valid overlap in era A (with the drop recorded as `split_leakage.train_sto
 coverage limits (509 BPE pieces, no byte fallback: arbitrary Unicode needs `<unk>`, so it is not a
 general-purpose tokenizer), and the licence (the corpus is CDLA-Sharing-1.0, the code MIT).
 
+One real row of this corpus — the `text` field of `val.jsonl`, verbatim — is printed in
+Appendix I, §1.
+
 ## The lab
 
 From the TinyLLM checkout, read the manifest's split arithmetic in one line:

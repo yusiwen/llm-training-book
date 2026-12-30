@@ -60,6 +60,8 @@ $$ J_{\text{GRPO}}(\theta) = \mathbb{E}\Bigg[\frac{1}{G}\sum_{i=1}^{G}\Big(\min\
 第三阶段已经把 GRPO 造出来了。`tinyllm/grpo.py` 包含 rollout 辅助、组内归一化优势、裁剪替代目标与 KL 项；`tinyllm/verify.py` 是四类约束任务的程序检查器；`scripts/build_rl_data.py` 构建提示，`data/manifest.json` 记录 `rlvr` 块。选中的运行（`configs/recipeC-grpo-cg2.yaml`，报告 `reports/2026-12-25-recipeC-grpo.md`）在第 39 章汇总。下面的玩具算术仍是手算；实测的约束提升在第 39 章。
 
 
+附录 I 第 6 节印出四个族的提示行与它们的 `checks`，第 7 节印出组形状。
+
 ## 动手环节
 
 下面这段算术只用标准库 Python。在书的工作目录里跑即可，不导入 TinyLLM，也不需要模型。它计算组的均值与偏差、两种标准差约定、"平"的那一组、四种情形下的裁剪替代目标，以及 C-11M 三份和两份拷贝的内存：

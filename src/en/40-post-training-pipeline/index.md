@@ -159,6 +159,9 @@ record that points back to that file. The `reports/` directory is therefore the 
 record: a result that is not written there and hashed is not part of the book, even if a checkpoint
 for it sits in `runs/`.
 
+One real row of each data shape — pretraining text, window, SFT pair, preference pair, RLVR prompt
+— is printed verbatim in Appendix I.
+
 ## The lab
 
 Recompute the ledger from the recorded counts — no weights, no training:

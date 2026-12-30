@@ -62,6 +62,8 @@ $$ \frac{dL}{d\Delta} = \sigma(\Delta) - 1 = -\big(1 - \sigma(\Delta)\big) $$
 第三阶段已经把这个模块造出来了。`tinyllm/reward.py` 里有 `RewardModel`（标量头、Bradley–Terry 成对损失、last/last_mean_prompt 池化、SFT 回放锚、评估与报告写出器）；`scripts/build_pref_data.py` 与 `scripts/build_pref_data_v2.py` 构建 20k 与 50k 偏好集；`data/manifest.json` 记录了带哈希的 `pref` 与 `pref_50k` 块。选中的检查点是 `runs/2026-12-25-recipeK-rm-selected/ckpt.pt`，第 39 章报告了实测的奖励模型战役、它的准确率与保持护栏。下面的玩具对子和手算仍然是本章自己的演示，不重新标成测量。
 
 
+附录 I 第 5 节印出一行真实的对子，以及四个族各一个 `rejected`，连同词元长度控制。
+
 ## 动手环节
 
 手算就是三行标准库算术。在书的工作目录里跑；不导入 TinyLLM，也不需要模型：

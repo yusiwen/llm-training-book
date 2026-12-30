@@ -132,6 +132,9 @@ numbers would differ and the test would fail. That is a cheap, exact check of a 
 otherwise easy to get subtly wrong, and it is why the convention is written down here as a formula
 rather than left to the reader to infer from the code.
 
+Appendix I, §4 shows this mask on a real pair: where the −1s end, which position carries the first
+scored label, and which token closes the turn.
+
 ## The lab
 
 Run the toy — standard library, no model, no GPU:

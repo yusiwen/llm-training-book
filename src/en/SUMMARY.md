@@ -77,3 +77,4 @@
 - [Appendix F · Data and licence](appendix/f-data-and-licence/index.md)
 - [Appendix G · ROUTE ledger](appendix/g-route-ledger/index.md)
 - [Appendix H · Index of figures](appendix/h-figure-index/index.md)
+- [Appendix I · The shape of the training data](appendix/i-data-shapes/index.md)

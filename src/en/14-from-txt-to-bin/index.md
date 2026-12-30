@@ -177,6 +177,9 @@ tokens of each row come from exactly one of the four documents, and that re-runn
 seed reproduces the batch while the next epoch's seed changes the order. The round-trip test beside
 it writes three documents to a `.bin` and checks that `document(i)` returns each one unchanged.
 
+The first sixteen ids of the validation stream, their pieces and the offset array are printed in
+Appendix I, §2.
+
 ## The lab
 
 From the TinyLLM checkout, verify the artifacts against the manifest — this re-hashes every file the

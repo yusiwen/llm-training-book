@@ -130,6 +130,8 @@ Two neighbouring files complete the picture. `tinyllm/data.py` tokenizes stories
 (chapter 1, chapter 25) prompts the base model with six story openings, not with a template, for
 the same reason: there is no template in its training distribution.
 
+The same template on a real SFT pair, with every scored position marked, is Appendix I, §4.
+
 ## The lab
 
 Run E5 and compare with the figure — the script needs sentencepiece and does not touch any weights.
